@@ -153,7 +153,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Where does a door’s body — its resonance — come from?',
     options: ['The panel, over its whole face', 'The latch, at the edge of the door', 'The handle, in the artist’s hand'],
     correct: 'The panel, over its whole face',
-    explain: 'The panel resonates over its whole face as it swings and closes; the latch adds a small click at the edge.',
+    explain: 'The panel resonates over its whole face when the latch, the hinge or the closing shakes it; the latch adds a small click at the edge.',
     why: {
       'The latch, at the edge of the door': 'The latch makes the click; the panel makes the body.',
       'The handle, in the artist’s hand': 'The handle starts the action; the panel resonates.',
@@ -522,7 +522,7 @@ export const F03_LESSON: Lesson & { sp: SpExtra } = {
     stages: [
       { title: 'The hand moves it', text: 'The hand grasps and moves the prop, in time with the picture: the start of the action.' },
       { title: 'A small contact', text: 'A small, sharp event in one place on the prop.', byVariant: { keys: 'Key strikes key below the ring: small, bright metal clicks.', live: 'Key strikes key below the ring: small, bright metal clicks.', paper: 'The sheet bends and rubs against the table: friction and a crisp crackle.', door: 'The lever turns and the latch releases at the door’s edge: a small, sharp click.', chair: 'A leg scrapes on the floor as the chair is dragged: the sound starts at the floor.' } },
-      { title: 'The body answers', text: 'The larger part of the prop answers.', byVariant: { keys: 'The key ring and the keys keep ringing together, spreading around the hand.', live: 'The key ring and the keys keep ringing together, spreading around the hand.', paper: 'The table under the sheet answers the rub: the table can be part of the sound.', door: 'The panel resonates as it swings — over its whole face, away from the latch.', chair: 'The chair’s frame rattles above the legs: structure, not only the floor.' } },
+      { title: 'The body answers', text: 'The larger part of the prop answers.', byVariant: { keys: 'The key ring and the keys keep ringing together, spreading around the hand.', live: 'The key ring and the keys keep ringing together, spreading around the hand.', paper: 'The table under the sheet answers the rub: the table can be part of the sound.', door: 'The latch, the hinge and the closing shake the panel: it resonates over its whole face, away from the latch.', chair: 'The chair’s frame rattles above the legs: structure, not only the floor.' } },
       { title: 'The final contact and the room', text: 'A final contact — the key in the lock, the sheet set down, the door into its frame, the chair set down — and the room carries it on.' },
     ],
     attack: 'The small contacts are sharp and brief: a latch, a jingle, a leg’s knock. A close, aimed mic tends to hear more of them — and of the hands.',

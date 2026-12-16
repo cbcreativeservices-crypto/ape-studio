@@ -15,7 +15,7 @@
  *             private circuit stays closed.
  *   athlete   AN ATHLETE in contact kit, where the event approves a mount:
  *             a body mic at the approved place only — the helmet, the
- *             shoulder pads and the shin pads are never touched.
+ *             shoulder pads are never altered (a mic only with approval); the shin pads are never a mount.
  *
  * Sources: docs/labs/miking/athletes_officials/SOURCES.md, GEOMETRY_PROPOSAL.md.
  * Every position is a DRAWING DEFAULT: the body's landmarks, the keep-out

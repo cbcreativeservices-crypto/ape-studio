@@ -96,7 +96,7 @@ export const KICK_ZONES: DocumentedZone[] = [
   },
   {
     id: 'in.far',
-    label: 'Inside, farther in, on the beater’s line',
+    label: 'Inside, farther back, on the beater’s line',
     band: 'Start about 20–30 cm (8–12 in) from the batter head, facing the beater.',
     kind: 'sourced',
     src: 'S-B52-UG',

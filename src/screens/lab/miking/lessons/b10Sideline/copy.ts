@@ -57,12 +57,12 @@ export const B10_COPY: Partial<LessonCopy> = {
   instrument: {
     ...BASE.instrument!,
     figureBadge: 'A reporter and a guest · every part named',
-    figureLabel: 'A reporter and a guest standing side by side in front of a camera, the touchline behind them.',
+    figureLabel: 'A reporter and a guest standing side by side in front of a camera, the sideline behind them.',
     partsBadge: 'An interview · tap a part to name it',
     partsLooking: { side: 'Side view · from the guest’s right', top: 'Top view · from above' },
     partsIdle: 'The guest’s voice leaves through the mouth — every distance is read from the lips. Around them: the reporter, the camera, the play area, the exit, the PA, the crowd. Tap any of them.',
     variantNotes: {
-      sideline: 'SIDELINE: one handheld in the reporter’s hand, moved to whoever speaks; the reporter’s headset for cues; the touchline and the play area behind; the exit route kept open.',
+      sideline: 'SIDELINE: one handheld in the reporter’s hand, moved to whoever speaks; the reporter’s headset for cues; the sideline and the play area behind; the exit route kept open.',
       twoMics: 'TWO HANDHELDS: the reporter and the guest each hold their own — each on its own channel, the unused one kept down.',
       postEvent: 'POST-EVENT: a mark in front of a backdrop — a body mic on a scheduled guest, with approval, or a boom held outside the frame.',
     },

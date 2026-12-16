@@ -223,7 +223,7 @@ export function spReview(p: SpProject): SpIssue[] {
   // a stereo pair with one side gone
   for (const i of p.inputs) {
     if (!i.pairId || spPartner(p, i)) continue;
-    add({ key: `pair:${i.id}`, rule: 'pair-broken', level: 'ask', text: `${i.label} was one side of a stereo pair, and the other side is gone. Put the other side back, or make this a mono request.`, area: 'inputs', target: { kind: 'input', id: i.id }, actions: ['pair-restore', 'pair-mono'] });
+    add({ key: `pair:${i.id}`, rule: 'pair-broken', level: 'ask', text: `${i.label} was one side of a stereo pair, and the other side is gone. Put the other side back, or make this a mono request.`, packetText: `${i.label}: only one side of this stereo pair is listed, so stereo or mono is to be confirmed.`, area: 'inputs', target: { kind: 'input', id: i.id }, actions: ['pair-restore', 'pair-mono'] });
   }
 
   // click or private cue heading for the audience mix
@@ -243,7 +243,7 @@ export function spReview(p: SpProject): SpIssue[] {
   // DI devices: one that carries nothing, and a contradiction the band typed
   for (const d of p.diDevices) {
     const on = p.inputs.filter((i) => i.capture === 'di' && i.diDeviceId === d.id);
-    if (!on.length) add({ key: `diempty:${d.id}`, rule: 'di-unused', level: 'ask', text: `${d.label} carries no DI channel. Remove it, or put a channel on it.`, area: 'inputs', target: { kind: 'di', id: d.id }, actions: ['edit'] });
+    if (!on.length) add({ key: `diempty:${d.id}`, rule: 'di-unused', level: 'ask', text: `${d.label} carries no DI channel. Remove it, or put a channel on it.`, packetText: `${d.label}: no DI channel is listed on it yet.`, area: 'inputs', target: { kind: 'di', id: d.id }, actions: ['edit'] });
     if (d.kind === 'passive' && on.some((i) => i.phantom === 'required')) {
       add({ key: `dipassive:${d.id}`, rule: 'passive-phantom', level: 'ask', text: `${d.label} is marked passive, and a channel on it is marked “phantom power required”. A passive DI does not use phantom power. Which is right?`, area: 'inputs', target: { kind: 'di', id: d.id }, actions: ['edit'] });
     }
@@ -343,7 +343,7 @@ export function spReview(p: SpProject): SpIssue[] {
       // a box that only carries a sub-snake is not empty
       const carriesSub = u.fedBy.some((f) => p.inputs.some((i) => i.box?.boxId === f.box.id));
       if (!u.plugged.length && !carriesSub) {
-        add({ key: `boxempty:${u.box.id}`, rule: 'box-empty', level: 'ask', text: `${name} has nothing plugged into it. Choose ${name} in an input’s editor, or remove ${name} if the stage does not need it.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'] });
+        add({ key: `boxempty:${u.box.id}`, rule: 'box-empty', level: 'ask', text: `${name} has nothing plugged into it. Choose ${name} in an input’s editor, or remove ${name} if the stage does not need it.`, packetText: `${name}: no input is listed on this stage box yet.`, area: 'inputs', target: { kind: 'box', id: u.box.id }, actions: ['edit'] });
       }
     }
     const loose = p.inputs.filter((i) => !i.box && !i.direct);
@@ -497,8 +497,8 @@ export function spReview(p: SpProject): SpIssue[] {
       const want = spChoirMics(lay);
       const name = o.label.trim() || 'The choir';
       const m = `${mics} area microphone${mics === 1 ? '' : 's'}`;
-      if (mics && mics < want) add({ key: `choirmics:${o.id}`, rule: 'choir-mics', level: 'ask', text: `${name} (${spChoirWords(spChoirOf(o))}) has ${m}. A choir this wide usually needs about ${want}, one for every 2.5 m of its width. Add ${want - mics === 1 ? 'one' : 'more'} in Inputs, or check the choir's size on the stage.`, area: 'inputs', target: { kind: 'source', id: o.sourceId }, actions: ['edit'] });
-      else if (mics > want + 1) add({ key: `choirmics:${o.id}`, rule: 'choir-mics', level: 'ask', text: `${name} has ${m}: more than its width needs (about ${want}, one for every 2.5 m). Each extra open microphone adds feedback and a hollow sound. Are they all needed?`, area: 'inputs', target: { kind: 'source', id: o.sourceId }, actions: ['edit'] });
+      if (mics && mics < want) add({ key: `choirmics:${o.id}`, rule: 'choir-mics', level: 'ask', text: `${name} (${spChoirWords(spChoirOf(o))}) has ${m}. A choir this wide usually needs about ${want}, one for every 2.5 m of its width. Add ${want - mics === 1 ? 'one' : 'more'} in Inputs, or check the choir’s size on the stage.`, packetText: `${name} (${spChoirWords(spChoirOf(o))}) has ${m}. A choir this wide usually needs about ${want}, so the number is to be confirmed.`, area: 'inputs', target: { kind: 'source', id: o.sourceId }, actions: ['edit'] });
+      else if (mics > want + 1) add({ key: `choirmics:${o.id}`, rule: 'choir-mics', level: 'ask', text: `${name} has ${m}: more than its width needs (about ${want}, one for every 2.5 m). Each extra open microphone makes feedback and a hollow sound more likely. Are they all needed?`, area: 'inputs', target: { kind: 'source', id: o.sourceId }, actions: ['edit'] });
     }
     if (MONITOR_KINDS.includes(o.kind) && !o.deviceId && !o.visualOnly) {
       add({ key: `mondraw:${o.id}`, rule: 'icon-no-device', level: 'ask', text: `${o.label || 'A monitor'} is drawn on the stage but is not in the monitor plan.`, area: 'stage', target: { kind: 'object', id: o.id }, actions: ['mark-visual', 'edit'] });

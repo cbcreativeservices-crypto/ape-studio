@@ -286,7 +286,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'In a chamber recording with the main pair up, how do you use a flute spot?',
     options: ['Make it the loudest channel whenever the flute leads', 'Leave the main pair out while the flute plays its solo', 'Hear the main first; add the spot gently, in mono too'],
     correct: 'Hear the main first; add the spot gently, in mono too',
-    explain: 'The main pair carries the ensemble; a close spot can make the flute unnaturally forward. Add it only for a stated balance, and check the mono sum.',
+    explain: 'The main pair carries the ensemble; a close spot can make the flute unnaturally forward. Add it only when the balance needs it, and check the mono sum.',
     why: {
       'Make it the loudest channel whenever the flute leads': 'A loud spot pulls the flute unnaturally forward.',
       'Leave the main pair out while the flute plays its solo': 'The main pair is the picture of the ensemble; the spot only supports it.',
@@ -557,7 +557,7 @@ const copy: Partial<LessonCopy> = {
         { title: 'PERSPECTIVE', text: 'Studio: a solo may want the room, a softer view of the keys and the chosen amount of breath. Live: a flute among drums needs a closer, separated sound.' },
         { title: 'SPILL AND FEEDBACK', text: 'Studio: the room and the neighbors. Live: monitors, the PA and the band. Moving closer, with the right pattern and aim, helps. A windscreen does not cut spill: it helps with breath, once the capsule is off the jet.' },
         { title: 'MOVEMENT', text: 'Flutists turn with the head and the music. A stand mic has a working zone; a headset follows the head, a foot clip the flute.' },
-        { title: 'IN A SECTION', text: 'With a main pair up, a flute mic is a spot: bring it up only for a stated balance, and check it in mono.' },
+        { title: 'IN A SECTION', text: 'With a main pair up, a flute mic is a spot: bring it up only when the balance needs it, and check it in mono.' },
       ],
       body: 'With a wedge in front of the player, a pattern’s rejection is a tool to aim — tilting as well as turning. Some stage sound in a flute mic is normal; the question is how much the music can take.',
       warn: 'No mic position alone prevents feedback: the pattern, the other open mics, the monitors, the system level and the room all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level.',

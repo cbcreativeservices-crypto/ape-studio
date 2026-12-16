@@ -231,7 +231,7 @@ export function PTwoOverheads({ lesson, art, answers, onAnswered, onInteractive,
           {pred ? <PredictCard p={pred} value={predicted} onPick={setPredicted} /> : null}
           <Landing looking={TWO_WORDS.looking} prompt={TWO_WORDS.prompt} />
           <Text style={styles.activity} accessibilityLabel={`Activity: snare distances pulled apart ${apart ? 'done' : 'not yet'}, matched again ${matched ? 'done' : 'not yet'}, the kick looked at ${kickSeen ? 'done' : 'not yet'}.`}>
-            {`Activity: snare distances apart ${tick(apart)} · level again ${tick(matched)} · kick as SOURCE ${tick(kickSeen)}`}
+            {`Activity: snare distances apart ${tick(apart)} · matched again ${tick(matched)} · kick as SOURCE ${tick(kickSeen)}`}
           </Text>
           <Card>
             <Point title="THE SNARE-DISTANCE AID">{`To the snare’s center: A ${fmtLen(sA)} · B ${fmtLen(sB)}${Math.abs(dSnare) <= 10 ? ' — matched.' : '.'}\nTo the kick: A ${fmtLen(kA)} · B ${fmtLen(kB)} — ${fmtMs(Math.abs(deltaTms(dKick)))} apart.`}</Point>

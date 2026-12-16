@@ -80,7 +80,7 @@ export const F08_MODEL: InstrumentModel = {
     defaultVariant: 'walk',
     views: VIEWS.walk,
     viewsByVariant: { vehicle: VIEWS.vehicle },
-    viewTags: { side: 'SECTION · TOWARD THE PATH', top: 'PLAN' },
+    viewTags: { side: 'SIDE · TOWARD THE PATH', top: 'PLAN' },
     groundY: { mm: 0, prov: ill('the ground at the listening point (frame G)') },
     aimAzLimit: 180,
     labelMinScale: 0.008,

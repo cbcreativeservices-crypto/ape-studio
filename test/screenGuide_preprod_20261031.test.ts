@@ -294,7 +294,7 @@ describe('Audio Pre-Production: the home, packet and exercise claims, replayed',
     assert.equal(list.reduce((n, r) => n + (Number(r.in_channels) || 1), 0), 19);
     assert.equal(a.seed['schedule.available_channels'], 16);
     assert.ok(activityState(LAB, 'build-the-input-list').unmet.includes('The summed channel count is no more than the channels available'));
-    assert.ok(g.activities['build-the-input-list'].tryThis[0].includes('17 rows needing 19 channels on a 16-channel system'));
+    assert.ok(g.activities['build-the-input-list'].tryThis[0].includes('17 rows asking for 19 channels on a 16-channel system'));
     assert.equal(columnLabel(LAB, 'technical', 'cue_mixes', 'cm_content'), 'What they need in it');
     // Save the production: exactly the two checks the guide names pass on the fresh copy.
     assert.deepEqual(activityState(LAB, 'save-the-production').met, ['The blocks fit between the call and the hard out', 'The live recording is still in the services']);

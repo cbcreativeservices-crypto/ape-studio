@@ -48,7 +48,7 @@ export function powerCheck(w: CymWords, dynamicWord: string): MikingScenario {
   return {
     id: `${w.pfx}.mic.power`,
     page: 'microphone',
-    prompt: `The only spare input has no phantom power. Which of this page’s mic types can go on ${w.the}?`,
+    prompt: `The only spare input has no phantom power. Which of these mics can go on ${w.the}?`,
     options: [`Only ${dynamicWord}: it needs no power`, 'The small condensers, if the cable run is short', 'The clip-on condenser, because it is so small'],
     correct: `Only ${dynamicWord}: it needs no power`,
     explain: 'A dynamic mic needs no power. Every condenser here needs phantom power, whatever its size or cable length — check the input before you choose.',

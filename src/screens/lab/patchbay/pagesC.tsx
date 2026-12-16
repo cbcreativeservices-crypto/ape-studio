@@ -379,7 +379,7 @@ function PageWrongPatch({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={{ gap: 14 }}>
       <Lead>
-        Four real service calls. Each one is a configuration misunderstanding — diagnose them like the engineer on shift.
+        Four real service calls. Each one misreads a pair’s wiring or the direction of a patch. Diagnose them like the engineer on shift.
       </Lead>
       {WRONG_PATCH_CASES.map((c, i) => (
         <View key={c.id} style={{ gap: 8 }}>

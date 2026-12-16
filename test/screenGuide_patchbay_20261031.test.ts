@@ -151,7 +151,7 @@ describe('2. each guide quotes its page’s real names', () => {
     p10: ['ACTION', 'FULL', 'HALF (COMMON)', 'THRU', 'THE PATCHBAY MANTRA', 'PAGE'],
     p11: ['PREDICT', 'Here is why — read the path.'],
     p12: ['CASE', 'YOUR VERDICT', 'Full-normal', 'Half-normal', 'Thru', '▸'],
-    p13: ['THE PATCHBAY MANTRA', 'SOURCES BEHIND THIS LAB', 'PART TWO STARTS ON THE NEXT PAGE'],
+    p13: ['THE PATCHBAY MANTRA', 'PART TWO STARTS ON THE NEXT PAGE'],
     p14: ['PAIR', '07 THRU', 'VISIT 4 PAIRS', 'FIND THE 2 THRU PAIRS', 'PATCH SOMETHING', 'INTERFACE OUT 1', 'MONITOR CTRL L', 'TOP JACK'],
     p15: ['PAIRS', 'FRONT CORDS', 'NORMALS', 'HIDDEN', 'SHOWN', 'SHOW THE INVISIBLE NORMALS', 'THRU'],
     p16: ['SYNTH (SOURCE C)', 'NORMAL PATH', 'OVERPATCH', 'OVERPATCH IT (patch the bottom)', 'OVERPATCHED'],

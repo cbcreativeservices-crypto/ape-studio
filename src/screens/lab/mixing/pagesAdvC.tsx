@@ -120,7 +120,7 @@ function PageImaging({ ctx }: { ctx: PageCtx }) {
         correct={1}
         explain="Mono = mid only. Whatever a widener pushes into the side channel is energy you have bet on stereo playback. The fold collects that bet."
         wrong={[
-          'Every mono system that night behaved identically — that is a clue, not a coincidence.',
+          'A perfectly healthy mono system would swallow them too — that is a clue, not a coincidence.',
           undefined,
           'Mono reproduces plenty — ask WHERE the pads’ energy was living.',
           'Reverb adds space, not mono-compatibility — a wet side channel folds away just as completely.',
@@ -193,7 +193,7 @@ function PageAdvAutomation({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>Beginning automation rode one fader. Advanced automation DESIGNS the song’s sections: five elements moving in opposite directions at once, so the chorus is not merely louder — it is a different place.</Lead>
+      <Lead>Beginning automation moved three parts, all of them up. Advanced automation DESIGNS the song’s sections: five elements moving in opposite directions at once, so the chorus is not merely louder — it is a different place.</Lead>
       <Card>
         <Eyebrow>SECTION DESIGN, HEARD</Eyebrow>
         <Prompt>Level-matched: one static balance vs a designed transition — lead and guitar rise into the chorus while the keys STEP BACK, the pad enters, the percussion opens. Count the simultaneous moves.</Prompt>
@@ -266,7 +266,7 @@ function PageMixBus({ ctx }: { ctx: PageCtx }) {
   const latched = useVisitGoals(ctx, goals);
   return (
     <View style={styles.page}>
-      <Lead>The mix bus touches EVERYTHING — which is exactly why its processing is conservative: a dB or two of linked compression, a whisper of color, headroom preserved. The boundary with mastering is a real border, not a suggestion.</Lead>
+      <Lead>The mix bus touches EVERYTHING — which is exactly why its processing is conservative: a dB or two of linked compression (left and right turned down together), a whisper of color, headroom preserved. The boundary with mastering is a real border, not a suggestion.</Lead>
       <Card>
         <Eyebrow>THE BUS CHAIN, THREE WAYS</Eyebrow>
         <Prompt>Level-matched: no chain · a conservative chain (2:1, slow attack, gentle drive — the mix “holds hands”) · an overcooked one (fast, deep, driven — the mix pants as if it just ran a race).</Prompt>
@@ -283,9 +283,9 @@ function PageMixBus({ ctx }: { ctx: PageCtx }) {
         question="Your mix-bus limiter now does 6 dB of gain reduction “to hit a streaming number”. What is the honest description of this session?"
         options={['A modern, loudness-ready mix workflow', 'A mix mastered by accident, with the mix’s tools', 'Standard mix-bus glue, just set slightly firm', 'A safe way to preview the master']}
         correct={1}
-        explain="Six dB of bus limiting IS mastering-grade processing — decided before the mix is even finished, glued permanently over every later fader move. Mix into gentle glue, deliver headroom, and let the mastering stage (even if it is you tomorrow) work on the finished thing."
+        explain="Six dB of bus limiting IS mastering-grade processing — decided before the mix is even finished, glued over every later fader move. Mix into gentle glue, deliver headroom, and let the mastering stage (even if it is you tomorrow) work on the finished thing."
         wrong={[
-          '“Modern” is doing heavy lifting there — it is early, deep, irreversible processing.',
+          '“Modern” is doing heavy lifting there — it is early, deep processing that every bounce will carry.',
           undefined,
           'Listen to what six dB of gain reduction does to every transient — does that sound like “slightly firm”?',
           'A preview limiter is fine — BYPASSED for every real decision. This one is baked in.',

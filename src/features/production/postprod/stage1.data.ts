@@ -125,7 +125,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "materials_received",
           label: "Materials received",
           kind: "table",
-          help: "One row per thing that actually arrived. Count it before you agree to a date.",
+          help: "One row per thing that actually arrived. Count it before you agree to a date. AAF, OMF, XML and EDL files carry an edit from one program to another.",
           required: true,
           columns: [
             { columnId: "mr_item", label: "Item", kind: "text" },
@@ -364,7 +364,7 @@ export const STAGE1_BRIEF: StageDef = {
           fieldId: "required_versions",
           label: "Versions and alternates required",
           kind: "multiChoice",
-          help: "Every one of these is a separate export with its own deadline. Check them off now, not in delivery week.",
+          help: "Every one of these is a separate export. Stems are the mix printed in parts, such as speech, music and effects. A fold-down is the mix reduced to fewer channels.",
           options: [
             { value: "full_mix", label: "Full mix" },
             { value: "instrumental", label: "Instrumental" },
@@ -436,7 +436,7 @@ export const STAGE1_BRIEF: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "The material is still moving while the clock runs",
-      detail: "Recording has not finished, so any edit, mix or approval you make now may be invalidated by something that arrives later.",
+      detail: "Recording has not finished, or nobody has told you whether it has, so any edit, mix or approval you make now may be invalidated by something that arrives later.",
       fixHint: "Get a date for the last piece of material, and agree what happens to the schedule if it slips.",
       needsLogic: true,
       logicIntent: "Fire when production_status is ongoing or unknown, or when it is mostly and a deadline is set within a number of days ahead that ccode chooses."
@@ -592,6 +592,6 @@ export const STAGE1_BRIEF: StageDef = {
       ]
     },
     passWhen: "One named person is recorded as the approval authority; a completion deadline is entered; the production status is no longer unknown; the missing remote recording has a named owner and a needed-by date, or is confirmed unavailable; the delivery specification is no longer purely verbal, with a sample rate, bit depth and channel configuration settled; a destination is named; a creative brief is written; and the open questions field lists the questions with the people who can answer them.",
-    debrief: "None of this was work. It was ten minutes of asking, done at the only point in the project where the answers are still cheap. Notice which single missing item was the dangerous one: the remote guest's local recording, because the version you were given is the call recording, and if the local file exists, the whole second half should be re-cut from it. That decision costs an email in week one and a re-edit in week three. The questions field is the deliverable of this stage — everything else on the screen is just what you were told."
+    debrief: "None of this was work. It was ten minutes of asking, done at the only point in the project where the answers are still cheap. Notice which single missing item was the dangerous one: the remote guest's local recording, because without it the call recording is the best you are likely to have of that guest, and if the local file exists, the whole second half should be re-cut from it. That decision costs an email in week one and a re-edit in week three. The questions field is the deliverable of this stage — everything else on the screen is just what you were told."
   }
 };

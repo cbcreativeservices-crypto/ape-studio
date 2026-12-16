@@ -17,9 +17,9 @@ export const MARIMBA_FAM: MalletFamily = {
     { row: ROWS.marimba43, label: '4.3 OCTAVES', blurb: 'A2 to C7: 52 bars across about 2.1 m — a common size for percussion ensembles.', phrase: 'four and a third octaves' },
   ],
   roles: {
-    naturals: 'The wooden (or synthetic) bars of the naturals, nearest the player. Longer and wider toward the low end — the lowest about 62 cm long. A mallet strikes; the bar rings.',
+    naturals: 'The wooden (or synthetic) bars of the naturals, nearest the player. Longer and wider toward the low end — on the five-octave model, the lowest is about 62 cm long. A mallet strikes; the bar rings.',
     accidentals: 'The sharps and flats in the far row, a little higher — the piano’s black keys, laid out the same way.',
-    resonators: 'One pipe under each bar, open at the top and closed at the bottom; the lower the note, the longer the pipe. The lowest notes would need straight pipes taller than the bars are high, so this model gives them wide boxes instead; some makers bend the pipes.',
+    resonators: 'One pipe under each bar, open at the top and closed at the bottom; the lower the note, the longer the pipe. On the five-octave model the lowest notes would need straight pipes taller than the bars are high, so they get wide boxes instead; some makers bend the pipes.',
     cords: 'Cords through each bar at its still points, held by bar posts on the rails; springs on the bass side keep them taut. Nothing clamps to a bar, a cord or a pipe.',
     frame: 'The frame: end assemblies on locking casters, rails and a low stretcher. Lock the wheels and check it stands firm before any stand goes near it.',
   },

@@ -78,7 +78,7 @@ export const CBD_COPY: LessonCopy = {
   placement: {
     workedZone: { set: 'cbd.spot' },
     workedLine: 'This starting point is also read against {line}: the readout says how far above it the mic is.',
-    workedAim: 'Look diagonally down at {head} — the starting point counts while the mic looks down at the head between about 25° and {tol}° off the head’s axis. Distance, height and angle are separate things to try.',
+    workedAim: 'Look diagonally down at {head} — the starting point counts while the mic looks down at the head between about 20° and {tol}° off the head’s axis. Distance, height and angle are separate things to try.',
     workedClear: 'Clear of the mallet’s whole swing, both damping hands, the stand and the player. Clearance comes first, before any number — about 45 cm is a starting point, not a safety distance — and the player stops before a real mic moves.',
     blocked: {},
     reveal: 'Closer tends to bring more of the drum against the room and the stage — and more of the exact spot and the mallet; farther, more of the whole drum and the hall. Drums, halls and players vary, so “it depends” is fair too.',

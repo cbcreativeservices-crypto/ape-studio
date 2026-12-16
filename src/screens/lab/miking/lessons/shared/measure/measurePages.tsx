@@ -70,7 +70,7 @@ export function useFieldStep(words: FieldStepWords, opts: { fields?: readonly Fi
     ...(field === 'freeField'
       ? [{ kind: 'fader' as const, id: 'angle', label: 'ANGLE', value: angle / 180, home: 0, onChange: (v: number) => setAngle(Math.round(v * 36) * 5), format: () => `${angle}° off the mic’s axis`, formatShort: () => `${angle}°` }]
       : []),
-    { kind: 'options', id: 'freq', label: 'PITCH', valueLabel: freq >= 1000 ? `${freq / 1000} kHz` : `${freq} Hz`, selectedId: String(freq), onSelect: (id) => setFreq(Number(id)), options: FREQS.map((f) => ({ id: String(f), label: `${f / 1000} kHz`, blurb: `Wavefronts about ${Math.round(wavelengthMm(f))} mm apart.` })) },
+    { kind: 'options', id: 'freq', label: 'FREQ', valueLabel: freq >= 1000 ? `${freq / 1000} kHz` : `${freq} Hz`, selectedId: String(freq), onSelect: (id) => setFreq(Number(id)), options: FREQS.map((f) => ({ id: String(f), label: `${f / 1000} kHz`, blurb: `Wavefronts about ${Math.round(wavelengthMm(f))} mm apart.` })) },
   ];
   const a11y = `A 1/2 inch measurement microphone drawn to scale, pointing left. ${F.label}: ${F.field}${field === 'freeField' ? ` Sound arriving ${angle} degrees off its axis.` : ''} Wavefronts about ${Math.round(lam)} millimeters apart at ${freq} hertz.`;
   return {

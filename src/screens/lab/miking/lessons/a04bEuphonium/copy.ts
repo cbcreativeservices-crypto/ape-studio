@@ -28,7 +28,7 @@ export const EUPH_COPY: Partial<LessonCopy> = {
     workedZone: { up: 'eu.above', front: 'eu.sideF' },
     workedLine: 'This starting point also reads how far the mic is from {line}: the dashed line straight out of the bell.',
     workedAim: 'Aim it toward an outer part of the bell, not straight into it. The lab counts any aim within about {tol}° of the bell’s center, so an aim at the edge counts too.',
-    workedClear: 'Clear of every part — the bell’s opening, the player rising or tilting the bell, both valve hands, the slides and the path to stand. Clearance comes first, and the player stops before a real mic moves.',
+    workedClear: 'Clear of every part — the bell’s opening, the player rising or tilting the bell, both valve hands, the slides and the room to stand up. Clearance comes first, and the player stops before a real mic moves.',
     blocked: {},
     reveal: 'Closer tends to bring a tighter, more isolated euphonium with more valve and breath detail; farther brings more of the room and the section. Each zone’s TENDS TO HEAR line is an idea to check by ear, not a promised result.',
     typeNotes: {
@@ -42,7 +42,7 @@ export const EUPH_COPY: Partial<LessonCopy> = {
     learn: {
       intro: 'What you just did, in words. After our research, each blue zone is where we suggest you begin with that kind of mic, measured from the bell (or, farther back, from the euphonium). They are starting points, not rules — move from there and listen; every euphonium, player and room is different.',
       separate: 'Distance, height and the angle off the bell’s axis are separate variables: change one at a time, and play a lyrical phrase and a loud, tongued one each time. Distances are measured to the mic’s FRONT and rounded to ≈ 5 mm.',
-      clearance: 'Clearance comes first. Stop the player before moving a mic; keep the mic, boom and cable out of the bell’s opening and tilt, both valve hands, the slides and the path to stand. The gray hatch appears as the mic comes near one of them.',
+      clearance: 'Clearance comes first. Stop the player before moving a mic; keep the mic, boom and cable out of the bell’s opening and tilt, both valve hands, the slides and the room to stand up. The gray hatch appears as the mic comes near one of them.',
       tendencies: 'Toward the bell’s axis tends to bring more brightness and bite; off axis, softer; farther, more room and section. These are tendencies — there is no fixed “warm” axis or distance.',
     },
   },
@@ -111,7 +111,7 @@ export const EUPH_COPY: Partial<LessonCopy> = {
     otherRef: 'The same number measured from another part — the valve block, the player’s face — would put the mic somewhere else.',
     noAim: 'This starting point gives no aim, so the mic simply faces the euphonium. Distance, height and angle are still separate things to try.',
     clipMount: 'Mount: only a clip its maker confirms for this euphonium bell, with the player’s agreement — never tape on the finish',
-    standMount: 'Mount: a secure stand or boom placed clear of the bell’s tilt, both valve hands and the path to stand',
+    standMount: 'Mount: a secure stand or boom placed clear of the bell’s tilt, both valve hands and the room to stand up',
     inPath: 'euphonium in path',
     facing: 'facing the bell',
     observation: 'For a real euphonium, with the player’s agreement, and the player stopped while anything moves. Write tendencies in words — what you heard, not a promised result.',

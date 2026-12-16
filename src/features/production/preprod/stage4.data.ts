@@ -16,7 +16,7 @@ export const STAGE4_SCHEDULE: StageDef = {
   num: 4,
   title: "Schedule and Resources",
   intro: "Put the plan on a calendar and a clock, price it, and check what it needs against what you actually have. This is where the earlier stages are tested against time, money and equipment.",
-  whyItMatters: "A schedule fails by omission. Nobody plans to skip the line check, the break, the changeover or the backup; they simply are not on the sheet, so the time is spent on something else and the fault is found with the audience in, the drive in one bag, and the first surprise paid for out of somebody's fee. Everything on this screen is obvious afterwards, and the point of this stage is to make it obvious now.",
+  whyItMatters: "A schedule fails by omission. Nobody plans to skip the line check, the break, the changeover or the backup. They simply are not on the sheet, so the time goes to something else. Then a fault is found with the audience already in, or the only copy of the recording goes home in one bag. Everything on this screen is obvious afterwards, and the point of this stage is to make it obvious now.",
   notices: [
     {
       kind: "safety",

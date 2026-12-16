@@ -71,7 +71,7 @@ export const M11_ARRIVALS: ArrivalsWords = {
   badge: 'Straight paths at 20 °C (343 m/s, about 34 cm per millisecond) · no room, no level · silent',
   prompt: 'Drag TIME from 0, then change the POINT from one close mic to another. Which source arrives first at each?',
   looking: 'One mic position, four sources',
-  note: 'A close mic hears its own drum first and loudest — and every other source a little later and quieter. That is bleed: part of every multi-mic setup, to use or to reduce, never to erase.',
+  note: 'A close mic hears its own drum first and loudest — and every other source a little later and quieter. (The toms are not among the four sources drawn, so the tom mic shows only the bleed.) That is bleed: part of every multi-mic setup, to use or to reduce, never to erase.',
   arrived: 'arrived at',
   pending: 'arrives at',
 };

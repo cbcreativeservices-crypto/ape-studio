@@ -49,7 +49,7 @@ const SPEC = ensembleHandSpec({
     prompt: 'The floor wedge stays in front of the saxes, facing them. Turn the alto mic (AIM) or change its PATTERN until the wedge sits in its rejection — a supercardioid’s is off its rear, not straight behind.',
     label: 'the sax row with a close mic on the lead alto and a floor wedge in front,',
     learn: [
-      { title: 'LIVE SOUND', text: 'Start from the band in the room: in a good room the brass and drums may need little help, while the bass, piano, vocals and soft solos need support. Work closer where needed; attenuate unneeded mics; wedges in each mic’s real rejection.' },
+      { title: 'LIVE SOUND', text: 'Start from the band in the room: in a good room the brass and drums may need little help, while the bass, piano, vocals and soft solos need support. Work closer where needed; turn down mics you do not need; wedges in each mic’s real rejection.' },
       { title: 'A RECORDING', text: 'A room-led sound starts from the main pair or a section view; more control means each horn mic placed and checked in the planned seating, with individual tracks kept where the project needs them.' },
       { title: 'BOTH AT ONCE', text: 'The house and remote listeners need different balances: a room or ensemble pair on its own recording or stream route, close sources for the PA, and a plan for which channels feed what.' },
     ],

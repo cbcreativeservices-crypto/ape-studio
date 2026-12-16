@@ -96,7 +96,7 @@ export const BELL_COPY: LessonCopy = spCopy({
       intro: 'What you just did, in words. After our research, a mic about 20–40 cm (8–16 in) from a useful side or top view of the bell is where we suggest you begin — one general tip for percussion is a gap of about 30 cm or more, so the near end of that range must still clear every stroke. Starting points, not rules.',
       separate: 'Distance, height and angle are separate variables: change one at a time. Do not assume a mic pointed into the mouth is fuller or brighter — the whole body radiates.',
       clearance: 'Clearance comes first. The stick’s path, its rebound and every fill define the minimum; rehearse them after every clamp or mic adjustment. Keep-clear areas appear as the mic gets close and show roughly where to keep clear. If a move is stopped, they turn red and give the reason.',
-      tendencies: 'Painfully sharp? A little more distance, another safe angle, or a bell, beater or mute that fits the part. Too far back against the cymbals? Improve the bell-to-mic versus cymbal-to-mic relationship by placement and pattern. All tendencies to check by ear.',
+      tendencies: 'Painfully sharp? A little more distance, another safe angle, or a bell, beater or mute that fits the part. Too far back against the cymbals? Move and aim the mic so the bell is closer to it than the cymbals. All tendencies to check by ear.',
     },
   },
   context: {

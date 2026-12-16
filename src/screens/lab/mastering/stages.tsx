@@ -579,7 +579,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
           </G>
         ))}
         <Path d={curve} stroke={view === 'eq' ? ink.amber : colors.orange} strokeWidth={2} fill="none" />
-        <SvgText x={x1 - 4} y={bot - 6} fontSize={fs} fill={ink.amber} textAnchor="end" fontFamily={fonts.barlowMedium}>{`${view === 'eq' ? 'tilt' : 'color'} ±${Math.abs(amount * 3).toFixed(1)} dB at the ends · ${amount > 0 ? 'brighter' : amount < 0 ? 'warmer' : 'flat'}`}</SvgText>
+        <SvgText x={x1 - 4} y={bot - 6} fontSize={fs} fill={ink.amber} textAnchor="end" fontFamily={fonts.barlowMedium}>{view === 'eq' ? `tilt ±${Math.abs(amount * 3).toFixed(1)} dB at the ends · ${amount > 0 ? 'brighter' : amount < 0 ? 'warmer' : 'flat'}` : `low ${fmtGain(lo)} · high ${fmtGain(hi)} · ${amount > 0 ? 'fuller' : amount < 0 ? 'leaner' : 'flat'}`}</SvgText>
         <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>{view === 'eq' ? 'one move on every element — compare at matched level' : 'neither analog nor digital is "better" — different tools'}</SvgText>
       </Svg>
     );
@@ -612,7 +612,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
           ]}
           meter={{ label: 'GR', db: grAt0, steps: [12, 10, 8, 6, 4, 3, 2, 1] }}
         />
-        {frame(ratio >= 10 ? 'LIMITER · a ceiling on peaks' : 'COMPRESSOR · gentle control')}
+        {frame(ratio >= 10 ? 'LIMITER · a ceiling on peaks' : 'COMPRESSOR · density and control')}
         {[-48, -36, -24, -12, 0].map((db) => {
           const xi = x0 + ((db + 60) / 60) * (x1 - x0);
           const yo = bot - ((db + 60) / 60) * (bot - top);
@@ -654,7 +654,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
         {frame('STEREO WIDTH · with the mono check')}
         <Line x1={cx} y1={top + 4} x2={cx} y2={bot - 4} stroke="#1f1f24" strokeWidth={0.6} />
         <Line x1={cx - r} y1={cy} x2={cx + r} y2={cy} stroke="#1f1f24" strokeWidth={0.6} />
-        <G transform={`rotate(45 ${cx} ${cy})`}>
+        <G>
           <Path d={`M${cx - rx} ${cy} a${rx} ${ry} 0 1 0 ${rx * 2} 0 a${rx} ${ry} 0 1 0 ${-rx * 2} 0`} fill={levelColor(0.45)} opacity={0.22} stroke={levelColor(0.5)} strokeWidth={1.4} />
         </G>
         <SvgText x={cx} y={top + 26} fontSize={fsS} fill={ink.dim} textAnchor="middle" fontFamily={fonts.mono}>M</SvgText>
@@ -690,7 +690,7 @@ export function ToolStage({ width, height, view, amount, ov, loud }: { width: nu
       <Svg accessibilityElementsHidden importantForAccessibility="no-hide-descendants" width={width} height={height} viewBox={`0 0 ${W} ${H}`}>
         {frame('MONITORING CHAIN · trust what you hear')}
         <ChainArt chain={chain} xs={xs} cy={midY - 6} ts={bst} />
-        <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>{`listening level ${Math.round(70 + amount * 20)} dB SPL (C) — keep it moderate and repeatable`}</SvgText>
+        <SvgText x={x0} y={H - 4} fontSize={fs} fill={ink.dim} fontFamily={fonts.barlowRegular}>{`listening level ${Math.round(70 + amount * 20)} dB SPL (C) — ${Math.round(70 + amount * 20) > 83 ? 'too loud for long sessions' : 'keep it moderate and repeatable'}`}</SvgText>
       </Svg>
     );
   }
@@ -1235,7 +1235,7 @@ export function DestinationArt({ width, height, kind }: { width: number; height:
       <G>
         <Path d={`M18 ${cy - 40} l 24 0 l 7 7 l 60 0 l 0 76 l -91 0 z`} fill="#1a1812" stroke={ink.amber} strokeWidth={1} />
         <SvgText x={26} y={cy - 24} fontSize={FONT_S} fill={ink.amber} fontFamily={fonts.mono}>DDP fileset</SvgText>
-        {['01-Signal.wav', 'DDPID · DDPMS', 'PQDESCR', 'CDTEXT.BIN', 'checksum.md5'].map((f, i) => (
+        {['IMAGE.DAT', 'DDPID · DDPMS', 'PQDESCR', 'CDTEXT.BIN', 'checksum.md5'].map((f, i) => (
           <SvgText key={f} x={26} y={cy - 8 + i * 11} fontSize={FONT_S} fill={i === 0 ? ink.green : ink.text} fontFamily={fonts.mono}>{f}</SvgText>
         ))}
         {/* A 120 mm disc at 0.5 units/mm: Ø15 centre hole, clear hub to the

@@ -247,7 +247,7 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Chorus / doubler",
         "appliedTo": "Acoustic guitar, viola caipira (ten-string Brazilian country guitar)",
-        "setting": "0.5–1 Hz rate, low depth; or 10–15 ms Haas",
+        "setting": "0.5–1 Hz rate, low depth; or a 10–15 ms delay on one side (Haas effect)",
         "amount": "Subtle"
       },
       {

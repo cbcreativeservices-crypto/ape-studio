@@ -91,7 +91,7 @@ export function Mod8Project({ onAnswered, onQcComplete, savedChecks, savedQc, on
                     {t.title.padEnd(14)} <Text style={{ color: lufsTint(t.lufsEstimate) }}>{t.lufsEstimate.toFixed(1)} LUFS</Text>  <Text style={{ color: levelTint(t.truePeakDb) }}>{t.truePeakDb.toFixed(1)} dBTP</Text>
                   </Text>
                 ))}
-                <Body>Numbers from the inspection pass: integrated loudness estimates and true peaks of the mixes as delivered (tinted against 0 dBTP). 24-bit / 48 kHz WAV, stereo, all four.</Body>
+                <Body>Numbers from the inspection pass: integrated loudness estimates and true peaks of the approved mixes (tinted against 0 dBTP). "Night Signal" is now v8, not the v7 you inspected in Module 5. 24-bit / 48 kHz WAV, stereo, all four.</Body>
               </Card>
             </>
           ),

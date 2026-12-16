@@ -13,7 +13,7 @@ export const GUIDE: MixingGuide = {
   "glance": {
     "origin": "Chicago, USA, about 1977–1985 (the Warehouse, Music Box, WBMX radio), from disco, soul and European electronic music; sister scenes in New York and New Jersey (garage, deep house); tech house took shape in the UK in the 1990s",
     "tempo": "118–128 BPM (deep house 118–124; classic Chicago 120–126; tech house 124–128)",
-    "ensemble": "Usually one or two DJs plus a club system; sometimes a live PA (1–3 people with drum machines, synths, keys) and a guest vocalist",
+    "ensemble": "Usually one or two DJs plus a club system; sometimes a “live PA” (a live act, not a speaker system: 1–3 people with drum machines, synths, keys) and a guest vocalist",
     "priority": "A tight, full four-on-the-floor kick locked with the bassline, clean and undistorted at volume for hours",
     "liveSpl": "96–103 dBA LAeq,15min; roughly 112–122 dBC; many careful clubs start near 95 dBA and peak at 100–103",
     "studioLoudness": "Club masters commonly −10 to −6 LUFS-I (tech house at the loud end, deep house −10 to −8); most streaming services normalize to about −14 LUFS, some to −16"
@@ -31,7 +31,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Bass:",
-      "text": "analog or virtual-analog synth bass (sine, square, Reese, 303 for acid), sometimes electric bass in soulful and disco-leaning house.",
+      "text": "analog or virtual-analog synth bass (sine, square, the thick, detuned “Reese,” or the squelchy 303 for acid house), sometimes electric bass in soulful and disco-leaning house.",
       "bullet": true
     },
     {

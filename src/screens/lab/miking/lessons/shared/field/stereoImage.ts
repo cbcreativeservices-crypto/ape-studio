@@ -115,7 +115,7 @@ export function monoWords(r: ImageReading): string {
   if (r.kind === 'level') return 'The capsules are together: summed to mono, no time difference and no comb.';
   const n = r.monoNotchHz;
   if (n == null) return 'Straight ahead the two arrive together: no comb in mono for this source.';
-  return `Summed to mono, this source’s time difference puts the first notch near ${n >= 1000 ? `${(n / 1000).toFixed(1)} kHz` : `${Math.round(n)} Hz`} — listen for the low end and transients in mono.`;
+  return `Summed to mono, this source’s time difference puts the first notch near ${n >= 1000 ? `${(n / 1000).toFixed(1)} kHz` : `${Math.round(n)} Hz`} — listen in mono for a thin or hollow sound.`;
 }
 
 /** Where the image sits, in a bezel's few letters. */

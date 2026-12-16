@@ -179,7 +179,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Close in, the sound gets thicker. Is that always proximity effect?',
     options: ['Not necessarily — the target, the body and the room matter too', 'Yes, extra bass up close is the mic’s proximity effect in each case', 'Yes, unless the mic you are using happens to be a condenser'],
     correct: 'Not necessarily — the target, the body and the room matter too',
-    explain: 'A directional mic can lift its lows close to a source, but it depends on the mic and the source; a pressure omni has little or none. A different target or the room can also thicken the sound.',
+    explain: 'A directional mic can make the lows louder close to a source, but it depends on the mic and the source; a pressure omni has little or none. A different target or the room can also thicken the sound.',
     why: {
       'Yes, extra bass up close is the mic’s proximity effect in each case': 'Other parts of the drum and the room can change the bass too; and a pressure omni has little or no proximity effect.',
       'Yes, unless the mic you are using happens to be a condenser': 'Proximity effect depends on the pattern (pressure-gradient), not on whether the mic is a condenser.',
@@ -203,9 +203,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'A starting point says “25–40 cm, 30–45° off the head’s center line”. What is the angle measured from?',
     options: ['The head’s own center line, not the floor', 'The floor, as on a level stand', 'The player’s shoulders, toward the audience'],
     correct: 'The head’s own center line, not the floor',
-    explain: 'Angles here are from the line straight out of the head (its normal). The head is tilted, so the same angle from the floor would put the mic somewhere else.',
+    explain: 'Angles here are from the line straight out of the head (its normal). The drum’s angle in the lap varies, so the same angle from the floor would put the mic somewhere else.',
     why: {
-      'The floor, as on a level stand': 'The head is tilted; an angle from the floor would not match the drum. It is measured from the head’s own line.',
+      'The floor, as on a level stand': 'The drum’s angle in the lap varies; an angle from the floor would not match the drum. It is measured from the head’s own line.',
       'The player’s shoulders, toward the audience': 'The reference is the head, not the player’s body — the drum’s angle in the lap can change.',
     },
   },
@@ -265,7 +265,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Toward its rear sides, near 126°',
     explain: 'On the ideal pattern the nulls sit about 126° off the front. Straight behind, it still hears a small rear lobe; at the side it hears more. Check the real pattern of the mic in use before placing the wedge.',
     why: {
-      'Straight behind it, at 180°': 'It hears a small rear lobe there (about 12 dB down). The nulls are toward the rear sides.',
+      'Straight behind it, at 180°': 'It hears a small rear lobe there (about 11 dB down). The nulls are toward the rear sides.',
       'Off to one side of it, at 90°': 'At the side it hears even more (about 9 dB down on the ideal pattern) than straight behind.',
     },
   },
@@ -323,7 +323,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Does the 3:1 guideline make a head-and-opening pair sum correctly?',
     options: ['No — it is about spill between sources; judge this pair by ear', 'Yes, once the opening mic sits three times farther from the drum', 'Yes, as long as both mics share the same pattern'],
     correct: 'No — it is about spill between sources; judge this pair by ear',
-    explain: 'The 3:1 guideline manages leakage between mics on DIFFERENT sources. A tonbak pair hears overlapping parts of one instrument on purpose — judge the actual combination.',
+    explain: 'The 3:1 guideline says to keep two mics at least three times as far apart as each one is from its own source. It limits spill between mics on DIFFERENT sources. A tonbak pair hears one instrument on purpose: judge the actual combination.',
     why: {
       'Yes, once the opening mic sits three times farther from the drum': '3:1 is about spill between separate sources; it guarantees nothing for two views of one drum.',
       'Yes, as long as both mics share the same pattern': 'Matching patterns does not line up arrival times. Judge the pair in mono.',
@@ -486,7 +486,7 @@ const orderTasks: OrderTask[] = [
     steps: [
       { text: 'Note the drum, the player’s posture and role, and agree on a repeatable passage', early: 'Start with the player and the drum.' },
       { text: 'Choose a mic and a stand that suit the drum and the room', early: 'Choose once you know the drum, the posture and the role.' },
-      { text: 'Place it about 25–40 cm from the audience side; check the hands’ full paths', early: 'You need a chosen mic before you place it.' },
+      { text: 'Place it about 25–40 cm from the head, on the audience side; check the hands’ full paths', early: 'You need a chosen mic before you place it.' },
       { text: 'Mute the outputs and lower monitoring; then switch phantom if needed', early: 'Power comes after the mic is placed and connected — outputs muted first.' },
       { text: 'Set gain on the strongest passage, with room for variation', early: 'Gain is set once the mic is connected and powered.' },
       { text: 'Compare two targets, then two distances — one change at a time', early: 'Compare once the level is safe, at matched loudness.' },
@@ -508,9 +508,9 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · Solo tonbak in a good, quiet studio; the player wants the quiet finger work to carry. One channel; phantom power is available.',
     setups: [
-      { id: 'a', label: 'Small condenser, cardioid, about 25–40 cm from the audience side, angled at the head', ok: true, power: 'phantom', feedback: 'A balanced starting point that hears the whole vocabulary; it has the phantom it needs.' },
+      { id: 'a', label: 'Small condenser, cardioid, about 25–40 cm from the head, on the audience side, angled at the head', ok: true, power: 'phantom', feedback: 'A balanced starting point that hears the whole vocabulary; it has the phantom it needs.' },
       { id: 'b', label: 'Small condenser with an omni capsule, about 60–100 cm away, for the room', ok: true, power: 'phantom', feedback: 'In a good quiet room, a fair comparison — check that the quiet strokes still speak.' },
-      { id: 'c', label: 'Dynamic, cardioid, about 25–40 cm from the audience side', ok: true, power: 'none', feedback: 'A workable choice; compare its detail on the quiet strokes.' },
+      { id: 'c', label: 'Dynamic, cardioid, about 25–40 cm from the head, on the audience side', ok: true, power: 'none', feedback: 'A workable choice; compare its detail on the quiet strokes.' },
       { id: 'd', label: 'Mic pushed inside the lower opening for a fuller sound', ok: false, power: 'phantom', feedback: 'Nothing goes inside the drum; the opening is an optional support from outside.' },
       { id: 'e', label: 'A drum hoop clip clamped to the tonbak’s rim', ok: false, power: 'phantom', feedback: 'A hoop clamp may not fit and can damage the rim or skin. Use a stand.' },
     ],
@@ -523,8 +523,8 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 2 · A loud stage with monitors; the tonbak must carry over a band. The only spare input has NO phantom power.',
     setups: [
       { id: 'a', label: 'Dynamic, cardioid, about 10–20 cm, beside the hands’ path, aimed at the head', ok: true, power: 'none', feedback: 'Closer and directional for a loud stage; a dynamic needs no phantom.' },
-      { id: 'b', label: 'Dynamic, supercardioid, about 25–40 cm from the audience side, wedge at its rear sides', ok: true, power: 'none', feedback: 'Directional, its rejection aimed at the wedge; no phantom needed.' },
-      { id: 'c', label: 'Small condenser, cardioid, about 25–40 cm from the audience side', ok: false, power: 'phantom', feedback: 'A fair position — but this input has no phantom power.' },
+      { id: 'b', label: 'Dynamic, supercardioid, about 25–40 cm from the head, on the audience side, wedge at its rear sides', ok: true, power: 'none', feedback: 'Directional, its rejection aimed at the wedge; no phantom needed.' },
+      { id: 'c', label: 'Small condenser, cardioid, about 25–40 cm from the head, on the audience side', ok: false, power: 'phantom', feedback: 'A fair position — but this input has no phantom power.' },
       { id: 'd', label: 'Omni about 1 m away, to hear the whole drum', ok: false, power: 'phantom', feedback: 'Far and omni on a loud stage hears the band and the monitors. And an omni condenser needs phantom, which this input lacks.' },
       { id: 'e', label: 'Dynamic right against the head so the hands work around it', ok: false, power: 'none', feedback: 'The hands’ path comes first: never in the way of the playing.' },
     ],
@@ -638,14 +638,14 @@ export const M12_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'The tonbak (also spelled tombak) is an Iranian goblet drum: one skin head stretched over a wide bowl, a narrow neck, and a flared foot that is open at the bottom.', src: 'MET-89.4.304' },
     { title: 'WHERE YOU MEET IT', text: 'In Persian classical and folk music, solo and with other instruments and voices — on stage and in the studio. Tonbaks vary: wooden and other materials exist, so look at the drum in front of you.', src: 'MET-89.4.304 / MET-89.4.332' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'A wide vocabulary from one head: deep strokes near the middle, bright strokes at the edge, rolls and quiet finger work. Let the player name their strokes, and ask what must stay audible.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'The wooden example drawn here is about 41 cm (16 in) long with a 25.4 cm (10 in) head. With the drum held across the lap, the head here faces the player’s right, tilted up: one possible posture — players differ.', src: 'MET-89.4.304' },
+    { title: 'ITS SIZE', text: 'The wooden example drawn here is about 41 cm (16 in) long with a 25.4 cm (10 in) head. With the drum held across the lap, the head here faces the player’s right, with the drum lying level: one possible posture — players differ.', src: 'MET-89.4.304' },
   ],
   sound: {
     stages: [
       { title: 'A stroke lands', text: 'The fingers or hand strike the head. Near the middle: the deep sound. At the edge: the bright sound.' },
       { title: 'The head moves', text: 'The head moves in the shapes the stroke can reach from where it landed — drawn here much larger than it really moves.' },
       { title: 'The air inside moves', text: 'The moving head pushes and pulls the air inside the bowl; through the narrow neck some air and sound reach the open lower end. At the lowest pitches, as the head moves in, the air just outside it thins while air is pushed out of the opening: a mic at the head and a mic at the opening hear opposite pushes.' },
-      { title: 'Sound leaves', text: 'Most of the sound leaves the head, toward the player’s right and up; some leaves the open lower end. The bowl and the air inside shape how it rings.' },
+      { title: 'Sound leaves', text: 'Most of the sound leaves the head, toward the player’s right; some leaves the open lower end. The bowl and the air inside shape how it rings.' },
     ],
     attack: 'The start of each stroke: the hand’s brief contact with the head. A mic close to where the stroke lands tends to hear more of it — and more contact and finger sound.',
     body: 'The ring after the stroke: the head, the air inside and the body together. It leaves mostly from the head, some from the open end. Both are tendencies; drums and players vary.',
@@ -678,7 +678,7 @@ export const M12_LESSON: Lesson = {
     ],
   },
   unknowns: [
-    { text: 'The player’s posture and the head’s orientation (across the lap, head to the right, tilted 15° up, 620 mm high): drawing defaults — a player’s check is needed.', dims: [] },
+    { text: 'The player’s posture and the head’s orientation (across the lap, head to the right, the drum level, 620 mm high): drawing defaults — a player’s check is needed.', dims: [] },
     { text: 'The waist and foot diameters come from a brass example’s proportions scaled to the wooden head; the opening (110 mm) and the bowl’s shape are drawing defaults.', dims: [] },
     { text: 'The hands’ reach, the body and the lap: ILLUSTRATIVE keep-outs for the owner to check.', dims: [] },
     { text: 'Every tonbak position is the lesson’s own trial: no published tonbak miking figure exists.', dims: [] },
@@ -686,7 +686,7 @@ export const M12_LESSON: Lesson = {
   live: {
     wedges: [
       { id: 'wedge', label: 'the player’s wedge, downstage, facing back toward the player', short: 'WEDGE', p: { x: 1500, y: 0, z: 350 }, lift: 150, faces: { x: -1, y: 0, z: -0.2 }, note: 'Downstage of the player, on the audience side — where a mic aimed back at the drum points its rear.', prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' } },
-      { id: 'side', label: 'a side-fill monitor across the stage', short: 'SIDE FILL', p: { x: 300, y: 0, z: 1500 }, lift: 150, faces: { x: 0, y: 0, z: -1 }, note: 'Off to the player’s right, out to the mic’s side rather than behind it: no cardioid’s or supercardioid’s null reaches it. Distance and level do the work.', prov: { kind: 'illustrative', reason: 'a typical stage layout' } },
+      { id: 'side', label: 'a side-fill monitor across the stage', short: 'SIDE FILL', p: { x: 300, y: 0, z: 1500 }, lift: 150, faces: { x: 0, y: 0, z: -1 }, note: 'Off to the player’s right, out to the mic’s side: a cardioid’s null cannot reach it, but a supercardioid’s, turned toward it, can. Distance and level still do most of the work.', prov: { kind: 'illustrative', reason: 'a typical stage layout' } },
     ],
   },
   accuracyDetail:

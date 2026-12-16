@@ -89,11 +89,11 @@ export const EGG_COPY: LessonCopy = spCopy({
   placement: {
     workedZone: { one: 'egg.front.one', two: 'egg.between.two', apart: 'egg.right.apart' },
     workedAim: 'Face the playing area — the lab counts your aim while the mic faces it within {tol}°. Distance, height and angle are separate things to try.',
-    reveal: 'A closer stroke tends to jump out; a palm over the shell can hide part of it; two eggs may need a mic between them — or, wide apart, one each. Eggs and players vary, so “it depends” is fair too.',
+    reveal: 'A closer stroke tends to jump out; a palm over the shell can hide part of it; two eggs may need a mic aimed between them — or, wide apart, one each. Eggs and players vary, so “it depends” is fair too.',
     typeNotes: { smallDynCard: 'A suitably placed dynamic can be useful amid stage spill if there is enough gain; a small condenser tends to show more detail. Compare by ear.' },
     note: 'Clearance comes first: stop the player before moving a real mic. A quiet egg tempts very close miking — which makes level jumps, handling noise and off-axis changes more obvious.',
     learn: {
-      intro: 'What you just did, in words. After our research, a mic about 30–60 cm (1–2 ft) from the middle of the usual playing area, aimed into it, is where we suggest you begin; one general tip for percussion is a gap of about 30 cm or more. With two eggs close together, one mic between them; wide apart, perhaps one each. Starting points, not rules.',
+      intro: 'What you just did, in words. After our research, a mic about 30–60 cm (1–2 ft) from the middle of the usual playing area, aimed into it, is where we suggest you begin; one general tip for percussion is a gap of about 30 cm or more. With two eggs close together, one mic in front, aimed between them; wide apart, perhaps one each. Starting points, not rules.',
       separate: 'Distance, height and angle are separate variables: change one at a time, with the same grip and phrase. The distance is to the middle of the motion, not to the closest point of a stroke.',
       clearance: 'Clearance comes first. At 30 cm a hand may still come close in a big stroke — check the real closest approach. Keep-clear areas appear as the mic gets close and show roughly where to keep clear. If a move is stopped, they turn red and give the reason.',
       tendencies: 'If one stroke leaps in level, move back or recenter; if the egg is buried, move closer (still outside the hands’ path), use better rejection, or try a louder egg. All tendencies to check by ear.',

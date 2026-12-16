@@ -344,7 +344,7 @@ const symptoms: Symptom[] = [
   {
     id: 'orc.s.fb',
     observation: 'Feedback in the reinforcement',
-    firstChecks: 'Lower the affected send at once; check the loudspeaker and mic orientation and how many mics are open. Never demonstrate feedback.',
+    firstChecks: 'Lower the affected send at once; check the loudspeaker and mic orientation and how many mics are open. Never let it ring on purpose.',
     options: ['Lower the send; check aim and open mics', 'Notch the ringing tone and turn it back up', 'Add the main pair to the PA as well'],
     correct: 'Lower the send; check aim and open mics',
     explain: 'Bring the level down first; then fix the geometry — mic aim against loudspeakers and monitors — and close the mics that are not needed.',
@@ -437,8 +437,8 @@ const diagnostic: DiagnosticItem[] = [
     id: 'orc.q.4',
     covers: 'setups',
     prompt: 'Which main array keeps every pair of its mics at least 1.5 m apart?',
-    options: ['The three-omni tree', 'The 17 cm cardioid pair', 'The coincident X/Y pair'],
-    correct: 'The three-omni tree',
+    options: ['The 2 m three-omni tree', 'The 17 cm cardioid pair', 'The coincident X/Y pair'],
+    correct: 'The 2 m three-omni tree',
     explain: 'The tree’s left and right mics are 2 m apart; the center sits 1.5 m ahead, about 1.8 m from each side mic — so every pair is at least 1.5 m apart.',
     why: { 'The 17 cm cardioid pair': 'Its capsules are 17 cm apart.', 'The coincident X/Y pair': 'Its capsules are together.' },
   },
@@ -493,7 +493,7 @@ export const E14_LESSON: EnsembleLesson = {
   ],
   sound: {
     stages: [
-      { title: 'Each section its own way', text: 'Strings radiate up and out from their top plates, woodwinds from their open holes and bells, trumpets and trombones forward, horns backward, timpani up from their heads.' },
+      { title: 'Each section its own way', text: 'Violins and violas radiate up and out from their top plates, cellos and basses forward, woodwinds from their open holes and bells, trumpets and trombones forward, horns backward, timpani up from their heads.' },
       { title: 'The hall answers', text: 'Reflections and reverberation join every section into one sound — part of what the audience, and a main pair, hear.' },
       { title: 'A main pair hears the blend', text: 'From over the podium, the pair hears the sections at different distances: the front desks nearest, the percussion farthest.' },
       { title: 'A support hears a few players', text: 'A mic 1–1.5 m from three or four players hears them first and clearest — a local view, added under the main pair.' },
@@ -560,7 +560,7 @@ export const E14_LESSON: EnsembleLesson = {
     safety: 'No one flies a main array, attaches anything to the venue’s structure, climbs above the ensemble or routes a boom over players without the venue’s approved rigging plan and a qualified rigger. Stands need stable bases and protected cable routes; exits, aisles and sightlines stay clear. Protect your hearing during loud passages.',
     workedWords: {
       begin: 'After our research, this is where we suggest you begin with an orchestra: one main perspective over or just behind the podium — a place to start and compare, not a rule.',
-      clearance: 'The stand behind the podium, out of the conductor’s and the players’ way and off the walkways; nothing over the players. Higher and safer is fine — a flown array is the venue’s rigging, by a qualified rigger.',
+      clearance: 'The stand behind the podium, out of the conductor’s and the players’ way and off the walkways; nothing over the players. To go higher than a stand safely reaches, ask the venue: a flown array is its rigging, by a qualified rigger.',
     },
     learnZones: [
       'What you just did, in words. After our research, each blue zone is where we suggest you begin with the main array’s center: over the podium, or just behind it, about 3–4 m up. They are places to start and compare — the best place for a mic need not be the best seat for a person.',

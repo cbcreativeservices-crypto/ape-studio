@@ -101,7 +101,7 @@ export const PATH_TRUTHS: readonly PathTruth[] = [
     remoteGainControl: false,
     isCopy: false,
     isRenderedFile: false,
-    purpose: 'A signal path that carries audio between destinations.',
+    purpose: 'A signal path that carries audio from one or more sources to a destination.',
   },
   {
     kind: 'subgroup',

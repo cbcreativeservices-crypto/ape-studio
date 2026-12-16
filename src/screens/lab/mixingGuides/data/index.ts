@@ -125,7 +125,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "film-video-game-score",
     "num": 16,
     "title": "Film & Video Game Score",
-    "line": "Serving the picture: clarity of the main theme without masking dialogue, and stems that the dub stage or game engine can actually use",
+    "line": "Serving the picture: clarity of the main theme without masking dialogue, and stems (separate group mixes) that the film’s final mix or the game engine can actually use",
     "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s–2000s; game scores went orchestral from the late 1990s"
   },
   {
@@ -293,7 +293,7 @@ export const MIXING_GUIDE_INDEX: readonly MixingGuideEntry[] = [
     "id": "cumbia",
     "num": 40,
     "title": "Cumbia",
-    "line": "The bass-and-güiro groove: the bass on 1 and the “and” of 2, with the scraper’s steady chop always audible",
+    "line": "The bass-and-güiro groove: the bass on 1, 2 and the “and” of 2, with the scraper’s steady chop always audible",
     "origin": "Caribbean coast of Colombia (Magdalena River basin, Depresión Momposina), documented by the early 1800s; urbanized by Discos Fuentes-era orchestras in the 1940s–60s, then spread into Mexican sonidera (Mexican sound-system style) and tecnocumbia (keyboard-driven cumbia), Peruvian chicha (psychedelic cumbia, late 1960s) and Argentine villera (shantytown cumbia, 1999)"
   },
   {

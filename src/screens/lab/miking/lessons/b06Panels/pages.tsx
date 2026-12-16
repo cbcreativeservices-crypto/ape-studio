@@ -50,7 +50,7 @@ function useTools() {
       subject: 'a panelist at a table turning to a neighbor, a mic fixed in front',
       looking: 'From above · the panel, a mic fixed on the table · the side in the corner',
       prompt: 'TURN the panelist to the next one, and back; LOOK down at the notes. Switch MIC: the gooseneck, or the shared boundary.',
-      done: 'Turning to a neighbor swings the mouth off a fixed mic’s axis. The gooseneck, close and below the mouth, stays fairly near; the shared boundary, farther away and low on the table, changes more with each turn — and hears the neighbor too.',
+      done: 'Turning to a neighbor swings the mouth off a fixed mic’s axis. The gooseneck stays fairly near, but any turn takes the mouth off its line. The shared boundary lies between two panelists: a turn toward that neighbor faces it more, and a turn the other way leaves it well off the mouth’s axis. It is farther away, so it also hears more room and the neighbor.',
     },
   });
   const talkers: PanelTalker[] = [
@@ -65,7 +65,7 @@ function useTools() {
     talkers,
     mics: [mic('m1', 'Left mic', 'p1', P1.lip.z), mic('m2', 'Second mic', 'focus', 0), mic('m3', 'Third mic', 'p3', P3.lip.z), mic('m4', 'Right mic', 'p4', P4.lip.z)],
     presets: [
-      { id: 'one', label: 'Only the second panelist’s', blurb: 'Only the mic of the panelist who is speaking is open.', open: ['m2'] },
+      { id: 'one', label: 'Only the second panelist’s', blurb: 'Only the second panelist’s mic is open.', open: ['m2'] },
       { id: 'two', label: 'Two neighbors open', blurb: 'The second and the third panelists’ mics are open.', open: ['m2', 'm3'] },
       { id: 'all', label: 'All four open', blurb: 'Every panel mic is left open.', open: ['m1', 'm2', 'm3', 'm4'] },
     ],

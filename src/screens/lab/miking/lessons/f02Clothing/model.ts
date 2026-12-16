@@ -105,7 +105,7 @@ export const F02_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f02.boom',
     label: 'A boom over the action, from the front',
-    band: 'For a short travel area, an idea to try: a boom pole held over and in front of the action, about 1.1–1.6 m from the active fabric, its tip well clear of the whole gesture.',
+    band: 'For a short travel area, an idea to try: a boom pole held over and in front of the action, about 1.1–1.6 m (3.6–5.2 ft) from the active fabric, its tip well clear of the whole gesture.',
     kind: 'trial',
     src: 'LESSON-F02',
     quote: 'Use a stationary or carefully operated boom over or to the side of the action when the performer travels through a short area.',

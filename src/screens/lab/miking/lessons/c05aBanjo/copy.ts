@@ -29,7 +29,7 @@ export const C05A_COPY = stringsCopy({
   soundReveal: 'The strings never touch the head: they press the BRIDGE onto it, and the bridge drives the head — a tensioned drumhead, which is why a banjo sounds so bright and quick.',
   soundAfter: 'Then the strings and the head ring on — briefly, for a head damps fast. A resonator reflects some of the sound forward; an open back lets more go behind, into the player.',
   shapesNote2: 'This is an ideal string between rigid ends. On a banjo one end is a light bridge standing on a moving head — the reason a real banjo never sounds like this picture alone.',
-  coupledNote: 'The head bows in and out around the bridge — a simplified picture of its lowest motion. The next step shows the head’s other shapes, driven off-center by the bridge.',
+  coupledNote: 'The head bows in and out around the bridge — a simplified picture of its lowest motion. A real head also moves in smaller patches at the same time, which adds to the bright sound.',
   setting: {
     kitA11y: 'The banjo player from above, standing with the banjo on a strap, a vocal mic in front of the mouth.',
     kitIdle: 'The space around a banjo player is theirs: the picking hand and forearm over the head, the fretting hand traveling the neck, and the long neck itself swinging as they move.',

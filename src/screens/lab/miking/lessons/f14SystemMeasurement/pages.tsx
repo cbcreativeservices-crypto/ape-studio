@@ -148,7 +148,7 @@ function F14Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       answers,
       onAnswered,
       <Card>
-        <Point title="QUALITY, NOT JUST A CURVE">Look at the magnitude and the phase with the coherence or another quality indicator. Poor coherence can come from a timing mismatch, noise, reflections or a changing system — it is not one diagnosis, and turning the playback up is not the default cure.</Point>
+        <Point title="QUALITY, NOT JUST A CURVE">Look at the magnitude and the phase with the coherence (from 0 to 1, how closely the mic’s signal follows the reference) or another quality indicator. Poor coherence can come from a timing mismatch, noise, reflections or a changing system — it is not one diagnosis, and turning the playback up is not the default cure.</Point>
       </Card>,
     ),
   ];

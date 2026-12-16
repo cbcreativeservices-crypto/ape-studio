@@ -101,7 +101,7 @@ export function bassArt(kind: BassKind): LessonArt {
         nearLanding: 'Tap anything around the bassist — or step through ITEM — to see what it means for a bass mic. There is nothing to answer yet.',
         nearIdle: bowed
           ? 'The bassist stands behind the bass; the bow sweeps out to both sides; the endpin and the feet share the floor. The drums and the piano are neighbors a bass mic will hear.'
-          : 'The bassist stands behind the bass; the plucking hand works a little above the bridge; the endpin and the feet share the floor. The drums and the piano are neighbors a bass mic will hear.',
+          : 'The bassist stands behind the bass; the plucking hand works near the lower end of the fingerboard; the endpin and the feet share the floor. The drums and the piano are neighbors a bass mic will hear.',
         stageIdle: 'A floor wedge in front of the bassist, a loud kit beside — and the bass’s large body reflects both into a mic. The PA carries most of the bass to the audience.',
         studioIdle: 'No monitors on the floor. The room is part of the picture now — and its low-frequency modes can make one note boom.',
         before: [

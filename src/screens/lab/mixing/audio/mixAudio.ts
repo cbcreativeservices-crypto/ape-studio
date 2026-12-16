@@ -27,6 +27,7 @@ import {
   highpass,
   lowpass,
   makeRng,
+  matchRms,
   peakEq,
   reverb,
   rmsDb,
@@ -190,6 +191,32 @@ function synthKeys(): Mono {
   return out;
 }
 
+/** The lead's upper harmonics (D98, owner ruling 2026-12-16). The lead used to
+ *  be a fundamental plus two harmonics, so with its highest note at 523 Hz it
+ *  had almost nothing above 1.6 kHz, and every 2.6 kHz move this lab teaches
+ *  on it (Beginning page 8, Advanced pages 7 and 19) changed it by a fraction
+ *  of a dB. A sung voice carries real energy at 2–4 kHz, so the stand-in now
+ *  does too: harmonics 4 and up, each falling as (3/n)^LEAD_TILT under the
+ *  third, stopping at LEAD_TOP_HZ so nothing fizzes. The first three are
+ *  unchanged (0.7, 0.22, 0.08), so the line keeps its pitch and body. */
+const LEAD_TILT = 1.2;
+const LEAD_TOP_HZ = 7000;
+const LEAD_TABLE = 2048;
+
+/** One cycle of the lead's waveform for a note at `f` Hz (harmonics band-
+ *  limited to LEAD_TOP_HZ), read by phase so the vibrato stays smooth. */
+function leadCycle(f: number): Float32Array {
+  const t = new Float32Array(LEAD_TABLE + 1);
+  const amps: number[] = [0, 0.7, 0.22, 0.08];
+  for (let n = 4; n * f <= LEAD_TOP_HZ; n++) amps.push(0.08 * Math.pow(3 / n, LEAD_TILT));
+  for (let k = 0; k <= LEAD_TABLE; k++) {
+    let v = 0;
+    for (let n = 1; n < amps.length; n++) v += amps[n] * Math.sin((2 * Math.PI * n * k) / LEAD_TABLE);
+    t[k] = v;
+  }
+  return t;
+}
+
 /** Lead line — the vocal's synth stand-in (labeled honestly on-screen). */
 function synthLead(): Mono {
   const out = zeros();
@@ -197,6 +224,7 @@ function synthLead(): Mono {
   const phrases = [
     ['A4', 'C5', 'B4', 'A4'], ['F4', 'A4', 'G4', 'F4'], ['E4', 'G4', 'E4', 'C4'], ['G4', 'B4', 'A4', 'G4'],
   ];
+  const cycles = new Map<string, Float32Array>();
   for (let bar = 0; bar < BARS; bar++) {
     const t0 = bar * 4 * BEAT_S;
     phrases[bar].forEach((n, i) => {
@@ -204,16 +232,23 @@ function synthLead(): Mono {
       const len = i === 3 ? 1.4 * BEAT_S : 0.75 * BEAT_S;
       const nSamp = Math.round(len * SR);
       const x = new Float32Array(nSamp);
-      let phase = 0;
+      let cycle = cycles.get(n);
+      if (!cycle) cycles.set(n, (cycle = leadCycle(f)));
+      let phase = 0; // in cycles, 0…1
       for (let s = 0; s < nSamp; s++) {
         const vib = 1 + 0.006 * Math.sin((2 * Math.PI * 5.2 * s) / SR); // gentle vibrato
-        phase += (2 * Math.PI * f * vib) / SR;
-        x[s] = Math.sin(phase) * 0.7 + Math.sin(2 * phase) * 0.22 + Math.sin(3 * phase) * 0.08;
+        phase += (f * vib) / SR;
+        phase -= Math.floor(phase);
+        const at = phase * LEAD_TABLE;
+        const k = Math.floor(at);
+        x[s] = cycle[k] + (cycle[k + 1] - cycle[k]) * (at - k);
       }
       place(out, fadeEdges(attack(decay(x, len * 0.9), 0.02), 8), t0 + i * BEAT_S, 0.85);
     });
   }
-  return applyBiquad(out, peakEq(2600, 2.5, 1.1)); // presence
+  // Presence: a voice's 2–4 kHz formant lift (D98: +8 dB, Q 0.9; it was
+  // +2.5 dB on a lead that had nothing there to lift).
+  return applyBiquad(out, peakEq(2600, 8, 0.9));
 }
 
 /** Backing pad — stand-in for backing vocals: soft sustained thirds. */
@@ -329,6 +364,54 @@ export function keyedGainDb(key: Mono, ratio: number, thresholdDb: number, attac
   return out;
 }
 
+/** The gain (dB, ≤ 0) of the LOOK-AHEAD insert compressor (D98, owner ruling
+ *  2026-12-16), sample by sample — the renderer applies exactly this
+ *  (compressLookahead), and a drawing that calls it draws that sound.
+ *
+ *  Two differences from keyedGainDb, both how a modern digital compressor
+ *  is built (the log-domain "smooth branching" detector of the standard
+ *  design tutorial, Giannoulis, Massberg & Reiss, JAES 2012):
+ *   • LOOK-AHEAD: the detector hears the track `lookaheadMs` early — what a
+ *     look-ahead compressor does by delaying its audio path, here with that
+ *     delay compensated so the track stays in time with the band (an offline
+ *     render can read ahead). With a sub-millisecond ATTACK and no
+ *     look-ahead, the detector was still rising while a drum's first instant
+ *     passed, and the level match lifted that untouched instant 10–15 dB
+ *     above the dry hit: a click, not a clamp.
+ *   • ATTACK and RELEASE smooth the GAIN REDUCTION in dB (not the level in
+ *     volts), so RELEASE recovers the same share of the reduction per time
+ *     constant however deep it is. On the session's short synthesized drum
+ *     hits, a 90 ms level-domain release held the gain down for the whole
+ *     hit, which only turned each hit down without changing its shape; in
+ *     the gain domain the reduction follows the hit's decay far more
+ *     closely, so the hit's front-to-tail fall really is flattened (the
+ *     punch the crest factor measures).
+ *  THRESHOLD, RATIO, ATTACK and RELEASE mean what the knobs say. */
+export function lookaheadGainDb(x: Mono, ratio: number, thresholdDb: number, attackMs: number, releaseMs: number, lookaheadMs: number): Float32Array {
+  const out = new Float32Array(x.length);
+  const atk = Math.exp(-1 / ((attackMs / 1000) * SR));
+  const rel = Math.exp(-1 / ((releaseMs / 1000) * SR));
+  const ahead = Math.max(0, Math.round((lookaheadMs / 1000) * SR));
+  const slope = 1 - 1 / ratio;
+  const want = (v: number) => {
+    const over = 20 * Math.log10(Math.max(Math.abs(v), 1e-9)) - thresholdDb;
+    return over > 0 ? over * slope : 0;
+  };
+  let gr = 0; // dB of reduction, ≥ 0
+  // The detector has already heard the first `ahead` samples when the first
+  // output sample leaves (that is what the delayed audio path buys).
+  for (let j = 0; j < Math.min(ahead, x.length); j++) {
+    const t = want(x[j]);
+    gr = t > gr ? atk * gr + (1 - atk) * t : rel * gr + (1 - rel) * t;
+  }
+  for (let i = 0; i < x.length; i++) {
+    const t = i + ahead < x.length ? want(x[i + ahead]) : 0;
+    gr = t > gr ? atk * gr + (1 - atk) * t : rel * gr + (1 - rel) * t;
+    out[i] = -gr;
+  }
+  return out;
+}
+
 /** True when the stems are already synthesized (perf hunt 2026-10-03): the
  *  lab pre-renders a page's mixes in the background ONLY then — a cold
  *  synthesis is one long synchronous block and stays on the learner's press. */
@@ -434,6 +517,13 @@ export interface TrackSettings {
     makeupDb?: number;
     sidechainFrom?: TrackId;
     parallelBlendDb?: number;
+    /** Look-ahead (ms): set, the insert runs the look-ahead compressor
+     *  (lookaheadGainDb — D98, owner ruling 2026-12-16): the gain is already
+     *  down when a drum's first instant arrives, instead of a sub-millisecond
+     *  ATTACK missing it and the level match lifting that untouched instant
+     *  10–15 dB above the dry hit. Undefined/0 = the earDsp compressor,
+     *  byte-identical to before. Not used on a sidechain (keyed) stage. */
+    lookaheadMs?: number;
   };
   /** Send level (dB) into the SHARED reverb return (section 10); undefined =
    *  no send. Post-fader, like a default DAW send. */
@@ -479,6 +569,16 @@ function compressKeyed(x: Mono, key: Mono, ratio: number, thresholdDb: number, a
     out[i] = x[i] * g;
   }
   return out;
+}
+
+/** The insert compressor WITH look-ahead (D98): lookaheadGainDb applied to
+ *  the track, then the same whole-stem RMS match as earDsp.compress, so
+ *  every page that compares it stays level-matched exactly as before. */
+function compressLookahead(x: Mono, ratio: number, thresholdDb: number, attackMs: number, releaseMs: number, lookaheadMs: number): Mono {
+  const g = lookaheadGainDb(x, ratio, thresholdDb, attackMs, releaseMs, lookaheadMs);
+  const out = new Float32Array(x.length);
+  for (let i = 0; i < x.length; i++) out[i] = x[i] * Math.pow(10, g[i] / 20);
+  return matchRms(out, x);
 }
 
 /** The verse→chorus ride curve: bars 1–2 at verseDb, bars 3–4 at chorusDb,
@@ -544,6 +644,8 @@ export function renderMix(
       const dry = s.comp.parallelBlendDb != null ? x : null;
       if (s.comp.sidechainFrom) {
         x = compressKeyed(x, stems[s.comp.sidechainFrom], s.comp.ratio, s.comp.thresholdDb, s.comp.attackMs, s.comp.releaseMs);
+      } else if (s.comp.lookaheadMs && s.comp.lookaheadMs > 0) {
+        x = compressLookahead(x, s.comp.ratio, s.comp.thresholdDb, s.comp.attackMs, s.comp.releaseMs, s.comp.lookaheadMs);
       } else {
         x = compress(x, s.comp.ratio, s.comp.thresholdDb, s.comp.attackMs, s.comp.releaseMs);
       }

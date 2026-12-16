@@ -146,14 +146,14 @@ function PagePhantom({ ctx }: { ctx: PageCtx }) {
           contacts.{'\n'}
           • Different patchbay designs handle grounding differently — do not assume every TRS/TT bay is suitable.{'\n'}
           • Follow the patchbay manufacturer’s wiring instructions for microphone circuits.{'\n'}
-          • Turn phantom power OFF (and the channel down) before patching or unpatching mic-level points, and check whether it’s a ribbon mic: some ribbons can be damaged.{'\n'}
+          • Turn phantom power OFF (and the channel down), then wait a few seconds for it to drain, before patching or unpatching mic-level points. Check whether it’s a ribbon mic: some ribbons can be damaged.{'\n'}
           • Dedicated microphone patching systems exist and follow their own practices.
         </Body>
       </Card>
       <Body>
         Note what this warning does NOT say: it does not say “never put microphones on a patchbay.” Professional installations
         are built to do exactly that — correctly. The lesson is that mic-level + phantom requires PROPER SYSTEM DESIGN, not
-        improvisation. (Guidance per patch-panel maker documentation.)
+        improvisation.
       </Body>
       <UnderstandingCheck
         question="You need to re-patch a mic line that has phantom power on. The professional move?"
@@ -254,7 +254,7 @@ function PageDesign({ ctx }: { ctx: PageCtx }) {
       ))}
       <Body>
         {/* Progress shows what is DONE, never "n of N" (owner D117; D41 C1 2026-11-01). */}
-        {settledCount} {settledCount === 1 ? 'pair' : 'pairs'} settled. A △ note means your pick has a real cost for that job — read it,
+        {settledCount} {settledCount === 1 ? 'pair' : 'pairs'} settled. A △ note means your pick does not suit that job: read why,
         then choose again.
       </Body>
     </View>

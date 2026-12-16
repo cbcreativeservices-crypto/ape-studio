@@ -258,7 +258,7 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Acoustic bluegrass sounds best around 85–92 dBA LAeq,15min at FOH; C-weighted levels sit only a few dB higher, since there is little sub content. Americana with drums runs 92–98 dBA, rarely above 100. Subwoofers are often not needed for bluegrass; high-pass the subs or leave them off. Big bluegrass festivals use delay towers to keep average levels moderate across the field. Use windscreens on condensers outdoors. Gain before feedback is usually the limit; IEMs help, as does sending pickups to the wedges and mics to FOH."
+      "text": "Acoustic bluegrass sounds best around 85–92 dBA LAeq,15min at FOH; C-weighted levels sit only a few dB higher, since there is little sub content. Americana with drums runs 92–98 dBA, rarely above 100. Subwoofers are often not needed for bluegrass; turn the subs down or leave them off. Big bluegrass festivals use delay towers to keep average levels moderate across the field. Use windscreens on condensers outdoors. Gain before feedback is usually the limit; IEMs help, as does sending pickups to the wedges and mics to FOH."
     },
     {
       "label": "Studio / streaming:",

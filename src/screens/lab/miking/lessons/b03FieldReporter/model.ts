@@ -135,7 +135,7 @@ const GUEST_LAV: VoiceZoneSpec = {
   variant: 'twoMics',
   start: { d: [Math.round(Math.hypot(LAV.at.x, LAV.at.y))], deg: 85, spread: 2, at: 'mouth' },
   noDraw: true,
-  tendency: 'The guest at one distance however they turn, with no mic in their face — but it takes time to fit, it hears clothing, and it adds a channel to route and check.',
+  tendency: 'The guest’s mic stays on them however they move, with no mic in their face — but a turn of the head still changes the sound, it takes time to fit, it hears clothing, and it adds a channel to route and check.',
   checks: ['Agreement first; the clip on a firm edge', 'Rubbing, the cable and the transmitter', 'Both channels at the actual program'],
 };
 

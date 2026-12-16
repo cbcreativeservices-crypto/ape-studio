@@ -450,7 +450,7 @@ const symptoms: Symptom[] = [
   },
   {
     id: 'hp.sym.mono',
-    observation: 'The stereo sum loses notes',
+    observation: 'The pair loses notes in mono',
     firstChecks: 'Unequal arrival times from two mics: compare in mono, adjust the pair’s geometry.',
     options: ['Flip one mic’s polarity and leave it that way for the whole concert', 'Pan the two mics harder apart to separate them', 'Each mic alone, then the pair in mono; change the geometry'],
     correct: 'Each mic alone, then the pair in mono; change the geometry',

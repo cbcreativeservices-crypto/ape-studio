@@ -367,7 +367,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
     { k: 'NOTE', v: noteName(chosen.key), flex: 0.8 },
     { k: 'PITCH', v: fmtHz(freqHz(chosen.key)), sub: 'A = 442 Hz', flex: 1.1 },
     { k: 'QUARTER WAVE', v: fmtMetric(qw), sub: 'c ÷ 4f', flex: 1.2 },
-    { k: 'UNDER IT', v: !tube ? 'NO TUBE' : tube.kind === 'helmholtz' ? 'A BOX' : `TUBE ${fmtMetric(tube.yBot - tube.yTop)}`, flex: 1.3 },
+    { k: 'UNDER IT', v: !tube ? 'NO RESONATOR' : tube.kind === 'helmholtz' ? 'A BOX' : `RESONATOR ${fmtMetric(tube.yBot - tube.yTop)}`, flex: 1.3 },
   ];
 
   /* ── the fans ── */
@@ -421,7 +421,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       kind: 'LEARN',
       layout: 'rack',
       rack: {
-        render: (w, h) => <BarStrike w={w} h={h} o={mid} reveal={reveal} shown={shown} damperUp={damped} accessibilityLabel={`One bar (${noteName(midBar.key)}) and the tube under it, seen from the low end. Event ${shown} of ${n}: ${stage.title}. ${stageNow(shown - 1)}${damped ? ' Pedal up: the damper is on the bar, so the note stops.' : ''}`} />,
+        render: (w, h) => <BarStrike w={w} h={h} o={mid} reveal={reveal} shown={shown} damperUp={damped} accessibilityLabel={`One bar (${noteName(midBar.key)}) and the resonator under it, seen from the low end. Event ${shown} of ${n}: ${stage.title}. ${stageNow(shown - 1)}${damped ? ' Pedal up: the damper is on the bar, so the note stops.' : ''}`} />,
         badge: 'The order of events, not their speed · bar motion drawn much larger than it really is · silent',
         bezel: strikeBezel,
         params: strikeParams,
@@ -469,11 +469,11 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
     },
     {
       key: 'tube',
-      title: 'The tube under the bar',
+      title: 'The resonator under the bar',
       kind: 'COMPARE',
       layout: 'rack',
       rack: {
-        render: (w, h) => <TubeAir w={w} h={h} o={chosenOne} swing={airSwing} accessibilityLabel={`The ${noteName(chosen.key)} bar and ${!tube ? 'no tube under it' : tube.kind === 'helmholtz' ? 'the box under it' : 'its tube'}, seen from the low end. A quarter wavelength at this pitch is about ${fmtMetric(qw)}.`} />,
+        render: (w, h) => <TubeAir w={w} h={h} o={chosenOne} swing={airSwing} accessibilityLabel={`The ${noteName(chosen.key)} bar and ${!tube ? 'no tube under it' : tube.kind === 'helmholtz' ? 'the box under it' : 'its resonator'}, seen from the low end. A quarter wavelength at this pitch is about ${fmtMetric(qw)}.`} />,
         badge: 'Lengths to scale · air motion drawn larger · a quarter wavelength at 20 °C',
         bezel: tubeBezel,
         params: tubeParams,
@@ -481,7 +481,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
       },
       well: (
         <>
-          <Landing looking={`${noteName(chosen.key)} · seen from the low end`} prompt="Step BAR from one end of the keyboard to the other and watch the tube’s length follow the note. Drag SWING to see the air move." />
+          <Landing looking={`${noteName(chosen.key)} · seen from the low end`} prompt="Step BAR from one end of the keyboard to the other and watch the resonator’s length follow the note. Drag SWING to see the air move." />
           <Card>
             <Point title={`${noteName(chosen.key)} · ${fmtHz(freqHz(chosen.key))}`}>{!tube ? W.tube.noTube : tube.kind === 'helmholtz' && W.tube.helmholtz ? W.tube.helmholtz.replace('{len}', fmtMetric(qw)) : W.tube.intro.replace('{len}', fmtMetric(qw))}</Point>
           </Card>
@@ -497,7 +497,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
             kind: 'TRY' as const,
             layout: 'rack' as const,
             rack: {
-              render: (w: number, h: number) => <FanValve w={w} h={h} o={fanOne} angle={angle} accessibilityLabel={`A fan disc at a tube's mouth, seen along its shaft, at ${Math.round(turn * 360)} degrees: the mouth ${spinning ? 'opening and closing as it turns' : `${openPct} percent open`}. At ${rpm} turns a minute it opens the tube ${opensPerS.toFixed(1)} times a second.`} />,
+              render: (w: number, h: number) => <FanValve w={w} h={h} o={fanOne} angle={angle} accessibilityLabel={`A fan disc at a resonator’s mouth, seen along its shaft, at ${Math.round(turn * 360)} degrees: the mouth ${spinning ? 'opening and closing as it turns' : `${openPct} percent open`}. At ${rpm} turns a minute it opens the resonator ${opensPerS.toFixed(1)} times a second.`} />,
               badge: `Seen along the shaft · real speed · runs ${FAN_RUN_S} s, then stops`,
               bezel: fanBezel,
               params: fanParams,
@@ -509,7 +509,7 @@ export function MSound({ lesson, art, answers, onAnswered, onInteractive, intera
                 <Card>
                   <Point title="OPEN, CLOSED, OPEN">{W.fan.card}</Point>
                 </Card>
-                <Body>{`At ${rpm} turns a minute the fan passes edge-on twice a turn: the tube opens about ${opensPerS.toFixed(1)} times a second.`}</Body>
+                <Body>{`At ${rpm} turns a minute the fan passes edge-on twice a turn: the resonator opens about ${opensPerS.toFixed(1)} times a second.`}</Body>
                 <Note>{W.fan.note}</Note>
               </>
             ),

@@ -296,7 +296,7 @@ const scenarios: MikingScenario[] = [
     explain: 'A supercardioid rejects most about 125° off its front, with a small lobe straight behind. Aim by the actual pattern — and a real null is shallower than the drawing.',
     why: {
       'Directly in front of the gooseneck’s capsule': 'In front is its pickup, not its rejection.',
-      'At its side, square to its front at 90°': 'At 90° it still hears well; the deepest dip lies farther around.',
+      'At its side, square to its front at 90°': 'At 90° it is already about 9 dB down; the deepest dip lies farther around.',
     },
   },
   {

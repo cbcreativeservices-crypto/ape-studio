@@ -114,7 +114,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'Between the power amplifier and the speakers, before the air': 'Only speaker cable sits there. The file has to be read and converted long before.',
   },
   m5: {
-    'The converter, or the clocking between the converter and the DAW': 'Converter faults sound like clicks or distortion, not like bass that changes as you move your head.',
+    'The converter, or the clocking between the converter and the DAW': 'Converter faults sound like clicks or distortion, not like bass that changes as you walk around the room.',
     'The DAW\'s sample rate and buffer size': 'Those settings change timing and the top end of what can be recorded, not how bass behaves in a room.',
   },
 
@@ -172,7 +172,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'Neither — two meters on one file disagree all the time': 'They measure two different things on purpose. Each is right about its own thing.',
   },
   l2: {
-    'The loudest moment of the program, on a slow meter': 'That is a peak reading. Integrated loudness describes the whole piece, quiet parts included.',
+    'The loudest moment of the program, on a slow meter': 'That is the highest short-term loudness. Integrated loudness averages the whole piece, leaving out silence and very quiet parts.',
     'The RMS of the left channel over the whole program': 'It uses both channels, weights the frequencies the way ears do, and leaves silent gaps out.',
   },
   l3: {
@@ -206,7 +206,7 @@ export const SCENARIO_WHY: Readonly<Record<string, Why>> = {
     'Streaming services with their own normalization': 'They come from broadcasting: television and radio, not streaming services.',
   },
   d5: {
-    'The distributor\'s problem, entered on their upload form': 'The distributor enters what you send. Wrong or missing data travels with the release.',
+    'The distributor\'s problem, entered on their upload form': 'The distributor passes on what it is given. Wrong or missing data travels with the release.',
     'Optional on a WAV, since the file plays without it': 'The audio plays, but titles and codes are how the recording is identified and its owners are paid.',
   },
 

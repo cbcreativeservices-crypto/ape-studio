@@ -268,7 +268,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'fd.ctx.3',
     page: 'context',
-    prompt: 'On the coverage map, the far corner is outside the dish’s arc. How is it tagged?',
+    prompt: 'On the coverage map, the near-left corner is outside the dish’s arc. How is it tagged?',
     options: ['Ambience only, its handoff noted', 'Useful detail, if the operator leans', 'Unavailable, so it needs no handoff'],
     correct: 'Ambience only, its handoff noted',
     explain: 'Mark what you cannot reach honestly — ambience only or unavailable — and name the source that covers it. Never step out of the arc to chase it.',
@@ -462,7 +462,7 @@ const setupTasks: SetupTask[] = [
   {
     id: 'fd.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · A school soccer match: one operator, three channels, and the goal-area position refused.',
+    brief: 'BRIEF 1 · A local soccer match: one operator, three channels, and the goal-area position refused.',
     setups: [
       { id: 'a', label: 'Fixed perimeter mics into the near and goal sectors, plus ambience', ok: true, power: 'phantom', feedback: 'A suggested start: overlapping fixed sectors and a bed — accept less isolated goal detail.' },
       { id: 'b', label: 'A dish from an approved place, plus a fixed ambience pair', ok: true, power: 'phantom', feedback: 'A suggested start, where the operator stays clear of officials, players and cameras.' },

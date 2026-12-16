@@ -799,7 +799,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "talkback",
           label: "How does the engineer speak to performers?",
           kind: "choice",
-          help: "A talkback path that only exists in the engineer's head is a lot of walking. Decide it, and test it at line check.",
+          help: "Talkback is how the engineer speaks to the performers without walking over to them. Choose the method now, and test it at line check.",
           required: false,
           options: [
             {
@@ -959,7 +959,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "storage_estimate",
           label: "Estimated recording size",
           kind: "number",
-          help: "Worked out from the channel count, the session format and the hours you will record, for one copy. Compare it with the free drive space you entered in stage 4, remembering the backup needs the same again.",
+          help: "Worked out from the channel count, the session format and the hours you will record, for one copy. Compare it with the free space you entered in stage 4: the recording drive and the backup drive must each hold one full copy.",
           required: false,
           unit: "GB"
         },
@@ -967,7 +967,7 @@ export const STAGE5_TECHNICAL: StageDef = {
           fieldId: "verification_method",
           label: "How are the files verified before strike?",
           kind: "choice",
-          help: "Opening every file is the minimum. A verified copy proves the backup matches the original, which listening cannot.",
+          help: "Opening every file is the minimum. A checksum is a fingerprint of a file’s data: if both copies give the same one, the backup matches the original. Listening cannot prove that.",
           required: false,
           options: [
             {
@@ -1062,7 +1062,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A signal path ends nowhere, or a destination is fed by nothing",
-      detail: "A row with no arrival is a cable that goes into a bag. A recorder, stream encoder or monitor system that never appears as an arrival is a destination that receives nothing until someone improvises a feed with the audience in.",
+      detail: "A row with no destination is a cable with only one end plugged in. A recorder, stream encoder or monitor system that never appears as an arrival is a destination that receives nothing until someone improvises a feed with the audience in.",
       fixHint: "Give every row a destination, and add a row that feeds each destination the plan depends on: recorder, stream, monitors.",
       needsLogic: true,
       logicIntent: "Fire when any signal_path row has sp_from filled and sp_to empty. Also fire when live_recording or recording is among the stage 1 services and no row's sp_to mentions a recorder or interface, or when livestream_feed is among the services or livestream among the platforms and no row's sp_to mentions a stream or encoder. Match words loosely and do not fire when signal_path is empty.",
@@ -1112,7 +1112,7 @@ export const STAGE5_TECHNICAL: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A click or playback is needed and nobody can hear it, or nothing plays it",
-      detail: "A click only works if the people who need it can hear it and it does not leak into the open microphones or the house. Playback only works if it has an input, a level and a person running it. Neither has been given a place in the plan.",
+      detail: "A click only works if the people who need it can hear it and it does not leak into the open microphones or the house. Playback only works if it has an input, a level and a person running it. At least one of those is still missing from this plan.",
       fixHint: "Add the playback device as an input, and give each performer who needs the click a cue mix that carries it.",
       needsLogic: true,
       logicIntent: "Fire when click_playback is yes and either cue_mixes is empty, or no input_list row has in_capture playback. Do not fire when click_playback is no, unknown or empty."
@@ -1162,8 +1162,8 @@ export const STAGE5_TECHNICAL: StageDef = {
       ],
       severity: "attention",
       kind: "missing",
-      title: "Sync to picture is required and there is no sync plan",
-      detail: "Stage 2 says a deliverable must line up with picture. Nothing here says who provides timecode, what frame rate the picture side has set, or how sync will be confirmed. Discovering that in the edit means re-syncing by hand.",
+      title: "Timecode or sync is required and there is no sync plan",
+      detail: "Stage 2 says timecode or sync to picture is required. Nothing here says who provides timecode, what frame rate has been agreed, or how sync will be confirmed. Discovering that in the edit means re-syncing by hand.",
       fixHint: "Get the frame rate and timecode arrangement from the picture side, write it here, and test it before the day.",
       needsLogic: true,
       logicIntent: "Fire when deliver.timecode_required is yes and timecode_plan is empty."
@@ -1456,6 +1456,6 @@ export const STAGE5_TECHNICAL: StageDef = {
       "technical.cue_mixes": []
     },
     passWhen: "Every stereo source has two console inputs (two mono channels or one stereo channel) and two recorder tracks (or one stereo track); every condenser in this list has phantom on and no line or playback row has phantom on; the bass and the acoustic guitar pickup reach the console through a DI on an XLR or balanced connection; the summed channel count is no more than the sixteen available, achieved by removing, combining or deliberately monoing sources with the change noted; and at least one cue mix exists that carries the click.",
-    debrief: "The first list looked complete. It had seventeen rows asking for nineteen channels on a sixteen-channel system, and four of the rows were quietly wrong in ways that would have cost the overheads, the keys, the hi-hat and the lead vocal. Notice that every fix was a decision, not a purchase: what to sum, what to drop, where the DI goes, who hears the click. The input list is the one document on a production that has to be exactly right, because everything downstream is patched from it and nobody re-checks it once the cables are in."
+    debrief: "The first list looked complete. It had seventeen rows asking for nineteen channels on a sixteen-channel system, and seven of the rows were quietly wrong. The overheads, keys and playback had only one console channel for a stereo source, the hi-hat and lead vocal condensers had no phantom power, and the bass and acoustic guitar had no DI. Notice that every fix was a decision, not a purchase: what to sum, what to drop, where the DI goes, who hears the click. The input list is the one document on a production that has to be exactly right, because everything downstream is patched from it and nobody re-checks it once the cables are in."
   }
 };

@@ -23,7 +23,7 @@ const pages: LessonPages = {
     title: 'How it makes its sound',
     goal: 'See how a pluck becomes sound — the string, the bridge, the head and its shapes — and where the sound leaves the banjo.',
     credit: { scenarios: [`${P}.snd.1`, `${P}.snd.2`, `${P}.snd.3`], interactive: 'soundPath', note: 'Step the pluck through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'Strings start it; the bridge drives a drumhead off-center, so many of its shapes ring — bright and quick. A mic near the head hears more attack and projection; nearer the neck, more strings and fingers.',
+    takeaway: 'Strings start it; the bridge drives a drumhead, which answers fast and dies away fast: a bright, quick sound. A mic near the head hears more attack and projection; nearer the neck, more strings and fingers.',
   },
   setting: {
     title: 'Where it sits',
@@ -159,7 +159,7 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.place.1`,
     page: 'placement',
-    prompt: 'One starting point says about 3 in from the head’s center, another 30–40 cm from the neck junction. Are they the same position?',
+    prompt: 'One starting point says about 7.5 cm (3 in) from the head’s center, another 30–40 cm (12–16 in) from the neck junction. Are they the same position?',
     options: ['Yes: both are measured from the banjo’s bridge', 'Yes, as long as the mic faces the banjo', 'No: different places, for different jobs'],
     correct: 'No: different places, for different jobs',
     explain: 'Close in front of the head gives attack and projection; the neck junction a blend of strings, fingers and head. Move between them by ear — they are not one coordinate.',
@@ -399,7 +399,7 @@ export const C05A_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'A string instrument whose top is a drumhead: a thin membrane stretched over a round pot. Its strings (five on most banjos) press a light bridge onto the head, and the head radiates the sound. A resonator bowl behind the pot throws sound forward; an open back does not.', src: 'DEERING' },
     { title: 'WHERE YOU MEET IT', text: 'Bluegrass, old-time and folk music, and beyond — on stage, often in a band sharing one or two mics, and in the studio.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'Fast rolls with fingerpicks, or the gentler clawhammer stroke on an open back; bright, cutting fills. Ask how they play, whether they use a mute, and whether they step in to a shared mic.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'This lab draws a head about 28 cm (11 in) across, a 67 cm (26¼ in) long string from bridge to nut, and the short fifth string about 50 cm long.', src: 'LESSON' },
+    { title: 'ITS SIZE', text: 'This lab draws a head about 28 cm (11 in) across, a 67 cm (26¼ in) long string from bridge to nut, and the short fifth string about 50 cm (20 in) long.', src: 'LESSON' },
   ],
   sound: {
     stages: [

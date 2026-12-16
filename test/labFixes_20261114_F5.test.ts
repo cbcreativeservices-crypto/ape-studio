@@ -251,8 +251,8 @@ describe('Room', () => {
     const d = room.defaultDesign();
     const a = room.analyze(d);
     const n = room.earlyUntreatedWallReflections(a.reflections).length;
-    const lines = a.suggestions.map((s: { text: string }) => s.text).filter((t: string) => /early wall reflection/.test(t));
-    if (n > 0) assert.ok(lines[0].startsWith(`${n} early wall reflection`), lines[0]);
+    const lines = a.suggestions.map((s: { text: string }) => s.text).filter((t: string) => /early wall reflections reaching/.test(t));
+    if (n > 0) assert.ok(lines[0].startsWith(`Strong early wall reflections reaching the listener untreated (within 15 ms of the direct sound): ${n}.`), lines[0]);
     const review = code('src/screens/lab/roomdesign/modules/modReview.tsx');
     assert.match(review, /const early = earlyUntreatedWallReflections\(a\.reflections\)\.length;/);
     assert.doesNotMatch(review, /r\.surface\.kind === 'wall' && r\.delayMs < 15 && !r\.treatedBy\)\.length/);

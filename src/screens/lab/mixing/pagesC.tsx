@@ -58,10 +58,10 @@ function PageEqContext({ ctx }: { ctx: PageCtx }) {
   return (
     <View style={styles.page}>
 {/* BM-01 (owner 2026-11-15: "build waves 1 thru 3", D62): one plain first line; the lede is trimmed so the page reads no longer. */}
-      <Lead>EQ means turning up or down only some pitches of one sound. In a mix it is about making tracks FIT, not sound good alone, and it is only one of several fixes for a frequency fight.</Lead>
+      <Lead>EQ means turning up or down only some frequencies of one sound: its low, middle or high part. In a mix it is about making tracks FIT, not sound good alone, and it is only one of several fixes for a frequency fight.</Lead>
       <Card>
         <Eyebrow>THE PROBLEM — LISTEN FIRST</Eyebrow>
-        <Prompt>The guitar stabs and the lead line share the same range, both centered. Play THE CLASH: the lead is still “loudest”, yet it feels buried.</Prompt>
+        <Prompt>The guitar stabs and the lead line share the same range, both centered. Play THE CLASH: the lead’s fader has not moved, yet the lead feels buried.</Prompt>
         <AbPlayer pb={pb} variants={[variants[0]]} onPick={setPick} />
       </Card>
       <Card>
@@ -127,8 +127,8 @@ function PageCompression({ ctx }: { ctx: PageCtx }) {
   const variants = useMemo<readonly MixVariant[]>(
     () => [
       { id: 'dry', label: 'NO COMP', settings: SNARE_ONLY },
-      { id: 'fast', label: 'FAST ATTACK', settings: { ...SNARE_ONLY, snare: { comp: { thresholdDb: -30, ratio: 6, attackMs: 0.4, releaseMs: 90 } } }, matchTo: 'dry' },
-      { id: 'slow', label: 'SLOW ATTACK', settings: { ...SNARE_ONLY, snare: { comp: { thresholdDb: -30, ratio: 6, attackMs: 30, releaseMs: 90 } } }, matchTo: 'dry' },
+      { id: 'fast', label: 'FAST ATTACK', settings: { ...SNARE_ONLY, snare: { comp: { thresholdDb: -30, ratio: 6, attackMs: 0.4, releaseMs: 90, lookaheadMs: 2 } } }, matchTo: 'dry' },
+      { id: 'slow', label: 'SLOW ATTACK', settings: { ...SNARE_ONLY, snare: { comp: { thresholdDb: -30, ratio: 6, attackMs: 30, releaseMs: 90, lookaheadMs: 2 } } }, matchTo: 'dry' },
     ],
     [],
   );
@@ -218,7 +218,7 @@ function PageReverbDelay({ ctx }: { ctx: PageCtx }) {
       <Lead>Reverb is the sound of a room; delay is a distinct echo. Both answer the DEPTH question: what is close, what is far? The fastest way to a coherent mix: one shared space, fed by sends (copies of each track).</Lead>
       <Card>
         <Eyebrow>THE DEPTH VOCABULARY</Eyebrow>
-        <Body>DRY/WET is how much room rides along. On a send-fed return, set the reverb 100 % wet; the send sets how much room. PRE-DELAY is the gap before the room answers — longer keeps the source up front. DECAY is how long the room hangs on. Short ambience places; long ambience romanticizes. Delays locked to the tempo disappear into the groove; unlocked ones float on top.</Body>
+        <Body>DRY/WET is how much room rides along. On a send-fed return, set the reverb 100 % wet; the send sets how much room. PRE-DELAY is the gap before the room answers — longer keeps the source up front. DECAY is how long the room hangs on. A short reverb places a part in a room; a long reverb makes it sound bigger and dreamier. Delays locked to the tempo disappear into the groove; unlocked ones float on top.</Body>
       </Card>
       <Card>
         <Eyebrow>ONE ROOM GLUES THE BAND</Eyebrow>
@@ -360,7 +360,7 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>THE DOUBLE-ROUTING CASE</Eyebrow>
-        <Prompt>Symptom: the lead sounds 5 dB louder than its fader says, and pulling the fader halfway barely changes it. In the routing you find: output → MIX, and an old utility send → also MIX, at full level. What happened?</Prompt>
+        <Prompt>Symptom: the lead sounds much louder than its fader says, and pulling the fader halfway barely changes it. In the routing you find: output → MIX, and an old PRE-fader send → also MIX, at full level. What happened?</Prompt>
         <Row>
           <Btn label="THE FADER IS BROKEN" tone={detective === 'wrong' ? 'danger' : 'plain'} onPress={() => setDetective('wrong')} a11y="Answer: the fader is broken" />
           <Btn label="TWO LIVE PATHS TO THE MIX" tone={detective === 'right' ? 'primary' : 'plain'} onPress={() => setDetective('right')} a11y="Answer: two live paths to the mix" />

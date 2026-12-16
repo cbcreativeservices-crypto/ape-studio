@@ -18,7 +18,7 @@ const pages: LessonPages = {
     title: 'Meet the timpani',
     goal: 'Get to know the timpani — what they are, where you meet them, what they do in the music, and their parts — before any microphone.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
-    takeaway: 'Each timpano is one tuned head over a bowl, usually copper; the pedal changes its pitch. Sets of two to five drums are common, in an order the player chooses.',
+    takeaway: 'Each timpani is one tuned head over a bowl, usually copper; the pedal changes its pitch. Sets of two to five drums are common, in an order the player chooses.',
   },
   sound: {
     title: 'How they make their sound',
@@ -48,7 +48,7 @@ const pages: LessonPages = {
     title: 'Studio or live',
     goal: 'Aim the mic so its pattern’s real rejection faces a loud unwanted source — and know when the main pickup already does the job.',
     credit: { scenarios: ['tp.ctx.1', 'tp.ctx.2', 'tp.ctx.studio', 'tp.rec.3'], interactive: 'wedgeInNull', note: 'LIVE: aim the mic (or change its pattern) until the downstage wedge sits in the rejection. STUDIO: answer the decision card. Then the checks.' },
-    takeaway: 'Aim nulls by the real pattern; real nulls are often shallowest in the lows, where the timpani live. In a recording, the main array often carries the timpani already.',
+    takeaway: 'Aim nulls by the real pattern; real nulls are often shallowest in the lows, where the timpani live. In a recording, the main pair often carries the timpani already.',
   },
   twoMic: {
     title: 'Two microphones',
@@ -175,8 +175,8 @@ const scenarios: MikingScenario[] = [
     id: 'tp.mic.4',
     page: 'microphone',
     prompt: 'A directional spot is aimed at the timpani. Why does it still hear the brass in front?',
-    options: ['Real patterns reject only partly, and often least at low pitches', 'The brass is louder than the small mic’s maximum rating can take', 'A directional mic hears equally from all around it'],
-    correct: 'Real patterns reject only partly, and often least at low pitches',
+    options: ['Real patterns reject only partly, and often least in the lows', 'The brass is louder than the small mic’s maximum rating can take', 'A directional mic hears equally from all around it'],
+    correct: 'Real patterns reject only partly, and often least in the lows',
     explain: 'A directional pattern can reduce some spill; it cannot remove all off-axis instruments, and how much it rejects depends on the real pattern and the frequency.',
     why: {
       'The brass is louder than the small mic’s maximum rating can take': 'Spill is not overload: the mic hears the brass because no pattern rejects completely.',
@@ -285,7 +285,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · The timpanist strikes the head dead center in one passage. What do you expect?',
     options: ['More thud and less of the note — the player’s choice', 'A brighter attack that the spot mic exaggerates', 'No difference from striking near the hoop'],
     correct: 'More thud and less of the note — the player’s choice',
-    explain: 'A center strike drives only the ring shapes: more thud, less sustained note. It is a musical choice — never ask a player to change the strike point for a mic.',
+    explain: 'A center strike does not start the see-saw motion that carries the note: more thud, less sustained note. It is a musical choice — never ask a player to change the strike point for a mic.',
     why: {
       'A brighter attack that the spot mic exaggerates': 'A center strike gives a duller thud, not a brighter attack.',
       'No difference from striking near the hoop': 'The strike point decides which shapes ring; center and edge sound different.',
@@ -505,7 +505,7 @@ export const M06_LESSON: Lesson = {
     { title: 'WHAT THEY ARE', text: 'Timpani (kettledrums) are pitched drums: one head stretched over a bowl, usually copper. Pressing a drum’s pedal tightens its head and raises its pitch, so a player can retune during a piece.', src: 'YMH-TIMP-MECH' },
     { title: 'WHERE YOU MEET THEM', text: 'At the back of the orchestra and the concert band, in sets of two to five drums placed together — recorded in halls and studios, and sometimes amplified on stage or outdoors.', src: 'YMH-TIMP-RNG' },
     { title: 'WHAT THEY DO IN THE MUSIC', text: 'Pitched notes that bloom and ring, rolls from very quiet to very loud, and accents that drive the orchestra. Mallets, strike point, damping and the pedal are all part of the player’s interpretation.', src: 'LESSON-TIMP' },
-    { title: 'THEIR SIZE', text: 'Timpani are about 50 to 80 cm across; a 29 in and a 26 in drum are a common first pair, with a 32 in and a 23 in added for a set of four. This lab draws that pair, and the set of four.', src: 'YMH-TIMP-SEL' },
+    { title: 'THEIR SIZE', text: 'Timpani are about 20 to 32 in (50 to 80 cm) across; a 29 in and a 26 in drum are a common first pair, with a 32 in and a 23 in added for a set of four. This lab draws that pair, and the set of four.', src: 'YMH-TIMP-SEL' },
   ],
   sound: {
     stages: [

@@ -77,7 +77,7 @@ export const STAGE3_PEOPLE: StageDef = {
           fieldId: "system_tech",
           label: "System technician",
           kind: "text",
-          help: "Deploys, aligns and tests the loudspeaker system and connects it to the power the venue or electrician provides. On smaller shows this is the FOH engineer; say so.",
+          help: "Deploys, aligns and tests the loudspeaker system and connects it to the power the venue or electrician provides. On smaller shows this is the front-of-house (FOH) engineer; say so.",
           required: false,
           onlyFor: [
             "live"

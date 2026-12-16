@@ -56,7 +56,7 @@ const pages: LessonPages = {
   },
   twoMic: {
     title: 'Top and bottom',
-    goal: 'See why a top and a bottom snare mic start out of step, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
+    goal: 'See why a top and a bottom snare mic start in opposite polarity, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
     credit: { scenarios: ['sn.two.1', 'sn.two.2', 'sn.two.3', 'sn.two.4'], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
     takeaway: 'The heads move the same way, so a top and a bottom mic start opposite; flipping one is a common first thing to try, never a rule — check both states. Polarity flips the sign; it does not remove a delay. Judge the pair in mono, at matched levels.',
   },
@@ -302,7 +302,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'sn.two.1',
     page: 'twoMic',
-    prompt: 'Why do a top and a bottom snare mic usually start out of step?',
+    prompt: 'Why do a top and a bottom snare mic usually start in opposite polarity?',
     options: ['The heads move the same way: one mic hears a push, one a pull', 'The bottom mic is farther from the stick, which inverts it', 'The wires invert the sound before it can reach the bottom mic'],
     correct: 'The heads move the same way: one mic hears a push, one a pull',
     explain: 'As the batter head moves down, away from the top mic, the snare-side head moves down, toward the bottom mic: they start with opposite pressure. Distance adds a delay on top — a separate thing.',

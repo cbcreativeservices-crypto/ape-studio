@@ -596,7 +596,7 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
     axes: {
       x: { plus: 'toward the audience', minus: 'toward the player', label: 'FRONT–BACK', blurb: 'Toward the audience or toward the player (x). Distances are read from the part the starting point names — the bell, the tone holes.' },
       y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y).' },
-      z: { plus: 'to player’s right', minus: 'to player’s left', label: 'ACROSS', blurb: 'Toward the player’s left or right (z) — the horn hangs to the right.' },
+      z: { plus: 'to player’s right', minus: 'to player’s left', label: 'ACROSS', blurb: 'Toward the player’s left or right (z).' },
     },
     instrument: {
       figureBadge: `The ${s} face-on · every part named`,
@@ -649,14 +649,14 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
       shieldNote: 'The bell and the body REFLECT stage sound back toward a mic close to them — the free-field pattern (measured in open air) cannot show that. Listen with the monitors on.',
       studioId: id('ctx.studio'),
       studioPrompt: `A studio session, a solo ${s}, a good room: what is the mic’s job?`,
-      studioNote: 'In the studio, a mic a little farther off can carry the whole horn and some of the room; a closer one adds definition when the arrangement needs it. Repeated trials are practical when the player stops. Switch back to LIVE for the monitor exercise.',
+      studioNote: 'In the studio, a mic a little farther off can carry the whole horn and some of the room; a closer one adds definition when the arrangement needs it. You can try many placements, stopping the player before each move. Switch back to LIVE for the monitor exercise.',
       learn: {
         intro: 'These are scenario-based comparisons, not restrictions.',
         points: [
           { title: 'PERSPECTIVE', text: 'Studio: a good room and a little distance let the holes and the bell blend. Live: beside drums and amps, a closer, aimed mic — or a bell clip — keeps the horn separate.' },
           { title: 'SPILL AND FEEDBACK', text: 'Studio: the room and the section. Live: monitors, the PA and the band. A closer mic, the right pattern and aim help — and the bell still reflects some stage sound into a mic close to it.' },
           { title: 'MOVEMENT', text: 'Players move with the music. A stand mic has a working zone — mark it, and keep its base out of the bell’s swing; a clip on the bell rim keeps one distance as the player moves.' },
-          { title: 'IN A SECTION', text: `With a main pair or section mics up, a ${s} mic is a spot: raise it only for a stated balance, and check it in mono so it does not pull the player forward.` },
+          { title: 'IN A SECTION', text: `With a main pair or section mics up, a ${s} mic is a spot: raise it only when the balance needs it. Check it in mono, and make sure it does not pull the player forward.` },
         ],
         body: 'With a wedge in front of the player, a pattern’s rejection is a tool to aim — tilting as well as turning. Some stage sound in a horn mic is normal; the question is how much the music can take.',
         warn: 'No mic position alone prevents feedback: the pattern, the other open mics, the monitors, the system level and the room all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level.',

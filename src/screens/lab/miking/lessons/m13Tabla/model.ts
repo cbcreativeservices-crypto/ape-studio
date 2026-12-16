@@ -12,8 +12,10 @@
  * than assume that a microphone label such as 'right' always describes the
  * same viewpoint").
  *
- * The black patch (syahi): CENTRED on the dayan, OFF-CENTRE (toward the
- * player) on the bayan, per the lesson and the museum's essay. Head
+ * The black patch (syahi): CENTRED on the dayan, OFF-CENTRE on the bayan, on
+ * the FAR side of its head — about one o'clock as the player sees it — so the
+ * wide skin near the player is left for the heel of the hand (owner ruling
+ * 2026-12-16, text review 06-103; it was drawn on the player's side before). Head
  * diameters, supports, tilts and the patch sizes are drawing defaults.
  */
 import type { Dim, Provenance } from '../../engine/model/types.ts';
@@ -32,8 +34,10 @@ export const TABLA = {
   /** The black patch: a fraction of the head's radius (drawing defaults). */
   dayanPatch: placeholder(0.45, 'the dayan’s black patch radius (fraction of the head’s): drawing default 0.45'),
   bayanPatch: placeholder(0.36, 'the bayan’s black patch radius (fraction of the head’s): drawing default 0.36'),
-  /** "off-centre toward the player": 0.2 × the head's radius (drawing default). */
-  bayanOffset: placeholder(0.28, 'how far the bayan’s patch sits off-center, toward the player (fraction of the radius): drawing default 0.28'),
+  /** "off-centre", on the far side: 0.28 × the head's radius (drawing default). */
+  bayanOffset: placeholder(0.28, 'how far the bayan’s patch sits off-center, away from the player (fraction of the radius): drawing default 0.28'),
+  /** Which way, as the player sees it: degrees clockwise from the direction pointing away from the player (12 o'clock); 30° = one o'clock (06-103). */
+  bayanOffsetClock: placeholder(30, 'the way the bayan’s patch is off-center, clockwise from the direction pointing away from the player, as the player sees it: drawing default 30° (about one o’clock)'),
   ringH: placeholder(60, 'the cloth support rings’ height: drawing default 60'),
   dayanTilt: placeholder(15, 'the dayan’s tilt toward the audience: drawing default 15°'),
   bayanTilt: placeholder(10, 'the bayan’s tilt toward the audience: drawing default 10°'),

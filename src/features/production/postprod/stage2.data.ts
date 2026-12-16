@@ -221,7 +221,7 @@ export const STAGE2_MEDIA: StageDef = {
           fieldId: "verify_method",
           label: "Verification method",
           kind: "multiChoice",
-          help: "Matching filenames proves nothing. Matching sizes proves a little. A checksum proves the bytes.",
+          help: "Matching filenames proves nothing. Matching sizes proves a little. A checksum, a short code worked out from every byte, proves the copy is the same.",
           required: true,
           options: [
             { value: "file_count", label: "File count matches" },
@@ -358,7 +358,7 @@ export const STAGE2_MEDIA: StageDef = {
       severity: "attention",
       kind: "unsafe",
       title: "Dragged copy with no read-back. Is that intended?",
-      detail: "The media was copied in a file browser, which can report success before every byte is safely on the drive, and does not read the copy back. Without a checksum or a read-back, a silent failure looks exactly like a success.",
+      detail: "The media was copied in a file browser, or by somebody else in a way you have not been told. A file browser can report success before every byte is safely on the drive, and does not read the copy back. Without a checksum or a read-back, a silent failure looks exactly like a success.",
       fixHint: "Run a checksum comparison now, or re-copy with a verifying offload tool while the originals are still there.",
       needsLogic: true,
       logicIntent: "Fire when copy_procedure is drag or unknown and verify_method contains neither checksum nor app_verify."
@@ -425,7 +425,7 @@ export const STAGE2_MEDIA: StageDef = {
       kind: "mismatch",
       title: "The material sits below the delivery sample rate",
       detail: "Source files are at a lower sample rate than the delivery specification asks for. Up-converting adds no information; it only makes the file bigger and hides where the material came from.",
-      fixHint: "Check whether the specification really requires the higher rate for this content, and if it does, convert at the final export rather than at ingest.",
+      fixHint: "Check whether the specification really requires the higher rate for this content, and if it does, convert only once: at ingest if the session runs at the higher rate, or at the final export if it runs at the lower one.",
       needsLogic: true,
       logicIntent: "Fire when brief.target_sample_rate is a number and any audio row's mi_rate is a smaller number. Do not fire when the target is unknown."
     },
@@ -504,6 +504,6 @@ export const STAGE2_MEDIA: StageDef = {
       ]
     },
     passWhen: "The originals are locked read-only; the copy is verified by more than a file count, across every file, with a name against it and the result written down; the duplicate and the truncated file are resolved with a plan recorded; a conversion policy is chosen for the mixed sample rates; and the ingest has an owner and a log.",
-    debrief: "Two of the six rows were the real story, and neither would have announced itself. The duplicate would have sat harmlessly in a subfolder until somebody relinked to it and lost an hour wondering why their edits had vanished. The truncated room tone would have been discovered in the dialogue stage, which is exactly when you need room tone and cannot make more of it. Notice also what you did NOT have to fix: the guest's remote file being 44.1 kHz and 16-bit is not a fault, it is a fact — it just needs a decision made once, on purpose, rather than by whatever the session does automatically. And notice the order. Everything here was possible because the source cards had not been cleared yet. That is the whole reason this stage comes second."
+    debrief: "Two of the six rows were the real story, and neither would have announced itself. The duplicate would have sat harmlessly in a subfolder until somebody relinked to it and lost an hour wondering why their edits had vanished. The truncated room tone would have been discovered in the dialogue stage, which is exactly when you need room tone and cannot make more of it. Notice also what you did NOT have to fix: the guest's remote file being 44.1 kHz and 16-bit is not a fault, it is a fact — it just needs a decision made once, on purpose, rather than by whatever the session does automatically. And notice the order. Everything here was possible because the source cards had not been cleared yet. That is the whole reason this stage comes second. One more thing to fix: the backup started on the same drive as the working files, so one drive failure would take both."
   }
 };

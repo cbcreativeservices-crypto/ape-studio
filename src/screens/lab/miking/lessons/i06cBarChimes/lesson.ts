@@ -28,7 +28,7 @@ const pages: LessonPages = {
     title: 'How they make their sound',
     goal: 'See how a sweep becomes sound — bars struck one after another, each ringing on and swinging — and why the long bars sound lower.',
     credit: { scenarios: ['bc.snd.1', 'bc.snd.2', 'bc.snd.3'], interactive: 'soundPath', note: 'Step the sweep through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'A sweep is a run of brief attacks with overlapping rings: the shimmer. Each bar hangs on its filament, held at neither end; a shorter bar of the same thickness rings higher — half the length, four times the pitch.',
+    takeaway: 'A sweep is a run of brief attacks with overlapping rings: the shimmer. Each bar hangs on its filament, held at neither end; a shorter bar of the same thickness rings higher — half the length, four times the frequency.',
   },
   setting: {
     title: 'Where they sit',
@@ -95,7 +95,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Two bars of the same thickness: one is half as long. How does its pitch compare?',
     options: ['About four times higher — two octaves', 'About twice as high — one octave up', 'The same pitch, only a little quieter'],
     correct: 'About four times higher — two octaves',
-    explain: 'For bars of one thickness and metal, pitch rises with 1 ÷ length²: half the length, four times the pitch. That is how a graduated row makes its rising run.',
+    explain: 'For bars of one thickness and metal, pitch rises with 1 ÷ length²: half the length, four times the frequency. That is how a graduated row makes its rising run.',
     why: {
       'About twice as high — one octave up': 'That would be a string or a pipe. A bar’s pitch goes with 1 ÷ length²: half the length gives four times.',
       'The same pitch, only a little quieter': 'Length sets a bar’s pitch: the shorter bars are the higher ones.',
@@ -110,7 +110,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Each bar keeps ringing after the hand passes — unless the player or a damper stops it. The end of a sweep is part of the music.',
     why: {
       'Nothing: each bar stops as the hand leaves it': 'The bars hang freely: they ring on unless something damps them.',
-      'Only the very last bar the hand touched': 'All the struck bars ring on, the earlier ones fading first.',
+      'Only the very last bar the hand touched': 'All the struck bars ring on, each fading at its own pace.',
     },
   },
   {

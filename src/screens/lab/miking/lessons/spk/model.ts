@@ -72,7 +72,7 @@ export const SPK_FRONT_ZONES: DocumentedZone[] = [
     aim: AIM_TIGHT,
     start: { p: { x: G + 25, y: 0, z: 0 }, az: 0, el: 0 },
     tendency: 'A sharp attack and, most often, a brighter, more present sound than toward the edge — a tendency to check, not a rule.',
-    checks: ['The grille is not touched', 'Harshness or fizz on distorted sounds', 'Low end lifted by the closeness'],
+    checks: ['The grille is not touched', 'Harshness or fizz on distorted sounds', 'Extra low end from being so close'],
   },
   {
     id: 'cab.edge',

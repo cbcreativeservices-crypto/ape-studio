@@ -66,7 +66,7 @@ export const WORDS: WindPartWords = {
   roles: {
     mouthpiece: 'The mouthpiece and single reed — larger than a clarinet’s — held in the lips from below.',
     neck: 'The curved metal neck from the mouthpiece to the body. Never a mount: nothing is clamped to it.',
-    upper: 'The upper joint, under the left hand: tone holes, ring keys and the long keys of the low register.',
+    upper: 'The upper joint, under the left hand: tone holes under covered keys, and the long keys of the low register.',
     lower: 'The lower joint, under the right hand, and the thumb keys behind; on a low C model it is longer, with extra keys at the bottom.',
     bow: 'The metal U-bend at the bottom that turns the tube upward. The floor peg sits under it.',
     bell: 'The metal bell, turned up and forward. The lowest notes leave mainly here — but the bass clarinet’s sound is a blend of bell and holes.',

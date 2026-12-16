@@ -310,7 +310,7 @@ export const GUIDE: MixingGuide = {
       {
         "area": "Loudness",
         "live": "92–102 dBA by venue size",
-        "studio": "−8 to −5 LUFS-I CD masters; streaming at −14"
+        "studio": "−8 to −5 LUFS-I masters; most streaming services turn them down to about −14"
       }
     ],
     "notes": []

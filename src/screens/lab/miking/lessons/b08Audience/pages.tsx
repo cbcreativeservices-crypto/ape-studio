@@ -82,7 +82,7 @@ function B08Meet(p: PageProps) {
     words: {
       looking: 'The studio audience from above · a crowd mic on the bar',
       prompt: 'Slide HEIGHT down low, then up high — and OUT. Watch how much louder the nearest seat is than the middle of the section.',
-      done: 'Raised above and a little in front, the section arrives together; low, the nearest person dominates. That is why a crowd mic starts high, aimed at the faces.',
+      done: 'Raised above and a little in front, the section arrives at a similar level; low, the nearest person dominates. That is why a crowd mic starts high, aimed at the faces.',
     },
   });
   const box = STUDIO_SCENE.frame;
@@ -146,7 +146,7 @@ function B08Placement(p: PageProps) {
     title: 'one crowd mic on the bar, aimed at the faces',
     pieces: [
       { key: 'WHERE', value: 'THE BAR', title: 'WHERE TO BEGIN', text: 'On the approved rigging bar above the front rows — hung by a qualified rigger — a little in front of the section.' },
-      { key: 'HEIGHT', value: '≈ 3.2 m', title: 'THE HEIGHT', text: 'Raised about 3 m above the floor (as drawn): high enough that the front row is not much nearer than the middle.' },
+      { key: 'HEIGHT', value: '≈ 3.2 m', title: 'THE HEIGHT', text: 'Raised about 3 m above the floor (as drawn): the front row is still nearer than the middle, but only about 5 dB louder, against about 12 dB with the mic down low.' },
       { key: 'AIM', value: 'THE FACES', title: 'THE AIM', text: 'Down at the faces and upper bodies of the section — not at the stage, not over the heads.' },
       { key: 'PA', value: 'OFF ITS FRONT', title: 'THE PA', text: 'The loudspeakers at the stage’s corners sit well off the mic’s front, toward its sides and back.' },
       { key: 'ROUTE', value: 'NOT THE PA', title: 'THE ROUTE', text: 'On its own channel to the broadcast and the recording — never into the main PA.' },

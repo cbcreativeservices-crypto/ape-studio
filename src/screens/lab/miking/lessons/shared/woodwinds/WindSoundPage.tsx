@@ -288,9 +288,9 @@ export function makeWindSoundPage(cfg: WindSoundConfig): (p: PageProps) => React
                 {st.hole > 0
                   ? `The air column behaves as if the tube ended just past the first open hole: here it sounds about ${Math.round(st.L / 10)} cm long, and most of this note leaves from that hole${edge ? ' — and from the embouchure hole, always' : ''}. One note higher opens the next hole along, nearer the player’s end of the tube.`
                   : `With every hole closed the whole tube sounds — its lowest note — and the sound leaves from the ${endWord.toLowerCase()}${edge ? ' and the embouchure hole' : ''}.`}
-                {st.n > 1 ? ` This note is in the upper register: the same holes as the note ${spec.bore === 'closed' ? 'a twelfth' : 'an octave'} below, the tube ringing in its resonance ${st.n}.` : ''}
+                {st.n > 1 ? ` This note is in the upper register: the same holes as the note ${spec.bore === 'closed' ? 'a twelfth' : 'an octave'} below, but the air column now vibrates in its next, higher pattern (resonance ${st.n}).` : ''}
               </Point>
-              <Point title="ABOVE THE CUTOFF">{spec.cutoff.hz == null ? `The frequency above which the open holes stop letting the sound out has not been measured for this ${lesson.noun.one} — the upper partials of every note still travel on toward the ${endWord.toLowerCase()}.` : `Partials below about ${spec.cutoff.words} leave mostly by the first open holes; higher partials travel on past them and leave by holes farther down and the ${endWord.toLowerCase()} — so even a low note’s upper partials reach the ${endWord.toLowerCase()}.`}</Point>
+              <Point title="ABOVE THE CUTOFF">{spec.cutoff.hz == null ? `The frequency above which the open holes stop letting the sound out has not been measured for this ${lesson.noun.one} — the upper partials of every note still travel on toward the ${endWord.toLowerCase()}.` : `Every note is a mix of frequencies, called partials. Partials below about ${spec.cutoff.words} leave mostly by the first open holes; higher partials travel on past them and leave by holes farther down and the ${endWord.toLowerCase()} — so even a low note’s upper partials reach the ${endWord.toLowerCase()}.`}</Point>
             </Card>
             <Note>{cfg.notesNote}</Note>
           </>

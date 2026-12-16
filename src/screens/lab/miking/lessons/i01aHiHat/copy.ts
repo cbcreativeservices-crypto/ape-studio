@@ -54,11 +54,11 @@ export const HAT_COPY: Partial<LessonCopy> = {
     workedAim: 'Aim it at the top cymbal — the lab counts it while the mic’s axis meets the cymbal — and on the side away from the snare, so the pair itself hides the snare. Height, position over the plate and angle are separate things to try.',
     workedClear: 'Clear of every part — the stick’s side of the pair, the air burst at the edges, the clutch, the crash above and the player’s left arm. Clearance comes first, before any number, and the drummer stops before a real mic moves.',
     blocked: {},
-    reveal: 'Toward the edge tends to bring more of the lower tones, toward the cup more of the high overtones — and every pair is different, so “it depends on these hats” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear, not a promised result.',
+    reveal: 'Toward the edge tends to bring more of the lower frequencies, toward the cup more of the high overtones — and every pair is different, so “it depends on these hats” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear, not a promised result.',
     typeNotes: {
       sdcCard: 'Ideas to try: keep the height and slide the aim from the edge toward the cup; then, separately, change the height. Keep the snare on the far side of the pair. Within about 10 cm (4 in) of the cymbals is a common place to begin — outside the air burst.',
       smallDynCard: 'Ideas to try: a dynamic over the outer edge on the far side, aimed down. Listen as the pair closes: a thump or wind noise means the air is reaching it — move it up or around, then use a high-pass filter only if the low end is unwanted.',
-      standClip: 'Ideas to try: clamp the clip low on the stand, out of the pedal’s way, then turn the capsule a little toward the bow. From below there tends to be less stick, and the top cymbal’s warmer tones are softer.',
+      standClip: 'Ideas to try: clamp the clip high on the stand, just under the bottom cymbal, then turn the capsule a little toward the bow. From below there tends to be less stick, and the top cymbal’s warmer tones are softer.',
     },
     note: 'Clearance comes first: stop the drummer before moving a real mic. Watch the pair open fully, the stick crossing over, and the air at the edges — check the whole motion, not one stroke.',
     availableLead: 'Starting points for this mic on the hats',
@@ -66,7 +66,7 @@ export const HAT_COPY: Partial<LessonCopy> = {
       intro: 'What you just did, in words. After our research, each blue zone is where we suggest you begin with that kind of mic, measured from the cymbal it names. They are starting points, not rules: move from there and listen — there is no single right answer, and every pair of hats is different.',
       separate: 'Height above the top cymbal, the position over the plate (edge, bow or toward the cup) and the angle are separate variables: change one at a time. Distances are measured to the mic’s FRONT, square to the cymbal, and rounded to ≈ 5 mm — a mic’s acoustic center is not the visible end of its grille.',
       clearance: 'Clearance comes first. Stop the drummer before moving a mic; keep the mic, stand and cable out of the stick’s side of the pair, the air at the edges, the clutch and rod, the crash above and the player’s left arm and foot. Keep-clear areas appear as the mic gets close and show roughly where to keep clear. If a move is stopped, they turn red and give the reason. Leave more room on a real kit.',
-      tendencies: 'Toward the edge tends to bring more of the lower tones; toward the cup more of the high overtones. From below, less stick, and the top cymbal’s warmer tones are softer. Two ways to handle the snare: keep it off the mic’s front with the pair shading it — or, when channels are short, angle the snare mic a little toward the hats and use one mic for both. Tendencies, checked by ear.',
+      tendencies: 'Toward the edge tends to bring more of the lower frequencies; toward the cup more of the high overtones. From below, less stick, and the top cymbal’s warmer tones are softer. Two ways to handle the snare: keep it off the mic’s front with the pair shading it — or, when channels are short, angle the snare mic a little toward the hats and use one mic for both. Tendencies, checked by ear.',
     },
   },
   context: {
@@ -169,7 +169,7 @@ export const HAT_CYM: CymbalExtra = {
     badge: 'Straight paths in air at 20 °C · when each sound arrives, not how loud it is',
     prompt: 'Drag TIME after a stroke on the hats and the snare. At each POINT, which arrives first — and by how much?',
     looking: 'The hats and the snare',
-    note: 'The close hat mic hears the hats a fraction of a millisecond after the stroke, and the snare a little later. An overhead hears both later still. Every mic hears every source at its own time — which is why two mics on one kit can thin each other out, and why you compare them in mono.',
+    note: 'The close hat mic hears the hats about 1 millisecond after the stroke, and the snare a little later. An overhead hears both later still. Every mic hears every source at its own time — which is why two mics on one kit can thin each other out, and why you compare them in mono.',
     arrived: 'arrived after',
     pending: 'arrives after',
     sources: [

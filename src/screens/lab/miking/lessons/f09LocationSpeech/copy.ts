@@ -18,7 +18,7 @@ const BASE = standingVoiceCopy({
   liveZone: 'loc.stage',
   pairA: 'loc.boom',
   pairB: { p: { x: 0, y: 0, z: 0 }, az: 0, el: 0 },
-  practice: { gain: 'loc.prac.gain', second: 'loc.prac.3', mixed: ['loc.mix.1', 'loc.mix.2', 'loc.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the frame line, the head turn, and two mics in mono.' },
+  practice: { gain: 'loc.prac.gain', second: 'loc.prac.3', mixed: ['loc.mix.1', 'loc.mix.2', 'loc.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the boom’s distance in a wide shot, the wedge in the mic’s rejection, and the delay between two mics.' },
   before: [
     { title: 'MAP THE SCENE FIRST', text: 'Before any mic: where the talker stands and moves, where the head turns, what the camera frames, the practical action and when it happens, and what else is there — air conditioning, traffic, hard walls, costume. Change what you can at the source before relying on noise reduction later.' },
     { title: 'ASK BEFORE ANY MIC GOES ON A PERSON', text: 'Ask before touching a performer or attaching anything to clothing or skin; follow the production’s costume and hygiene practice. Keep stands, cables and bodypacks out of foot traffic and out of the performer’s action, secured without snags or pressure.' },
@@ -58,7 +58,7 @@ export const F09_COPY: Partial<LessonCopy> = {
     partsIdle: 'The voice leaves through the mouth — every distance is read from the lips. Around the talker: the camera and its frame, the counter and the keys, the boom operator. Tap any of them.',
     variantNotes: {
       set: 'ON SET: a medium shot from a camera 2.5 m away; the boom stays above the frame; the keys are the practical sound. Switch WHERE to see outdoors or live.',
-      outdoor: 'OUTDOORS: the same shot with wind — the boom in a fur windshield — and a power line overhead behind the talker: nothing within 3 m (10 ft) of it.',
+      outdoor: 'OUTDOORS: the same shot with wind — the boom in a fur windshield — and a power line overhead behind the talker: nothing within 3.1 m (10 ft) of it.',
       live: 'LIVE: no camera frame to hide from; the audience hears the PA as it happens, and a wedge sits in front of the talker.',
     },
   },
@@ -76,7 +76,7 @@ export const F09_COPY: Partial<LessonCopy> = {
     ...BASE.placement!,
     workedZone: { set: 'loc.boom', outdoor: 'loc.boom.out', live: 'loc.stage' },
     workedAim: 'Aim it at the mouth — the lab counts it while the mic points within about {tol}° of the lips. As the talker turns, the operator turns the mic with them.',
-    workedClear: 'Clear of the talker and out of the shot: the mic, the pole and their shadows stay above the frame line, and nothing touches the talker. Outdoors, nothing within 3 m (10 ft) of a power line, more for higher voltages or if unsure. Clearance comes first, before any number.',
+    workedClear: 'Clear of the talker and out of the shot: the mic, the pole and their shadows stay above the frame line, and nothing touches the talker. Outdoors, nothing within 3.1 m (10 ft) of a power line, more for higher voltages or if unsure. Clearance comes first, before any number.',
     reveal: 'Closer tends to bring more voice and less room; a wider shot pushes the boom away; a body mic keeps one distance but sounds chest-heavy and picks up clothing noise. Talkers and places vary, so “it depends on this scene” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear.',
     typeNotes: {
       locBoomSgCap: 'Ideas to try with the shotgun on the pole: bring it as close as the frame allows, keep it pointed at the mouth through the whole line, and listen to the head turns — not only where the talker started.',
@@ -89,7 +89,7 @@ export const F09_COPY: Partial<LessonCopy> = {
       vocDynSuper: 'Ideas to try with a supercardioid: its rear lobe means the wedge goes well to one side of its rear — check the actual pattern.',
       vocHeadset: 'Ideas to try with a headset: place the capsule where its maker says, near the corner of the mouth and out of the breath; then leave it there.',
     },
-    note: 'Clearance comes first: nothing touches the talker, the pole and its shadow stay out of the shot, cables stay out of the walking path, and outdoors nothing comes within 3 m (10 ft) of a power line (more for higher voltages, or if unsure). Ask before putting anything on a person.',
+    note: 'Clearance comes first: nothing touches the talker, the pole and its shadow stay out of the shot, cables stay out of the walking path, and outdoors nothing comes within 3.1 m (10 ft) of a power line (more for higher voltages, or if unsure). Ask before putting anything on a person.',
     learn: {
       intro: 'What you just did, in words. After our research, each blue zone is where we suggest you begin with that kind of mic on location, measured from the lips to the mic’s capsule. They are starting points, not rules — move from there and listen. Experimentation is encouraged: there is no single right answer, and every talker, place and shot is different.',
       separate: 'Distance, height and the angle off the mouth’s axis are separate variables; the frame and the head turn change them during a take. Distances are measured to the mic’s CAPSULE and rounded to about 5 mm below 1 m and more coarsely above it, with feet also shown from 3 m, so don’t read distances to the millimeter. On the shotgun drawn here, the tip is about 20 cm nearer the mouth than the capsule.',

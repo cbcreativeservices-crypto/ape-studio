@@ -293,7 +293,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Toward the audience, up at about 45°, aimed back at the bars',
     explain: 'A safe off-axis view on the audience side, out of the mallets’ way.',
     why: {
-      'Directly over the player’s hands at the middle of the keyboard, aimed down': 'That is in the mallets’ way.',
+      'Directly over the player’s hands at the middle of the keyboard, aimed down': 'That is a view straight down from above, not the off-axis one. It also has to clear every stroke.',
       'Under the tubes, aimed up at the bars': 'That is the deliberate local color, not the off-axis view.',
     },
   },

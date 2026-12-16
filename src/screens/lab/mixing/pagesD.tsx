@@ -206,7 +206,7 @@ function PageExport({ ctx }: { ctx: PageCtx }) {
       <Card>
         <Eyebrow>INSPECT THE BOUNCE — ALWAYS</Eyebrow>
         <Prompt>Every export gets opened and checked before it ships. The list:</Prompt>
-        <Body>Play the START (clipped count-in? missing pickup?), the END (cut reverb tail? truncation?), scan the waveform for clipping, confirm the duration, and listen for anything missing — a muted return, a bypassed insert, a dead side.</Body>
+        <Body>Play the START (first note cut off? count-in left in?), the END (cut reverb tail? truncation?), scan the waveform for clipping, confirm the duration, and listen for anything missing — a muted return, a bypassed insert, a dead side.</Body>
         <BounceArt rate={rate} depth={depth} named={named} inspected={inspected} />
         <Btn label={inspected ? '✓ BOUNCE INSPECTED' : 'RUN THE INSPECTION'} tone={inspected ? 'primary' : 'plain'} selected={inspected} onPress={() => (rate && depth ? setInspected(true) : setTooEarly(true))} a11y="Run the bounce inspection" />
         {inspected ? <Body>✓ Start clean · end tail complete · no clipped samples · length correct · all parts present. THIS pass, every time, is what “professional” mostly means.</Body> : null}

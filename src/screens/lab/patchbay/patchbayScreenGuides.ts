@@ -261,7 +261,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'The same pair and labels, now HALF-NORMALLED. It starts exactly like full-normal: NORMAL INTACT, DEST HEARS SOURCE.',
-      'Below the status line, answer PREDICT BEFORE PATCHING, then light the two goal chips.',
+      'Above the status line, answer PREDICT BEFORE PATCHING, then light the two goal chips under it.',
       'The dock stays empty and the jacks do nothing until your prediction is in.',
     ],
     control: [
@@ -441,7 +441,7 @@ export const PATCHBAY_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     },
     seeing: [
       'This page closes part one. One card answers the four questions from the first page: the source, the destination, the path with no cord, and what changes when you plug in.',
-      'Below it: THE PATCHBAY MANTRA, GOOD PLACE TO STOP, SOURCES BEHIND THIS LAB (folded) and PART TWO STARTS ON THE NEXT PAGE.',
+      'Below it: THE PATCHBAY MANTRA, GOOD PLACE TO STOP and PART TWO STARTS ON THE NEXT PAGE.',
     ],
     control: [
       'There’s nothing to patch or answer here. Read the card, then tap NEXT to start part two; leaving with NEXT also marks this page done. STOP HERE · BACK TO THE LABS › leaves without marking it.',

@@ -173,7 +173,7 @@ export const E14_SETUPS: EnsembleSetup[] = [
     title: 'A 17 cm, 110° cardioid pair over the podium',
     rig: mainRig('ortf'),
     mics: 'Two cardioid small condensers on one bar: 17 cm (6.7 in) apart, 110° between them — a fixed geometry.',
-    start: 'The same place: above or just behind the podium, about 3–4 m up, its 95° recording angle taking in the orchestra’s width.',
+    start: 'The same place: above or just behind the podium, about 3–4 m up. As drawn, its 95° recording angle leaves out some outer players.',
     line: 'Width from time and level, with less of the hall behind than omnis. Check the edges and the low end at that distance, and mono.',
     core: true,
     view: 'plan',

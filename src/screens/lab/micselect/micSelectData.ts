@@ -170,7 +170,7 @@ export const MIC_TYPES: MicTypeCard[] = [
     what: 'A miniature capsule on an ear-mounted boom, holding position at the mouth.',
     traits: [
       'Constant mic-to-mouth distance while moving',
-      'High gain-before-feedback for a tiny mic',
+      'High gain-before-feedback (can be turned up far before it howls)',
       'Hands completely free',
       'Sweat-resistant designs available',
     ],
@@ -219,7 +219,7 @@ export const MIC_TYPES: MicTypeCard[] = [
       'Individually calibrated versions exist',
       'Built for analyzers, not consoles',
     ],
-    apps: 'Room analysis, system tuning, SPL measurement, RTA work.',
+    apps: 'Room analysis, system tuning, SPL measurement, real-time analyzer (RTA) work.',
     limitation: 'Flat + omni is rarely the "musical" choice for production sound.',
   },
   {
@@ -552,8 +552,8 @@ export type SourceTier = { key: string; label: string; examples: string };
 export const SOURCE_TIERS: SourceTier[] = [
   { key: 'vquiet', label: 'Very quiet', examples: 'Room ambience · soft acoustic instrument' },
   { key: 'quiet', label: 'Quiet', examples: 'Speech · acoustic guitar' },
-  { key: 'mid', label: 'Moderate', examples: 'Strong vocal · brass' },
-  { key: 'loud', label: 'Loud', examples: 'Snare drum · guitar cabinet' },
+  { key: 'mid', label: 'Moderate', examples: 'Strong vocal · acoustic piano' },
+  { key: 'loud', label: 'Loud', examples: 'Snare drum · guitar cabinet · brass' },
   { key: 'vloud', label: 'Extremely loud', examples: 'Kick drum, close' },
 ];
 
@@ -590,7 +590,7 @@ export const SPL_MATCH: Record<string, Record<string, { v: MatchVerdict; note: s
     lav: { v: 'caution', note: 'Approaching its limits — many lavalier capsules distort earlier, so check the max SPL spec.' },
   },
   vloud: {
-    cond: { v: 'caution', note: 'Only with a documented very-high max SPL rating and the pad engaged.' },
+    cond: { v: 'caution', note: 'Only with a documented very high max SPL rating, and with the pad on if it has one.' },
     dyn: { v: 'good', note: 'This is why these mics live inside kick drums.' },
     lav: { v: 'caution', note: 'Wrong tool — expect distortion well before the source peaks.' },
   },

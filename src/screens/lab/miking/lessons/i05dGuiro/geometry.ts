@@ -20,7 +20,7 @@ function parts(s: GuState): Part[] {
       solid: { kind: 'cyl', a: v3(s.c.x, s.c.y, s.c.z - GL / 2), b: v3(s.c.x, s.c.y, s.c.z + GL / 2), r: GR },
     },
     { id: `gui.ridges.${v}`, label: 'the ridges', short: 'ridges', role: 'Cut across the top. Each ridge the scraper crosses is a tiny click; a long scrape crosses many, a short one few.', prov: { kind: 'sourced', src: 'MET-GUIRO', quote: 'Idiophone-Scraped' } },
-    { id: `gui.holes.${v}`, label: 'the grip holes', short: 'holes', role: 'Underneath: the holding hand’s fingers go through them. A palm across the body changes the sound.', prov: glass ? { kind: 'sourced', src: 'MEINL-GU7', quote: 'Padded grip holes' } : { kind: 'sourced', src: 'MEINL-GU1', quote: 'Two comfortable grip holes' } },
+    { id: `gui.holes.${v}`, label: 'the grip holes', short: 'holes', role: 'Underneath: the holding hand’s thumb and a finger go into them. A palm across the body changes the sound.', prov: glass ? { kind: 'sourced', src: 'MEINL-GU7', quote: 'Padded grip holes' } : { kind: 'sourced', src: 'MEINL-GU1', quote: 'Two comfortable grip holes' } },
     { id: `gui.scraper.${v}`, label: glass ? 'the scraper (plastic)' : 'the scraper (wooden)', short: 'scraper', role: 'Swept along the ridges, often both ways, past each end. Its whole travel sets the clearance.', moving: true, prov: GU_DIMS.scraper.prov, solid: { kind: 'cyl', a: s.scraper.a, b: s.scraper.b, r: 4 } },
   ];
 }

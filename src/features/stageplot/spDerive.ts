@@ -670,7 +670,7 @@ export function spTextSummary(p: SpProject): string {
   const monitorOnly = spPatchRows(p, 'house').filter((r) => r.input.audience === 'monitor-only').map((r) => r.input.label);
   lines.push(`Inputs: ${s.house.channels} to the house system (${s.house.audience} for the audience mix${monitorOnly.length ? `; monitor only, kept out of the audience mix: ${monitorOnly.join(', ')}` : ''}${s.house.audienceTbc ? `; ${s.house.audienceTbc} to be confirmed` : ''}).`);
   if (s.band) lines.push(`Band monitor rig: ${count(s.band.channels, 'input')}.`);
-  lines.push(`Microphones: ${s.microphones}. ${s.di.summary}`);
+  lines.push(`${!s.microphones && s.wirelessInputs ? 'Wired microphones: none.' : `Microphones: ${s.microphones}.`} ${s.di.summary}`);
   if (s.wirelessInputs) lines.push(`Wireless receiver outputs: ${s.wirelessInputs} (radio frequency coordination needed).`);
   lines.push(`Monitor mixes: ${m.all.mixes}${m.all.mixes ? ` (${spMonoStereoWord(m.all.mono, m.all.stereo)})` : ''}.`);
   lines.push(`Requested from the house console: ${m.house.mixes} mix${m.house.mixes === 1 ? '' : 'es'}, ${m.house.channels} audio channel${m.house.channels === 1 ? '' : 's'}.`);

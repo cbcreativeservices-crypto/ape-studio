@@ -4,7 +4,7 @@
  * along the facade). The lawn and its grass, the house with its gable roof,
  * windows and foundation, its facade toward the road, the air-handling unit
  * beside it, a paved path, the road with its kerb and edge line, and the
- * power line on its poles along the verge with its 3 m (10 ft) keep-out ring
+ * power line on its poles along the verge with its 3.1 m (10 ft) keep-out ring
  * (section). Quiet colours (nothing competes with the meter, its zones and
  * its readouts), upper-left light. All sizes from geometry.ts; nothing moves.
  */

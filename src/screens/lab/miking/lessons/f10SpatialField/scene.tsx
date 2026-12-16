@@ -6,7 +6,7 @@
  * objects, lit from the upper left; people are the shared figure
  * (FigureHead). Static (D8).
  *
- *   SiteArt      the square (paving, the public footpath with its kerbs, a
+ *   SiteArt      the square (paving, the public walkway with its kerbs, a
  *                building's wall with windows, the street singer, the walker)
  *                or the event (the stage, the performer, two PA loudspeakers
  *                on poles), the listener's point and the scene-front arrow.
@@ -360,7 +360,7 @@ function ListenerMark({ view, h = -LISTENER.y, figure = true, v2 = V2 }: { view:
 }
 
 /** The whole scene (behind the rigs). `walkerT`: the walker's place along
- *  the footpath (0 … 1). `listener`: draw the listener's mark. */
+ *  the walkway (0 … 1). `listener`: draw the listener's mark. */
 export function SiteArt({ view, variant, walkerT = WALKER_AT, listener = true, v2 = V2 }: { view: ViewId; variant: VariantId; walkerT?: number; /** 'arrow': the scene front only (a rig stands at the point). */ listener?: boolean | 'arrow'; /** (the study page compares the old look) */ v2?: boolean }): ReactElement {
   const w = along(PLAZA.walk.a, PLAZA.walk.b, walkerT);
   const walker = useMemo(() => walkerPoses(v3(w.x, 0, w.z)), [w.x, w.z]);
@@ -533,7 +533,7 @@ export function spatialLabels(view: ViewId, variant: VariantId): ArtLabel[] {
     out.push({ id: 'sp.singer', text: 'STREET SINGER', short: 'SINGER', u: s.x - 250, v: view === 'side' ? 190 : -700, align: 'center', at: view === 'side' ? { u: s.x + 150, v: -420 } : { u: s.x + 60, v: 0 } });
     // The side leader ends on the chest, not the face (fix pass 2026-10-16).
     out.push({ id: 'sp.walker', text: 'WALKER', u: 2900, v: view === 'side' ? -2200 : -2700, align: 'center', at: { u: 2900, v: view === 'side' ? -1250 : -1750 } });
-    if (view === 'top') out.push({ id: 'sp.path', text: 'PUBLIC FOOTPATH', short: 'PATH', u: 2900, v: 2700, align: 'center', tone: 'muted' });
+    if (view === 'top') out.push({ id: 'sp.path', text: 'PUBLIC WALKWAY', short: 'PATH', u: 2900, v: 2700, align: 'center', tone: 'muted' });
     out.push({ id: 'sp.wall', text: 'WALL', u: PLAZA.wallX + 200, v: view === 'side' ? -2600 : 2700, align: 'left', tone: 'muted' });
   } else {
     const s = EVENT.perfMouth;

@@ -28,7 +28,7 @@ export const GUIDE: MixingGuide = {
   "instruments": [
     {
       "label": "Dhol:",
-      "text": "wooden barrel drum, two heads. The thick bass head (struck with the bent dagga stick) gives a booming, pitched low note; the thin treble head (thapi), played with the flexible teeli (thin cane stick), gives a crackling slap. It is the genre’s identity and is loud enough to be heard across a field unamplified.",
+      "text": "wooden barrel drum, two heads. The thick bass head (struck with the bent dagga stick) gives a booming, pitched low note; the thin treble head, played with the flexible teeli (thin cane stick), gives a crackling slap. It is the genre’s identity and is loud enough to be heard across a field unamplified.",
       "bullet": true
     },
     {

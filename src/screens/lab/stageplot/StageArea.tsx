@@ -57,7 +57,7 @@
 import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { spGridStep, spMoveObject, spObject, spSetStageView, spToScale, spUpdateObject } from '../../../features/stageplot/spModel';
-import { spShapeWords } from '../../../features/stageplot/spShape';
+import { spRoundRef, spShapeOf, spShapeWords } from '../../../features/stageplot/spShape';
 import type { SpId, SpProject } from '../../../features/stageplot/spTypes';
 import { colors, fonts } from '../../../theme/tokens';
 import { RackUnit } from '../rack/RackUnit';
@@ -354,7 +354,10 @@ export function StageArea() {
         ? [
             { label: '↺ 15°', onPress: () => commitTurn((sel.rot + 345) % 360), a11y: `Turn ${selName} 15 degrees counterclockwise` },
             { label: '↻ 15°', onPress: () => commitTurn((sel.rot + 15) % 360), a11y: `Turn ${selName} 15 degrees clockwise` },
-            { label: 'FACE THE AUDIENCE', onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the audience` },
+            // in the round every direction faces the audience: name the side, as the OBJECT pad does (D98 17-28)
+            spShapeOf(p.stage) === 'round'
+              ? { label: `FACE THE ${spRoundRef(p.stage).toUpperCase()} SIDE`, onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the ${spRoundRef(p.stage)} side` }
+              : { label: 'FACE THE AUDIENCE', onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the audience` },
           ]
         : undefined,
       locked: sel ? undefined : 'nothing is selected. Tap an object on the stage first',
@@ -424,7 +427,7 @@ export function StageArea() {
           ) : null}
           {/* objects a change of shape left across the stage's edge (owner 2026-11-13: build the remaining held items) */}
           <InsideOffer />
-          <Text style={styles.body}>Drag an object to move it; tap it to select it. ADD opens the palette, OBJECT moves and turns what is selected, and NAME, LINKS AND MORE opens the rest. You are looking down on the stage, with the audience at the bottom: stage right is on your left.</Text>
+          <Text style={styles.body}>Drag an object to move it; tap it to select it. ADD opens the palette, OBJECT moves and turns what is selected, and NAME, LINKS AND MORE opens the rest. You are looking down on the stage, with the audience at the bottom (in the round, the side you named is at the bottom): stage right is on your left.</Text>
           <Text style={styles.caption}>A performer, their instrument, their microphone and their wedge are separate objects. Group them in OBJECT to move them together.</Text>
 
           {toPlace ? (
@@ -476,7 +479,7 @@ export function StageArea() {
             </Note>
             <HelpTip
               title="Stage right, stage left, upstage, downstage"
-              body="Stage directions are the performer’s, facing the audience. Stage right is the performer’s right, so it is on the LEFT of the drawing. Stage left is on the right of the drawing. Upstage is the back of the stage, away from the audience. Downstage is the front, toward the audience. The drawing always has the audience at the bottom."
+              body="Stage directions are the performer’s, facing the audience. Stage right is the performer’s right, so it is on the LEFT of the drawing. Stage left is on the right of the drawing. Upstage is the back of the stage, away from the audience. Downstage is the front, toward the audience. The drawing has the audience at the bottom. In the round, the audience is on every side, and the side you named (usually FOH) is at the bottom."
             />
             <HelpTip
               title="A symbol is not an input"

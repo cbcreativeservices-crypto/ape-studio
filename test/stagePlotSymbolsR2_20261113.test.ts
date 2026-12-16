@@ -330,7 +330,7 @@ describe('round 2: every new kind offers its inputs, as they are really done', (
     assert.ok(rows('harmonica').some((r) => r.length === 1 && /dynamic vocal/i.test(r[0]!.equipment) && r[0]!.stand === 'straight'));
     assert.ok(rows('harmonica').some((r) => r.length === 1 && /amp/i.test(r[0]!.label) && r[0]!.capture === 'mic'));
     assert.ok(rows('harmonica').some((r) => r.length === 1 && r[0]!.capture === 'di' && /high-impedance/.test(r[0]!.equipment)));
-    for (const p of stagePackagesFor('harmonica')) assert.match(p.assumes, /also sing: add a vocal microphone/);
+    for (const p of stagePackagesFor('harmonica')) assert.match(p.assumes, /also sing: if yours does, add a vocal microphone/);
     // a sax player who doubles on flute: the clip-on and a stand microphone for the flute
     assert.ok(stagePackagesFor('saxophone').some((p) => p.id === 'sax-flute' && p.rows.length === 2));
   });

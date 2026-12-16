@@ -20,7 +20,7 @@ export const GUIDE: MixingGuide = {
   },
   "purpose": [
     {
-      "text": "Hip-hop began as party music: Kool Herc looped drum breaks on two turntables so dancers could stay in the most exciting part of a record. It grew into a storytelling, boasting, protest and club form, but it still rests on two things: the words and the beat. Fans know the lyrics and often rap along, so a buried or smeared vocal is the fastest way to lose a crowd. They also expect to feel the low end in the chest. A hip-hop audience notices at once when the 808 is weak or farting out, when the rapper is drowned by the track, or when the live show sounds noticeably smaller than the record they streamed on the way in."
+      "text": "Hip-hop began as party music: Kool Herc looped drum breaks on two turntables so dancers could stay in the most exciting part of a record. It grew into a storytelling, boasting, protest and club form, but it still rests on two things: the words and the beat. Fans know the lyrics and often rap along, so a buried or smeared vocal is the fastest way to lose a crowd. They also expect to feel the low end in the chest. A hip-hop audience notices at once when the 808 is weak, flabby or breaking up, when the rapper is drowned by the track, or when the live show sounds noticeably smaller than the record they streamed on the way in."
     }
   ],
   "instruments": [

@@ -151,7 +151,7 @@ export const SHK_COPY: LessonCopy = {
     studioPrompt: 'A studio session has no wedge to reject. The decision changes: does the shaker need its own mic at all?',
     studioNote: 'In a quiet overdub, choose the room and the shaker first; one mic for one player is usually enough. Switch back to LIVE for the monitor exercise.',
     learn: {
-      intro: 'These are scenario-based comparisons, not rules: a dedicated spot may suit a busy stage; an existing overhead may suit a quiet one.',
+      intro: 'These are examples to compare, not rules: a dedicated spot may suit a busy stage; an existing overhead may suit a quiet one.',
       points: [
         { title: 'SPOT OR SHARED', text: 'A shared overhead can work on a quiet stage, but it also hears cymbals, monitors and backline. One dedicated directional mic can serve a station of shakers and tambourine.' },
         { title: 'THE PATTERN’S NULLS', text: 'A cardioid rejects most behind it; supercardioid and hypercardioid patterns have a rear lobe and nulls off to the sides of the rear — place the wedge by the real pattern.' },

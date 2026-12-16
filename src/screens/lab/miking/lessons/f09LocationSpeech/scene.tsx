@@ -161,7 +161,7 @@ export function locationLabels(view: ViewId, variant: VariantId): ArtLabel[] {
     out.push({ id: 'f9.counter', text: 'COUNTER', u: (COUNTER_BOX.min.x + COUNTER_BOX.max.x) / 2, v: view === 'side' ? 1080 : COUNTER_BOX.max.z - 90, align: 'center', tone: 'muted' });
   }
   if (variant === 'outdoor') {
-    if (view === 'side') out.push({ id: 'f9.line', text: '3 m (10 ft) FROM THE POWER LINE ABOVE', short: '3 m FROM THE LINE', u: -1420, v: -1220, align: 'left', at: { u: -1200, v: POWER_LINE.a.y + 3000 } });
+    if (view === 'side') out.push({ id: 'f9.line', text: '3.1 m (10 ft) FROM THE POWER LINE ABOVE', short: '3 m FROM THE LINE', u: -1420, v: -1220, align: 'left', at: { u: -1200, v: POWER_LINE.a.y + 3000 } });
     else out.push({ id: 'f9.line', text: 'POWER LINE', u: POWER_LINE.a.x + 340, v: -1250, align: 'left', at: { u: POWER_LINE.a.x, v: -1100 } });
   }
   return out;

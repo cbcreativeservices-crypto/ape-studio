@@ -125,12 +125,12 @@ const scenarios: MikingScenario[] = [
     id: 'tg.set.2',
     page: 'setups',
     prompt: 'You want vault landings. Where does the mic go?',
-    options: ['Beyond the landing and recovery space', 'Beside the table, right at the landing height', 'Clamped to the table’s padded collar'],
+    options: ['Beyond the landing and recovery space', 'Beside the table, right at the landing height', 'Clamped to the board’s safety collar'],
     correct: 'Beyond the landing and recovery space',
     explain: 'The run-up, board, table, landing mats and the recovery space past them stay clear. A mic beyond all of it, on an independent support, aimed at the landing region.',
     why: {
       'Beside the table, right at the landing height': 'Beside the table is inside the vault’s working space.',
-      'Clamped to the table’s padded collar': 'Protective components are not mounting space; nothing is attached to them.',
+      'Clamped to the board’s safety collar': 'Protective components are not mounting space; nothing is attached to them.',
     },
   },
   {
@@ -151,7 +151,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · What is the border around a wrestling mat for?',
     options: ['Protection, and action can continue into it', 'A strip where the crew may set up their mics', 'Coaches, who may stand in it at will'],
     correct: 'Protection, and action can continue into it',
-    explain: 'The protection border is part of the competition space: the action can carry on into it before a stop. It is never a mic strip — the mic goes outside the whole envelope.',
+    explain: 'The protection border is part of the competition space: the action can carry on into it before a stop. It is never a mic strip. The mic goes outside the mat, the border and the open space around them.',
     why: {
       'A strip where the crew may set up their mics': 'It is a protection area, not a crew strip.',
       'Coaches, who may stand in it at will': 'Coaches have their own places; the border protects the athletes.',
@@ -471,13 +471,13 @@ const setupTasks: SetupTask[] = [
       { id: 'e', label: 'The coach’s shouts as the main mat perspective', ok: false, power: 'phantom', feedback: 'Coaches’ voices are not the mat: keep them from becoming the whole perspective.' },
     ],
     reasons: [
-      { id: 'r.outside', label: 'Each mic stands outside the mat’s whole envelope', role: 'required', feedback: 'Say where each mic is approved to be.' },
+      { id: 'r.outside', label: 'Each mic stands outside the mat, the border and the open space around them', role: 'required', feedback: 'Say where each mic is approved to be.' },
       { id: 'r.wide', label: 'A wider feed carries what bodies block', role: 'required', feedback: 'Say what covers the gaps.' },
       { id: 'r.heights', label: 'Standing and low source heights both tried', role: 'optional', feedback: 'A fair reason — a low angle may miss the referee.' },
       BRAND_REASON('wrestling mat'),
       { id: 'r.gain', label: 'More gain makes up for the distance to the edge', role: 'wrong', feedback: 'Gain raises the room too; it does not repair placement.' },
     ],
-    explain: 'Two setups pass. What passes is the reasoning: places outside the envelope, one dominant sector at a time, and a wider feed for the gaps.',
+    explain: 'Two setups pass. What passes is the reasoning: places outside the competition space, one dominant sector at a time, and a wider feed for the gaps.',
   },
   {
     id: 'tg.prac.setup2',

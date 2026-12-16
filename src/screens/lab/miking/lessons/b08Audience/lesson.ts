@@ -26,7 +26,7 @@ const pages: LessonPages = {
     title: 'Meet it — where the sound comes from',
     goal: 'Meet an audience from a microphone’s point of view: where the people, the PA, the cameras and the routes are, and why one nearby person can drown out a whole section.',
     credit: { scenarios: ['b8.meet.1', 'b8.meet.2', 'b8.meet.3'], note: 'Answer the three checks on the nearest seat, the PA and the routes.' },
-    takeaway: 'The sound comes from everywhere in the seats; the PA covers the same seats. A crowd mic starts raised and aimed at the faces, so the section arrives together and the PA sits off its front.',
+    takeaway: 'The sound comes from everywhere in the seats; the PA covers the same seats. A crowd mic starts raised and aimed at the faces, so the section arrives at a similar level and the PA sits off its front.',
   },
   setups: {
     title: 'Starting setups',
@@ -155,7 +155,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Why raise a crowd mic above and a little in front of a section?',
     options: ['So the section arrives at about the same level', 'So that it hears the stage more than the seats', 'For the cameras to see it more clearly'],
     correct: 'So the section arrives at about the same level',
-    explain: 'Raised, the front row is not much nearer than the middle: no single person dominates.',
+    explain: 'Raised, the front row is only a few dB louder than the middle: no single person dominates.',
     why: {
       'So that it hears the stage more than the seats': 'It is there for the audience, aimed at faces, not the stage.',
       'For the cameras to see it more clearly': 'A crowd mic stays out of the pictures where it can.',
@@ -266,7 +266,7 @@ const scenarios: MikingScenario[] = [
     explain: 'A distant ambience mic will not make a question intelligible: give the questioner a close handheld or aisle mic, routed to every feed.',
     why: {
       'The crowd mics turned up for the question': 'Far from the questioner, they bring up the room, not the words.',
-      'The presenter repeating it into the PA': 'That helps the room, not the stream’s copy of the question.',
+      'The presenter repeating it into the PA': 'A repeat is a useful backup, but the stream still misses the questioner’s own words.',
     },
   },
   {
@@ -596,7 +596,7 @@ export const B08_LESSON: Lesson = {
     stages: [
       { title: 'From everywhere in the seats', text: 'Applause and laughter come from every seat at once — the nearest seats loudest at any mic.' },
       { title: 'The PA covers the same seats', text: 'The loudspeakers are aimed at the audience: a crowd mic over the seats hears them too.' },
-      { title: 'The room adds its own', text: 'Reflections, the stage’s wash, ventilation and seats moving all reach a distant mic.' },
+      { title: 'The room adds its own', text: 'Reflections, sound spilling off the stage, ventilation and seats moving all reach a distant mic.' },
     ],
     attack: 'A clap or a laugh — short and sharp, loudest from the people nearest the mic.',
     body: 'The crowd’s swell and the room — the continuous bed under the show.',

@@ -31,7 +31,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
     who: 'talker.wearer',
     wearers: ['coach', 'official', 'athlete'],
     words: {
-      looking: 'Front or side · a body mic on the wearer · hatched = never mount here',
+      looking: 'Front or side · a body mic on the wearer · hatched = no mount without approval',
       prompt: 'Choose the WEARER, then the MIC, and look from the FRONT and the SIDE. TURN the head and read what a chest mic loses.',
       done: 'The mic goes where the approval says; the pack sits low and retained at the small of the back, its antenna straight; the cable leaves the mic with a small loop and slack for the head and the torso. Protective equipment is never altered, and holds a mic only where the athlete and the team approve. A chest mic stays on the chest when the head turns — a headset turns with it.',
       wearer: {
@@ -65,7 +65,7 @@ const B11Sound = makeBroadcastSound({
   who: 'talker.wearer',
   useTools: () => useTools(),
   highs: 'The voice’s highest frequencies go out ahead of the mouth: a chest mic below the chin hears a duller, chestier voice than a mic in front, and the head’s turns change it. In words only — the shape of that spread is not drawn.',
-  silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real body mic sounds depends on the voice, the mic, the kit and the movement. The pictures show where the sound comes from and where it goes.',
+  silentNote: 'This lab never plays a sound and draws no frequency curve for a voice: how a real body mic sounds depends on the voice, the mic, the gear and the movement. The pictures show where the sound comes from and where it goes.',
 });
 
 const B11Setting = makeBroadcastSetting({

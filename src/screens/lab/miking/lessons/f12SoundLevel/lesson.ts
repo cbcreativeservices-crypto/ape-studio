@@ -6,7 +6,7 @@
  * docs/labs/miking/sound_level/; corrections in CORRECTIONS_LOG.md.
  *
  * Owner rulings: suggested starting points; no source, brand or standard
- * number on screen (D-6B-3); safety exact in plain words (3 m (10 ft) from
+ * number on screen (D-6B-3); safety exact in plain words (3.1 m (10 ft) from
  * overhead power lines; lightning: inside at once, 30 minutes after the last
  * lightning or thunder; never raise a level to make a meter respond; never
  * feed a measurement mic to the PA); made-up histories labelled as such
@@ -36,7 +36,7 @@ const pages: LessonPages = {
     title: 'Before any meter',
     goal: 'Settle the question, the descriptor and the safety of every position before the tripod goes up.',
     credit: { scenarios: ['sl.set.1', 'sl.set.2', 'sl.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'The question, the receiver, the descriptor and the window first. Positions you may use and can reach safely; at least 3 m (10 ft) from power lines, more for higher voltages or if unsure; inside at once when thunder is heard.',
+    takeaway: 'The question, the receiver, the descriptor and the window first. Positions you may use and can reach safely; at least 3.1 m (10 ft) from power lines, more for higher voltages or if unsure; inside at once when thunder is heard.',
   },
   microphone: {
     title: 'The meter’s settings',
@@ -112,19 +112,19 @@ const scenarios: MikingScenario[] = [
     explain: 'The straight path is the shortest, so it arrives first; the ground reflection travels a little farther and arrives just after.',
     why: {
       'The car’s reflection off the ground': 'A reflection always travels farther than the straight path from the same source.',
-      'The air unit’s reflection off the facade': 'Receiver A, out in the open, is not reached by that reflection at all here.',
+      'The air unit’s reflection off the facade': 'It does reach A here, but later: the air unit is farther from A than the car, and its reflection travels farther still.',
     },
   },
   {
     id: 'sl.set.1',
     page: 'setting',
     prompt: 'You want to raise the meter on a mast near the road’s power line. How far from the line must the mast stay?',
-    options: ['At least 3 m (10 ft), farther if unsure', 'About 1 m, if the mast is made of wood', 'A short way off, if the mast is not touching it'],
-    correct: 'At least 3 m (10 ft), farther if unsure',
-    explain: 'Keep any pole, mast or stand at least 3 m (10 ft) from overhead power lines — farther if you are unsure. If you cannot be sure, do not raise it.',
+    options: ['At least 3.1 m (10 ft), farther if unsure', 'About 1 m, if the mast is made of wood', 'A short way off, if the mast is not touching it'],
+    correct: 'At least 3.1 m (10 ft), farther if unsure',
+    explain: 'Keep any pole, mast or stand at least 3.1 m (10 ft) from overhead power lines — farther if you are unsure. If you cannot be sure, do not raise it.',
     why: {
-      'About 1 m, if the mast is made of wood': 'Too close: electricity can arc to a pole without touching it, and wet or dirty wood conducts. Keep 3 m (10 ft) or more.',
-      'A short way off, if the mast is not touching it': 'Not touching is not enough: keep at least 3 m (10 ft) away.',
+      'About 1 m, if the mast is made of wood': 'Too close: electricity can arc to a pole without touching it, and wet or dirty wood conducts. Keep 3.1 m (10 ft) or more.',
+      'A short way off, if the mast is not touching it': 'Not touching is not enough: keep at least 3.1 m (10 ft) away.',
     },
   },
   {
@@ -349,7 +349,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A reading taken at the facade is labeled “free field”. What is wrong?',
     options: ['A facade reading includes the wall’s reflection', 'A facade reading is too low to count at all', 'Nothing is wrong, if the windscreen was on'],
     correct: 'A facade reading includes the wall’s reflection',
-    explain: 'Reflections are part of what a meter at a wall receives: name it a facade position and use the method’s correction if it has one.',
+    explain: '“Free field” means open space with no reflections. A meter at a wall receives the wall’s reflection: name it a facade position and use the method’s correction if it has one.',
     why: {
       'A facade reading is too low to count at all': 'It is usually a little higher, not too low — and it counts, as what it is.',
       'Nothing is wrong, if the windscreen was on': 'A windscreen does nothing about the wall’s reflection.',
@@ -524,10 +524,10 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'How far must a raised mast stay from an overhead power line?',
-    options: ['At least 3 m (10 ft)', 'About 1 m away from it', 'Just far enough not to touch'],
-    correct: 'At least 3 m (10 ft)',
-    explain: 'At least 3 m (10 ft), farther if unsure; if you cannot be sure, do not raise it.',
-    why: { 'About 1 m away from it': 'Far too close: keep at least 3 m (10 ft).', 'Just far enough not to touch': 'Not touching is not enough: keep at least 3 m (10 ft).' },
+    options: ['At least 3.1 m (10 ft)', 'About 1 m away from it', 'Just far enough not to touch'],
+    correct: 'At least 3.1 m (10 ft)',
+    explain: 'At least 3.1 m (10 ft), farther if unsure; if you cannot be sure, do not raise it.',
+    why: { 'About 1 m away from it': 'Far too close: keep at least 3.1 m (10 ft).', 'Just far enough not to touch': 'Not touching is not enough: keep at least 3.1 m (10 ft).' },
   },
   {
     id: 'sl.q.2',
@@ -613,7 +613,7 @@ export const F12_LESSON: Lesson = {
     items: [
       { id: 'road', label: 'the road and its traffic', short: 'THE ROAD', note: 'The source of this survey — and a hazard. Every position is on the property side, reached safely; nobody stands in the road.', prov: { kind: 'sourced', src: 'F12-LESSON', quote: 'Choose accessible, authorized positions away from roads (L41)' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'facade', label: 'the facade', short: 'FACADE', note: 'A hard wall reflects the traffic into a meter near it: name a facade position as one.', prov: { kind: 'sourced', src: 'FHWA-FG', quote: 'building positions: 6.6 ft from the facade midpoint' }, tag: 'REFLECTIONS', scene: 'all' },
-      { id: 'power', label: 'the overhead power line', short: 'POWER LINE', note: 'Keep any pole, mast or stand at least 3 m (10 ft) away — farther if unsure.', prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, tag: 'KEEP 3 M', scene: 'all' },
+      { id: 'power', label: 'the overhead power line', short: 'POWER LINE', note: 'Keep any pole, mast or stand at least 3.1 m (10 ft) away — farther if unsure.', prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, tag: 'KEEP 3 M', scene: 'all' },
       { id: 'unit', label: 'the air unit', short: 'AIR UNIT', note: 'Background for a traffic survey; the source for a question about the unit.', prov: { kind: 'illustrative', reason: 'a typical second source on a site' }, tag: 'BACKGROUND', scene: 'all' },
       { id: 'venue', label: 'a venue’s audience (a spot check)', short: 'AUDIENCE', note: 'A real-time spot check at audience positions is not a crew member’s exposure assessment. Keep meters clear of audience routes, rigging and sightlines, and never feed a measurement mic to the PA.', prov: { kind: 'sourced', src: 'F12-LESSON', quote: 'distinguish a real-time spot check at audience positions from an occupational exposure assessment (L39)' }, tag: 'SPOT CHECK', scene: 'stage' },
       { id: 'indoor', label: 'a room with the unit inside', short: 'INDOORS', note: 'An indoor position in one method: at least 1.5 m (5 ft) above the floor and 0.9 m (3 ft) from any wall.', prov: { kind: 'sourced', src: 'FHWA-FG', quote: 'interior mics ≥ 5 ft above floor and 3 ft from any wall' }, tag: 'ONE METHOD', scene: 'studio' },

@@ -23,7 +23,7 @@
  *     shot sizes (drawing defaults), the HEADROOM keep-out (the slice of the
  *     shot above the talker's head, where a boom shows in the picture), and
  *     the boom's starting point just above the frame line, aimed at the mouth;
- *   • the OVERHEAD POWER-LINE keep-out: at least 3 m (10 ft) — SAFETY, exact
+ *   • the OVERHEAD POWER-LINE keep-out: at least 3.1 m (10 ft) — SAFETY, exact
  *     (OSHA-ELEC "Stay at least 10 feet away from overhead power lines");
  *   • LIGHTNING: wait 30 minutes after the last lightning or thunder
  *     (NWS-LTG) — the number the pages say;
@@ -49,9 +49,9 @@ const angle = (a: Vec3, b: Vec3) => {
 
 /** Overhead power lines: keep the pole AND the mic at least this far away.
  *  OSHA-ELEC: "Stay at least 10 feet away from overhead power lines." 10 ft
- *  is 3.05 m; the app says "at least 3 m (10 ft)" — farther if the voltage is
+ *  is 3.05 m; the app says "at least 3.1 m (10 ft)" — farther if the voltage is
  *  not known, and if clearance cannot be judged, the pole stays down. */
-export const POWER_LINE_CLEARANCE = { mm: 3000, ft: 10, src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' } as const;
+export const POWER_LINE_CLEARANCE = { mm: 3100, ft: 10, src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' } as const;
 /** Lightning: shelter at once when thunder is heard; wait this long after the
  *  last lightning or thunder (NWS-LTG). */
 export const LIGHTNING = {
@@ -62,7 +62,7 @@ export const LIGHTNING = {
 /** The words every Lab 6 group 6 page uses for the two outdoor safety rules
  *  (one source, so F09 and F10 can never drift apart). */
 export const SAFETY_WORDS = {
-  powerLine: `Keep the boom pole, the stands and every mic at least 3 m (${POWER_LINE_CLEARANCE.ft} ft) from overhead power lines — farther if you do not know the voltage. If you cannot be sure of the clearance, do not raise the pole: ask the site’s qualified people.`,
+  powerLine: `Keep the boom pole, the stands and every mic at least 3.1 m (${POWER_LINE_CLEARANCE.ft} ft) from overhead power lines — farther if you do not know the voltage. If you cannot be sure of the clearance, do not raise the pole: ask the site’s qualified people.`,
   lightning: `If you hear thunder or see lightning, stop and get inside a safe place at once — do not stay to finish a take. Wait ${LIGHTNING.waitMin} minutes after the last lightning or thunder before going back out.`,
 } as const;
 

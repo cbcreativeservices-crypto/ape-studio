@@ -16,7 +16,7 @@
  *   Counter        a kitchen counter (worktop, cabinet doors), a set of keys
  *                  on it and a ceramic jar that hides a planted mic.
  *   PowerLineArt   the overhead line: from above, a timber pole and its
- *                  conductors; from the side, the 3 m (10 ft) keep-out's edge
+ *                  conductors; from the side, the 3.1 m (10 ft) keep-out's edge
  *                  (the conductors themselves are above the drawing).
  */
 import { useMemo } from 'react';

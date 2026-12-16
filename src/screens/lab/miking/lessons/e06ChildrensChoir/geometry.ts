@@ -151,5 +151,5 @@ export const E06_SETUPS: EnsembleSetup[] = [
 
 export const E06_PLACE: PlaceZone[] = [
   { id: 'pz.near', label: 'Near: 0.6–1.2 m in front', band: 'About 0.6–1.2 m (2–4 ft) in front of the first row, 0.3–0.9 m (1–3 ft) above the children’s heads.', box: { min: v3(-700, above(LIVE.above.max), LIVE.ahead.min), max: v3(700, above(LIVE.above.min), LIVE.ahead.max) }, tendency: 'More of the front row and the words; the outer children can fall outside the pair’s angle.' },
-  { id: 'pz.far', label: 'Farther: 1.2–2 m in front, higher', band: 'About 1.2–2 m (4–6.5 ft) in front, 0.6–1.3 m (2–4 ft) above the heads — the whole choir inside the pair’s angle.', box: { min: v3(-700, above(1300), LIVE.ahead.max), max: v3(700, above(600), 2000) }, tendency: 'More blend between the rows and more of the room.' },
+  { id: 'pz.far', label: 'Farther: 1.2–2 m in front, higher', band: 'About 1.2–2 m (4–6.5 ft) in front, 0.6–1.3 m (2–4 ft) above the heads. From about 1.5 m (5 ft), the whole choir is inside a 17 cm pair’s angle.', box: { min: v3(-700, above(1300), LIVE.ahead.max), max: v3(700, above(600), 2000) }, tendency: 'More blend between the rows and more of the room.' },
 ];

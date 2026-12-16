@@ -273,7 +273,7 @@ export const GUIDE: MixingGuide = {
       "text": "Vocals are the product: clearly above the track (roughly 2–4 dB more than in rock by perceived level), bright, airy and close, with each member’s timbre distinct. Korean studios record each member line by line on a tube condenser, often into a transformer-coupled preamp and an optical compressor; an in-house vocal director then comps and tunes every phrase. Tight tuning and grid-edited timing are expected, not hidden. Start with the main hook vocal and match every member to it, riding so a quiet sub-vocal line reads as clearly as the main vocal’s high note. Process backing vocals differently (more compression and saturation, crunchier) so leads stay in front. The soft consonants and final stops of Korean need presence at 3–5 kHz and careful de-essing, especially around English hooks."
     },
     {
-      "text": "Live, members use headsets or handheld wireless. Expect a blend of fully live vocals, “MR” (live singing over a track with backing vocals) and recorded vocal support during heavy choreography. Agree which lines are live, keep the vocal-support stem on its own fader, and ride it down as live voices carry — fans notice heavy “AR.”"
+      "text": "Live, members use headsets or handheld wireless. Expect a blend of fully live vocals, “MR” (live singing over an instrumental track, sometimes with backing vocals) and recorded vocal support during heavy choreography. Agree which lines are live, keep the vocal-support stem on its own fader, and ride it down as live voices carry — fans notice heavy “AR.”"
     }
   ],
   "loudness": [

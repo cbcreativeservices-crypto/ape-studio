@@ -46,7 +46,7 @@ const pages: LessonPages = {
     title: 'Studio or live',
     goal: 'Aim the mic so its pattern’s rejection faces the floor wedge — and know what a pattern cannot do, especially in the low end.',
     credit: { scenarios: [`${P}.ctx.1`, `${P}.ctx.2`, `${P}.ctx.studio`, `${P}.rec.3`], interactive: 'wedgeInNull', note: 'LIVE: aim the mic (or change its pattern) until the wedge sits in the rejection. STUDIO: answer the decision card. Then the three checks.' },
-    takeaway: 'Patterns often reject least at low frequencies, and a bass is all low frequencies. On a loud stage the pickup often carries the level and a mic adds character. No mic position alone prevents feedback.',
+    takeaway: 'Patterns often reject least at low frequencies, where much of a bass’s sound is. On a loud stage the pickup often carries the level and a mic adds character. No mic position alone prevents feedback.',
   },
   twoMic: {
     title: 'Two microphones',
@@ -398,7 +398,7 @@ export const C07_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'A bass guitar with a hollow wooden body and a thin top, played horizontally like a guitar — not the upright double bass, and not a solid-body electric bass through an amp. Most have four heavy strings, which drive a bridge on the top; many also carry a pickup.', src: 'LESSON' },
     { title: 'WHERE YOU MEET IT', text: 'Acoustic duos and bands, folk and unplugged sets, on stage and in the studio — often next to a guitar and a voice. This lesson covers studio recording and live sound.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'The low end and the pulse: roots, walking lines, sometimes slaps or taps on the body. Ask whether the part uses the lowest notes — on a standard tuning the open low string is E, about 41 Hz.', src: 'PHYS-ET' },
-    { title: 'ITS SIZE', text: 'This lab draws a full-scale bass: a 34 in (86 cm) string length, the neck meeting a cutaway body at the 17th fret, a body about 51 cm long and 41 cm wide (drawn sizes). Smaller travel-size basses exist with much shorter strings.', src: 'MAR-BC16E' },
+    { title: 'ITS SIZE', text: 'This lab draws a full-scale bass: a 34 in (86 cm) string length, the neck meeting a cutaway body at the 17th fret, a body about 51 cm (20 in) long and 41 cm (16 in) wide (drawn sizes). Smaller travel-size basses exist with much shorter strings.', src: 'MAR-BC16E' },
   ],
   sound: {
     stages: [

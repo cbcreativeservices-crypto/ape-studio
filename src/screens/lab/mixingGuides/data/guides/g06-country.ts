@@ -14,7 +14,7 @@ export const GUIDE: MixingGuide = {
   "expects": "The audience knows the words, so they expect to hear them; a buried or smeared vocal is the cardinal sin.",
   "glance": {
     "origin": "U.S. South and Appalachia, 1920s (Anglo-Celtic ballads, string bands, blues); honky-tonk in the 1940s, the Nashville Sound and Bakersfield in the late 1950s–60s, outlaw in the 1970s and neotraditional in the 1980s; modern Nashville since the 2000s",
-    "tempo": "Mostly 70–130 BPM (ballads 60–80; shuffles and two-steps 110–130; train beats and up-tempo honky-tonk to 160+)",
+    "tempo": "Mostly 70–130 BPM (ballads 60–80; shuffles 110–130; two-steps, train beats and up-tempo honky-tonk about 130–200)",
     "ensemble": "6–9-piece band: drums, bass, 2 electric guitars (often bright single-coil), acoustic, pedal steel, fiddle, keys/organ, lead vocal plus 2–3 harmony vocals; tracks and click on arena tours",
     "priority": "The lead vocal and every word of the lyric, with the band supporting the story",
     "liveSpl": "96–102 dBA LAeq,15min in arenas and amphitheaters; about 110–120 dBC; honky-tonk bars 90–98 dBA",
@@ -280,7 +280,7 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Arena and amphitheater country typically runs 96–102 dBA LAeq,15min at FOH, with peaks to about 108 dBA and C-weighted levels around 110–120 dBC; louder shows sit nearer 105 dBA with peaks at 108. Country needs firm kick and bass but far less sub than EDM or hip-hop; a dBC reading more than about 18–20 dB above dBA means too much sub. Honky-tonks and dance halls run lower, at 90–98 dBA, but that is still loud enough that people must raise their voices or shout to talk. Fairs and rodeos bring families — offer earplugs."
+      "text": "Arena and amphitheater country typically runs 96–102 dBA LAeq,15min at FOH, with peaks to about 108 dBA and C-weighted levels around 110–120 dBC; the loudest shows average nearer 105 dBA, with higher peaks. Country needs firm kick and bass but far less sub than EDM or hip-hop; a dBC reading more than about 18–20 dB above dBA means too much sub. Honky-tonks and dance halls run lower, at 90–98 dBA, but that is still loud enough that people must raise their voices or shout to talk. Fairs and rodeos bring families — offer earplugs."
     },
     {
       "label": "Studio / streaming:",
@@ -341,7 +341,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Tame steel and fiddle at 3–5 kHz with cuts, not top-end boosts; shrill steel is the most common complaint.",
+      "text": "Tame shrill steel and fiddle with a small cut around 3–5 kHz, and avoid boosting their top end; shrill steel is the most common complaint.",
       "bullet": true
     },
     {

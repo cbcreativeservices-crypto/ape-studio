@@ -286,7 +286,7 @@ describe('PB-01 / PB-04 · Patchbay page 1 and page 13', () => {
   it('PB-01: page 1 opens on the 8-pair bay with OUT and IN marked, and the plain line', () => {
     const p1 = A.slice(A.indexOf('function PageDirection'), A.indexOf('function PagePair'));
     assert.ok(p1.indexOf('<StudioBayView pairs={STUDIO_PAIRS} rowMarks') < p1.indexOf('<Lead>{PB_PAGE1_LEAD}'), 'the picture comes first');
-    assert.match(A, /'This is a patchbay: every cable in a studio ends here\./);
+    assert.match(A, /'This is a patchbay: the studio’s main audio inputs and outputs meet here\./); // D98 text review 2026-12-16
     assert.match(art, />OUT<\/SvgText>/);
     assert.match(art, />IN<\/SvgText>/);
     assert.match(art, /rowMarks = false/, 'off by default: page 14 draws as before');
@@ -304,7 +304,8 @@ describe('PB-01 / PB-04 · Patchbay page 1 and page 13', () => {
     assert.match(w, /<Eyebrow>GOOD PLACE TO STOP<\/Eyebrow>/);
     assert.match(w, /onPress=\{\(\) => safeGoBack\(navigation\)\}/);
     assert.doesNotMatch(w, /markDone/);
-    assert.ok(foldBody(w, 'SOURCES BEHIND THIS LAB').includes('Patch-panel maker documentation'));
+    // D98 15-7 (owner 2026-12-16): the SOURCES card was removed (no citations in learner text).
+    assert.doesNotMatch(w, /SOURCES BEHIND THIS LAB|maker documentation/);
   });
 });
 

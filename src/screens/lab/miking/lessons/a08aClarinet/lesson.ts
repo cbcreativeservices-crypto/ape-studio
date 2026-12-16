@@ -140,7 +140,7 @@ const scenarios: MikingScenario[] = [
     explain: 'An omni hears all around with no directional proximity effect — welcome when the room adds to the sound and nothing loud is near. As separation matters more, a wide cardioid or cardioid helps.',
     why: {
       'No — an omni hears too much of the bell on its own': 'An omni hears all around — the holes, the bell and the room together; it does not single out the bell.',
-      'No — an omni works only more than a meter away': 'An omni works at any distance; up close it also has no directional proximity bass.',
+      'No — an omni works only more than a meter away': 'An omni works at any distance, and up close it adds no extra lows (no proximity effect).',
     },
   },
   {
@@ -270,8 +270,8 @@ const scenarios: MikingScenario[] = [
     id: 'cl.two.4',
     page: 'twoMic',
     prompt: 'In an orchestra recording with the main pair up, how do you use a clarinet spot?',
-    options: ['Make it the loudest channel whenever the clarinet has the tune', 'Bring it up only for a stated balance, and check it in mono', 'Leave the main pair out whenever the clarinet plays a solo'],
-    correct: 'Bring it up only for a stated balance, and check it in mono',
+    options: ['Make it the loudest channel whenever the clarinet has the tune', 'Bring it up only when the balance needs it, and check it in mono', 'Leave the main pair out whenever the clarinet plays a solo'],
+    correct: 'Bring it up only when the balance needs it, and check it in mono',
     explain: 'The main pair carries the ensemble image; a spot supports it. Bring it in gently, watch that the clarinet does not leap ahead of its neighbors, and check the mono sum.',
     why: {
       'Make it the loudest channel whenever the clarinet has the tune': 'A loud spot pulls the clarinet unnaturally forward of the other woodwinds.',
@@ -528,7 +528,7 @@ const copy: Partial<LessonCopy> = {
         { title: 'PERSPECTIVE', text: 'Studio: a solo may want the room and a blend of holes and bell. Live: a clarinet among drums and amps needs a closer, separated sound.' },
         { title: 'SPILL AND FEEDBACK', text: 'Studio: the room and the neighbors. Live: monitors, the PA and the band. A closer mic, the right pattern and aim help — and nothing alone prevents feedback.' },
         { title: 'MOVEMENT', text: 'Clarinetists move as they breathe and phrase. A stand mic has a working zone — mark it; a miniature on a clip keeps one distance as the player moves.' },
-        { title: 'IN A SECTION', text: 'With a main pair up, a clarinet mic is a spot: bring it up only for a stated balance, and check it in mono. A section spot can sit between two players, pointing down.' },
+        { title: 'IN A SECTION', text: 'With a main pair up, a clarinet mic is a spot: bring it up only when the balance needs it, and check it in mono. A section spot can sit between two players, pointing down.' },
       ],
       body: 'With a wedge in front of the player, a pattern’s rejection is a tool to aim — tilting as well as turning. Some stage sound in a clarinet mic is normal; the question is how much the music can take.',
       warn: 'No mic position alone prevents feedback: the pattern, the other open mics, the monitors, the system level and the room all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level.',
@@ -585,7 +585,7 @@ export const A08A_LESSON: WindLesson = {
     { title: 'WHAT IT IS', text: 'A woodwind with a single cane reed on a mouthpiece, a long, nearly cylindrical tube (usually wood; many beginner models are plastic) with about two dozen tone holes and a flared bell. Its keys let the fingers open and close the holes; a register key lifts most fingerings a twelfth.', src: 'Y-CL-MECH' },
     { title: 'WHERE YOU MEET IT', text: 'Orchestras, wind bands, chamber groups, jazz and klezmer bands, studio sessions. This lesson covers one B♭ clarinet (the A clarinet is the same in every way that matters here): a studio solo, a loud stage and a spot in a section.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'It sings melodies and runs over a wide range — dark low notes, bright high ones, very soft entries. Ask what the music needs: a blended orchestral color, an intimate solo, or a separated line over a band.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'About 63 cm without its mouthpiece, about 66 cm with it. Its lowest note sounds at about 147 Hz. This lab draws a clarinet about that size, held 35° out from the body — seated, or standing.', src: 'MET-CL' },
+    { title: 'ITS SIZE', text: 'About 66 cm with its mouthpiece, about 59 cm without it. Its lowest note sounds at about 147 Hz. This lab draws a slightly longer clarinet, held 35° out from the body — seated, or standing.', src: 'MET-CL' },
   ],
   sound: {
     stages: [

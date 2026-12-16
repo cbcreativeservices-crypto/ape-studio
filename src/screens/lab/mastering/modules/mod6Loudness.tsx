@@ -30,10 +30,10 @@ const DRIVE_PREVIEW_NOTE = 'ESTIMATE · RENDERS WHEN YOU LET GO';
 /** The LISTEN step's index in the steps below (pinned by test/perfDecisionsC_20261004). */
 const LISTEN_STEP = 1;
 const METER_SIGNALS: readonly { id: SignalKey; name: string; blurb: string }[] = [
-  { id: 'music', name: SIGNAL_LABELS.music, blurb: 'A full mix: peaks ride far above the average — the LUFS-vs-peak lesson.' },
+  { id: 'music', name: SIGNAL_LABELS.music, blurb: 'A full mix: the peak sits about 10 dB above the loudness. That gap is what a limiter spends.' },
   { id: 'speech', name: SIGNAL_LABELS.speech, blurb: 'Bursts and gaps: the integrated number sits well below the peaks.' },
-  { id: 'kick', name: SIGNAL_LABELS.kick, blurb: 'Huge peak, tiny average — what a limiter sees first.' },
-  { id: 'organ', name: SIGNAL_LABELS.organ, blurb: 'Sustained: peak and loudness sit close — little dynamic range to trade.' },
+  { id: 'kick', name: SIGNAL_LABELS.kick, blurb: 'Huge peak, low average. At GAIN 0 its peak is already over 0 dBFS, so it would clip: ride GAIN down to −2.0.' },
+  { id: 'organ', name: SIGNAL_LABELS.organ, blurb: 'Sustained: the peak sits about 11 dB above the loudness, far closer than on Speech or Kick drum.' },
 ];
 
 type MeterKind = 'peak' | 'loudness';
@@ -184,7 +184,7 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
                 <Point title="Peak level (dBFS)">The highest sample. It tells you about one instant, not about how loud the piece is.</Point>
                 <Point title="True peak (dBTP)">An estimate of the reconstructed waveform BETWEEN samples (oversampled). It can exceed the sample peak; converters and lossy encoders see it.</Point>
                 <Point title="Integrated loudness (LUFS / LKFS)">A gated, frequency-weighted average of the whole program — the ITU-R BS.1770 measurement the loudness world shares. One number for how loud the piece is.</Point>
-                <Point title="Dynamic range">How far the peaks sit above the average (PLR, crest factor) and how much the loudness moves over time (loudness range). Limiting spends mostly the first; compression is what shrinks the second.</Point>
+                <Point title="Dynamic range">For a finished song: how far the peaks sit above the average (PLR, crest factor) and how much the loudness moves over time (loudness range). For equipment, the same words mean the distance from the noise floor to the loudest clean level. Limiting spends mostly the first; compression is what shrinks the second.</Point>
               </Card>
             </>
           ),
@@ -257,7 +257,7 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
                 <Point title="Headphones, small speakers, a car, a phone">Each reveals something the room did not: a bass decision, a width decision, a vocal that disappears. They are translation CHECKS — observations to carry back to the accurate room, where the decision is made.</Point>
                 <Point title="Not substitutes">None of them replaces an accurate monitoring room. A master "fixed" on earbuds is a master made only for earbuds.</Point>
               </Card>
-              <Body>The AES and ITU material on loudness treats measurement and normalization as part of production and distribution practice, not as a single universal target. That is the stance this lab takes too.</Body>
+              <Body>Measuring loudness and knowing how each service plays music back are part of the job. Neither one gives you a single target that fits every release.</Body>
             </>
           ),
         },
@@ -280,7 +280,7 @@ export function Mod6Loudness({ onAnswered }: ModuleProps) {
           },
           well: (
             <>
-              <Body>Ride SYSTEM. The dashed line is the program's spectrum as mastered (measured from the render); the solid line is a MODEL of how a typical system of that kind presents it — bandwidth, a mid bump, a mono fold. On the main monitors the two coincide, so only the solid line is drawn. Illustrative shapes, not measurements of any product.</Body>
+              <Body>Ride SYSTEM. The dashed line is the program's spectrum as mastered (measured from the render); the solid line is a MODEL of how a typical system of that kind presents it: its bandwidth and its boosts. FOLD tells you when left and right are summed to mono; the line does not show what that sum cancels. On the main monitors the two coincide, so only the solid line is drawn. Illustrative shapes, not measurements of any product.</Body>
               <Card tone="accent">
                 <Point title={system.name}>{system.note}</Point>
               </Card>

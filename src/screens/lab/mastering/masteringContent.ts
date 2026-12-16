@@ -135,7 +135,7 @@ export const TOOL_SCENARIOS: readonly Scenario[] = [
   { id: 'k2', moduleId: 'tools', prompt: 'Goal: track 4 is 2.5 dB quieter than its neighbors and otherwise fine.', options: TOOL_OPTIONS, correct: 'Level trim + loudness meter', explain: 'Consistency between tracks is a level decision, set by ear and checked with a loudness meter, not a compressor.' },
   { id: 'k3', moduleId: 'tools', prompt: 'Goal: one unexpected peak in the bridge is 2 dB above every other peak in the song.', options: TOOL_OPTIONS, correct: 'Peak limiter', explain: 'A single stray peak is what a limiter is for — a dB or two of control on the one event, not density on the whole song — or, more transparently, a manual clip-gain edit on the one event.' },
   { id: 'k4', moduleId: 'tools', prompt: 'Goal: a resonant ring at one frequency, every time the toms play (the mixer is not available).', options: TOOL_OPTIONS, correct: 'Narrow corrective EQ', explain: 'A narrow problem gets a narrow tool — and, when the mixer IS available, a question back to them, since the tom channel is the real place to fix it.' },
-  { id: 'k5', moduleId: 'tools', prompt: 'Goal: the mix feels wide and exciting in the room; the client\'s video will play on phones.', options: TOOL_OPTIONS, correct: 'Phase correlation / mono check', explain: 'Before widening anything, check what the mono fold does to it. A wide mix that collapses on a phone speaker has a problem the room hid.' },
+  { id: 'k5', moduleId: 'tools', prompt: 'Goal: the mix feels wide and exciting in the room; find out what is lost when left and right are summed into one channel.', options: TOOL_OPTIONS, correct: 'Phase correlation / mono check', explain: 'Before widening anything, check what the mono fold does to it. A wide mix that collapses on a phone speaker has a problem the room hid.' },
   { id: 'k6', moduleId: 'tools', prompt: 'Goal: the song feels loose and un-glued — transients poke out unevenly and the mix never quite sits together.', options: TOOL_OPTIONS, correct: 'Gentle compression', explain: 'Gentle program compression can add cohesion and shape — compared at matched level so the extra density is a decision, not a louder illusion.' },
   { id: 'k7', moduleId: 'tools', prompt: 'Goal: you are not sure whether the low end is really heavy or the room is flattering it.', options: TOOL_OPTIONS, correct: 'Listen on another system first', explain: 'When the doubt is about the ROOM, the next step is a check, not a tool. Verification before processing.' },
 ];
@@ -163,7 +163,7 @@ export const INSPECTION_SHEET: readonly MixInspection[] = [
   { field: 'Approved version (email)', value: 'v8', flag: 'Version mismatch — confirm before listening critically.' },
   { field: 'Format', value: 'WAV, 24-bit, 48 kHz, stereo' },
   { field: 'Sample peak', value: '−0.1 dBFS', flag: 'Almost no headroom — ask whether a bus limiter is on the mix.' },
-  { field: 'DC offset / head and tail', value: 'DC −0.1 %; 0.4 s silence at the head, 2.1 s at the tail', flag: 'Checked on the peak meter and a DC-offset read BEFORE monitoring at level: a DC step or a hot start can crack a speaker.' },
+  { field: 'DC offset / head and tail', value: 'DC −0.1 %; 0.4 s silence at the head, 2.1 s at the tail', flag: 'Small here, and safe. Check the peak meter and the DC offset BEFORE monitoring at level: a large DC step or a hot start can damage a speaker.' },
   { field: 'Notes from the mixer', value: '"Limiter on the 2-bus for the client; can send without."', flag: 'Request the version without the bus limiter.' },
   { field: 'References supplied', value: 'Two commercial tracks + a note on the vibe' },
   { field: 'Delivery requirements', value: '"Streaming and a CD-R for the launch party"', flag: 'Confirm the CURRENT distributor spec and whether a DDP or a disc is wanted.' },
@@ -193,14 +193,14 @@ export const DESTINATIONS: readonly Destination[] = [
   {
     id: 'streaming', name: 'Streaming / digital distribution',
     brief: 'Client: "Releasing the EP through a distributor to all the usual services next month."',
-    confirm: ['The distributor\'s CURRENT file spec (format, bit depth, sample rate)', 'The services\' current loudness and true-peak guidance — verify today, not from memory', 'Track titles, ISRC codes (each recording’s ID code) and artwork from the client', 'Explicit / clean flags and alternate versions requested', 'Whether a high-resolution deliverable is wanted as well', 'Most mastering engineers dither 24-bit files too: float to 24-bit is a reduction'],
+    confirm: ['The distributor\'s CURRENT file spec (format, bit depth, sample rate)', 'The services\' current loudness and true-peak guidance — verify today, not from memory', 'Track titles, ISRC codes (each recording’s ID code) and artwork from the client', 'Explicit / clean flags and alternate versions requested', 'Whether a high-resolution deliverable is wanted as well', 'That 24-bit files are dithered too: going from the DAW’s 32-bit float to 24-bit is a reduction'],
     facts: ['Loudness is described in LUFS / LKFS per ITU-R BS.1770 across the industry.', 'Many services normalize playback loudness, most with a plain gain change that leaves the master\'s dynamics unchanged.'],
-    examples: ['A distributor may ask for 16-bit or 24-bit WAV at 44.1 kHz — an EXAMPLE; read the current spec sheet.', 'A true-peak ceiling around −1 dBTP is commonly quoted as an EXAMPLE of a safety margin; lossy delivery often uses −2 dBTP — confirm the destination\'s current spec.'],
+    examples: ['A distributor may ask for 16-bit or 24-bit WAV at 44.1 kHz — an EXAMPLE; read the current spec sheet.', 'A true-peak ceiling around −1 dBTP is commonly quoted as an EXAMPLE of a safety margin; some services suggest −2 dBTP for louder masters — confirm the destination\'s current spec.'],
   },
   {
     id: 'cd', name: 'CD preparation',
     brief: 'Client: "500 CDs for the tour merch table."',
-    confirm: ['The pressing plant\'s accepted master format (DDP image is common — confirm)', 'Track order, gaps and index points approved by the client', 'CD-Text and ISRC requirements', 'An ISRC per track and the UPC/EAN (barcode number) for the release', 'Whether a reference disc is wanted for approval', 'Total program time against the disc capacity'],
+    confirm: ['The pressing plant\'s accepted master format (DDP image is common — confirm)', 'Track order, gaps and index points approved by the client', 'Whether CD-Text is wanted (titles shown on the player’s display)', 'An ISRC per track and the UPC/EAN (barcode number) for the release', 'Whether a reference disc is wanted for approval', 'Total program time against the disc capacity'],
     facts: ['Red Book audio CD is 16-bit, 44.1 kHz, two channels (IEC 60908).', 'Convert the sample rate first (48 → 44.1 kHz), then reduce to 16-bit with dither as the LAST process; dither once, never before further processing.'],
     examples: ['A plant may ask for a DDP 2.0 fileset with a checksum — an EXAMPLE of a common request; confirm with the plant.'],
   },
@@ -256,11 +256,11 @@ export type ProjectTrack = { id: string; title: string; seconds: number; lufsEst
 export const PROJECT_TRACKS: readonly ProjectTrack[] = [
   {
     id: 'p1', title: 'Night Signal', seconds: 232, lufsEstimate: -12.6, truePeakDb: -0.4, note: 'Dense, bright, confident. Peaks close to full scale.',
-    issue: { id: 'e1', moduleId: 'project', prompt: '"Night Signal": peaks at −0.4 dBTP with a limiter on the mixer\'s bus, and the brief says "we like the drive of the references". What do you ask for?', options: TRIAGE_OPTIONS, correct: 'Ask the client first', explain: 'Both: the bus-limiter-off export from the mixer AND what "drive" means to the client — information comes first. Inspection before processing.' },
+    issue: { id: 'e1', moduleId: 'project', prompt: '"Night Signal": peaks at −0.4 dBTP with a limiter on the mixer\'s bus, and the brief says "we like the drive of the references". What is the next step?', options: TRIAGE_OPTIONS, correct: 'Ask the client first', explain: 'Both: the bus-limiter-off export from the mixer AND what "drive" means to the client — information comes first. Inspection before processing.' },
   },
   {
     id: 'p2', title: 'Tide Table', seconds: 301, lufsEstimate: -19.8, truePeakDb: -6.1, note: 'Piano and voice, wide dynamics, lots of headroom. The client wants it to stay quiet.',
-    issue: { id: 'e2', moduleId: 'project', prompt: '"Tide Table" measures 7 LU quieter than the rest. The client says it must stay quiet. Where is that handled?', options: TRIAGE_OPTIONS, correct: 'Mastering adjustment', explain: 'A mastering decision — here the decision is to keep the step and set the gap around it on purpose. Deliberate quiet is a sequencing and level call made at mastering WITH the client, not erased.' },
+    issue: { id: 'e2', moduleId: 'project', prompt: '"Tide Table" measures about 7 LU quieter than "Night Signal" and is the quietest of the four. The client says it must stay quiet. Where is that handled?', options: TRIAGE_OPTIONS, correct: 'Mastering adjustment', explain: 'A mastering decision — here the decision is to keep the step and set the gap around it on purpose. Deliberate quiet is a sequencing and level call made at mastering WITH the client, not erased.' },
   },
   {
     id: 'p3', title: 'Static Bloom', seconds: 214, lufsEstimate: -13.9, truePeakDb: -1.2, note: 'Good tone, good level. The vocal sits low in the final chorus only.',
@@ -294,7 +294,7 @@ export const PROJECT_CHECKS: readonly { id: string; label: string; needed: boole
 export const PROJECT_SEQUENCES: readonly { id: string; label: string; short: string; order: readonly string[]; why: string }[] = [
   { id: 's1', label: 'Opener→quiet', short: 'OPENER→QUIET', order: ['p1', 'p4', 'p3', 'p2'], why: 'Opener first, quiet song last. Starts with the statement, closes on the heart. The loudness step down into "Tide Table" is deliberate and final.' },
   { id: 's2', label: 'Quiet mid', short: 'QUIET MID', order: ['p1', 'p2', 'p3', 'p4'], why: 'Quiet song in the middle. A breath in the center, then back up. The step DOWN and the step UP both need gaps that feel intended.' },
-  { id: 's3', label: 'Build up', short: 'BUILD UP', order: ['p4', 'p3', 'p2', 'p1'], why: 'Build to the opener. Ends on the loudest track — strong finish, but the first song is the one listeners hear most. Discuss with the client.' },
+  { id: 's3', label: 'Build up', short: 'BUILD UP', order: ['p4', 'p3', 'p2', 'p1'], why: 'Loudest song last. Ends on "Night Signal": a strong finish, but the first song is the one listeners hear most. Discuss with the client.' },
 ];
 
 export const PROJECT_QC: readonly { id: string; label: string }[] = [

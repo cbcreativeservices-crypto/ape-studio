@@ -11,7 +11,7 @@
  *               uniform line) — then checks
  *   context     THE INTENSITY PROBE, on paper: the outward normals, cos θ —
  *               then checks
- *   twoMic      THE SPECIALIST KIT (camera, ultrasonic, hydrophone and the
+ *   twoMic      THE SPECIALIST GEAR (camera, ultrasonic, hydrophone and the
  *               units card) and THE CLAIM LADDER — then checks
  *
  * FULLY SILENT; nothing moves by itself.
@@ -160,10 +160,10 @@ function F16TwoMic({ lesson, answers, onAnswered, onInteractive, interactiveDone
   }, [kitDone, ladderDone, interactiveDone, onInteractive]);
   const kit = useKitStep({
     words: {
-      title: 'The specialist kit',
-      badge: 'Kit for a qualified operator, drawn as objects · sizes are for the drawing only · the map and the levels are simplified',
-      looking: 'The kit',
-      prompt: 'Look at each KIT: the camera’s map, the detector’s RATE against your TOP frequency, the hydrophone’s units.',
+      title: 'The specialist gear',
+      badge: 'Gear for a qualified operator, drawn as objects · sizes are for the drawing only · the map and the levels are simplified',
+      looking: 'The gear',
+      prompt: 'Look at each choice of GEAR: the camera’s map, the detector’s RATE against your TOP frequency, the hydrophone’s units.',
     },
     onDone: onKit,
   });

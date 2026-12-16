@@ -273,7 +273,7 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
         <View style={{ gap: 6 }}>
           {st && !st.inFront ? (
             <Text style={styles.warn}>
-              {`No stereo triangle: the listener is not in front of both speakers — they face away from the seat (L ${fmtLen(st.distL, units)} · R ${fmtLen(st.distR, units)} from the ears). Slide SEAT farther into the room, or FRONT toward the front wall, until the seat is ahead of the speakers.`}
+              {`No stereo triangle: the listener is not far enough in front of both speakers (L ${fmtLen(st.distL, units)} · R ${fmtLen(st.distR, units)} from the ears). Slide SEAT farther into the room, or FRONT toward the front wall, until the seat is ahead of the speakers.`}
             </Text>
           ) : st ? (
             <Text style={styles.line}>
@@ -293,7 +293,7 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
           {subGain ? (
             <Text style={styles.line}>
               {subGain.count > 0
-                ? `SUB boundary gain (ESTIMATED): within λ/4 of ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}) → up to about +6 dB per boundary below ~190 Hz. A floor sub gets gain from its boundaries, not a notch.`
+                ? `SUB boundary gain (ESTIMATED): close to ${subGain.count} boundar${subGain.count === 1 ? 'y' : 'ies'} (${subGain.names.join(', ')}) → up to about +6 dB per boundary in the low bass, well below ~190 Hz. A floor sub gets gain from its boundaries, not a notch.`
                 : 'SUB away from every boundary: no boundary gain, and the middle of the room drives the first modes weakly (ESTIMATED).'}
             </Text>
           ) : null}

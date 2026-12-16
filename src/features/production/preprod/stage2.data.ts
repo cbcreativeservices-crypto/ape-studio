@@ -165,7 +165,7 @@ export const STAGE2_DELIVER: StageDef = {
           fieldId: "stem_list",
           label: "If stems are owed, list them",
           kind: "longText",
-          help: "Name each stem and what it contains. Stems and multitracks are different things, and the client may be using either word for the other.",
+          help: "Name each stem and what it contains. A stem is a submix, such as all the drums together; multitracks are the separate recorded tracks. Clients often mix up the two words.",
           required: false
         },
         {
@@ -876,7 +876,7 @@ export const STAGE2_DELIVER: StageDef = {
           fieldId: "late_approval_notes",
           label: "Details of the late-approval arrangement",
           kind: "longText",
-          help: "Who is escalated to, whether extra rounds are charged, and whether the delivery date protects the engineer or the client.",
+          help: "Who decides when a reviewer is late, whether extra rounds cost more, and whether the delivery date moves.",
           required: false
         }
       ]
@@ -967,7 +967,7 @@ export const STAGE2_DELIVER: StageDef = {
       ],
       severity: "attention",
       kind: "mismatch",
-      title: "The session sample rate fights the deliverables",
+      title: "The session sample rate or the sync plan needs attention",
       detail: "Delivering at a higher rate than you recorded adds nothing but conversion time, and a deliverable that must sync to picture has a rate the video side has already decided. Settle both before the first take; fixing them later means a rate conversion, and a sync error can slip in.",
       fixHint: "Set the session rate against the deliverables before the first take. When a deliverable syncs to picture, get the rate from the video side and record it in the sync details.",
       needsLogic: true,

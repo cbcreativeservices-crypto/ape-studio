@@ -268,7 +268,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Most releases land at −14 to −10 LUFS-I, with true peak at −1 dBTP (−2 dBTP if louder than −14 LUFS); a few catalog tracks run quieter (−16). Most streaming services normalize to about −14 LUFS, some to −16, so mastering hotter gains nothing and costs the softness the style needs. Because playlists matter so much, match loudness across an album or compilation within about 1 LU. PLR of 9–13 dB and LRA of 3–6 LU are typical; the genre works with little dynamic range but suffers from squashed, clipped transients."
+      "text": "Most releases land at −14 to −10 LUFS-I, with true peak at −1 dBTP (−2 dBTP if louder than −14 LUFS); a few catalog tracks run quieter (−16). Most streaming services normalize to about −14 LUFS, some to −16, so mastering hotter gains nothing and costs the softness the style needs. Because playlists matter so much, match loudness across an album or compilation within about 1 LU. PLR (peak minus loudness) of 8–13 dB and LRA of 3–6 LU are typical; the genre works with little dynamic range but suffers from squashed, clipped transients."
     }
   ],
   "liveStudio": {
@@ -280,7 +280,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "area": "Low end",
-        "live": "Room boom from sine subs; HPF 35–40 Hz, tame 60–80 Hz, compensate for crowd absorption",
+        "live": "Room boom from sine subs; HPF 35–40 Hz, tame 60–80 Hz, recheck once the crowd is in",
         "studio": "Keep sub restrained for earbuds and laptops"
       },
       {
@@ -317,7 +317,7 @@ export const GUIDE: MixingGuide = {
       "bullet": true
     },
     {
-      "text": "Don’t over-quantize drums; nudge hats and snares 5–20 ms late for that lazy Dilla feel, keep the kick close to the grid.",
+      "text": "Don’t over-quantize drums; for a lazy, behind-the-beat feel, nudge hats and snares 5–20 ms late and keep the kick close to the grid.",
       "bullet": true
     },
     {

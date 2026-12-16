@@ -35,7 +35,7 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       start: 'Read THREE KINDS OF NUMBER, then HEARING FIRST. Before you check, guess which kind a speaker-to-ear distance is. Then tap NEXT to open Monitoring setup.',
     },
     seeing: [
-      'This page is for reading, between your room and its speakers. It takes Wave Physics and Speaker Placement & Coverage into your own room.',
+      'Read this page after you build the room and before you place the speakers. It takes Wave Physics and Speaker Placement & Coverage into your own room.',
       'Start with THREE KINDS OF NUMBER: CALCULATED (exact arithmetic), ESTIMATED (a model built on simple physics) and MEASURED (taken in the real room).',
       'HEARING FIRST gives the safe-level rule for monitoring. HOW THE LAB RUNS lists the live modules, in order.',
     ],

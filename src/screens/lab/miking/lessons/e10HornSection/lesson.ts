@@ -497,7 +497,7 @@ const diagnostic: DiagnosticItem[] = [
     options: ['As one system, checked in mono', 'As four separate recordings', 'As spares, faded up as needed'],
     correct: 'As one system, checked in mono',
     explain: 'Each mic hears its neighbors too: solo and mute each in mono, and confirm the section pair adds something.',
-    why: { 'As four separate recordings': 'Each one also hears the others.', 'As spares, faded up as needed': 'Open mics change the sum even when you are not using them.' },
+    why: { 'As four separate recordings': 'Each one also hears the others.', 'As spares, faded up as needed': 'Each one you fade up changes the sum, so check them together first.' },
   },
   {
     id: 'hs.q.safe',

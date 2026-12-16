@@ -71,7 +71,7 @@ export const MICSEL_SCREEN_GUIDES: Record<MicSelStepId, ScreenGuide> = {
     ],
     teaches: [
       'The main microphone families: what each one is, where it’s typically used, and its main limitation.',
-      'One mic can be a “condenser,” a “shotgun” and a “lavalier” at once: how it turns sound into signal, how it’s made directional, and its body are separate questions.',
+      'One mic can carry two of these names, like a condenser shotgun or a condenser lavalier: how it turns sound into signal, how it’s made directional, and its body are separate questions.',
       'Every type trades something away, so the job decides which trade you can accept.',
     ],
     tryThis: [

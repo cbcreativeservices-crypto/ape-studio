@@ -32,7 +32,7 @@ const pages: LessonPages = {
     title: 'Where it sits',
     goal: 'Know the clavinet’s surroundings — the keyboardist, the pedals, the amp, the cables and the power — what a stage and a studio add, and what to do before any mic.',
     credit: { scenarios: ['cv.set.1', 'cv.set.2', 'cv.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'Draw the whole signal path first. The clavinet’s passive pickup goes to a DI or an instrument (Hi-Z) input — never a mic input or phantom power. Keep cables, AC power and a hot amp safe, and protect your hearing.',
+    takeaway: 'Draw the whole signal path first. The clavinet’s output goes to a DI or an instrument (Hi-Z) input — never a mic input or phantom power. Keep cables, AC power and a hot amp safe, and protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -56,7 +56,7 @@ const pages: LessonPages = {
     title: 'Two mics, or mic and DI',
     goal: 'See why a close and a farther mic — or a mic and a direct track — can comb in mono, how the arrival-time difference places the notches, and what the polarity switch does and does not change.',
     credit: { scenarios: ['cv.two.1', 'cv.two.2', 'cv.two.3', 'cv.two.4'], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
-    takeaway: 'Two signals of the same speaker arrive at different times: in mono that can comb. Moving a mic or delaying a track changes the delay; the polarity switch does not. Keep both only if the blend helps the part.',
+    takeaway: 'Two mics on one speaker, or a mic and a direct track, arrive at different times: in mono that can comb. Moving a mic or delaying a track changes the delay; the polarity switch does not. Keep both only if the blend helps the part.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
@@ -467,12 +467,12 @@ const symptoms: Symptom[] = [
     id: 'cv.sym.hum',
     observation: 'Hum appears in the direct path',
     firstChecks: 'Power, a cable, the DI or modified wiring: try the DI’s ground lift and a known-good cable; if power or wiring may be unsafe, stop, isolate safely and use a qualified technician.',
-    options: ['Stop, isolate safely, and get a qualified diagnosis', 'Open the clavinet and check its wiring while it is on', 'Turn the gain up so the music covers the hum'],
-    correct: 'Stop, isolate safely, and get a qualified diagnosis',
+    options: ['Try the DI’s ground lift and a known-good cable; get help if unsafe', 'Open the clavinet and check its wiring while the power is still on', 'Turn the gain up so the music covers the hum in the mix'],
+    correct: 'Try the DI’s ground lift and a known-good cable; get help if unsafe',
     explain: 'Swap one cable or the DI at a time with power handled safely; unsafe power or modified wiring is a technician’s job.',
     why: {
-      'Open the clavinet and check its wiring while it is on': 'Never open a powered instrument or amp.',
-      'Turn the gain up so the music covers the hum': 'More gain raises the hum too.',
+      'Open the clavinet and check its wiring while the power is still on': 'Never open a powered instrument or amp.',
+      'Turn the gain up so the music covers the hum in the mix': 'More gain raises the hum too.',
     },
   },
   {

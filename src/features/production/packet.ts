@@ -17,7 +17,7 @@
 import { optionalModule } from '../tools/capture/optionalModule';
 import type { ProductionProject } from './types';
 import { VERDICT_LABEL, valueKey } from './types';
-import type { NoticeDef, ResolvedStage, ResolvedField } from './schema';
+import type { ColumnDef, NoticeDef, ResolvedStage, ResolvedField } from './schema';
 import { STATUS_OPTIONS } from './schema';
 import type { ReadinessReport } from './readiness';
 import { STAGE_WORD } from './readiness';
@@ -63,6 +63,15 @@ export function escapeHtml(s: string): string {
 }
 
 /** Render one answer as the document should read it, never as raw JSON. */
+/** A table cell in the words the learner tapped: a choice column prints its
+ *  option's label, a multi-choice column (stored comma-separated) each
+ *  label; free text prints as typed (text review D98 13-28). */
+export function tableCellText(c: ColumnDef, raw: unknown): string {
+  const text = String(raw ?? '');
+  const label = (v: string) => c.options?.find((o) => o.value === v)?.label ?? v;
+  return c.kind === 'multiChoice' ? text.split(/[,;|]/).map((v) => label(v.trim())).filter(Boolean).join(', ') : label(text);
+}
+
 export function renderValue(field: ResolvedField, raw: unknown): string {
   if (raw === undefined || raw === null || raw === '') return '';
   if (field.kind === 'multiChoice' && Array.isArray(raw)) {
@@ -78,7 +87,7 @@ export function renderValue(field: ResolvedField, raw: unknown): string {
     const cols = field.columns ?? [];
     const head = cols.map((c) => `<th>${escapeHtml(c.label)}</th>`).join('');
     const body = rows
-      .map((r) => `<tr>${cols.map((c) => `<td>${escapeHtml(String(r[c.columnId] ?? ''))}</td>`).join('')}</tr>`)
+      .map((r) => `<tr>${cols.map((c) => `<td>${escapeHtml(tableCellText(c, r[c.columnId]))}</td>`).join('')}</tr>`)
       .join('');
     return `<table class="grid"><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table>`;
   }
@@ -244,7 +253,7 @@ function packetBody(field: ResolvedField, raw: unknown, na: string | undefined):
     return {
       kind: 'table',
       columns: cols.map((c) => c.label),
-      rows: (raw as Record<string, unknown>[]).map((r) => cols.map((c) => String(r?.[c.columnId] ?? ''))),
+      rows: (raw as Record<string, unknown>[]).map((r) => cols.map((c) => tableCellText(c, r?.[c.columnId]))),
     };
   }
   const text = renderValue(field, raw);

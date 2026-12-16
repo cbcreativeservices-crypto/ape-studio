@@ -86,7 +86,7 @@ export const GUIDE: MixingGuide = {
       },
       {
         "source": "Upright bass (mic)",
-        "cut": "HPF 100–150 Hz; −2–3 dB at 250–500 Hz (honk/box)",
+        "cut": "HPF 100–150 Hz if the pickup carries the lows, about 30 Hz if the mic leads; −2–3 dB at 250–500 Hz (honk/box)",
         "boost": "+1–2 dB at 1–2 kHz (finger/note definition)",
         "notes": "Mic adds wood and air; check polarity against pickup"
       },

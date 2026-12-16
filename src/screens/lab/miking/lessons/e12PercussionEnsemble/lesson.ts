@@ -146,8 +146,8 @@ const scenarios: MikingScenario[] = [
     id: 'pe.rec.1',
     page: 'microphone',
     prompt: 'FROM EARLIER · Why can a close mic over a cymbal sound harsh?',
-    options: ['It favors the local attack and the axis', 'Cymbals are far too quiet for close mics', 'Its pattern changes near loud metal'],
-    correct: 'It favors the local attack and the axis',
+    options: ['Up close it hears mostly the attack', 'Cymbals are far too quiet for close mics', 'Its pattern changes near loud metal'],
+    correct: 'Up close it hears mostly the attack',
     explain: 'Close in, a mic hears the local attack and its own on-axis response. Increase the distance or change the angle, keeping the part audible.',
     why: {
       'Cymbals are far too quiet for close mics': 'They are loud; the closeness is the problem.',
@@ -460,10 +460,10 @@ const diagnostic: DiagnosticItem[] = [
     id: 'pe.q.5',
     covers: 'setups',
     prompt: 'How many supports at first?',
-    options: ['At most two, each for a need', 'One for each instrument', 'None: one main pickup is enough'],
+    options: ['At most two, each for a need', 'One for each instrument', 'None, even if a part is lost'],
     correct: 'At most two, each for a need',
     explain: 'Add no more than two at first, each for a stated musical problem.',
-    why: { 'One for each instrument': 'That adds overlap before there is a reason.', 'None: one main pickup is enough': 'A named need can earn a support.' },
+    why: { 'One for each instrument': 'That adds overlap before there is a reason.', 'None, even if a part is lost': 'A named need can earn a support.' },
   },
   {
     id: 'pe.q.safe',
@@ -500,7 +500,7 @@ export const E12_LESSON: EnsembleLesson = {
       steps: [
         { text: 'Find the quiet part, the sustained gesture, the changes and the loudest accent', early: 'Start with the music and the players.' },
         { text: 'Make a stage plot; check every path and stand', early: 'Plot the stations and the movement before mics.' },
-        { text: 'Set gain and monitoring conservatively; rehearse the balance', early: 'Gain once the mics are safely placed.' },
+        { text: 'Set gain and monitoring conservatively; rehearse the balance', early: 'Gain comes after the stage plot, once every path and stand is checked.' },
         { text: 'Establish one main pickup; check it in mono', early: 'The main pickup comes before any support.' },
         { text: 'Add as few supports as you can, each for a named problem', early: 'Supports come after the main picture.' },
       ],

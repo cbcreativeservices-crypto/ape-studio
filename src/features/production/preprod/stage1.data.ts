@@ -47,7 +47,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "client",
           label: "Client or organization",
           kind: "text",
-          help: "Who the work is for. Write 'self' if it is your own project, and mean it.",
+          help: "Who the work is for. Write 'self' if it is your own project.",
           required: false
         },
         {
@@ -261,7 +261,7 @@ export const STAGE1_DEFINE: StageDef = {
           fieldId: "source_count",
           label: "How many sources will be captured at once?",
           kind: "number",
-          help: "Every microphone, DI, line input and playback source that must be captured or mixed at the same time. This number becomes your channel count.",
+          help: "Every microphone, DI (a box that connects an instrument to a mic input), line input and playback source that must be captured or mixed at the same time. This number becomes your channel count.",
           required: {
             music: true,
             podcast: false,
@@ -825,7 +825,7 @@ export const STAGE1_DEFINE: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "The number of revision rounds is not written down. Is that intended?",
-      detail: "When nothing is agreed, the client's number is unlimited and yours is whatever you can afford. Every round after the one you priced is paid for by the next project's start date.",
+      detail: "When nothing is agreed, the client's number is unlimited and yours is whatever you can afford. Every round beyond the number you priced takes unpaid time away from your next project.",
       fixHint: "Enter the number of rounds agreed with the client. If it has not been agreed, that is the conversation to have before the first session."
     },
     {

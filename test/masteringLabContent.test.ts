@@ -113,7 +113,7 @@ describe('answer keys', () => {
     assert.ok(cd.facts.some((f) => /Convert the sample rate first \(48 → 44\.1 kHz\), then reduce to 16-bit with dither as the LAST process; dither once/.test(f)));
     assert.ok(cd.confirm.some((c) => /ISRC per track and the UPC\/EAN/.test(c)));
     const st = DESTINATIONS.find((d) => d.id === 'streaming')!;
-    assert.ok(st.confirm.some((c) => /Most mastering engineers dither 24-bit files too: float to 24-bit is a reduction/.test(c)));
+    assert.ok(st.confirm.some((c) => /That 24-bit files are dithered too: going from the DAW’s 32-bit float to 24-bit is a reduction/.test(c)));
     const vinyl = DESTINATIONS.find((d) => d.id === 'vinyl')!;
     assert.ok(vinyl.facts.some((f) => /Inner-groove distortion/.test(f)));
     const bc = DESTINATIONS.find((d) => d.id === 'broadcast')!;

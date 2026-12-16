@@ -51,7 +51,7 @@ export const CBD_ZONES: DocumentedZone[] = [
   {
     id: 'cbd.spot',
     label: 'Above the playing head, looking down at it',
-    band: 'Start about 45 cm (18 in) from the playing head, above its center, looking diagonally down at the head — outside the mallet’s and the damping hand’s path.',
+    band: 'Start about 45 cm (18 in) from the center of the playing head, looking diagonally down at it: about 32 cm straight out from the head and 32 cm above its center. Stay outside the mallet’s and the damping hand’s path.',
     kind: 'sourced',
     src: 'DECCA',
     quote: 'The microphone is best placed just above the instrument, looking diagonally downwards towards the skin from a distance of about 45 cm (1\'6") away.',

@@ -78,7 +78,7 @@ export function HPlacement({ lesson, art, answers, onAnswered, onInteractive, in
     { title: 'THE HEAD', text: `The distance is measured from ${exHead}, straight up from it. The same number from somewhere else would put the mic somewhere else entirely.`, cell: 0 },
     { title: 'THE DISTANCE', text: `${exZone.band} The readout measures to the mic’s FRONT, rounded to ≈ 5 mm, and it reads inside that range.`, cell: 0 },
     { title: 'THE LINE', text: exLine ? `This starting point also places the mic near ${exLine}: how far it may stray is drawn as the blue region you can see in both views.` : 'This starting point names no line to measure from, so only the head and the distance place the mic.', cell: 1 },
-    { title: 'THE AIM', text: exZone.aim ? `Aim it as the starting point says — the lab counts anything within ±${exZone.aim.maxOffAxis}°. Distance, height and angle are separate things to try.` : 'This starting point gives no aim, so the mic simply faces the drum. Distance, height and angle are still separate things to try.', cell: 2 },
+    { title: 'THE AIM', text: exZone.aim ? `Aim it as the starting point says — the lab counts ${exZone.aim.minOffAxis != null ? `${exZone.aim.minOffAxis}–${exZone.aim.maxOffAxis}° from straight down` : `anything within ±${exZone.aim.maxOffAxis}°`}. Distance, height and angle are separate things to try.` : 'This starting point gives no aim, so the mic simply faces the drum. Distance, height and angle are still separate things to try.', cell: 2 },
     { title: 'CLEARANCE', text: H.clearWords, cell: 3 },
   ];
   const wk = worked[exStep];

@@ -188,7 +188,7 @@ export function DuckArt({ ducking }: { ducking: boolean }) {
       h={292}
       a11y={
         ducking
-          ? `The bass compressor with its key input lit from the kick: threshold −26 dB, 8 to 1, 2 millisecond attack, 110 millisecond release. Below, two bars of the real kick track, and the gain the compressor applies to the bass: it dips by up to ${Math.round(-deepest)} dB on every kick hit and recovers within about a tenth of a second.`
+          ? `The bass compressor with its key input lit from the kick: threshold −26 dB, 8 to 1, 2 millisecond attack, 110 millisecond release. Below, two bars of the real kick track, and the gain the compressor applies to the bass: it dips by up to ${Math.round(-deepest)} dB on every kick hit and recovers in about a third of a second.`
           : 'No compressor on the bass. Below, two bars of the real kick track, and the bass gain: a flat line at 0 dB — the bass never moves.'
       }
     >

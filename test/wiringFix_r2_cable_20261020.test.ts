@@ -107,7 +107,9 @@ describe('Patchbay', () => {
     for (const f of ['pagesA.tsx', 'pagesB.tsx', 'pagesC.tsx', 'pagesD.tsx']) {
       assert.doesNotMatch(strip(lab(`patchbay/${f}`)), /Neutrik|Bittree|Behringer|Samson|\bART and\b/, f);
     }
-    assert.match(flat(lab('patchbay/pagesB.tsx')), /Patch-panel maker documentation and patchbay manuals/);
+    // D98 15-7 (owner 2026-12-16): both source notes removed from learner text.
+    assert.doesNotMatch(flat(lab('patchbay/pagesB.tsx')), /Patch-panel maker documentation/);
+    assert.doesNotMatch(flat(lab('patchbay/pagesD.tsx')), /Guidance per patch-panel maker documentation/);
   });
   it('PB-R2-04 the page-5 cutaway says where the switch sits on the common half-normal bay', () => {
     assert.match(flat(lab('patchbay/pagesA.tsx')), /On the common half-normal bay this switch sits in the bottom \(input\) jack instead/);

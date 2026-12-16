@@ -249,7 +249,7 @@ export const GUIDE: MixingGuide = {
         "effect": "Plate reverb",
         "appliedTo": "Lead vocal",
         "setting": "0.8–1.4 s decay, 20–40 ms pre-delay",
-        "amount": "Subtle (dura), moderate (romántica)"
+        "amount": "Subtle in dura (hard-hitting salsa), moderate in romántica (smooth romantic salsa)"
       },
       {
         "effect": "Hall reverb",

@@ -52,7 +52,7 @@ const CLOSE_Z: Omit<DocumentedZone, 'start'> = {
 const BEHIND_Z: Omit<DocumentedZone, 'start'> = {
   id: 'fl.behind',
   label: 'Behind and slightly above the head',
-  band: 'Try a mic about 8–22 cm behind and a little above the player’s head, aimed past the head at the finger holes.',
+  band: 'Try a mic about 8–22 cm (3–9 in) behind and a little above the player’s head, aimed past the head at the finger holes.',
   kind: 'sourced',
   src: 'DPA-FLUTE',
   quote: 'spot-miked behind and slightly above the head of the player, pointing at the finger holes … a myriad of places around the head yield very good balance (S-REC: "A few inches behind player’s head, aiming at finger holes — Natural — Reduces breath noise.")',

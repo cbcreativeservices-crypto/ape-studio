@@ -4,8 +4,8 @@
  *   side  u = x, v = y — from the player's right: the dayan in front, the
  *         bayan behind it, each leaning toward the audience on its ring;
  *   top   u = x, v = z — from above: both heads nearly face-on, the black
- *         patch CENTRED on the dayan and OFF-CENTRE (toward the player) on
- *         the bayan, the lacing running down from each braided rim.
+ *         patch CENTRED on the dayan and OFF-CENTRE (on the far side, about
+ *         one o'clock as the player sees it) on the bayan, the lacing running down from each braided rim.
  * The wooden dayan with its lacing and tuning blocks; the metal kettle of the
  * bayan (the museum's pair: "hide, wood, chromed copper"). Profiles, head
  * sizes, patches, rings and posture are drawing defaults the owner checks.

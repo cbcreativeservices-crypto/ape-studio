@@ -37,7 +37,7 @@ function F11Sound({ lesson, answers, onAnswered }: PageProps) {
     title: 'How sound meets the capsule',
     badge: 'A 1/2 in measurement mic drawn to scale · wavefronts at the real wavelength · a simplified picture',
     looking: 'The capsule, close up',
-    prompt: 'Try each FIELD; in a free field turn the ANGLE; change the PITCH and watch the wavefronts against the capsule.',
+    prompt: 'Try each FIELD; in a free field turn the ANGLE; change the FREQ and watch the wavefronts against the capsule.',
     notes: {
       freeField: 'One loudspeaker, one direction: the wavefronts come straight at the grid at 0°. Turn the angle — at 10 kHz the capsule is not much smaller than a wavelength, so where the sound comes from changes what it reads. That is why a free-field mic is pointed as its data says.',
       pressure: 'Sealed in the calibrator’s coupler there is no direction at all: the same pressure all over the diaphragm. The cavity, the seal and the adapter are what matter here.',

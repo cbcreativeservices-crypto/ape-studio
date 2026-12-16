@@ -4,7 +4,7 @@
  * readouts read only these.
  *
  *   H0  the head's centre, on the player's lap (drawing default height)
- *   n   the head's outward normal: toward the player's right, tilted up
+ *   n   the head's outward normal: toward the player's right, level (tilt 0)
  *   a   the drum's axis, into the body (−n)
  *   F   the centre of the lower opening, at the far end of the axis
  *
@@ -134,7 +134,7 @@ export const TONBAK_ZONES: DocumentedZone[] = [
   z({
     id: 'tb.E',
     label: 'A room mic',
-    band: 'For solo tonbak in a good room, try a separate mic about 1–2 m (3–6½ ft) away, placed by the room’s sound.',
+    band: 'For solo tonbak in a good room, try a separate mic about 1–2 m (3–6½ ft) away, placed where the room sounds good.',
     quote: 'Trial E: for solo tonbak in a good room, test a separate room pickup approximately 1–2 m away, choosing its position by the room sound',
     refSurface: 'head',
     distance: { min: 1000, max: 2000 },
@@ -154,7 +154,7 @@ export const TONBAK_MODEL: InstrumentModel = {
   name: 'tonbak (wooden, 40.6 cm long, 25.4 cm head)',
   parts,
   regions: [
-    { id: 'r.head', partId: 'tb.head', label: 'the head', anchor: T_H0, prov: D.headD.prov, note: 'The head radiates most of the sound, toward the player’s right and up.' },
+    { id: 'r.head', partId: 'tb.head', label: 'the head', anchor: T_H0, prov: D.headD.prov, note: 'The head radiates most of the sound, toward the player’s right.' },
     { id: 'r.edge', partId: 'tb.rim', label: 'the edge', anchor: add(T_H0, mul(v3(-1, 0, 0), T_R * 0.85)), prov: D.headD.prov, note: 'The bright edge strokes and finger work land near the rim.' },
     { id: 'r.opening', partId: 'tb.opening', label: 'the lower opening', anchor: T_F, prov: D.openingD.prov, note: 'Sound and moving air also leave through the open lower end.' },
   ],

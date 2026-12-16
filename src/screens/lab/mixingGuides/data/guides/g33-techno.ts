@@ -115,7 +115,7 @@ export const GUIDE: MixingGuide = {
         "source": "Noise / FX / risers",
         "cut": "HPF 200–400 Hz",
         "boost": " — ",
-        "notes": "Keep below hats; automate for builds"
+        "notes": "Keep quieter than the hats; automate for builds"
       },
       {
         "source": "Master / DJ feed (live)",

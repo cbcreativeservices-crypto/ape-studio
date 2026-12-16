@@ -137,7 +137,7 @@ const scenarios: MikingScenario[] = [
     correct: 'A directional dynamic close to the lips',
     explain: 'Close, directional pickup gives the best direct-to-spill ratio and gain before feedback in a full-band room.',
     why: {
-      'An omni condenser a meter from the singer': 'At a meter an omni hears the drums and amps nearly as loud as the voice.',
+      'An omni condenser a meter from the singer': 'At a meter, an omni can hear the drums and amps louder than the voice.',
       'A pair of overheads above the whole stage': 'Overheads hear the kit and the room; the voice is buried.',
     },
   },
@@ -327,7 +327,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'You want the over-and-beside drum method. Where do you take its geometry from?',
     options: ['The Drum Overheads lesson, measured', 'From memory, roughly over the middle of the kit', 'A spaced pair at the same height'],
     correct: 'The Drum Overheads lesson, measured',
-    explain: 'Treat it as an optional drum branch: open the Drum Overheads lesson for its full geometry, the snare-distance measurement and its checks — never an unverified version from memory.',
+    explain: 'Open the Drum Overheads lesson for its full geometry, how to measure the snare distances, and its checks. Do not set it up from memory.',
     why: {
       'From memory, roughly over the middle of the kit': 'Its distances must be measured; a rough version loses what makes it work.',
       'A spaced pair at the same height': 'It is a different method with its own geometry, not a spaced pair.',
@@ -360,7 +360,7 @@ const symptoms: Symptom[] = [
   {
     id: 'bd.s.mono',
     observation: 'The kick or bass disappears in mono',
-    firstChecks: 'Polarity or timing between the drum, room, DI and cabinet mics? Mute-check, compare polarity, move mics, reassess the array.',
+    firstChecks: 'Polarity or timing between the drum, room, DI and cabinet mics? Mute each mic in turn, compare polarity, move mics, then listen to all of them again.',
     options: ['Mute-check each path; compare polarity', 'Add more low end to the master bus to fill it', 'Widen the stereo image further'],
     correct: 'Mute-check each path; compare polarity',
     explain: 'Something is canceling when summed: find which pair, then fix placement or polarity.',
@@ -578,7 +578,7 @@ export const E09_LESSON: EnsembleLesson = {
   },
   setting: {
     items: [
-      { id: 'amps', label: 'the amps and which way they face', short: 'AMPS', note: 'Aim each cabinet away from the vocal mic and the quieter acoustic sources; keep it close enough to control its direct sound.', prov: { kind: 'sourced', src: 'LESSON-BAND', quote: 'Aim the cabinet away from the vocal microphone and quieter acoustic sources (L15)' }, tag: 'SPILL', scene: 'all' },
+      { id: 'amps', label: 'the amps and which way they face', short: 'AMPS', note: 'Aim each cabinet away from the vocal mic and the quieter acoustic sources, and keep its own mic close to the grille.', prov: { kind: 'sourced', src: 'LESSON-BAND', quote: 'Aim the cabinet away from the vocal microphone and quieter acoustic sources (L15)' }, tag: 'SPILL', scene: 'all' },
       { id: 'kit', label: 'the drum kit', short: 'DRUMS', note: 'The loudest, widest source: it reaches every open mic. Start from the overhead plan that suits the music and add close mics only for control.', prov: { kind: 'sourced', src: 'LESSON-BAND', quote: 'Start with the drum-overhead plan that matches the music, room, and desired image (L10)' }, tag: 'SPILL', scene: 'all' },
       { id: 'heat', label: 'hot amps, cables and power', short: 'SAFETY', note: 'Never cover hot equipment or block ventilation; keep cables, power and walkways clear and serviceable.', prov: { kind: 'sourced', src: 'LESSON-BAND', quote: 'Do not cover hot equipment or block ventilation with improvised blankets (L15)' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'wedges', label: 'the wedges', short: 'WEDGES', note: 'Place each wedge where its mic’s least-sensitive direction is; cardioid, supercardioid and hypercardioid need different angles. No loud backing in the vocal wedge.', prov: { kind: 'sourced', src: 'LESSON-BAND', quote: 'keep monitors aimed at each microphone’s actual null (L31)' }, tag: 'FEEDBACK', scene: 'stage' },

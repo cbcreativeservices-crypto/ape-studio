@@ -83,7 +83,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Stay at the assigned point',
     explain: 'Use the organizer’s assigned positions and follow the marshals. A better-sounding pass-by never justifies a self-chosen trackside place or movement.',
     why: {
-      'Move there between two cars': 'A gap between cars is not a released period — the track is live.',
+      'Move there between two cars': 'A gap between cars is not a released period (a time race control opens the area to crew): the track is live.',
       'Go once a marshal nods it through': 'A nod is not an approved installation; the plan assigns the places.',
     },
   },
@@ -126,7 +126,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'mo.set.2',
     page: 'setups',
-    prompt: 'A plant near the fence was refused. Someone suggests a mic on the bridle. What then?',
+    prompt: 'A mic fixed near the fence (a plant) was refused. Someone suggests a mic on the bridle. What then?',
     options: ['Use a perimeter feed instead', 'A small clip mic on the bridle', 'A mic on the rider’s jacket'],
     correct: 'Use a perimeter feed instead',
     explain: 'Never a mic on a horse, its tack or its rider as a stand-in for a refused plant. Use an approved perimeter feed or the wider coverage.',

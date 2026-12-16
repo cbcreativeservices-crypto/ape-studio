@@ -31,9 +31,9 @@ const pages: LessonPages = {
   },
   setting: {
     title: 'Where it sits',
-    goal: 'Know the euphonium’s surroundings — the chair and the path to stand, both valve hands, the bell’s tilt, the neighbors — what a stage and a studio add, and what to do before any mic.',
+    goal: 'Know the euphonium’s surroundings — the chair and the room to stand up, both valve hands, the bell’s tilt, the neighbors — what a stage and a studio add, and what to do before any mic.',
     credit: { scenarios: ['eu.set.1', 'eu.set.2', 'eu.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'The bell, both valve hands and the player’s path to stand are the player’s space: no mic, boom or cable goes there. Identify the horn and its bell, hear the line, and protect your hearing.',
+    takeaway: 'The bell, both valve hands and the player’s room to stand up are the player’s space: no mic, boom or cable goes there. Identify the horn and its bell, hear the line, and protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -43,7 +43,7 @@ const pages: LessonPages = {
   },
   placement: {
     title: 'Placement Studio',
-    goal: 'Start where we suggest you begin — about two feet above an upright bell aimed toward its edge, or a foot or two from the bell slightly off axis — clear of the bell’s tilt and the path to stand; then move the mic and see what changes.',
+    goal: 'Start where we suggest you begin — about two feet above an upright bell aimed toward its edge, or a foot or two from the bell slightly off axis — clear of the bell’s tilt and the room to stand up; then move the mic and see what changes.',
     credit: { scenarios: ['eu.place.1', 'eu.place.2', 'eu.place.3', 'eu.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of every part, inside two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module — it is there to read.' },
     takeaway: 'A suggested zone is a place to begin, measured from a named part — the bell, or the euphonium — not a rule. Aim toward the edge of an upright bell, never down into it. Clearance comes first.',
   },
@@ -69,7 +69,7 @@ const pages: LessonPages = {
     title: 'Practice',
     goal: 'Set up one euphonium mic in the right order, choose and justify a setup for two different briefs, and say what would justify a second mic.',
     credit: { scenarios: ['eu.prac.order', 'eu.prac.gain', 'eu.prac.setup1', 'eu.prac.setup2', 'eu.prac.3', 'eu.mix.1', 'eu.mix.2', 'eu.mix.3'], note: 'Put the setup in order, answer the gain check, complete both setup briefs, and answer the four reasoning cards. The observation sheet is optional — it needs a real euphonium.' },
-    takeaway: 'What passes: the horn identified and its bell found, safe clearance from the tilt, the hands and the player’s path to stand, headroom, pattern reasoning and an accurate account of polarity versus delay. A brand or a diaphragm size does not — and more than one setup can pass.',
+    takeaway: 'What passes: the horn identified and its bell found, safe clearance from the tilt, the hands and the player’s room to stand up, headroom, pattern reasoning and an accurate account of polarity versus delay. A brand or a diaphragm size does not — and more than one setup can pass.',
   },
 };
 
@@ -80,7 +80,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'eu.snd.1',
     page: 'sound',
-    prompt: 'A euphonium and a baritone horn share a pitch. What gives the euphonium its fuller, rounder sound?',
+    prompt: 'A euphonium and a baritone horn are both built in B♭. What gives the euphonium its fuller, rounder sound?',
     options: ['A more conical tube and a larger bell', 'A fourth valve, which adds the roundness', 'A much longer tube, a full octave lower'],
     correct: 'A more conical tube and a larger bell',
     explain: 'Its widening (conical) tube and larger bell give the euphonium its rounder tone. Both instruments come with three or four valves, and they share the same B♭ pitch.',
@@ -120,7 +120,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A mic was set “in front of the player” for an upright euphonium. A bell-front model arrives instead. What changes?',
     options: ['Where the bell is — re-place the mic for the new bell', 'Nothing: the player still sits in the same place', 'Only the gain, since a front bell is a little louder'],
     correct: 'Where the bell is — re-place the mic for the new bell',
-    explain: '“In front of the player” has a different relationship to each bell. Point the stand in the new bell’s real direction, and recheck the clearance and the player’s path to stand.',
+    explain: '“In front of the player” has a different relationship to each bell. Point the stand in the new bell’s real direction, and recheck the clearance and the player’s room to stand up.',
     why: {
       'Nothing: the player still sits in the same place': 'The player might not move — but the bell does. The mic follows the bell.',
       'Only the gain, since a front bell is a little louder': 'The whole relationship changes: direction, distance and what the mic hears.',
@@ -238,8 +238,8 @@ const scenarios: MikingScenario[] = [
     id: 'eu.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · What must a euphonium mic, its boom and its cable stay clear of?',
-    options: ['The bell’s tilt, both valve hands and the path to stand', 'The music stand, so the player can still read the part clearly', 'The audience’s view of the euphonium’s bright bell'],
-    correct: 'The bell’s tilt, both valve hands and the path to stand',
+    options: ['The bell’s tilt, both valve hands and room to stand up', 'The music stand, so the player can still read the part clearly', 'The audience’s view of the euphonium’s bright bell'],
+    correct: 'The bell’s tilt, both valve hands and room to stand up',
     explain: 'Clearance comes first: the bell tilts, both hands work valves, and the player may rise to stand. Stop the player before anything moves.',
     why: {
       'The music stand, so the player can still read the part clearly': 'Sight lines matter, but the safety question is what moves.',
@@ -405,14 +405,14 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · A loud stage with a big band. One channel for a bell-front euphonium; the player stands for solos.',
     setups: [
-      { id: 'a', label: 'Small dynamic a foot or two in front of the bell, slightly off axis, the mic stand clear of the player’s path to stand', ok: true, power: 'none', feedback: 'A suggested starting point: close, directional, set for the real bell — check the wedges around its rejection.' },
+      { id: 'a', label: 'Small dynamic a foot or two in front of the bell, slightly off axis, the mic stand clear of the player’s room to stand up', ok: true, power: 'none', feedback: 'A suggested starting point: close, directional, set for the real bell — check the wedges around its rejection.' },
       { id: 'b', label: 'A clip its maker confirms for this bell, the cable away from both valve hands and the mute', ok: true, power: 'phantom', feedback: 'A suggested option when a confirmed clip exists: it follows the player who stands for solos.' },
       { id: 'c', label: 'A mic 60 cm above where an upright bell would be', ok: false, power: 'phantom', feedback: 'That suits an upright bell. This one faces the front: point the stand in its real direction.' },
       { id: 'd', label: 'A trumpet clip taped to the bell, for a quick fit', ok: false, power: 'phantom', feedback: 'A trumpet clip may not fit, and tape on a valuable finish is never the answer.' },
       { id: 'e', label: 'A mic on the bell’s axis, as close as it goes, for the most level', ok: false, power: 'none', feedback: 'The brightest, hardest view — and level comes from gain, not from crowding the bell.' },
     ],
-    reasons: [docReason('the bell'), clearReason('the bell, both valve hands and the path to stand'), POWER_REASON, { id: 'r.band', label: 'I will test it at performance level with the whole band', role: 'optional', feedback: 'A fair live reason: a mic that sounds good solo may be full of drums.' }, BRAND_REASON('euphonium'), LOUD_REASON],
-    explain: 'More than one setup passes this brief. What passes is the reasoning: a sensible starting point from its named part, clearance from the bell, the hands and the path to stand, and the power the mic needs.',
+    reasons: [docReason('the bell'), clearReason('the bell, both valve hands and the room to stand up'), POWER_REASON, { id: 'r.band', label: 'I will test it at performance level with the whole band', role: 'optional', feedback: 'A fair live reason: a mic that sounds good solo may be full of drums.' }, BRAND_REASON('euphonium'), LOUD_REASON],
+    explain: 'More than one setup passes this brief. What passes is the reasoning: a sensible starting point from its named part, clearance from the bell, the hands and the room to stand up, and the power the mic needs.',
   },
   {
     id: 'eu.prac.setup2',
@@ -492,8 +492,8 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'What must a boom over an upright euphonium stay clear of?',
-    options: ['The bell’s tilt, the hands and the path to stand', 'The music stand, so the player can still read the part clearly', 'The audience’s view of the instrument’s bell'],
-    correct: 'The bell’s tilt, the hands and the path to stand',
+    options: ['The bell’s tilt, the hands and the room to stand up', 'The music stand, so the player can still read the part clearly', 'The audience’s view of the instrument’s bell'],
+    correct: 'The bell’s tilt, the hands and the room to stand up',
     explain: 'Clearance comes first: the bell tilts, both hands work valves, and the player may rise to stand.',
     why: {
       'The music stand, so the player can still read the part clearly': 'Sight lines matter, but safety is about what moves.',
@@ -542,7 +542,7 @@ export const A04B_LESSON: Lesson = {
   setupTasks,
   predictions,
   orient: [
-    { title: 'WHAT IT IS', text: 'The euphonium is a tenor-voiced brass instrument in B♭, played by buzzing the lips into a mouthpiece. Its widening (conical) tube and large bell give it a fuller, rounder sound than the baritone horn it shares a pitch with. Euphoniums come with three or four valves; compensating models add tubing to keep the low notes in tune.', src: 'Y-HUB-EUPH' },
+    { title: 'WHAT IT IS', text: 'The euphonium is a tenor-voiced brass instrument in B♭, played by buzzing the lips into a mouthpiece. Its widening (conical) tube and large bell give it a fuller, rounder sound than the baritone horn, which is also built in B♭. Euphoniums come with three or four valves; compensating models add tubing to keep the low notes in tune.', src: 'Y-HUB-EUPH' },
     { title: 'WHERE YOU MEET IT', text: 'Concert and military bands, brass bands, wind ensembles, solo recitals, and now and then jazz and studio sessions. Names vary by country — some bell-front models are informally called baritones — so look at the actual horn. This lesson covers one seated euphonium, in the studio and live.', src: 'Y-HUB-EUPH' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'It sings lyrical melodies and countermelodies, fills inner harmony, and doubles the low foundation. Ask which the line is — it decides whether the mic should catch the rounded line with its room, or the articulation up close.', src: 'LESSON' },
     { title: 'ITS SIZE', text: 'This lab draws a four-valve compensating euphonium with a 30 cm bell, held on the lap of a seated player. Most concert setups point the bell up; a bell-front model turns it toward the audience.', src: 'Y-YEP642' },
@@ -592,13 +592,13 @@ export const A04B_LESSON: Lesson = {
     { text: 'The euphonium’s body: its height from the lowest bow to the bell (650 mm), the bows, branches, valve block and slides — drawing defaults; the 300 mm bell and the 3 + 1 compensating valves are the sourced facts.', dims: [] },
     { text: 'The seated pose: the euphonium on the lap, the bell beside the head on the player’s right, the hands on the valves, the chair (seat 460 mm) — drawing defaults (LB-02).', dims: [] },
     { text: 'The bell-front position (turned forward at head height) — a drawing default.', dims: [] },
-    { text: 'The keep-outs: the bell’s opening, the bell’s tilt, the valve hand, the path to stand (a box 600 mm deep in front of the chair) — illustrative.', dims: [] },
+    { text: 'The keep-outs: the bell’s opening, the bell’s tilt, the valve hand, the room to stand up (a box 600 mm deep in front of the chair) — illustrative.', dims: [] },
     { text: 'The farther view’s distance (0.9–1.3 m) — no number in the lesson; the above-the-bell band drawn ±5 cm round 61 cm.', dims: [] },
     { text: 'No euphonium directivity is published: the brass trend (the tuba’s and the trumpet’s) is drawn.', dims: [] },
     { text: 'The ribbon’s and the large condenser’s body sizes — drawing defaults.', dims: [] },
   ],
   live: { wedges },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every euphonium, player and room is different: find the bell, move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one player in a typical posture, the bell, the hands and the path to stand shown as keep-outs, mic patterns and the two-mic comb as textbook shapes. Distances are rounded to about 5 mm and measured to the mic’s front. Place real mics with the player stopped, and only with their agreement.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every euphonium, player and room is different: find the bell, move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one player in a typical posture, the bell, the hands and the room to stand up shown as keep-outs, mic patterns and the two-mic comb as textbook shapes. Distances are rounded to about 5 mm and measured to the mic’s front. Place real mics with the player stopped, and only with their agreement.',
   copy: EUPH_COPY,
 };

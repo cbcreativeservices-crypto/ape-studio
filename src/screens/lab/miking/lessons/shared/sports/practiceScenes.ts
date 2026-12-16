@@ -114,7 +114,7 @@ export const PRACTICE_FIELD: VenueScene = {
       short: 'KEEP CLEAR',
       poly: [p2(-2, PF_CREW.y1), p2(32, PF_CREW.y1), p2(32, 0), p2(-2, 0)],
       basis: 'lesson',
-      note: 'The space between the rectangle and the crew strip. The 6 m is this practice’s own layout, not a rule of any sport — it may be made larger.',
+      note: 'The space between the rectangle and the crew strip. Mark M stands 6 m back from the rectangle: this practice’s own layout, not a rule of any sport, and it may be made larger.',
     },
   ],
   routes: [

@@ -208,7 +208,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A starting point reads “50 cm–1 m from the bell”. Your readout says 70 cm from the horn’s coil. Are you in it?',
     options: ['Not necessarily — measure from the bell, as it names', 'Yes: 70 cm falls inside 50 cm–1 m wherever it is', 'Yes, as long as the mic is aimed at the horn'],
     correct: 'Not necessarily — measure from the bell, as it names',
-    explain: 'A distance means something only with the part it is measured from. On a horn the coil and the bell are far apart — and point different ways — so 70 cm from the coil can be anywhere relative to the bell.',
+    explain: 'A distance means something only with the part it is measured from. On this horn the coil’s center and the bell are about 30 cm apart, so a mic 70 cm from the coil can be anywhere from about 40 cm to 1 m from the bell.',
     why: {
       'Yes: 70 cm falls inside 50 cm–1 m wherever it is': 'Same number, different place. The starting point is measured from the bell.',
       'Yes, as long as the mic is aimed at the horn': 'Aim is a separate check. The distance is read from the part the starting point names.',
@@ -321,7 +321,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A starting point reads “40–80 cm in front of the horn, above it”. What is it measured from?',
     options: ['The horn itself — its coil, where the player holds it', 'The bell’s rim, the part where the sound leaves the horn', 'The player’s lips, at the mouthpiece, where it starts'],
     correct: 'The horn itself — its coil, where the player holds it',
-    explain: 'A distance belongs to the part it names. The front spots are measured from the horn in the player’s hands; the rear spot from the bell — two places far apart on a horn.',
+    explain: 'A distance belongs to the part it names. The front spots are measured from the horn in the player’s hands; the rear spot from the bell — two places about 30 cm apart on this horn.',
     why: {
       'The bell’s rim, the part where the sound leaves the horn': 'That is the rear starting point’s reference. This one names the horn, in front of the player.',
       'The player’s lips, at the mouthpiece, where it starts': 'Nothing is measured from the player’s face; the starting point names the horn.',

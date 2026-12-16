@@ -1778,7 +1778,7 @@ function inputsSection(p: SpProject, s: SpSummary, breakBefore: Break, compact: 
     const routing = ways.length ? ways.join(', ') : 'all for the audience mix';
     const first = [`${plural(h.channels, 'input channel')} to the house system: ${routing}.`];
     if (s.band) first.push(`${plural(s.band.channels, 'input channel')} to the band monitor rig.`);
-    const second = [`${plural(s.microphones, 'microphone')}.`, s.di.summary];
+    const second = [`${!s.microphones && s.wirelessInputs ? 'No wired microphones' : plural(s.microphones, 'microphone')}.`, s.di.summary];
     if (s.wirelessInputs) second.push(`${plural(s.wirelessInputs, 'wireless receiver output')}: radio frequency coordination needed.`);
     if (s.lineInputs) second.push(`${plural(s.lineInputs, 'direct balanced line output')}.`);
     if (s.customInputs) second.push(`${plural(s.customInputs, 'custom capture path')}.`);

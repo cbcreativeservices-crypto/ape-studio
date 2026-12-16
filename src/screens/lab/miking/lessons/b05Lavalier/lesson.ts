@@ -110,7 +110,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'What does a small loop of cable just under the lav’s clip do?',
     options: ['Gives spare cable so a tug misses the capsule', 'Hides the cable from view on a close camera shot', 'Stops radio noise reaching the capsule'],
     correct: 'Gives spare cable so a tug misses the capsule',
-    explain: 'When the wearer sits, turns or gestures, the path from the clip to the pack grows. A loop of spare cable gives first — and a second loop taped lower down stops the pull before the clip.',
+    explain: 'When the wearer sits, turns or gestures, the path from the clip to the pack grows. A loop of spare cable at the clip takes up a small pull, and a second loop taped lower down stops the pull before it reaches the clip.',
     why: {
       'Hides the cable from view on a close camera shot': 'The loop is about strain, not looks — the cable is routed out of sight anyway.',
       'Stops radio noise reaching the capsule': 'A loop does nothing for radio interference; it takes the strain.',
@@ -288,12 +288,12 @@ const scenarios: MikingScenario[] = [
   {
     id: 'b5.ctx.2',
     page: 'context',
-    prompt: 'Where should the PA sit so a directional headset’s rejection is greatest?',
+    prompt: 'Where should the PA sit so a cardioid headset’s rejection is greatest?',
     options: ['Behind the capsule, past the cheek', 'Straight in front of the presenter', 'Anywhere — a headset is too close to care'],
     correct: 'Behind the capsule, past the cheek',
     explain: 'A cardioid rejects most straight behind it. A tighter pattern rejects most toward the rear sides, about 110–125° off its front. Aimed in at the lips from beside the mouth, its rear points out past the cheek — so the PA on that side sits nearest the rejection.',
     why: {
-      'Straight in front of the presenter': 'In front is near the capsule’s pickup, not its rear.',
+      'Straight in front of the presenter': 'The capsule points in at the lips, so a PA in front of the presenter is off to its side, not behind it.',
       'Anywhere — a headset is too close to care': 'Closeness helps a lot, but the pattern still decides how much PA it hears.',
     },
   },

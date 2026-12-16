@@ -35,7 +35,7 @@ const ill = (reason: string): Provenance => ({ kind: 'illustrative', reason });
 const sub = (a: Vec3, b: Vec3): Vec3 => ({ x: a.x - b.x, y: a.y - b.y, z: a.z - b.z });
 const LIP: Vec3 = { x: 0, y: 0, z: 0 };
 
-const BOOM_BAND = 'Start as close as the frame allows: the mic’s tip just above the top of the shot — here its capsule about 80 cm from the lips — aimed down at the mouth. A wider shot pushes it farther away.';
+const BOOM_BAND = 'Start as close as the frame allows: the mic’s tip just above the top of the shot — here its capsule about 80 cm from the lips (about 90 cm outdoors, in the fur cover) — aimed down at the mouth. A wider shot pushes it farther away.';
 const BOOM_TEND = 'A natural voice with some of the room around it. Closer brings more voice and less room; a wider shot forces it farther away. Its operator turns it with the head as the talker turns.';
 const BOOM_CHECKS = ['The top of the frame: no mic, pole or shadow in the shot', 'Head turns: the mic re-aimed with the talker', 'Wind, handling and the pole’s cable — quiet rehearsal'];
 
@@ -129,7 +129,7 @@ export const F09_ZONES: DocumentedZone[] = [
     checks: ['Intelligibility against the boom or the lav', 'Camera motors, handling and the operator’s own voice', 'The level: move a mic closer before raising gain'],
   },
   /* ── OUTDOORS ── */
-  voiceZone(F09_MODEL, FRAME_V, { ...boomSpec('loc.boom.out', 'outdoor', ['locBoomFurCap'], BOOM_FUR), checks: ['The power line: the pole and the mic at least 3 m (10 ft) away', 'Wind on the fur; rain is not kept out', 'The top of the frame and the head turns'] }, MIC_TYPES),
+  voiceZone(F09_MODEL, FRAME_V, { ...boomSpec('loc.boom.out', 'outdoor', ['locBoomFurCap'], BOOM_FUR), checks: ['The power line: the pole and the mic at least 3.1 m (10 ft) away', 'Wind on the fur; rain is not kept out', 'The top of the frame and the head turns'] }, MIC_TYPES),
   lavZone('loc.lav.out', 'outdoor', false),
   {
     id: 'loc.cam.out',

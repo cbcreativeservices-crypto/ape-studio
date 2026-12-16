@@ -10,7 +10,7 @@
  * Sizes and positions are DRAWING DEFAULTS (sound_level/GEOMETRY_PROPOSAL.md
  * §2) except: the method's receiver height 1.5 m (5 ft) and the facade
  * position 2 m (6.6 ft) out from its midpoint (FHWA-FG, CONFIRMED), and the
- * power line's 3 m (10 ft) keep-out (OSHA-ELEC, CONFIRMED) — shown as one
+ * power line's 3.1 m (10 ft) keep-out (OSHA-ELEC, CONFIRMED) — shown as one
  * method's example, never as the universal height.
  */
 import type { Envelope, InstrumentModel, Part, RefLine, ReferenceSurface, ViewBox } from '../../engine/model/types.ts';
@@ -72,7 +72,7 @@ const PARTS: Part[] = [
     id: 'power',
     label: 'the overhead power line',
     short: 'power line',
-    role: 'Overhead conductors on poles along the roadside. Keep any pole, stand or mast at least 3 m (10 ft) away from them — farther if unsure.',
+    role: 'Overhead conductors on poles along the roadside. Keep any pole, stand or mast at least 3.1 m (10 ft) away from them — farther if unsure.',
     prov: src('OSHA-ELEC', 'Stay at least 10 feet away from overhead power lines.'),
   },
   {
@@ -92,7 +92,7 @@ export const F12_SURFACES: ReferenceSurface[] = [
 /** The ground as a reference PLANE: the signed distance is the height above it. */
 export const F12_LINES: RefLine[] = [{ id: 'ground', label: 'the ground', point: { x: 0, y: F12_GROUND, z: 0 }, dir: { x: 0, y: -1, z: 0 }, plane: true, words: { plus: 'above', minus: 'below', keyPlus: 'HEIGHT', keyMinus: 'BELOW' } }];
 
-/** Keep-out: the road (nobody stands in traffic). The power line's 3 m (10 ft)
+/** Keep-out: the road (nobody stands in traffic). The power line's 3.1 m (10 ft)
  *  keep-out is drawn round the conductor in the section (SiteArt): it is a rule
  *  for anything RAISED near it — a tripod at 1.5 m on the lawn is far below. */
 const ENVELOPES: Envelope[] = [

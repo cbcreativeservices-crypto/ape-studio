@@ -49,7 +49,7 @@ export const F15_COPY: Partial<LessonCopy> = {
     gain: 'mp.prac.gain',
     second: 'mp.prac.3',
     mixed: ['mp.mix.1', 'mp.mix.2', 'mp.mix.3'],
-    mixedIntro: 'Three cards from earlier modules, mixed: a short take, a peak near the vent, and a claim too big for its setup.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a short take, a run disturbed by a door, and a claim too big for its setup.',
   },
   words: {
     instrument: 'fan',

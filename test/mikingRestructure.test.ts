@@ -104,7 +104,8 @@ describe('the standard line and the START wording', () => {
     }
     for (const f of ['pages/PInstrument.tsx', 'lessons/shared/journeyPages.tsx', 'lessons/shared/handdrums/pages/HInstrument.tsx', 'lessons/shared/smallperc/pages/SInstrument.tsx', 'lessons/shared/kitPages/PKitOrient.tsx']) {
       const s = read(`src/screens/lab/miking/${f}`);
-      assert.match(s, /journeyIntro\(/, f);
+      // D98 06-41 (2026-12-16): the kit lessons show their own START words, then the length line
+      assert.match(s, f.endsWith('PKitOrient.tsx') ? /\$\{words\.start\} \$\{JOURNEY_LENGTH_LINE\}/ : /journeyIntro\(/, f);
       assert.doesNotMatch(s, /and where (it|they) sits?\./, f);
     }
   });

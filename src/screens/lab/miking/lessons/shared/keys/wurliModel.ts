@@ -312,7 +312,7 @@ export function wurliZones(): DocumentedZone[] {
     {
       id: 'wur.room',
       label: 'Farther away, for the instrument and the room',
-      band: 'In a good room, try about 60–90 cm (2–3 ft) from the back of the case, at about the lid’s height — usually as a second mic under the close one.',
+      band: 'In a good room, try about 60–90 cm (2–3 ft) from the back of the case, at about the lid’s height — usually as a second mic, mixed in quieter than the close one.',
       kind: 'trial',
       src: 'S-SM57-UG',
       quote: '60 to 90 cm (2 to 3 ft.) back from speaker (a cabinet’s room row; for a piano whose speakers face the player the side and distance are a drawing default)',

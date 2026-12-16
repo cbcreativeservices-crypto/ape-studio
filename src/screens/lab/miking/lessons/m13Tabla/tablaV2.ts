@@ -11,8 +11,9 @@
  * its fingers over the near rim (the kinar, where the index finger strikes
  * Na and Tin) onto the head toward the black patch (the syahi, whose border
  * the ring finger touches); the left hand palm down on the bayan, its fingers
- * on the maidan by the off-centre patch (Ge, Ghe), the heel of the hand on the
- * head's near edge to press the pitch up. Each hand along its head's tilt.
+ * on the maidan toward the off-centre patch on the head's far side (Ge, Ghe),
+ * the heel of the hand on the wide skin at the head's near edge to press the
+ * pitch up. Each hand along its head's tilt.
  * Seen from the player's right: the right hand's little-finger edge
  * (authoredHands 'restFlat'), the left hand's thumb side ('restFlatThumb');
  * from above, the backs of both hands ('restTop'), thumbs toward the midline.

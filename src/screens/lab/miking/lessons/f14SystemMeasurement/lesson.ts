@@ -616,7 +616,7 @@ export const F14_LESSON: Lesson = {
     { label: 'The listening position and 30 cm to the side', A: { zone: 'st.listen' }, B: { zone: 'st.near' }, variants: ['studio'], line: 'Where your head is and where it also goes: flat at one point proves little.' },
   ],
   orient: [
-    { title: 'WHAT IT IS', text: 'Measuring a loudspeaker or a sound system: a measurement mic at a chosen point, a copy of the signal that drives the path as the reference, and an analyzer that compares the two. The mic measures the pressure at its own position — nothing more.', src: 'F14-LESSON' },
+    { title: 'WHAT IT IS', text: 'Measuring a loudspeaker or a sound system: a measurement mic at a chosen point, a copy of the signal that drives the path as the reference, and an analyzer that compares the two and draws the result as a curve, called a trace. The mic measures the pressure at its own position — nothing more.', src: 'F14-LESSON' },
     { title: 'WHERE YOU MEET IT', text: 'Tuning a venue’s mains, subs and fills; checking studio monitors at the listening position; looking at one loudspeaker on a bench. Each asks a different question, and each question asks for different positions.', src: 'F14-LESSON' },
     { title: 'WHAT CHANGES THE TRACE', text: 'The angle, the distance, the boundaries and the drive — and in an installed system, the processing, the other sources and the room. Name the source, the geometry, the reference and the room before reading a trace.', src: 'F14-LESSON' },
     { title: 'THE THREE SCENES', text: 'This lab draws a small two-way loudspeaker on a bench, a small venue with two mains, a subwoofer and a front fill, and a pair of studio monitors with a desk and a chair. Every size is a drawing, not a rule.', src: 'MEYER-MAPP' },

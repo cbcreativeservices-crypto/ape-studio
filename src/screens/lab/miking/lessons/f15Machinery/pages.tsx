@@ -63,7 +63,7 @@ function F15Sound({ lesson, answers, onAnswered }: PageProps) {
       badge: 'Straight paths at 20 °C · dashed rings = one bounce off the table, the floor and the wall behind · simplified',
       prompt: 'Drag TIME and watch the direct sound reach the point, then each bounce; change POINT between A, B and C.',
       looking: 'The fan in its room',
-      note: 'As if the fan made one click. A, B and C sit at the same radius, so the direct sound reaches each at the same moment — but the bounces do not: the wall behind is close to C and far from A. The picture shows the paths and the times, not the levels or the direction the fan favors.',
+      note: 'As if the fan made one click. A, B and C sit at the same radius, and at the same height, so the direct sound and the table and floor bounces reach each at the same moment. The wall’s bounce does not: the wall behind is close to C and far from A. The picture shows the paths and the times, not the levels or the direction the fan favors.',
       arrived: 'arrived after',
       pending: 'arrives after',
       subject: 'the fan and its room',
@@ -97,8 +97,8 @@ function F15Sound({ lesson, answers, onAnswered }: PageProps) {
 }
 
 /** The exact safety lines (F15 L24, L47–L48). */
-const GUARDS = 'Guards and interlocks stay in place. Never reach through a guard, and never place a sensor on, open, service or modify an operating machine.';
-const LOCKOUT = 'Access that counts as servicing falls under the employer’s hazardous-energy procedure: lockout is for authorized people — never improvised. If the noise is high, follow the site’s hearing procedure and wear the right protection.';
+const GUARDS = 'Guards and interlocks (switches that stop a machine when its door or guard opens) stay in place. Never reach through a guard, and never place a sensor on, open, service or modify an operating machine.';
+const LOCKOUT = 'Access that counts as servicing falls under the employer’s hazardous-energy procedure: lockout (shutting off the power, then locking and tagging it off) is for authorized people — never improvised. If the noise is high, follow the site’s hearing procedure and wear the right protection.';
 
 const F15Before = makeBeforePage({
   points: [

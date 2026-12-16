@@ -24,7 +24,7 @@ const floor = BASS_BOW.floorY;
 const SPOT_Z: Omit<DocumentedZone, 'start'> = {
   id: 'ub.spot',
   label: 'A section spot, on a stand in front',
-  band: 'For a bass section in an orchestra: a spot on a stand in front of the section, about 70–110 cm out and 1–1.5 m above the floor, aimed at the basses — a support for the main pickup, not one close mic per player.',
+  band: 'For a bass section in an orchestra: a spot on a stand in front of the section, about 70–110 cm (28–43 in) out and 1–1.5 m (3–5 ft) above the floor, aimed at the basses — a support for the main pickup, not one close mic per player.',
   kind: 'trial',
   src: 'SCH-MK4V',
   quote: 'Preferred applications: as spot microphone in orchestra',

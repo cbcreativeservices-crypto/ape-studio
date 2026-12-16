@@ -352,7 +352,7 @@ export const GUIDE: MixingGuide = {
   ],
   "references": [
     "Pixies, “Debaser”, 1989",
-    "R.E.M., “Radio Free Europe”, 1983",
+    "R.E.M., “Radio Free Europe” (Murmur version), 1983",
     "Nirvana, “Smells Like Teen Spirit”, 1991",
     "My Bloody Valentine, “Only Shallow”, 1991",
     "The Strokes, “Last Nite”, 2001",

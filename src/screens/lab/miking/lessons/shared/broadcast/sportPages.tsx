@@ -42,7 +42,7 @@ import { RoutingPanel, type SourceLook } from './RoutingPanel';
 import { BODY_CHAIN, FEED_HOME, KEY_WORDS, PRIVATE_REFUSED, feedPlan, feedProblemWords, feedProblems, type FeedSpec, type FeedState } from './feeds.ts';
 import { boothSpill, partnerAt, partnerMouth } from './boothPlan.ts';
 import { HANDOFF_EARLY, HANDOFF_LATE, HANDOFF_ON_TIME, between, betweenDrop, clippedQuestion, handoffOk, levelDb, lostSyllables, type Handoff } from './handoff.ts';
-import { TORSO, TORSO_FRONT, bodyWornChain, chestVsHeadset, frontUV, keepOutsOf, type Wearer } from './standing.ts';
+import { TORSO, TORSO_FRONT, bodyWornChain, chestVsHeadset, frontUV, keepOutWords, keepOutsOf, type Wearer } from './standing.ts';
 import { HOST, TURN_PIVOT, turnHead } from './talkerPose.ts';
 import { withHead } from './bodyWorn.ts';
 import { TurnedHeadTop } from './BroadcastArt';
@@ -633,7 +633,7 @@ export function useBodyStep(spec: BodySpec): MikingStep {
   // chest, the headset's boom goes round with the head.
   const mouth = turnHead(yaw, 0).mouth;
   const worn = at === 'chest' ? chain.mic : withHead(chain.mic, yaw, 0);
-  const a11y = `The ${who} seen from the ${view}: ${at === 'chest' ? 'a body mic clipped at the breastbone' : 'a headset with its boom at the corner of the mouth'}, the cable with a strain-relief loop to a pack at the small of the back, its antenna hanging straight.${kos.length ? ` Never mount on: ${kos.map((k) => k.short.toLowerCase()).join(', ')}.` : ''} Turned ${Math.abs(yaw)}°: the chest mic is ${cm(cmp.chest.d)} from the mouth (${cm(cmp.chest.d0)} facing ahead), the headset ${cm(cmp.headset.d)} at every turn.`;
+  const a11y = `The ${who} seen from the ${view}: ${at === 'chest' ? 'a body mic clipped at the breastbone' : 'a headset with its boom at the corner of the mouth'}, the cable with a strain-relief loop to a pack at the small of the back, its antenna hanging straight.${keepOutWords(kos)} Turned ${Math.abs(yaw)}°: the chest mic is ${cm(cmp.chest.d)} from the mouth (${cm(cmp.chest.d0)} facing ahead), the headset ${cm(cmp.headset.d)} at every turn.`;
   const params: DockParam[] = [
     {
       kind: 'options',
@@ -697,7 +697,7 @@ export function useBodyStep(spec: BodySpec): MikingStep {
   const labels: StaticLabel[] = [
     { id: 'mic', text: at === 'chest' ? 'BODY MIC' : 'HEADSET', u: mic.u + (view === 'front' ? 220 : 160), v: mic.v - 40, align: 'left', tone: 'amber', at: { u: mic.u, v: mic.v } },
     { id: 'pack', text: 'PACK · SMALL OF THE BACK', short: 'PACK', u: view === 'front' ? 260 : TORSO.smallOfBack.x - 60, v: view === 'front' ? 1180 : TORSO.smallOfBack.y + 200, align: view === 'front' ? 'left' : 'right', tone: 'muted', at: uv(TORSO.smallOfBack) },
-    ...kos.slice(0, 2).map((k, i) => ({ id: k.id, text: `NEVER MOUNT HERE · ${k.short}`, short: k.short, u: view === 'front' ? -440 : -540, v: i === 0 ? -260 : 160, align: 'left' as const, tone: 'muted' as const })),
+    ...kos.slice(0, 2).map((k, i) => ({ id: k.id, text: `${k.approval ? 'NO MOUNT WITHOUT APPROVAL' : 'NEVER MOUNT HERE'} · ${k.short}`, short: k.short, u: view === 'front' ? -440 : -540, v: i === 0 ? -260 : 160, align: 'left' as const, tone: 'muted' as const })),
   ];
   const pose = view === 'front' ? TORSO_FRONT : SINGER_SIDE;
   const inset: FieldInset = {
@@ -777,7 +777,7 @@ export function useBodyStep(spec: BodySpec): MikingStep {
           </View>
         );
       },
-      badge: 'Front or side, above in the corner · the places are chosen for the drawing · hatched = never mount here · silent',
+      badge: 'Front or side, above in the corner · the places are chosen for the drawing · hatched = no mount without approval · silent',
       bezel,
       params,
       initialParam: 'who',

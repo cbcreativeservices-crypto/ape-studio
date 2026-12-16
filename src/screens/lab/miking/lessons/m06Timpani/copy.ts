@@ -34,7 +34,7 @@ export const TIMP_COPY: LessonCopy = {
     strikeDefault: 'third',
     striker: 'MALLET',
     strikerPhrase: 'the mallet',
-    subject: 'Side view of one timpano, cut open through its head',
+    subject: 'Side view of one timpani drum, cut open through its head',
     looking: { two: 'Side view · one drum (29 in) cut open', four: 'Side view · one drum (29 in) cut open' },
     cells: [
       { k: 'HEAD', at: ['AT REST', 'SEE-SAW', 'SEE-SAW', 'RINGING'], flex: 1.1 },
@@ -47,7 +47,7 @@ export const TIMP_COPY: LessonCopy = {
       'A strike sets each shape moving only as much as the head moves at that spot in that shape. A center strike drives only the ring-shaped ones, including the lowest shape, (0,1) — on a timpani that means more thud and less of the note; a third of the way in from the hoop drives the pitched shapes well.',
       'This picture uses the head’s ideal shapes; the ratios are a timpani’s, with the bowl’s air included. A real drum, its head and its tuning move them a little.',
     ],
-    coupledSubject: 'Side view of one timpano, cut open',
+    coupledSubject: 'Side view of one timpani drum, cut open',
     coupledNote: 'One stroke sets several shapes going at once. The see-saw family carries the note and rings on; the pump is the short thud at the start, strongest from a center strike.',
     silentNote: 'This lab never plays a sound and draws no frequency curve for the drum: how a real timpani sounds depends on the drum, its head, the tuning, the mallets and the player. The pictures show where the sound comes from and where it leaves.',
     pair: {
@@ -153,7 +153,7 @@ export const TIMP_COPY: LessonCopy = {
     activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — where a timpani’s note lives. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). This wedge sits off to the side of a mic looking down at the drum, so a cardioid cannot turn its back to it — try the other patterns.',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. Work out the real mic and monitor positions with the system operator.',
+    shieldNote: 'Real patterns change with frequency, and the stage reflects sound — this is the reasoning, not a prediction. Work out the real mic and monitor positions with the system operator.',
     studioId: 'tp.ctx.studio',
     studioPrompt: 'A recording in a hall has no wedge to reject. The decision changes: does the main pickup already carry the timpani?',
     studioNote: 'In a recording, the main pair usually carries the timpani’s low notes and the hall; a spot adds definition only where it is missing. Switch back to LIVE for the monitor exercise.',

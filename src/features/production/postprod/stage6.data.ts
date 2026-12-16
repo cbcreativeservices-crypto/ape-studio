@@ -502,7 +502,7 @@ export const STAGE6_MIX: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Processing before the balance works",
-      detail: "Processing is in use and no static balance was established first. Almost everything people reach for EQ and compression to solve is a level and panning problem, and it stays one underneath the processing.",
+      detail: "Processing is in use and no static balance was established first. Many problems people reach for EQ and compression to solve are level and panning problems, and they stay that way underneath the processing.",
       fixHint: "Mute everything, bring it up on faders and pan alone, and see how far that gets. It is usually further than expected.",
       needsLogic: true,
       logicIntent: "Fire when balance_first is no, or when it is partly and processing_used has four or more entries.",
@@ -605,7 +605,7 @@ export const STAGE6_MIX: StageDef = {
       kind: "missing",
       title: "Stems printed and never recombined. Is that intended?",
       detail: "Stems exist and nobody has checked that they sum back to the mix. This test takes two minutes and catches a problem that is otherwise found at delivery.",
-      fixHint: "Sum the stems, invert against the full mix, and listen. Silence is the answer you want.",
+      fixHint: "Play all the stems together with the full mix, with the full mix’s polarity flipped, and listen. Silence is the answer you want.",
       needsLogic: true,
       logicIntent: "Fire when recombination_test is untested and either stem_structure is non-empty or prints_made contains a stem row."
     },
@@ -730,6 +730,6 @@ export const STAGE6_MIX: StageDef = {
     },
     onlyFor: ["music", "live"],
     passWhen: "The guitars and keys group reaches the stems; the vocal plate send has a matching return in the routing table; the stems recombine into the mix, or the remaining difference is described; the master processing is no longer heavy with stems printed beneath it; every print has been checked and a print verification list exists; a separate mix version has been made; a gain structure is recorded; the mix has been cross-checked on at least one other system; comparisons are level-matched; and the monitoring level no longer varies.",
-    debrief: "The client was right, and the balance was never the problem. There were three structural faults, and none of them makes a sound. First, a whole group never reached the stems. That is why the instrumental was missing the guitars and keys. Second, a reverb send had no return in the table. The plate was doing nothing, and somebody had pushed the vocal forward to make up for it. Third, heavy master-bus processing sat over stems printed from underneath it. Summing them could never rebuild what the client approved. Notice what the null test would have done here. Two minutes, at the point of printing, and the missing group and the master processing would have shown up as a residual instead of as an email. That is why the recombination test is the one required question in this stage. It cannot catch everything: the dead plate is missing from the approved mix too, so only the routing table shows it."
+    debrief: "The client was right, and the balance was never the problem. There were three structural faults, and none of them makes a sound. First, a whole group never reached the stems. That is why the instrumental was missing the guitars and keys. Second, a reverb send had no return in the table. The plate was doing nothing, and somebody had pushed the vocal forward to make up for it. Third, heavy master-bus processing sat over stems printed from underneath it. Summing them could never rebuild what the client approved. Notice what the null test would have done here. Two minutes, at the point of printing, and the missing group and the master processing would have shown up as a residual instead of as an email. That is why the recombination test is the one required question under Prints and Stems. It cannot catch everything: the dead plate is missing from the approved mix too, so only the routing table shows it."
   }
 };

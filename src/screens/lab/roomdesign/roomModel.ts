@@ -104,6 +104,13 @@ export function roomRatioLine(L: number, W: number, H: number): string {
   return `Room ratio, smallest : middle : largest — 1 : ${(dims[1].v / base).toFixed(2)} : ${(dims[2].v / base).toFixed(2)} (${dims.map((d) => d.n).join(' : ')})`;
 }
 
+/** A listener zone's mode in words: "first length mode (34.3 Hz)". In this
+ *  lab L and R mean the speakers, so a mode never reads "L-axis" (text
+ *  review D98 16-29). listenerZones holds only the first mode of each axis. */
+export function firstModeName(mode: { axis?: 'L' | 'W' | 'H'; f: number }): string {
+  return `first ${mode.axis === 'L' ? 'length' : mode.axis === 'W' ? 'width' : 'height'} mode (${fmtHz(mode.f)})`;
+}
+
 export function fmtHz(f: number): string {
   if (!Number.isFinite(f)) return '—';
   return f >= 1000 ? `${(f / 1000).toFixed(2)} kHz` : `${f.toFixed(1)} Hz`;
@@ -124,7 +131,7 @@ const EXTRA_ALPHA: Record<'tile' | 'acoustictile', number[]> = {
 };
 
 export const SURFACES: Record<SurfaceKey, { label: string; short: string; alpha: number[]; blurb: string }> = {
-  carpet: { label: 'Carpet', short: 'CARPET', alpha: MATERIALS.carpet.alpha, blurb: 'Thin porous absorption — good only in the upper mids and highs, useless for bass. A carpeted room can still boom.' },
+  carpet: { label: 'Carpet', short: 'CARPET', alpha: MATERIALS.carpet.alpha, blurb: 'Thin porous absorption — good in the mids and highs, useless for bass. A carpeted room can still boom.' },
   hardwood: { label: 'Hardwood', short: 'WOOD', alpha: MATERIALS.wood.alpha, blurb: 'Mostly reflective with a little low-end flex — the warm-sounding hard floor.' },
   concrete: { label: 'Concrete', short: 'CONCRETE', alpha: MATERIALS.concrete.alpha, blurb: 'Reflects almost everything at every frequency. Whatever hits it comes back.' },
   tile: { label: 'Tile', short: 'TILE', alpha: EXTRA_ALPHA.tile, blurb: 'As hard as concrete: a tiled floor reflects nearly everything. Add a rug under the desk and listener.' },
@@ -1833,7 +1840,7 @@ export function suggest(d: RoomDesign, a: Omit<Analysis, 'suggestions'>): Sugges
       out.push({ tier: 'CALCULATED', level: 'check', text: `The left speaker is ${len(s.wallL.side)} from its side wall and the right is ${len(s.wallR.side)}: the side-wall reflections will arrive at different times and levels on each side. Equal wall distances are worth testing.` });
     }
     if (!s.inFront) {
-      out.push({ tier: 'CALCULATED', level: 'check', text: 'The listening position is not in front of both speakers — they face away from the seat, so there is no stereo triangle to judge. Move the seat into the room ahead of the speakers, or the speakers toward the front wall.' });
+      out.push({ tier: 'CALCULATED', level: 'check', text: 'The listening position is not far enough in front of both speakers, so there is no stereo triangle to judge. Move the seat into the room ahead of the speakers, or the speakers toward the front wall.' });
     } else if (s.angleDeg < 50 || s.angleDeg > 70) {
       out.push({ tier: 'CALCULATED', level: 'try', text: `The listening angle is ${s.angleDeg.toFixed(0)}°. The classic equilateral triangle gives 60° — a starting point, not a law; try it and compare the width of the image.` });
     }
@@ -1867,7 +1874,7 @@ export function suggest(d: RoomDesign, a: Omit<Analysis, 'suggestions'>): Sugges
   const onCentre = !s || Math.abs(s.axisOffset) < 0.1;
   const zoneTier: Tier = a.rectangular ? 'CALCULATED' : 'ESTIMATED';
   for (const z of a.listenerZones) {
-    const name = `${z.mode.axis}-axis mode ${fmtHz(z.mode.f)}`;
+    const name = firstModeName(z.mode);
     if (z.mode.axis === 'L') {
       if (z.zone === 'peak') out.push({ tier: zoneTier, level: 'check', text: `The listener sits at a pressure maximum of the ${name}: bass at that frequency will sound heavy there. Move fore/aft — try the seat at roughly 35–40% of the room length and compare.` });
       if (z.zone === 'null') out.push({ tier: zoneTier, level: 'check', text: `The listener sits near a null of the ${name}: that frequency nearly disappears at the seat, and no EQ fixes a null. Move fore/aft — try the seat at roughly 35–40% of the room length and compare.` });
@@ -1908,7 +1915,7 @@ export function suggest(d: RoomDesign, a: Omit<Analysis, 'suggestions'>): Sugges
   const live = d.treatment.filter((t) => t.enabled);
   const untreatedSide = earlyUntreatedWallReflections(a.reflections);
   if (untreatedSide.length > 0) {
-    out.push({ tier: 'ESTIMATED', level: 'try', text: `${untreatedSide.length} early wall reflection${untreatedSide.length === 1 ? '' : 's'} within 15 ms of the direct sound reach the listener untreated. Test absorbers at the marked reflection points — the model places them where the speaker and listener positions put them.` });
+    out.push({ tier: 'ESTIMATED', level: 'try', text: `Strong early wall reflections reaching the listener untreated (within 15 ms of the direct sound): ${untreatedSide.length}. Test absorbers at the marked reflection points — the model places them where the speaker and listener positions put them.` });
   }
   const ceilingUntreated = a.reflections.some((r) => r.surface.kind === 'ceiling' && !r.treatedBy && r.delayMs < 15);
   if (ceilingUntreated) out.push({ tier: 'ESTIMATED', level: 'try', text: 'The ceiling reflection arrives within 15 ms untreated. A ceiling cloud over the listening position is the usual thing to test — hung from the structure with rated hardware, not from drywall alone.' });
@@ -1918,8 +1925,8 @@ export function suggest(d: RoomDesign, a: Omit<Analysis, 'suggestions'>): Sugges
   if (lowModes > 0 && !live.some((t) => t.kind === 'basstrap')) out.push({ tier: 'ESTIMATED', level: 'try', text: `There are ${lowModes} axial mode${lowModes === 1 ? '' : 's'} below 80 Hz and no bass traps. Corner traps act on the pressure maxima every mode shares — compare with and without.` });
   if (Number.isFinite(a.rt60Mid)) {
     if (a.rt60Mid > 0.5) out.push({ tier: 'ESTIMATED', level: 'try', text: `The mid-band RT60 estimate is ${a.rt60Mid.toFixed(2)} s — a lively room. Small mix rooms usually aim for roughly 0.2–0.4 s; broadband absorption brings it down. Sabine is an approximation in a small room, so measure before buying.` });
-    else if (a.rt60Mid < 0.15) out.push({ tier: 'ESTIMATED', level: 'check', text: `The mid-band RT60 estimate is ${a.rt60Mid.toFixed(2)} s — very dead. A room this absorbent can be fatiguing and makes mixes sound dry elsewhere; keep some liveliness (diffusion rather than more absorption).` });
-    else out.push({ tier: 'ESTIMATED', level: 'ok', text: `The mid-band RT60 estimate is ${a.rt60Mid.toFixed(2)} s, inside the range small mix rooms usually aim for.` });
+    else if (a.rt60Mid < 0.15) out.push({ tier: 'ESTIMATED', level: 'check', text: `The mid-band RT60 estimate is ${a.rt60Mid.toFixed(2)} s — very dead. A room this absorbent can be fatiguing, and it tempts you to add too much reverb, so mixes sound too wet elsewhere; keep some liveliness (diffusion rather than more absorption).` });
+    else out.push({ tier: 'ESTIMATED', level: 'ok', text: `The mid-band RT60 estimate is ${a.rt60Mid.toFixed(2)} s, in or close to the 0.2–0.4 s small mix rooms usually aim for.` });
   }
   // Bass/treble imbalance (safety review 3): thin material deadens the top
   // and leaves the boom.
@@ -1982,7 +1989,7 @@ export function diffLayouts(d: RoomDesign, fromIdx: number, toIdx: number, pre: 
   for (let i = 0; i < Math.min(a.listenerZones.length, b.listenerZones.length); i++) {
     const za = a.listenerZones[i];
     const zb = b.listenerZones[i];
-    if (za.zone !== zb.zone) out.push({ tier: a.rectangular ? 'CALCULATED' : 'ESTIMATED', text: `At the ${za.mode.axis}-axis mode ${fmtHz(za.mode.f)} the listener moves from a ${zoneWord(za.zone)} to a ${zoneWord(zb.zone)}.` });
+    if (za.zone !== zb.zone) out.push({ tier: a.rectangular ? 'CALCULATED' : 'ESTIMATED', text: `At the ${firstModeName(za.mode)} the listener moves from a ${zoneWord(za.zone)} to a ${zoneWord(zb.zone)}.` });
   }
   const earlyA = a.reflections.filter((r) => r.delayMs < 15).length;
   const earlyB = b.reflections.filter((r) => r.delayMs < 15).length;
@@ -2151,7 +2158,7 @@ export function placementConflicts(d: RoomDesign, a: Analysis): Conflict[] {
       if (e.t >= 0 && e.t <= 1) nearest = Math.min(nearest, e.dist);
     }
     if (s.role !== 'SUB' && nearest < 0.2) out.push({ tier: 'CALCULATED', text: `${s.role} speaker is ${fmtLen(nearest, u, { small: true })} from a wall — a rear port or the cabinet may touch it, and boundary gain lifts the bass. Leave the clearance the maker specifies behind a rear port, and use the monitor's wall/desk boundary switch if it has one.` });
-    if (s.role !== 'SUB' && s.role !== 'LS' && s.role !== 'RS' && s.y > lis.y - 0.3) out.push({ tier: 'CALCULATED', text: `${s.role} speaker is level with or behind the listening position — the stereo triangle has collapsed.` });
+    if (s.role !== 'SUB' && s.role !== 'LS' && s.role !== 'RS' && s.y > lis.y - 0.3) out.push({ tier: 'CALCULATED', text: `${s.role} speaker is too close to level with the listening position, or behind it — the stereo triangle has collapsed.` });
     if (s.role === 'SUB') {
       const b = a.bounds;
       const midX = Math.abs(s.x - (b.minX + b.maxX) / 2) < b.width * 0.15;

@@ -27,7 +27,7 @@ const AMOUNT_LABEL: Record<ToolView, string> = {
 function amountText(view: ToolView, a: number): string {
   switch (view) {
     case 'eq': return `±${Math.abs(a * 3).toFixed(1)} dB ${a > 0 ? 'brighter' : a < 0 ? 'warmer' : 'flat'}`;
-    case 'analog': return `±${Math.abs(a * 3).toFixed(1)} dB ${a > 0 ? 'brighter' : a < 0 ? 'warmer' : 'flat'}`;
+    case 'analog': return `${a > 0 ? '+' : a < 0 ? '−' : ''}${Math.abs(a * 3).toFixed(1)} dB ${a > 0 ? 'fuller' : a < 0 ? 'leaner' : 'flat'}`;
     case 'dyn': return `${(1 + Math.max(0, a) * 19).toFixed(1)} : 1`;
     case 'stereo': return `×${(Math.max(0, a) * 2).toFixed(2)}`;
     case 'meters': { const g = meterGainDb(a); return `${g > 0 ? '+' : ''}${g.toFixed(1)} dB gain`; }

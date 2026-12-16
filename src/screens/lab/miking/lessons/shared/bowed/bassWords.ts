@@ -27,7 +27,7 @@ export function bassCopy(kind: BassKind, ids: { worked: string; context: string;
       figureLabel: 'A double bass seen face-on with its bow.',
       partsBadge: bowed ? 'A double bass, bowed · tap a part to name it' : 'A double bass, plucked · tap a part to name it',
       partsLooking: { side: 'Side view · from the bassist’s right', top: 'Top view · from above' },
-      partsIdle: bowed ? 'The bow sets the strings vibrating; the bridge carries that into the large body — the next step shows how. The bassist stands behind it, the bow sweeping across just above the bridge.' : 'The fingers pull the strings and let them go; the bridge carries their vibration into the large body — the next step shows how. The bassist stands behind it and plucks a little above the bridge.',
+      partsIdle: bowed ? 'The bow sets the strings vibrating; the bridge carries that into the large body — the next step shows how. The bassist stands behind it, the bow sweeping across just above the bridge.' : 'The fingers pull the strings and let them go; the bridge carries their vibration into the large body — the next step shows how. The bassist stands behind it and plucks near the lower end of the fingerboard.',
       variantNotes: {},
     },
     placement: {
@@ -102,7 +102,7 @@ export function bassCopy(kind: BassKind, ids: { worked: string; context: string;
         'A strong single-mic sound is the reference. A second view — closer and farther, or a room mic — can add attack or space; keep it only if it helps in the mix.',
         'Hear each alone, then the pair in MONO at useful levels. If body disappears or notes change unpredictably, move or rebalance a mic first, then compare polarity and timing. Avoid an arbitrary spacing rule as a substitute for listening.',
       ],
-      warn: 'This simplified graph treats the bass as one point and both mics as hearing the same sound. Read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative. The low notes are where a bass pair thins first: judge by ear, in mono.',
+      warn: 'This simplified graph treats the bass as one point and both mics as hearing the same sound. Read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative. The longer the delay, the lower the first dip reaches into the bass: judge by ear, in mono.',
     },
     practice: {
       gain: `${ids.prefix}.prac.gain`,
@@ -136,7 +136,7 @@ export function bassSetting(kind: BassKind): SettingItem[] {
     { id: 'bass', label: 'the double bass and the bassist', short: 'BASS', note: 'The bass stands on its endpin, leaning back against the bassist, who stands behind it. Ringed in amber: the instrument this lesson mics.', prov: { kind: 'illustrative', reason: 'upright_bass_plucked/GEOMETRY_PROPOSAL.md §1 (drawing defaults)' }, tag: 'THE INSTRUMENT', scene: 'all' },
     bowed
       ? { id: 'hands', label: 'the bow’s sweep and the bow arm', short: 'BOW', note: 'The bow crosses the strings a little above the bridge and travels its whole hair length both ways — out to the bassist’s right at the tip of a stroke. No mic, stand or cable goes in its path.', prov: { kind: 'illustrative', reason: 'upright_bass_bowed/GEOMETRY_PROPOSAL.md bow envelope' }, tag: 'KEEP CLEAR', scene: 'kit' }
-      : { id: 'hands', label: 'the plucking hand', short: 'HANDS', note: 'The right hand plucks a little above the bridge up to the end of the fingerboard; the left hand moves along the neck. A mic, a clip and a cable stay clear of both.', prov: { kind: 'illustrative', reason: 'env.ub.pluck (proposal)' }, tag: 'KEEP CLEAR', scene: 'kit' },
+      : { id: 'hands', label: 'the plucking hand', short: 'HANDS', note: 'The right hand plucks between the bridge and the lower end of the fingerboard, usually nearer the fingerboard; the left hand moves along the neck. A mic, a clip and a cable stay clear of both.', prov: { kind: 'illustrative', reason: 'env.ub.pluck (proposal)' }, tag: 'KEEP CLEAR', scene: 'kit' },
     { id: 'endpin', label: 'the endpin and the feet', short: 'ENDPIN', note: 'The endpin’s point and the bassist’s feet share the floor. Keep stand bases and cables away — and never set a stand where it could tip onto the bass.', prov: { kind: 'illustrative', reason: 'proposal: endpin r 150, feet zone' }, tag: 'KEEP CLEAR', scene: 'kit' },
     { id: 'drums', label: 'the drum kit', short: 'DRUMS', note: 'In a band the kit is often close by — loud, and the bass’s large body reflects it back into a mic aimed away from it.', prov: { kind: 'illustrative', reason: 'a typical small-band layout (Lab 1’s shared kit)' }, tag: 'SPILL', scene: 'kit' },
     { id: 'piano', label: 'the piano', short: 'PIANO', note: 'In a jazz trio the piano is the other neighbor: farther away, still heard.', prov: { kind: 'illustrative', reason: 'a typical trio layout' }, tag: 'SPILL', scene: 'kit' },

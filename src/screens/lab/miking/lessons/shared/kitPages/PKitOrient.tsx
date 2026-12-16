@@ -27,7 +27,7 @@ import { PageSteps, type MikingStep } from '../../../engine/steps';
 import { livePartId } from '../../../pages/PInstrument';
 import { Body, Card, Landing, Note, Point } from '../../../engine/kit';
 import { JourneyMap, PathChooser, QuickCheckCard } from '../../../engine/journeyKit';
-import { journeyIntro } from '../../../engine/journey.ts';
+import { JOURNEY_LENGTH_LINE } from '../../../engine/journey.ts';
 import { micType } from '../../../data/micTypes';
 import type { PageProps } from '../../../pages/pageTypes';
 import { viewToggle } from '../../../engine/scene/viewToggle.ts';
@@ -107,7 +107,7 @@ export function PKitOrient({ lesson, art, variant, setVariant, hidden, journey, 
       layout: 'read',
       body: (
         <>
-          <Body>{journeyIntro(lesson.noun)}</Body>
+          <Body>{`${words.start} ${JOURNEY_LENGTH_LINE}`}</Body>
           <JourneyMap met={journey.met} here="meet" titleOf={journey.titleOf} />
           <PathChooser journey={journey} />
           {journey.path === 'experienced' ? <QuickCheckCard items={lesson.diagnostic} journey={journey} /> : null}

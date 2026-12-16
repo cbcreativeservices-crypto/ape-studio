@@ -85,7 +85,7 @@ function B13Meet(p: PageProps) {
 
 function B13Setups(p: PageProps) {
   const setups = useSetupsStep({ p, scene: PRACTICE_FIELD, setups: B13_SETUPS, prompt: 'Step through SETUP. Each mic is drawn at its approved place with its aim and the range to its target; the corner box shows the mic itself at its height.' });
-  const steps: MikingStep[] = [setups, hearsStep(p.lesson, 'An action mic hears whatever sits on its axis and reaches its place. These decide where it goes and what covers the rest:'), beforeStep(p, OUTDOOR_ROWS)];
+  const steps: MikingStep[] = [setups, hearsStep(p.lesson, 'An action mic hears whatever sits on its axis and whatever reaches it. These decide where it goes and what covers the rest:'), beforeStep(p, OUTDOOR_ROWS)];
   return <PageSteps steps={steps} />;
 }
 
@@ -135,7 +135,7 @@ function B13Placement(p: PageProps) {
     ...placementLearnStep(
       p,
       `After our research, each blue starting point is where we suggest you begin — from the approved mark, the axis on a named target, at a height you log. They are starting points, not rules: compare one change at a time, and use your ears. Experimentation is encouraged. The dish is hand-held here: its axis about ${DISH_H.toFixed(1)} m up is just the drawing’s example height.`,
-      'Approval comes first: never into the offset, the play or a route to get closer — distance is the plan’s to solve, not the operator’s legs.',
+      'Approval comes first: never into the offset, the play or a route to get closer. The plan solves distance; the operator never walks closer.',
     ),
   ];
   return <PageSteps steps={steps} />;

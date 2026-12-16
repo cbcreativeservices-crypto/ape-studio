@@ -81,7 +81,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Why is a crash usually struck with a glancing blow on its edge?',
     options: ['The edge responds at once, and a glancing blow lets the plate ring', 'The bell is too hard to strike without breaking the stick in two', 'A straight-on hit makes it ring longer, which a crash should not do'],
     correct: 'The edge responds at once, and a glancing blow lets the plate ring',
-    explain: 'The crash area responds immediately; striking it with a glancing blow — drawing the stick away, or a “J” stroke — lets the plate open up rather than choking it.',
+    explain: 'The crash area responds immediately; striking it with a glancing blow — drawing the stick away at once, or in a curve like the letter J — lets the plate open up rather than choking it.',
     why: {
       'The bell is too hard to strike without breaking the stick in two': 'The bell can be played; a crash is struck on its edge because the edge responds at once.',
       'A straight-on hit makes it ring longer, which a crash should not do': 'A straight hit tends to choke the plate. The glancing blow lets it open up.',

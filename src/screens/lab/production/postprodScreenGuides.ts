@@ -404,7 +404,7 @@ export const POSTPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
     changes: ACTIVITY_CHANGES,
     teaches: [
       'Three faults you can’t hear in the mix: a group missing from the stems, a send with no return, heavy master processing over the stems.',
-      'A null test at the point of printing catches what listening does not.',
+      'A null test at the point of printing catches the missing group and the master processing. Only the routing table shows the send with no return.',
       'Leaving heavy master-bus processing for the finishing stage keeps the printed stems able to add back up to the mix.',
     ],
     tryThis: [

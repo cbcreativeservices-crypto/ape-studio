@@ -32,7 +32,7 @@ export type WindWords = {
 
 export const firstHoleCheck = (id: string, w: WindWords, page: SourcePageId = 'sound'): MikingScenario => {
   const end = `From ${w.end} at the end, whatever note the fingers choose`;
-  const ex = `From ${w.exciter} end, where each note’s sound starts`;
+  const ex = `Only from ${w.exciter} end, where each note’s sound starts`;
   const key = 'At the first open hole, which moves up with pitch';
   return {
     id,
@@ -40,10 +40,10 @@ export const firstHoleCheck = (id: string, w: WindWords, page: SourcePageId = 's
     prompt: `The player climbs a scale. Where does most of each note’s sound leave the ${w.noun}?`,
     options: [ex, key, end],
     correct: key,
-    explain: `The air column sounds as if the tube ended just past the first open hole, so that is where most of the note leaves — and each note up opens a hole nearer the end the player blows into. With every hole closed (the lowest note), it leaves from ${w.end}.`,
+    explain: `The air column sounds as if the tube ended just past the first open hole, so the note leaves there — and each note up opens a hole nearer the player’s end of the tube. With every hole closed (the lowest note), it leaves from ${w.end}.`,
     why: {
       [end]: `Only the lowest note, with every hole closed, comes mainly from ${w.end}. Open a hole and the sound leaves there.`,
-      [ex]: `${w.exciter.replace(/^the /, 'The ')} starts the vibration; the sound leaves where the air column meets the open air — the open holes and ${w.end}.`,
+      [ex]: `${w.exciter.replace(/^the /, 'The ')} starts the vibration but stays in one place. Each new note opens a different hole, and sound leaves there.`,
     },
   };
 };

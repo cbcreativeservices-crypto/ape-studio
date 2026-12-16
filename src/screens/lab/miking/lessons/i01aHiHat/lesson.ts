@@ -117,9 +117,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'On the top cymbal, toward which part do the higher overtones tend to sit?',
     options: ['Toward the cup at the center', 'Out at the very edge of the plate', 'Under the bottom cymbal, on the stand'],
     correct: 'Toward the cup at the center',
-    explain: 'The lower tones tend to be stronger toward the edge and the high overtones toward the center — so where a mic points over the plate changes the balance. A tendency, checked by ear.',
+    explain: 'The lower frequencies tend to be stronger toward the edge and the high overtones toward the center — so where a mic points over the plate changes the balance. A tendency, checked by ear.',
     why: {
-      'Out at the very edge of the plate': 'The edge tends to carry more of the lower tones; the overtones sit toward the center.',
+      'Out at the very edge of the plate': 'The edge tends to carry more of the lower frequencies; the overtones sit toward the center.',
       'Under the bottom cymbal, on the stand': 'Underneath, the top cymbal’s warmer tones and the stick are softer — not more overtones.',
     },
   },
@@ -202,11 +202,11 @@ const scenarios: MikingScenario[] = [
     id: 'hh.place.3',
     page: 'placement',
     prompt: 'You slide the mic’s aim from the edge toward the cup. What tends to change?',
-    options: ['More of the high overtones, less of the lower tones', 'Only the level drops; the tone itself stays exactly the same', 'A fixed treble boost you can read off a chart'],
-    correct: 'More of the high overtones, less of the lower tones',
-    explain: 'Toward the center tends to bring the higher overtones, toward the edge the lower tones. Tendencies — every pair differs, so listen.',
+    options: ['More of the high overtones, less of the lower frequencies', 'Only the level drops; the tone itself stays exactly the same', 'A fixed treble boost you can read off a chart'],
+    correct: 'More of the high overtones, less of the lower frequencies',
+    explain: 'Toward the center tends to bring the higher overtones, toward the edge the lower frequencies. Tendencies — every pair differs, so listen.',
     why: {
-      'Only the level drops; the tone itself stays exactly the same': 'Aim changes the balance too — overtones toward the cup, lower tones toward the edge.',
+      'Only the level drops; the tone itself stays exactly the same': 'Aim changes the balance too — overtones toward the cup, lower frequencies toward the edge.',
       'A fixed treble boost you can read off a chart': 'These are tendencies, not fixed amounts. Check by ear on these hats.',
     },
   },
@@ -264,7 +264,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · A mic straight above the clutch, at the center, would tend to hear the hats how?',
     options: ['More of the high overtones from the cup, less of the edge', 'Exactly as a mic out over the far edge of the pair hears them', 'Mostly the pedal and the tubes of the stand'],
     correct: 'More of the high overtones from the cup, less of the edge',
-    explain: 'Toward the center, the overtones; toward the edge, the lower tones. And straight over the clutch, the mic sits in the rod’s path — keep it clear.',
+    explain: 'Toward the center, the overtones; toward the edge, the lower frequencies. And straight over the clutch, the mic sits in the rod’s path — keep it clear.',
     why: {
       'Exactly as a mic out over the far edge of the pair hears them': 'Where a mic looks over the plate changes the balance.',
       'Mostly the pedal and the tubes of the stand': 'It still hears the cymbals first; the cup’s overtones are stronger there.',
@@ -369,7 +369,7 @@ const setupTasks: SetupTask[] = [
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: with the pedal down, the stick strikes the top cymbal. How long does the pair ring?', options: ['Briefly — the cymbals hold each other', 'As long as a crash rings', 'It depends only on the stick'], after: 'Now go EVENT by EVENT through the stroke (or PLAY ONCE), then switch SETUP to open the pair.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
-  placement: { prompt: 'Predict: you slide the mic’s aim from the edge toward the cup. What changes?', options: ['More of the lower tones', 'More of the high overtones', 'It depends on these hats'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
+  placement: { prompt: 'Predict: you slide the mic’s aim from the edge toward the cup. What changes?', options: ['More of the lower frequencies', 'More of the high overtones', 'It depends on these hats'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   context: { prompt: 'The mic under the hats points up. Where will a supercardioid reject the floor monitor best?', options: ['Straight below the mic', 'Below, off to one side', 'Level with the mic'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip the under mic’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
@@ -500,7 +500,7 @@ export const I01A_LESSON: CymbalLesson = {
   sound: {
     stages: HAT_CYM.strike.stages,
     attack: 'The start of the sound: the stick’s brief contact with the top cymbal, about 2–3 cm in from the edge. A mic above the plate and aimed at it tends to hear more of the stick; underneath, less.',
-    body: 'The ring after the stroke: short when the pair is closed (the cymbals hold each other), long and washy when open. Toward the edge tends to carry more of the lower tones, toward the cup more of the high overtones. Tendencies — every pair is different.',
+    body: 'The ring after the stroke: short when the pair is closed (the cymbals hold each other), long and washy when open. Toward the edge tends to carry more of the lower frequencies, toward the cup more of the high overtones. Tendencies — every pair is different.',
     head: { diameterMm: HAT.spec.d.mm, rods: 0, label: 'the top cymbal, seen from above', strikeSrc: 'DPA-HH' },
   },
   setting: {

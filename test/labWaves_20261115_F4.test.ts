@@ -148,7 +148,7 @@ describe('MA-02 · Mastering: one name per option in the card, the tray, the doc
     assert.doesNotMatch(mod4, /Stereo \/ spatial|Meters and analysis/);
   });
   it('each running-order label is its dock name (QUIET MID = Quiet mid); the old plain sentence opens its why', () => {
-    const was = { s1: 'Opener first, quiet song last.', s2: 'Quiet song in the middle.', s3: 'Build to the opener.' } as Record<string, string>;
+    const was = { s1: 'Opener first, quiet song last.', s2: 'Quiet song in the middle.', s3: 'Loudest song last.' } as Record<string, string>;
     for (const s of C.PROJECT_SEQUENCES) {
       assert.equal(s.label.toUpperCase(), s.short, s.id);
       assert.ok(s.why.startsWith(was[s.id]), s.id);
@@ -399,7 +399,7 @@ describe('BM-01 · Beginning Mixing heavy pages open with one plain line, and re
   const CASES: [string, string, string, number][] = [
     // file, page component, plain first sentence, length of the lede it replaced
     ['pagesA.tsx', 'PageSignalFlow', 'A channel is the path one sound takes through the mixer, from input to output.', 215],
-    ['pagesC.tsx', 'PageEqContext', 'EQ means turning up or down only some pitches of one sound.', 195],
+    ['pagesC.tsx', 'PageEqContext', 'EQ means turning up or down only some frequencies of one sound', 195], // D98: frequencies, not pitches
     ['pagesC.tsx', 'PageReverbDelay', 'Reverb is the sound of a room; delay is a distinct echo.', 158],
     ['pagesC.tsx', 'PageSixTerms', 'Routing means where each sound goes after its channel.', 146],
     ['pagesD.tsx', 'PageExport', 'The export is the product. Sample rate is how many snapshots of the sound per second; bit depth, how finely each is measured.', 153],
@@ -422,8 +422,9 @@ describe('SH-15 · Beginning Mixing page 4: a mix looked at with sound off shows
   const { renderMix } = await import('../src/screens/lab/mixing/audio/mixAudio.ts');
   it('the stored numbers are what the lab measures (re-rendered here, to 0.1 dB)', () => {
     const r = (x: number) => Math.round(x * 10) / 10;
-    const a = renderMix({}, 0);
-    const b = renderMix({}, 3);
+    // D98 (2026-12-16): MIX A plays at −3 dB, MIX B at 0 dB (neither clips).
+    const a = renderMix({}, -3);
+    const b = renderMix({}, 0);
     assert.deepEqual(STORED_P4_LEVELS.a, { peakDb: r(a.peakDb), rmsDb: r(a.rmsDb) });
     assert.deepEqual(STORED_P4_LEVELS.b, { peakDb: r(b.peakDb), rmsDb: r(b.rmsDb) });
   });

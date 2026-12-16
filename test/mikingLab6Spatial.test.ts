@@ -82,15 +82,15 @@ describe('registry: Lab 6 group 6 (the field lab is ready, one block, no hard-co
 });
 
 describe('the location kit (location.ts)', () => {
-  it('SAFETY is exact: 3 m (10 ft) from power lines; 30 minutes after the last lightning or thunder', () => {
-    assert.equal(POWER_LINE_CLEARANCE.mm, 3000);
+  it('SAFETY rounds up: 3.1 m (10 ft = 3.05 m) from power lines (text review 11-107, D98); 30 minutes after the last lightning or thunder', () => {
+    assert.equal(POWER_LINE_CLEARANCE.mm, 3100);
     assert.equal(POWER_LINE_CLEARANCE.ft, 10);
     assert.equal(LIGHTNING.waitMin, 30);
-    assert.match(SAFETY_WORDS.powerLine, /at least 3 m \(10 ft\)/);
+    assert.match(SAFETY_WORDS.powerLine, /at least 3\.1 m \(10 ft\)/);
     assert.match(SAFETY_WORDS.lightning, /30 minutes after the last lightning or thunder/);
     const ko = powerLineKeepOut(POWER_LINE);
     assert.equal(ko.kind, 'capsule');
-    assert.equal(ko.kind === 'capsule' ? ko.r : 0, 3000);
+    assert.equal(ko.kind === 'capsule' ? ko.r : 0, 3100);
   });
   it('the frame: the lens is outside the shot, the talker’s face is in it, the frame top is above the head', () => {
     assert.ok(!inFrame(FRAME, LENS));
@@ -142,12 +142,12 @@ describe('F09: the boom, the body mic, the plant, the camera mic and the power l
       assert.ok(!inFrame(FRAME, p));
     }
   });
-  it('outdoors, every zone start and the boom pole keep at least 3 m (10 ft) from the power line', () => {
+  it('outdoors, every zone start and the boom pole keep at least 3.1 m (10 ft) from the power line', () => {
     for (const z of F09.zones.filter((q) => q.requires?.variant === 'outdoor')) {
-      assert.ok(lineClearance(z.start.p, POWER_LINE) >= 3000, `${z.id}`);
+      assert.ok(lineClearance(z.start.p, POWER_LINE) >= 3100, `${z.id}`);
       const t = MIC_TYPES[z.requires!.micTypeIds![0]];
       const segs = assembly(compileScene(F09.model, 'outdoor'), z.start, micBodyOf(t));
-      for (const s of segs) assert.ok(lineClearance(s.a, POWER_LINE) >= 3000 && lineClearance(s.b, POWER_LINE) >= 3000, `${z.id} ${s.piece}`);
+      for (const s of segs) assert.ok(lineClearance(s.a, POWER_LINE) >= 3100 && lineClearance(s.b, POWER_LINE) >= 3100, `${z.id} ${s.piece}`);
     }
     // A mic raised toward the line is stopped by its keep-out.
     const sc = compileScene(F09.model, 'outdoor');
@@ -298,7 +298,7 @@ describe('safety and wording in the learner text', () => {
   it('both lessons say the power-line and lightning rules exactly, and never “last thunder” alone', () => {
     for (const l of [F09, F10]) {
       const s = learner(l);
-      assert.match(s, /at least 3 m \(10 ft\)/, l.id);
+      assert.match(s, /at least 3\.1 m \(10 ft\)/, l.id);
       assert.match(s, /30 minutes after the last lightning or thunder/, l.id);
       assert.doesNotMatch(s, /after the last thunder/, l.id);
     }

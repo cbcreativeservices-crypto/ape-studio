@@ -238,7 +238,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tb.rec.2',
     page: 'placement',
-    prompt: 'FROM EARLIER · How far does the slide reach past 1st position at 7th?',
+    prompt: 'FROM EARLIER · How much farther out is the slide in 7th position than in 1st?',
     options: ['About half a meter farther out', 'A few centimeters at most', 'It does not move past the bell'],
     correct: 'About half a meter farther out',
     explain: 'Seven positions, each about a semitone: the slide travels a little over half a meter from 1st to 7th, with the hand and arm. Watch the real player’s reach — positions are found by ear.',
@@ -455,8 +455,8 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.1',
     covers: 'instrument',
     prompt: 'What does a bass trombone have that a tenor usually lacks?',
-    options: ['Valves for extra tubing, and a larger bell', 'A longer slide that reaches nine positions', 'A reed fitted into its mouthpiece cup'],
-    correct: 'Valves for extra tubing, and a larger bell',
+    options: ['A second valve, as a rule, and a larger bell', 'A longer slide that reaches nine positions', 'A reed fitted into its mouthpiece cup'],
+    correct: 'A second valve, as a rule, and a larger bell',
     explain: 'The same tube length, but a wider bore, a larger bell and usually two valves — often F and G♭ — for the lowest notes. Many tenors have one F valve too. Configurations vary.',
     why: {
       'A longer slide that reaches nine positions': 'The slide has seven positions, as the tenor’s; the valves add the extra length.',
@@ -493,7 +493,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'A trombone’s lowest frequencies leave the bell…',
     options: ['Nearly evenly all around', 'Beamed forward only', 'Mostly down to the floor'],
     correct: 'Nearly evenly all around',
-    explain: 'Low down the trombone spreads its sound almost evenly in every direction; from about 1 kHz up, the bell beams it forward.',
+    explain: 'At low frequencies the trombone spreads its sound almost evenly in every direction; from about 1 kHz up, the bell beams it forward.',
     why: {
       'Beamed forward only': 'That is the highs; the lows spread around.',
       'Mostly down to the floor': 'The bell points ahead; the lows spread all around it.',
@@ -565,7 +565,7 @@ export const A02_LESSON: Lesson = {
       { title: 'The lips buzz', text: 'The player’s breath pushes the lips apart; they spring shut; the breath opens them again — a buzz, puffing air into the mouthpiece’s cup each time.' },
       { title: 'A wave runs down the tube', text: 'Each puff starts a pressure wave traveling down the slide and the bell section toward the bell — drawn here as if the tube were unwound.' },
       { title: 'The tube answers', text: 'At the bell, most of the wave reflects back up the tube. The reflections build a standing wave, and its pressure locks the lips to the tube’s own rhythm: that sets the note. Moving the slide changes the tube’s length, and so the notes.', byVariant: { bass: 'At the bell, most of the wave reflects back up the tube. The reflections build a standing wave, and its pressure locks the lips to the tube’s own rhythm: that sets the note. The slide and the valves’ extra loops change the tube’s length, and so the notes.' } },
-      { title: 'Sound leaves the bell', text: 'Part of the wave escapes at every cycle — almost all of it at the bell. Low down a trombone spreads its sound nearly evenly all around; from about 1 kHz up, the bell beams it straight ahead.' },
+      { title: 'Sound leaves the bell', text: 'Part of the wave escapes at every cycle — almost all of it at the bell. At low frequencies a trombone spreads its sound nearly evenly all around; from about 1 kHz up, the bell beams it straight ahead.' },
     ],
     attack: 'The start of a note: the lips catching, the tongue releasing the air — the bite and the edge, strongest along the bell’s axis. A mic toward the axis tends to hear more of it; off the axis, a softer start.',
     body: 'The sustained tone: the standing wave in the tube, leaving through the bell — the lows nearly all around, the highs ahead. A mic off to the side tends to hear a softer top; a farther one, more of the room and the section. Both are tendencies, and horns vary.',

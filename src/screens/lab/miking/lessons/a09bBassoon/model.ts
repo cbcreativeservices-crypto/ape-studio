@@ -116,7 +116,7 @@ const CLIP_Z: Omit<DocumentedZone, 'start'> = {
   requires: { micTypeIds: ['wwMini'] },
   draw: draws(A.clip, N_THIRD, 75, 30, 130),
   tendency: 'A steady close sound that moves with the bassoon — isolation for a loud stage. It can overstate some keys and miss the bell’s lowest note; aimed farther down the instrument, the range tends to even out.',
-  checks: ['A clip made for this bassoon, with the player’s agreement — never on the bocal', 'Nothing over an open hole, a rod, a pad or a joint', 'The cable clear of the hands and the seat strap'],
+  checks: ['A clip made for this bassoon, with the player’s agreement — never on the bocal', 'Nothing over an open hole, a rod, a pad or a connection between joints', 'The cable clear of the hands and the seat strap'],
 };
 
 const DOWN_KEYS: Vec3 = keySidePoint(SEATED, 2100);

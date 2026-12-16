@@ -63,7 +63,7 @@ function useTools() {
       prompt: 'Move the mic: in front, low toward the script, above at eye level — and nearer or farther. Where does the stand’s copy reach the mic?',
       surface: 'the script stand',
       subject: 'a reader at a script stand with a mic',
-      done: 'A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Tilting the stand, keeping the mic close to the mouth, or mounting it above the script lets that copy miss the mic or arrive much weaker.',
+      done: 'A hard stand near the mouth sends a second, later copy of the voice to a mic in front of it. Keeping the mic close to the mouth makes that copy weaker against the voice; tilting the stand, or raising the mic well above the script, can make it miss the mic.',
     },
   });
   return [turn, stand];

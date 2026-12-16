@@ -814,14 +814,24 @@ describe('the computed rules C specified', () => {
 
   it('storage is estimated from the real arithmetic', () => {
     // 12 ch x 48000 x 3 bytes x 3600 s is about 6.2 GB per hour; four hours
-    // needs about 25 GB, and the backup needs it again.
+    // needs about 25 GB. D98 13-53 (owner 2026-12-16): the answer is the
+    // smaller of the two drives, so each drive holds one copy, plus the margin
+    // (x 1.2 = about 29.9 GB): 25 GB is short, 30 GB is enough.
     const short = fire('schedule', {
+      'define.source_count': 12,
+      'deliver.session_sample_rate': '48000',
+      'deliver.session_bit_depth': '24',
+      'schedule.recording_hours': 4,
+      'schedule.storage_available': 25,
+    });
+    const justEnough = fire('schedule', {
       'define.source_count': 12,
       'deliver.session_sample_rate': '48000',
       'deliver.session_bit_depth': '24',
       'schedule.recording_hours': 4,
       'schedule.storage_available': 30,
     });
+    assert.ok(!justEnough.includes('schedule-storage-short'));
     const plenty = fire('schedule', {
       'define.source_count': 12,
       'deliver.session_sample_rate': '48000',

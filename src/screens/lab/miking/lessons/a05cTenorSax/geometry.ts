@@ -14,7 +14,7 @@ export const TENOR_VIEWS = {
 };
 
 export const TENOR_SAX = saxFamily(TENOR, TENOR_VIEWS, {
-  standing: 'The player stands, the tenor on a neck strap: the body angled across to the right, lower than an alto, the bell beside the right thigh.',
+  standing: 'The player stands, the tenor on a neck strap: the body angled across to the right, lower than an alto, the bottom of the horn beside the right thigh.',
   seated: 'The player sits, as in a big band’s sax section: the same hold — the horn hangs beside the right knee, close to the chair, and the floor comes closer.',
 });
 export const TENOR_MODEL = TENOR_SAX.MODEL;

@@ -97,7 +97,7 @@ const RHODES_ZONES: readonly DocumentedZone[] = [
   {
     id: 'rh.room',
     label: 'Well back, for the amp and the room',
-    band: 'In a good room, try about 60–90 cm (2–3 ft) back from the grille, on the speaker’s axis — usually as a second mic under the close one.',
+    band: 'In a good room, try about 60–90 cm (2–3 ft) back from the grille, on the speaker’s axis — usually as a second mic, mixed in quieter than the close one.',
     kind: 'sourced',
     src: 'S-SM57-UG',
     quote: '60 to 90 cm (2 to 3 ft.) back from speaker, on-axis with speaker cone (Softer attack; reduced bass)',

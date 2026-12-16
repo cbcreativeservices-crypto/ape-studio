@@ -319,7 +319,7 @@ describe('F9-P2-2 · "Can’t listen now?" on every step whose words say listen'
 describe('F9-P2-3 · bezel captions for code labels (first visit)', () => {
   it('codes get plain words of at most 14 characters; plain labels get none', () => {
     for (const w of BEZEL_CAPTION_WORDS) assert.ok(w.length <= 14, w);
-    assert.equal(bezelCaption('1ST NOTCH'), 'a dip in tone');
+    assert.equal(bezelCaption('1ST NOTCH'), 'canceled here'); // D98 text review 2026-12-16
     assert.equal(bezelCaption('▸ DELAY Δt B−A'), 'arrives later');
     assert.equal(bezelCaption('PATH Δd B−A'), 'extra distance');
     assert.equal(bezelCaption('PICKUP'), 'how loud');

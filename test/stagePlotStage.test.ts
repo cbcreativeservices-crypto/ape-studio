@@ -1404,7 +1404,7 @@ describe('the Stage screen', () => {
     assert.match(shown, /Symbols are drawings, not the real size of the equipment\./);
     // review 2: the drawing is seen from ABOVE, with the audience at the bottom
     assert.match(shown, /Stage plot, seen from above, with the audience at the bottom: stage right is on the left\./);
-    assert.match(shown, /You are looking down on the stage, with the audience at the bottom: stage right is on your left\./);
+    assert.match(shown, /You are looking down on the stage, with the audience at the bottom \(in the round, the side you named is at the bottom\): stage right is on your left\./);
     assert.doesNotMatch(shown, /seen from the audience|looking from the audience|as the audience sees the stage|view from the audience/);
     assert.match(shown, /A code in a rounded box \(M1, M2\) is a monitor mix\./);
     assert.doesNotMatch(shown, /round box/);

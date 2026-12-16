@@ -213,7 +213,7 @@ export const E09_SETUPS: EnsembleSetup[] = withWords([
     di: ['bass', 'keys'],
     mics: 'The overhead pair, kick and snare dynamics, a dynamic on the guitar amp and one on a bass woofer, the vocal mic — plus the bass and keys DIs.',
     start: 'Each close mic at its own instrument’s starting point; the bass cabinet mic a few centimeters from one woofer, its DI from the bass amp’s direct output or a DI box.',
-    line: 'Independent control of every part — and more spill, more phase pairs, more channels that can feed back or get noisy. More tracks are not automatically more control.',
+    line: 'Independent control of every part — and more spill, more mics to check against each other in mono, more channels that can feed back or get noisy. More tracks are not automatically more control.',
     roles: 'Close mics and DIs to the PA and the wedges as each player needs; the overheads to the PA lightly and to the recording.',
     core: true,
     view: 'plan',
@@ -282,7 +282,7 @@ export const E09_SETUPS: EnsembleSetup[] = withWords([
     di: ['bass'],
     mics: 'The overhead pair, kick and snare dynamics, dynamics on the guitar amp and one bass woofer, the vocal mic, the bass DI.',
     start: 'Each at its own instrument’s starting point; the amps still facing the walls, away from the vocal mic.',
-    line: 'More control after the session — and more phase pairs to check. Listen to the complete mix, not each mic soloed.',
+    line: 'More control after the session — and more mics to check against each other in mono. Listen to the complete mix, not each mic soloed.',
     roles: 'All to the recording; a cue mix to the headphones.',
     core: true,
     view: 'plan',
@@ -294,7 +294,7 @@ export const E09_SETUPS: EnsembleSetup[] = withWords([
     variants: ['room'],
     singles: singles(VOCAL_MIC),
     mics: 'A directional vocal dynamic close to the singer.',
-    start: 'Within about 10 cm of the lips, the singer facing the band across the gobo, so the band reaches the mic from its back.',
+    start: 'Within about 10 cm of the lips. The gobo stands behind the singer, between the band and the front of the mic.',
     line: 'Less drum and amp spill in the vocal — but a scratch vocal full of spill is hard to keep as the final one. Keep eye contact and a cue mix.',
     roles: 'To the recording and the cue mix.',
     core: true,
@@ -332,7 +332,7 @@ const SN_H = -SN.y;
 const ohH = (d: number) => SN_H + Math.sqrt(d * d - (OH_SPACING / 2) ** 2);
 const ohBox = (d0: number, d1: number) => ({ min: v3(SN.x - 350, -ohH(d1), SN.z - 350), max: v3(SN.x + 350, -ohH(d0), SN.z + 350) });
 export const E09_PLACE: PlaceZone[] = [
-  { id: 'pz.ohLow', label: 'Over the kit, each mic about 1–1.2 m from the snare', band: 'The spaced pair centered over the snare, each mic about 1–1.2 m (3.3–4 ft) from its center, pointing down.', box: ohBox(1000, 1200), tendency: 'More drums and less room; the snare and toms a little closer than the cymbals.' },
+  { id: 'pz.ohLow', label: 'Over the kit, each mic about 1–1.2 m from the snare', band: 'The spaced pair centered over the snare, each mic about 1–1.2 m (3.3–4 ft) from its center, pointing down.', box: ohBox(1000, 1200), tendency: 'More drums and less room than with the pair higher up.' },
   { id: 'pz.ohHigh', label: 'A little higher, each mic about 1.2–1.4 m from the snare', band: 'The same pair raised so each mic is about 1.2–1.4 m (4–4.6 ft) from the snare’s center.', box: ohBox(1200, 1400), tendency: 'More cymbals and more of the room; the kit as one picture.' },
   { id: 'pz.room', label: 'Low, about 1 m in front of the kick', band: 'A pair about 1 m (3.3 ft) in front of the kick’s front head, low — omnis about 40 cm apart is one idea.', box: { min: add(v3(KF.c.x - 450, -900, KF.c.z), mul(FWD, 850)), max: add(v3(KF.c.x + 450, -300, KF.c.z), mul(FWD, 1150)) }, variants: ['room'], tendency: 'The kit with the room around it — and the kick strong. Too close to a loud source and it gets muddy.' },
 ];

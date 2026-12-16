@@ -12,7 +12,7 @@ import type { LessonCopy } from '../../engine/model/copy.ts';
 import { standingVoiceCopy } from '../shared/voice/voiceCopy.ts';
 import { SPORTS_SAFETY } from '../shared/sports/safety.ts';
 
-const INTRO = 'This lesson is about putting a microphone on a person taking part — a coach, an official, an athlete — where the event allows it. First the person and the approval: where the voice leaves, where a body mic, its pack and its cable can go, and what is never touched; then real starting setups drawn on the wearer, the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.';
+const INTRO = 'This lesson is about putting a microphone on a person taking part — a coach, an official, an athlete — where the event allows it. First the person and the approval: where the voice leaves, where a body mic, its pack and its cable can go, and what is never altered; then real starting setups drawn on the wearer, the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.';
 
 const BASE = standingVoiceCopy({
   what: 'a coach, an official or an athlete',
@@ -82,7 +82,7 @@ export const B11_COPY: Partial<LessonCopy> = {
     workedZone: { coach: 'b11.lav', official: 'b11.official', athlete: 'b11.athlete' },
     workedAim: 'Aim it toward the mouth — the lab counts it while the mic points within about {tol}° of the lips.',
     workedClear: 'Clear of the body’s equipment: the capsule off fabric edges, zippers, badges and straps, nothing on a helmet or a pad without the athlete’s and the team’s approval, the cable with a loop and slack. Approval and clearance come first, before any number.',
-    reveal: 'Moving the chest mic down to the belt puts it farther from the lips: the voice is quieter against the crowd, so it needs more gain. A chest mic tends to sound fuller in the chest, but it does not turn with the head, so its tone and level shift as the head turns; a headset boom keeps one distance and hears more breath. People and kit vary, so “it depends on this person” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear.',
+    reveal: 'Moving the chest mic down to the belt puts it farther from the lips: the voice is quieter against the crowd, so it needs more gain. A chest mic tends to pick up more chest resonance and fewer highs, but it does not turn with the head, so its tone and level shift as the head turns; a headset boom keeps one distance and hears more breath. People and gear vary, so “it depends on this person” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear.',
     typeNotes: {
       locLav: 'Ideas to try with a body mic: at the approved place, its capsule toward the mouth, clear of rubbing fabric; listen through a turn, an arm raise, a jog and the breathing after it.',
       bcHeadsetBoom: 'Ideas to try with a broadcast headset: the capsule at the outside corner of the mouth, out of the breath; check it beside the team’s own headset, a cap or a visor.',
@@ -143,7 +143,7 @@ export const B11_COPY: Partial<LessonCopy> = {
     ...BASE.terms!,
     instrument: 'the wearer',
     startIntro: INTRO,
-    startNew: 'Good — NEXT takes you through the wearer, the approval and the kit first. You can change how you started here at any time.',
+    startNew: 'Good — NEXT takes you through the wearer, the approval and the gear first. You can change how you started here at any time.',
     otherRef: 'Every starting point here is measured from the lips — where the voice leaves — to the front of the mic: a body mic’s cap, a headset capsule’s foam, a shotgun’s capsule, here about 20 cm behind its tip.',
     clipMount: 'Mount: a clip at the approved place, a headset boom from over the ear, or a pole held outside play',
     standMount: 'Mount: never a stand in the field or a route',

@@ -68,7 +68,7 @@ const pages: LessonPages = {
     title: 'Practice',
     goal: 'Set up one mic in the right order, choose and justify a setup for two different briefs, and say what would justify a second mic.',
     credit: { scenarios: ['tb.prac.order', 'tb.prac.gain', 'tb.prac.setup1', 'tb.prac.setup2', 'tb.prac.3', 'tb.mix.1', 'tb.mix.2', 'tb.mix.3'], note: 'Put the setup in order, answer the gain check, complete both setup briefs, and answer the four reasoning cards. The observation sheet is optional.' },
-    takeaway: 'You pass by naming the head and jingles, placing one mic that covers the real motion, explaining two tonal perspectives, avoiding transient overload and checking studio and live in mono — more than one setup can pass.',
+    takeaway: 'You pass by naming the head and jingles, placing one mic that covers the real motion, explaining how two mic positions sound different, keeping the loudest peaks clean and checking studio and live in mono — more than one setup can pass.',
   },
 };
 
@@ -439,7 +439,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'A headed tambourine is two kinds of instrument in one. Which two?',
     options: ['A drum (the head) and jingles (metal)', 'A drum and a small cymbal on a stand', 'A shaker and a woodblock in one frame'],
     correct: 'A drum (the head) and jingles (metal)',
-    explain: 'The head is a membrane, like a drum; the jingles are metal idiophones. The headless tambourine and the jingles have their own lesson in Lab 2.',
+    explain: 'The head is a stretched skin, as on any drum; the jingles are metal idiophones (solid pieces that make the sound themselves). The headless tambourine and the jingles have their own lesson in Lab 2.',
     why: {
       'A drum and a small cymbal on a stand': 'The metal parts are pairs of small jingles in slots around the frame, not a cymbal.',
       'A shaker and a woodblock in one frame': 'It is a head and metal jingles on a frame, most often wood.',
@@ -521,8 +521,8 @@ export const M08_LESSON: Lesson = {
   ],
   sound: {
     stages: [
-      { title: 'The hand strikes', text: 'Fingertips, a hand or a fist strike the head. That brief contact is where the ATTACK begins.', byVariant: { shaken: 'The hand shakes the whole frame, or rolls a thumb or finger along the head’s edge. The ATTACK comes from the jingles.', mounted: 'A stick (or a hand) strikes the head of the mounted tambourine. That brief contact is where the ATTACK begins.' } },
-      { title: 'The head is pushed in', text: 'The head bows in — its lowest shape, drawn here much larger than it really moves — then rings briefly: the low and mid BODY.', byVariant: { shaken: 'Shaken, the head barely bends: the frame moves as a whole, and the head goes with it.' } },
+      { title: 'A stroke or a shake begins', text: 'Fingertips, a hand or a fist strike the head. That brief contact is where the ATTACK begins.', byVariant: { shaken: 'The hand shakes the whole frame, or rolls a thumb or finger along the head’s edge. The ATTACK comes from the jingles.', mounted: 'A stick (or a hand) strikes the head of the mounted tambourine. That brief contact is where the ATTACK begins.' } },
+      { title: 'What the head does', text: 'The head bows in — its lowest shape, drawn here much larger than it really moves — then rings briefly: the low and mid BODY.', byVariant: { shaken: 'Shaken, the head barely bends: the frame moves as a whole, and the head goes with it.' } },
       { title: 'The jingles are thrown together', text: 'The frame jolts, and the loose jingle pairs are thrown against each other and their pins: a bright, metallic clash.' },
       { title: 'Sound leaves all around', text: 'The head radiates from BOTH faces — the back is open — and the jingles from all around the frame. A mic hears more of whichever it is closer to and faces.' },
     ],
@@ -550,7 +550,7 @@ export const M08_LESSON: Lesson = {
   },
   diagnostic,
   practice: {
-    task: 'Name the head and the jingles, place one mic that covers the real motion, explain two tonal perspectives, avoid transient overload, and check studio and live combinations in mono. With a real tambourine and the player’s agreement, you can record what you tried below.',
+    task: 'Name the head and the jingles, place one mic that covers the real motion, explain how two mic positions sound different, keep the loudest peaks clean, and check studio and live combinations in mono. With a real tambourine and the player’s agreement, you can record what you tried below.',
     fields: [
       { id: 'inst', label: 'Tambourine (head, jingles, rows)', kind: 'text' },
       { id: 'played', label: 'How it was played', kind: 'choice', choices: ['held and struck', 'shaken / rolled', 'mounted', 'a mix'] },

@@ -85,7 +85,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Where does the field a measurement mic is made for matter most?',
     options: ['In the highs, where the capsule is near a wavelength in size', 'In the lows, where the wavelengths run to many meters in length', 'Only at 1 kHz, where the calibrator makes its tone'],
     correct: 'In the highs, where the capsule is near a wavelength in size',
-    explain: 'At 10 kHz a wavelength is about 3.4 cm — not much larger than a 1/2 in capsule — so the capsule itself disturbs the field and the direction sound comes from changes the reading. In the lows the capsule is tiny against the wavelength.',
+    explain: 'At 10 kHz a wavelength is about 3.4 cm — only about three times the width of a 1/2 in capsule — so the capsule itself disturbs the field and the direction sound comes from changes the reading. In the lows the capsule is tiny against the wavelength.',
     why: {
       'In the lows, where the wavelengths run to many meters in length': 'Long waves pass a small capsule as if it were not there: the three responses differ little in the lows.',
       'Only at 1 kHz, where the calibrator makes its tone': 'The calibrator’s tone is a check of the chain, not where the fields differ most — that is the highs.',

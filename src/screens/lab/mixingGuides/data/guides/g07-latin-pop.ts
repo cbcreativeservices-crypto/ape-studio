@@ -124,7 +124,7 @@ export const GUIDE: MixingGuide = {
         "source": "Shaker / güiro (scraped gourd)",
         "cut": "HPF 300–500 Hz",
         "boost": "+1–2 dB at 8–12 kHz",
-        "notes": "Tuck low; harsh 3–5 kHz competes with sibilance"
+        "notes": "Tuck low; harsh 3–5 kHz competes with the vocal’s presence"
       },
       {
         "source": "Nylon guitar",

@@ -50,7 +50,7 @@ const base = stringsCopy({
   clearWhat: 'the mizrab hand, the left hand’s travel along the neck, the gourd and the player’s view',
   placementReveal: 'Toward the bridge tends to bring more attack and buzz; toward the neck, more string character and shimmer — and fret noise; farther back, more of the whole instrument and the room. Every sitar and room differs, so “it depends on this sitar” is fair too. Each zone’s TENDS TO HEAR line is an idea to check by ear, not a promised result.',
   typeNotes: {
-    sdcCard: 'Ideas to try: begin low, toward the bridge and the body; then change one thing — a little farther back, or a second mic high toward the neck — and listen to a slow opening and a strong stroke each time. Its omni capsule suits the close spot below the bridge in a quiet room.',
+    sdcCard: 'Ideas to try: begin low, toward the bridge and the body; then change one thing — a little farther back, or a second mic high toward the neck — and listen to a slow opening and a strong stroke each time. Its omni capsule suits the close spot below the bridge: being that close helps the sitar stand out from room noise.',
     instDynCard: 'Ideas to try with a dynamic: low toward the bridge on a stage, angled in; watch the proximity bass and the buzz.',
   },
   learnSeparate: 'Distance, position along the sitar and angle are separate variables: change one at a time and compare at matched levels. Distances are measured to the mic’s FRONT and rounded to about 5 mm.',

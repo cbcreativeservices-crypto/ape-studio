@@ -202,7 +202,7 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
             return (
               <Card key={id}>
                 <Point title={m.label.toUpperCase()}>{m.blurb}</Point>
-                <Text style={styles.line}>{m.transducer === 'dynamic' ? 'Power: none needed' : 'Power: needs phantom power from the desk'}</Text>
+                <Text style={styles.line}>{m.transducer === 'dynamic' ? 'Power: none needed' : 'Power: needs phantom power from the mixer or interface'}</Text>
                 <Text style={styles.line}>{spec.mountLine(m)}</Text>
                 <Text style={styles.line}>{p === 'cardioid' ? 'Pattern: cardioid — rejects most directly behind' : p === 'supercardioid' ? 'Pattern: supercardioid — rejects most off to each side of the rear' : `Pattern: ${PATTERN_LABELS[p]}`}</Text>
                 <Pressable

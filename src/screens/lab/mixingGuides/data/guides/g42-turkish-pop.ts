@@ -137,7 +137,7 @@ export const GUIDE: MixingGuide = {
         "notes": "Kanun has a wide range; check both hands’ registers"
       },
       {
-        "source": "Clarinet / zurna (loud folk shawm)",
+        "source": "Clarinet / zurna (loud double-reed folk pipe)",
         "cut": "HPF 150–200 Hz; −2–4 dB at 1–2 kHz if honky",
         "boost": "+1 dB at 5 kHz",
         "notes": "Zurna is extremely loud; mic far and expect to cut"

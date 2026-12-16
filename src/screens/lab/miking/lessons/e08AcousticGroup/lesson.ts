@@ -158,9 +158,9 @@ const scenarios: MikingScenario[] = [
     id: 'ac.place.1',
     page: 'placement',
     prompt: 'The outer player is weak in the pair. First change?',
-    options: ['Seat the group to fill the pair’s angle', 'Turn the outer player up in the mix to compensate', 'Add a spot on the outer player'],
-    correct: 'Seat the group to fill the pair’s angle',
-    explain: 'If the group does not fill the pair’s pickup angle, widen or move the array — or rearrange the players — before adding mics.',
+    options: ['Fit the group inside the pair’s angle', 'Turn the outer player up in the mix to compensate', 'Add a spot on the outer player'],
+    correct: 'Fit the group inside the pair’s angle',
+    explain: 'If an outer player sits outside the pair’s pickup angle, widen or move the array, or seat the players closer together, before adding mics.',
     why: {
       'Turn the outer player up in the mix to compensate': 'In a pair the outer player has no fader of their own.',
       'Add a spot on the outer player': 'A spot can help later; placement and seating come first.',
@@ -345,10 +345,10 @@ const symptoms: Symptom[] = [
   {
     id: 'ac.s.outer',
     observation: 'An outer player is weak',
-    firstChecks: 'Does the group fill the pair’s pickup angle? Widen or move the array, or rearrange the players.',
+    firstChecks: 'Is that player outside the pair’s pickup angle? Widen or move the array, or seat the players closer together.',
     options: ['Widen or move the pair; reseat', 'Turn the pair toward the weak player', 'Add an outrigger on that side'],
     correct: 'Widen or move the pair; reseat',
-    explain: 'Fill the pair’s angle with the group, or move the pair so the group fits it.',
+    explain: 'Seat the players inside the pair’s angle, or move the pair so the whole group fits it.',
     why: { 'Turn the pair toward the weak player': 'That pulls the whole image sideways.', 'Add an outrigger on that side': 'An extra far mic adds timing problems in a small group.' },
   },
   {

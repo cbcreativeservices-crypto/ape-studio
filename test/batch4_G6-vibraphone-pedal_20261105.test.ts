@@ -154,12 +154,12 @@ test('pedal up: the air is not drawn ringing and the display says so', () => {
   s.step(3);
   const free = drawn(s);
   assert.equal(free.airDrawn, true);
-  assert.equal(free.label('s3'), '③ TUBE AIR RINGS');
+  assert.equal(free.label('s3'), '③ RESONATOR AIR RINGS'); // D98 07-101
   assert.equal(free.label('dp'), undefined);
   s.pedal('up');
   const held = drawn(s);
   assert.equal(held.airDrawn, false);
-  assert.equal(held.label('s3'), '③ TUBE AIR DAMPED');
+  assert.equal(held.label('s3'), '③ RESONATOR AIR DAMPED');
   assert.equal(held.label('dp'), 'DAMPER ON THE BAR');
   assert.match(held.a11y, /damper is on the bar/);
 });

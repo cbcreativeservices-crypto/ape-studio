@@ -13,7 +13,7 @@ export const B17_COPY: Partial<LessonCopy> = {
   sceneSubject: { venue: 'a mock venue with an action point, an audience and a stereo center' },
   viewTag: { side: 'SIDE · ACROSS THE VENUE', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'across, to the left of the audience', minus: 'across, to the right of the audience', label: 'ACROSS', blurb: 'Across the venue (x).' },
+    x: { plus: 'across, to the right of the audience', minus: 'across, to the left of the audience', label: 'ACROSS', blurb: 'Across the venue (x).' },
     y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the floor.' },
     z: { plus: 'back from the audience', minus: 'toward the audience', label: 'BACK · IN', blurb: 'Back from the audience or toward it (z).' },
   },

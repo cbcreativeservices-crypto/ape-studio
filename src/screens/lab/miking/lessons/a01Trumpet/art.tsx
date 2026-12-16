@@ -56,14 +56,14 @@ export const A01_ART: LessonArt = {
       fallback: 'trumpet',
       bands: {
         trumpet: {
-          low: 'Low down the trumpet spreads its sound nearly all around — even toward the player’s back.',
+          low: 'At low frequencies the trumpet spreads its sound nearly all around — even toward the player’s back.',
           mid: 'In the middle the front starts to win: the sound spreads less to the sides and behind.',
-          high: 'From about 1 kHz up, the sound gathers forward along the bell’s axis, more so as the pitch rises — evenly around the axis, and much the same whether the player is loud or soft.',
+          high: 'From about 1 kHz up, the sound gathers forward along the bell’s axis, more so as the frequency rises — evenly around the axis, and much the same whether the player is loud or soft.',
         },
         flugelhorn: {
-          low: 'Low down a flugelhorn spreads its sound nearly all around, like every brass bell.',
+          low: 'At low frequencies a flugelhorn spreads its sound nearly all around, like every brass bell.',
           mid: 'In the middle the front starts to win.',
-          high: 'Up high the sound beams forward along the bell’s axis. Its larger bell starts to narrow the beam at a slightly lower pitch than a trumpet’s. That is the general trend for brass bells: treat it as a tendency.',
+          high: 'At high frequencies the sound beams forward along the bell’s axis. The flugelhorn’s larger bell starts to narrow the beam at a slightly lower frequency than a trumpet’s does. That is the general trend for brass bells: treat it as a tendency.',
         },
       },
       mutes: {

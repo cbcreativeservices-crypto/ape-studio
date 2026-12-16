@@ -94,9 +94,9 @@ const scenarios: MikingScenario[] = [
     id: 'ra.snd.2',
     page: 'sound',
     prompt: 'At a side seat about 1 m from the wall, what arrives soon after the direct sound?',
-    options: ['A strong early reflection off that wall', 'Nothing, until the whole room has filled', 'The rear wall’s reflection, ahead of the rest'],
-    correct: 'A strong early reflection off that wall',
-    explain: 'The nearby wall’s bounce travels only a little farther than the direct sound: it arrives early and strong — part of why that seat differs.',
+    options: ['An early reflection off that wall', 'Nothing, until the whole room has filled', 'The rear wall’s reflection, ahead of the rest'],
+    correct: 'An early reflection off that wall',
+    explain: 'The nearby wall’s bounce travels only a little farther than the direct sound: it arrives early — part of why that seat differs. A bare wall sends back a strong one; drawn curtains soften it, the highs most.',
     why: {
       'Nothing, until the whole room has filled': 'Reflections start arriving within milliseconds; the nearest surfaces come first.',
       'The rear wall’s reflection, ahead of the rest': 'The rear wall is far away from that seat’s path; the side wall’s bounce comes much earlier.',
@@ -192,7 +192,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Which test signal gives a repeatable impulse response?',
     options: ['A controlled sweep, deconvolved in software', 'A clap, as loud as the person can make it', 'Whatever music the band is rehearsing that day'],
     correct: 'A controlled sweep, deconvolved in software',
-    explain: 'A stable source playing a controlled sweep, unclipped, with the tail captured and deconvolved (turned into an impulse response): repeatable. Interrupted noise can estimate band decays too.',
+    explain: 'A stable source playing a controlled sweep, unclipped, with the tail captured and deconvolved (turned into an impulse response): repeatable. Interrupted noise (steady noise, suddenly stopped) can estimate band decays too.',
     why: {
       'A clap, as loud as the person can make it': 'Loud does not make it consistent, and it barely excites the lows.',
       'Whatever music the band is rehearsing that day': 'Music changes all the time: it is not a controlled test signal.',
@@ -322,8 +322,8 @@ const scenarios: MikingScenario[] = [
     id: 'ra.prac.gain',
     page: 'practice',
     prompt: 'Before the sweep: what do you check about the levels?',
-    options: ['Clean input, no output limiter, room for the tail', 'The level as high as the PA will go without a fault', 'The input set low, so nothing could possibly clip'],
-    correct: 'Clean input, no output limiter, room for the tail',
+    options: ['Clean input, no output limiting, range for the tail', 'The level as high as the PA will go without a fault', 'The input set low, so nothing could possibly clip'],
+    correct: 'Clean input, no output limiting, range for the tail',
     explain: 'Watch the input for clipping and the output for limiting, at a safe, modest level, with enough range for the decay above the floor.',
     why: {
       'The level as high as the PA will go without a fault': 'Not the PA’s maximum: a safe level that stays clean, with enough range above the noise.',

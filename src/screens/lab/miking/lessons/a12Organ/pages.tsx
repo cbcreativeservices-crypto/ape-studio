@@ -85,16 +85,16 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
         params: [
           { kind: 'options', id: 'compare', label: 'COMPARE', valueLabel: compare === 'samePitch' ? 'SAME PITCH' : 'SAME LENGTH', selectedId: compare, onSelect: (id) => setCompare(id as PipeCompare), sticky: true, options: [{ id: 'samePitch', label: 'SAME PITCH', blurb: 'A stopped pipe half the open pipe’s length sounds the same note.' }, { id: 'sameLength', label: 'SAME LENGTH', blurb: 'At the same length, the stopped pipe sounds an octave lower.' }] },
           // Three harmonics: tap choices, not a fader (owner 2026-10-14, slider audit #5).
-          { kind: 'options', id: 'mode', label: 'HARMONIC', valueLabel: `#${k}`, valueA11y: `the ${k === 1 ? 'lowest' : k === 2 ? 'second' : 'third'} resonance of the pipe — open ×${hOpen}, stopped ×${hStop}`, selectedId: String(k), onSelect: (id) => setK(Number(id)), sticky: true, options: [{ id: '1', label: '#1 LOWEST' }, { id: '2', label: '#2 SECOND' }, { id: '3', label: '#3 THIRD' }] },
+          { kind: 'options', id: 'mode', label: 'RESONANCE', valueLabel: `#${k}`, valueA11y: `the ${k === 1 ? 'lowest' : k === 2 ? 'second' : 'third'} resonance of the pipe — open ×${hOpen}, stopped ×${hStop}`, selectedId: String(k), onSelect: (id) => setK(Number(id)), sticky: true, options: [{ id: '1', label: '#1 LOWEST' }, { id: '2', label: '#2 SECOND' }, { id: '3', label: '#3 THIRD' }] },
         ],
         initialParam: 'compare',
       },
       well: (
         <>
           {lesson.predictions.sound ? <PredictCard p={lesson.predictions.sound} value={predicted} onPick={setPredicted} /> : null}
-          <Landing looking="Two flue pipes, cut open · the mouth at the bottom" prompt="Choose COMPARE and tap through HARMONIC. Where is the pressure still, and which harmonics can each pipe sound?" />
+          <Landing looking="Two flue pipes, cut open · the mouth at the bottom" prompt="Choose COMPARE and tap through RESONANCE. Where is the pressure still, and which harmonics can each pipe sound?" />
           <Card>
-            <Point title="WHY 16′ AND 32′ NAME A PITCH">{`An open pipe sounds about c ÷ 2L (c = the speed of sound, L = the pipe’s length); a stopped pipe — capped at the top — about c ÷ 4L, an octave lower for the same length, and only the odd harmonics. So a stop labeled 8′ made of stopped pipes is only about 4′ long. The low C of an 8′ open stop is about ${Math.round(f8)} Hz, about ${fmtLen(Lopen * 1000)} long here.`}</Point>
+            <Point title="WHY 16′ AND 32′ NAME A PITCH">{`An open pipe sounds about c ÷ 2L (c = the speed of sound, L = the pipe’s length); a stopped pipe — capped at the top — about c ÷ 4L, an octave lower for the same length, and only the odd harmonics. So the longest pipe of an 8′ stop made of stopped pipes is only about 4′ long. The low C pipe of an open 8′ stop sounds about ${Math.round(f8)} Hz and is about ${fmtLen(Lopen * 1000)} long here.`}</Point>
           </Card>
           <Note>Read the label as the pitch, not the pipe: verify the real lowest notes by ear, through the real monitoring, rather than inferring them from a label.</Note>
         </>
@@ -126,7 +126,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
               setSeen((s) => (s.has(id) ? s : new Set([...s, id])));
             },
             sticky: true,
-            options: LISTEN.map((q) => ({ id: q.id, label: q.label, blurb: q.id === 'spot' ? 'Close to the Great: its sound arrives first, the others well after.' : q.id === 'study' ? 'A listening position in the pews.' : 'Farther back: the paths are closer to equal.' })),
+            options: LISTEN.map((q) => ({ id: q.id, label: q.label, blurb: q.id === 'spot' ? 'Close to the Great and the Positive below it: these two arrive first, almost together; the Pedal and the Swell come later.' : q.id === 'study' ? 'A listening position in the pews.' : 'Farther back: the paths are closer to equal.' })),
           },
         ],
         initialParam: 'listen',
@@ -137,8 +137,8 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
           <Card>
             <Point title="ONE ORGAN, MANY PLACES">{`A large organ sounds from many ranks in several places — towers, a box behind shutters, a division in front, sometimes one at the far end of the room. At ${at.short.toLowerCase()}, the first and last divisions arrive about ${spread.toFixed(1)} ms apart. A mic a few centimeters from one pipe hears that pipe, not the organ.`}</Point>
           </Card>
-          <Body>{`Activity: ${seen.size >= 3 ? 'done — you listened from all three positions' : `positions heard: ${seen.size}`}.`}</Body>
-          {seen.size >= 3 && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. Close to one division, the others arrive much later and quieter; farther back, the paths even out — the room blends them.`}</Note> : null}
+          <Body>{`Activity: ${seen.size >= 3 ? 'done — you tried all three positions' : `positions tried: ${seen.size}`}.`}</Body>
+          {seen.size >= 3 && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. Close to the Great, the Swell and the Pedal arrive later and quieter; farther back, the paths even out — the room blends them.`}</Note> : null}
         </>
       ),
     },
@@ -165,7 +165,7 @@ function OrganSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
         <>
           <Landing looking="The nave cut along its length · one resonance near a pedal note" prompt="Choose a PEDAL NOTE and drag MOVE THE PAIR. How much does the low note change over a short move?" />
           <Card>
-            <Point title="WHY THE PEDAL CAN VANISH">The room has its own resonances. Near a low pedal note, the pressure swings strongly in some places and stays still in others — so a step or two can take the pair from strong pedal to almost none. This picture shows one ideal resonance along the length; a real room mixes many, in every direction.</Point>
+            <Point title="WHY THE PEDAL CAN VANISH">The room has its own resonances. Near a low pedal note, the pressure swings strongly in some places and stays still in others — so a move of a few steps can take the pair from strong pedal to almost none. The higher the note, the shorter the move. This picture shows one ideal resonance along the length; a real room mixes many, in every direction.</Point>
           </Card>
           <Note>Compare nearby safe floor positions with the lowest pedal notes and the real monitoring — and do not high-pass the pedal away by reflex.</Note>
         </>
@@ -310,7 +310,7 @@ function OrganSetting(p: PageProps) {
         <>
           <Card>
             <Point title="MEET THE ORGANIST AND THE VENUE">Ask for the stop list and the divisions, exposed or enclosed pipework, any antiphonal or remote ranks, the pedal range, choir or instruments, and the service, concert or stream routing. Venue and organ staff control the lofts, galleries, chambers and historic fixtures.</Point>
-            <Point title="HEAR IT">Ask for soft solo stops, a bright reed or mixture, full organ, the lowest pedal notes and quick changes. Note where a swell shutter opens and whether the room will be full.</Point>
+            <Point title="HEAR IT">Ask for soft solo stops, a bright reed stop, a mixture (a stop that sounds several high pipes for each key), full organ, the lowest pedal notes and quick changes. Note where a swell shutter opens and whether the room will be full.</Point>
             <Point title="DECIDE WHAT IT IS FOR">A recording, a stream of a service, or local PA? Organs are usually picked up for recording or broadcast rather than amplified in the same room — a common practice, not a rule. Do not add the organ to the PA just because a mic is up.</Point>
             <Point title="SAFE ACCESS">Accessible floor stands whenever they meet the goal. Anything elevated or suspended needs the venue’s approval and a qualified rigger with rated supports — never hang a mic from pipes, ornament, sprinklers, lighting or an unverified beam.</Point>
           </Card>

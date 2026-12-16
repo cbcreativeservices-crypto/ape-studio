@@ -112,7 +112,7 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
         question="A client demands the mix “hit −8 LUFS because streaming”. The professionally honest answer:"
         options={['Comply — platform numbers are hard requirements for mixes', 'Explain normalization: deliver dynamics, plus a loud reference', 'Refuse to discuss loudness targets with clients at all', 'Quietly deliver whatever loudness you personally prefer']}
         correct={1}
-        explain="On normalized playback, streaming services turn masters down to their own loudness — a crushed −8 LUFS master plays at about the SAME volume as a dynamic one near the target, minus the life. Measurement informs; it does not conduct."
+        explain="On normalized playback, streaming services turn masters down to their own loudness — a crushed −8 LUFS master plays at about the SAME volume as a dynamic one near the target, minus the life. Measurement informs; it does not conduct. The loud reference is an extra, louder copy so the client can compare."
         wrong={[
           'Check what the platforms actually do to delivered masters before treating a number as a spec.',
           undefined,
@@ -130,7 +130,7 @@ function PageTranslation({ ctx }: { ctx: PageCtx }) {
 
 const DELIVERABLES = [
   { id: 'tracks', name: 'Tracks vs multitracks vs stems', blurb: 'Tracks: the raw recordings. Multitracks: all of them, delivered. STEMS: rendered SUBMIXES (drums, music, vocals…) that sum back to the mix.' },
-  { id: 'alts', name: 'Alternate mixes', blurb: 'Instrumental · a cappella · TV mix (everything minus lead vocal) · clean (no explicit lyrics) · performance mix. Same mix, planned subtractions.' },
+  { id: 'alts', name: 'Alternate mixes', blurb: 'Instrumental · a cappella · TV mix (everything minus lead vocal) · clean (no explicit lyrics) · performance mix (for singing live over it, with most of the lead vocal taken out). Same mix, planned subtractions.' },
   { id: 'sets', name: 'Standard stem sets', blurb: 'A common ask: drums · bass · music · vocals · FX. Agree on the SET before bouncing — “stems” without a list is a guaranteed redo.' },
   { id: 'align', name: 'Identical starts & lengths', blurb: 'Every stem and alternate starts at the same timestamp and runs the same length — drop them on a timeline and they line up, no questions.' },
   { id: 'naming', name: 'Names & versions', blurb: 'Song_StemName_v3_2026-09-11.wav. The filename answers what, which version, when — forever.' },
@@ -411,7 +411,7 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     fixed: { lead: { eq: { hz: 3200, gainDb: 1, q: 1.2 } }, gtr: { eq: { hz: 3000, gainDb: 0, q: 1.2 } }, perc: { faderDb: -2 } },
     options: ['Presence-range pileup — several parts boosted with bells into the same 2–4 kHz band', 'The mix needs more low end to balance it', 'The sample rate is too low', 'The room’s acoustics are harsh, not the mix'],
     correct: 0,
-    explain: 'Harshness concentrates where the ear is most sensitive (2–4 kHz). Three parts each “given presence” is a pileup — undo the stacked boosts; brightness returns as clarity instead of pain.',
+    explain: 'Harshness concentrates where the ear is most sensitive (2–4 kHz). Two parts boosted in the same band, with the percussion turned up on top, is a pileup — undo the stacked boosts and lower the percussion; brightness returns as clarity instead of pain.',
     wrong: [undefined, 'Adding low end just makes a harsh mix LOUD and harsh.', 'Harshness is spectral balance, not resolution.', 'A real possibility in life — but here the boosts are printed in the session.'],
   },
   {
@@ -423,7 +423,7 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     options: ['The vocal fader simply needs another +6 dB, done', 'Competitors at full level in its range, plus heavy reverb setting it back', 'The vocalist needs to re-record the take louder', 'Add a vocal widener so it stands out from the band'],
     correct: 1,
     explain: 'A buried vocal is usually a CROWD problem plus a DEPTH problem: the space around it is occupied, and drowning it in reverb pushes it behind the band. Lower the competitors, dry the voice forward.',
-    wrong: ['The meter already says it is loud enough — the fader was never the story.', undefined, 'The recording is fine; the mix seated it badly.', 'Width moves it sideways, not FORWARD — and costs mono.'],
+    wrong: ['The meter already says it is loud enough — the fader was never the story.', undefined, 'The recording is fine; the mix seated it badly.', 'Width spreads it sideways, not FORWARD — and costs level in mono.'],
   },
 ];
 
@@ -529,9 +529,9 @@ const FLAWED: MixSettings = {
 };
 
 const FINAL_ADV_STEPS = [
-  { id: 'diagnose', name: '1 · Diagnose', blurb: 'Listen to the handoff and name its problems (check below).', verified: true },
-  { id: 'balance', name: '2 · Rebuild the balance', blurb: 'Lead up, guitar tamed — at least four channels reshaped.', verified: true },
-  { id: 'masking', name: '3 · Clear the mud', blurb: 'A high-pass or cut on the keys’ low-mid buildup.', verified: true },
+  { id: 'diagnose', name: '1 · Diagnose', blurb: 'Listen to the handoff and name its problems (the check at the top of this page).', verified: true },
+  { id: 'balance', name: '2 · Rebuild the balance', blurb: 'LEAD at −2 dB or higher, GTR at +1 dB or lower, at least four channels changed.', verified: true },
+  { id: 'masking', name: '3 · Clear the mud', blurb: 'Tap HIGH-PASS THE KEYS under the console to clear their low-mid buildup.', verified: true },
   { id: 'space', name: '4 · Rescue the depth', blurb: 'Rein in the drowned sends (YOUR REPAIR dries the space as you balance).', verified: true },
   { id: 'bus', name: '5 · Conservative bus', blurb: 'YOUR REPAIR carries gentle glue (2:1, slow) — hear that it holds hands without pumping.', verified: true },
   { id: 'translate', name: '6 · Translation check', blurb: 'Fold your repair to mono.', verified: true },
@@ -622,7 +622,7 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>THE REPAIR CONSOLE</Eyebrow>
-        <Prompt>These faders ARE the flawed handoff — every number you see is someone else’s mistake. Fix them here.</Prompt>
+        <Prompt>These faders ARE the flawed handoff — some of these numbers are someone else’s mistakes. Find them and fix them here.</Prompt>
         <MiniConsole tracks={TRACK_IDS} value={mix} onChange={setMix} show={{ fader: true, pan: true, mute: true, pol: true }} />
         <Btn
           label={mix.keys?.hpHz ? '✓ KEYS HIGH-PASSED (220 Hz)' : 'HIGH-PASS THE KEYS (220 Hz)'}
@@ -665,7 +665,7 @@ function PageAdvFinal({ ctx }: { ctx: PageCtx }) {
           <Body>
             You diagnosed, repaired, glued, translated and shipped a mix you did not start — the advanced skill in one sentence.
             {priorities.length === 3 ? ` And your page-2 contract — ${priorities.join(', ')} — did the repair honor it? That question, asked at the end of every mix, is the habit that keeps improving you.` : ''}{' '}
-            Both mixing labs are yours now; the deep-dive labs (EQ, dynamics, de-esser, ear training, analyzers) sharpen every edge you just used.
+            This repair used ideas from both mixing labs; the deep-dive labs (EQ, dynamics, de-esser, ear training, analyzers) sharpen every edge you just used.
           </Body>
         </Card>
       ) : null}

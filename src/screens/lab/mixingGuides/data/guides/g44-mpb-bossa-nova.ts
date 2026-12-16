@@ -187,7 +187,7 @@ export const GUIDE: MixingGuide = {
         "ratio": "3:1",
         "attackRelease": "20–30 ms / 100 ms",
         "gainReduction": "2–4 dB",
-        "notes": "Evens note level without losing the walk"
+        "notes": "Evens note level without flattening the groove"
       },
       {
         "source": "Piano",

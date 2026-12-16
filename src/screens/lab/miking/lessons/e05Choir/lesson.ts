@@ -99,7 +99,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A mic a meter in front of the first row. Why is the back row quieter in it?',
     options: ['It is farther away, behind other singers', 'The back row sings more quietly than the others', 'The back row faces the ceiling'],
     correct: 'It is farther away, behind other singers',
-    explain: 'The back row is farther from the mic and sings past the heads in front. Raising the mic, aiming at the back rows, or moving back evens the distances out.',
+    explain: 'The back row is farther from the mic and sings past the heads in front. Raising the mic or moving it back evens the distances out; aiming at the back rows gives them the mic’s front.',
     why: {
       'The back row sings more quietly than the others': 'They may sing as loud as anyone; distance makes the difference at the mic.',
       'The back row faces the ceiling': 'Every row faces the conductor; the risers lift them, not turn them.',
@@ -188,7 +188,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Where is a choir’s area mic aimed?',
     options: ['At the middle or back rows', 'At the tops of the front heads', 'At the floor in front of them'],
     correct: 'At the middle or back rows',
-    explain: 'Aim at the vocal area — the middle rows, or the back row for a deep choir — not at the tops of heads. Aiming back evens the distances to the rows.',
+    explain: 'Aim at the vocal area — the middle rows, or the back row for a deep choir — not at the tops of heads. Aiming back evens the levels: the far row gets the mic’s front, the near row a little less.',
     why: {
       'At the tops of the front heads': 'Heads do not sing: aim at the mouths of the rows you want to even out.',
       'At the floor in front of them': 'The floor reflects; the voices leave from the mouths, higher up.',
@@ -223,8 +223,8 @@ const scenarios: MikingScenario[] = [
     id: 'ch.rec.3',
     page: 'context',
     prompt: 'FROM EARLIER · Why aim an area mic at the back row of a deep choir?',
-    options: ['It evens the distances to the rows', 'The back row is louder than the front', 'It keeps the mic off the floor'],
-    correct: 'It evens the distances to the rows',
+    options: ['It evens the levels of the rows', 'The back row is louder than the front', 'It keeps the mic off the floor'],
+    correct: 'It evens the levels of the rows',
     explain: 'Aimed back, the front row sits off the mic’s axis while the back row is on it: the farther row gets the mic’s front, the nearer row a little less.',
     why: {
       'The back row is louder than the front': 'Usually the reverse at the mic: the back row is farther away.',

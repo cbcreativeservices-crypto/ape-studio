@@ -3,8 +3,8 @@
  *
  *   per drum: B (base centre, on its support ring), u (axis, up and tilted
  *   toward the audience), H (head centre = B + height·u), the head's radius
- *   and its black patch (centred on the dayan; off-centre toward the player
- *   on the bayan)
+ *   and its black patch (centred on the dayan; off-centre on the bayan, on
+ *   the far side of its head, about one o'clock as the player sees it)
  *   MID  the area between the two heads (the shared-mic target)
  *
  * Solids: one cylinder per drum (its widest radius, base to head). The art,
@@ -32,7 +32,11 @@ function drum(id: DrumId): TablaDrum {
   // The head's in-plane direction toward the audience (square to u).
   const ex = unit(sub(AUD, mul(u, u.x)));
   const patchR = headR * (dayan ? D.dayanPatch.mm : D.bayanPatch.mm);
-  const patchC = dayan ? H : add(H, mul(ex, -headR * D.bayanOffset.mm));
+  // The bayan's patch: on the far side (+ex, toward the audience), turned
+  // clockwise as the player sees it (toward the player's right, +z).
+  const clock = D.bayanOffsetClock.mm * DEG;
+  const off = add(mul(ex, Math.cos(clock)), mul(v3(0, 0, 1), Math.sin(clock)));
+  const patchC = dayan ? H : add(H, mul(off, headR * D.bayanOffset.mm));
   return { id, B, u, H, height, maxR: (dayan ? D.dayanW.mm : D.bayanW.mm) / 2, headR, patchR, patchC, tiltDeg: tilt / DEG, ex };
 }
 
@@ -51,7 +55,7 @@ const parts: Part[] = [
   { id: 'ta.dayanBody', label: 'dayan body (wood)', short: 'dayan body', role: 'The dayan’s wooden shell: a thick, near-cylindrical body.', solid: { kind: 'cyl', a: DAYAN.B, b: DAYAN.H, r: DAYAN.maxR }, clearance: CLEAR, prov: D.dayanW.prov },
   { id: 'ta.dayanLacing', label: 'lacing and tuning blocks', short: 'lacing', role: 'Straps laced from the head’s braided rim to the base, over wooden blocks that are tapped to tune the dayan. Tuning is the player’s, never the engineer’s.', prov: ill('lacing drawn generically') },
   { id: 'ta.bayanHead', label: 'bayan head', short: 'bayan head', role: 'The larger drum’s head, on the player’s left here. The player presses it with the heel of the hand to bend the pitch — the hand moves across it all the time.', prov: D.bayanHeadD.prov },
-  { id: 'ta.bayanPatch', label: 'black patch (bayan, off-center)', short: 'bayan patch', role: 'The bayan’s black patch sits OFF-center (drawn here toward the player) — unlike the dayan’s.', prov: D.bayanOffset.prov },
+  { id: 'ta.bayanPatch', label: 'black patch (bayan, off-center)', short: 'bayan patch', role: 'The bayan’s black patch sits OFF-center (drawn here away from the player) — unlike the dayan’s.', prov: D.bayanOffset.prov },
   { id: 'ta.bayanBody', label: 'bayan body (metal kettle)', short: 'bayan body', role: 'The bayan’s kettle-shaped body — metal in the pair drawn here; clay in some others.', solid: { kind: 'cyl', a: BAYAN.B, b: BAYAN.H, r: BAYAN.maxR }, clearance: CLEAR, prov: D.bayanW.prov },
   { id: 'ta.rings', label: 'support rings', short: 'rings', role: 'Cloth rings the drums sit in, holding each one steady at the tilt the player chooses. Keep cables away from them.', prov: D.ringH.prov },
 ];
@@ -161,7 +165,7 @@ export const TABLA_ZONES: DocumentedZone[] = [
   sector({
     id: 'ta.D',
     label: 'A room mic',
-    band: 'In a good studio room, try a separate mic about 1–2 m (3–6½ ft) away, placed by the room’s sound — blended in softly.',
+    band: 'In a good studio room, try a separate mic about 1–2 m (3–6½ ft) away, placed where the room sounds good — blended in softly.',
     quote: 'Method D: test an additional room microphone roughly 1–2 m away, choosing its actual position by the room sound',
     d: [1000, 2000],
     a: [30, 85],

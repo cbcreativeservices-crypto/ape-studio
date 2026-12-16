@@ -333,8 +333,8 @@ const scenarios: MikingScenario[] = [
     id: 'lv.prac.3',
     page: 'practice',
     prompt: 'What would justify a second vocal mic?',
-    options: ['The first works alone, the pair adds, mono holds', 'Two channels give the mixer more to choose from', 'The voice needs more level than one mic gives'],
-    correct: 'The first works alone, the pair adds, mono holds',
+    options: ['The first works alone; the pair is better, even in mono', 'Two channels give the mixer more to choose from', 'The voice needs more level than one mic gives'],
+    correct: 'The first works alone; the pair is better, even in mono',
     explain: 'A second mic — a different perspective, or a different mic to blend — adds a delay and the room. If the pair loses body, move or rebalance, check polarity — or leave it out.',
     why: {
       'Two channels give the mixer more to choose from': 'More channels add spill and a combined sound to check. A second mic should earn its place.',

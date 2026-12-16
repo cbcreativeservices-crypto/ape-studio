@@ -465,7 +465,7 @@ registerActivityChecks({
     {
       id: 'di-on-instruments',
       label:
-        'The bass and the acoustic guitar pickup reach the console through a DI on a balanced connection',
+        'The bass and the acoustic guitar pickup reach the console through a DI box on an XLR connection',
       met: (c) => {
         const direct = inputs(c).filter((r) => /bass|acoustic/i.test(cell(r, 'in_source')));
         return (
@@ -559,7 +559,7 @@ registerActivityChecks({
     {
       id: 'accepted-risk-recorded',
       label:
-        'Anything accepted rather than fixed is in the conditions table with an owner, a date and who accepted it',
+        'At least one accepted risk, such as no backup console, is in “Approved conditions” with an owner, a date and who accepted it',
       met: (c) => {
         const conditions = rows(c.get('readiness', 'conditions'));
         return (

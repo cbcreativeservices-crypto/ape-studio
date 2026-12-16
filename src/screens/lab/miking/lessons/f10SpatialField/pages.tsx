@@ -5,8 +5,8 @@
  *
  *   MEET IT          START → WHAT IT IS → THE SCENE (step through the
  *                    listener's point, the front source, the moving source,
- *                    the footpath, the wall, the PA) → WHERE THE SOUND COMES
- *                    FROM (the walker scrubbed along the footpath by a
+ *                    the walkway, the wall, the PA) → WHERE THE SOUND COMES
+ *                    FROM (the walker scrubbed along the walkway by a
  *                    finger, its direction from the face; the wall's
  *                    reflection, its delay from the drawing) → THE
  *                    DELIVERABLE FIRST → checks
@@ -194,7 +194,7 @@ function sceneItems(lesson: PageProps['lesson'], variant: string): SceneItem[] {
     front,
     it('sp.singer', PLAZA.singerMouth, 'SINGER'),
     it('sp.walker', v3(w.x, w.y, w.z), 'WALKER'),
-    { id: 'sp.path', label: 'the public footpath', short: 'FOOTPATH', at: v3(2900, -300, 1500), text: 'A public route across the square. Nothing of the setup stands in it: not a stand, not a cable, not a wide array — people need the way.' },
+    { id: 'sp.path', label: 'the public walkway', short: 'WALKWAY', at: v3(2900, -300, 1500), text: 'A public route across the square. Nothing of the setup stands in it: not a stand, not a cable, not a wide array — people need the way.' },
     it('sp.wall', v3(PLAZA.wallX, -2000, 0), 'WALL'),
   ];
 }
@@ -216,7 +216,7 @@ function F10Meet(p: PageProps) {
   const [view, setView] = useState<ViewId>('top');
   const item = items[Math.min(k, items.length - 1)];
 
-  // WHERE THE SOUND COMES FROM: the walker scrubbed along the footpath.
+  // WHERE THE SOUND COMES FROM: the walker scrubbed along the walkway.
   const [t, setT] = useState(WALKER_AT);
   const [predicted, setPredicted] = useState<string | null>(null);
   const [walked, setWalked] = useState({ left: false, right: false });
@@ -354,7 +354,7 @@ function F10Meet(p: PageProps) {
             )}
           </FieldStage>
         ),
-        badge: 'From above · blue = straight paths to the listener’s point · a simplified picture: no head shadow drawn',
+        badge: 'From above · dashed lines = paths to the listener’s point (blue: singer or PA; amber: walker) · a simplified picture: no head shadow drawn',
         bezel: isEvent(variant)
           ? [
               { k: 'PERFORMER', v: `${fmtM(dDirect)} · AHEAD`, flex: 1.4 },
@@ -844,7 +844,7 @@ const PLACE_ZONES: Record<'plaza' | 'event', PlaceZone[]> = {
   plaza: [
     { id: 'listen', label: 'Where a standing listener would be', band: 'At the listener’s point, the ears about 1.5–1.8 m up, the front to the scene front.', tendency: 'The square as a listener hears it: the singer ahead, the walker crossing, the wall behind.', x: [-800, 1200], z: [-1000, 1000], h: [1500, 1800] },
     { id: 'seated', label: 'A seated listener’s height', band: 'The same place, the ears about 1.1–1.3 m up.', tendency: 'A seated point of view: what is near counts for more.', x: [-800, 1200], z: [-1000, 1000], h: [1100, 1300] },
-    { id: 'closer', label: 'Closer to the singer, past the footpath', band: 'An idea to try: about 1–2 m from the singer, beyond the footpath, ears at standing height.', tendency: 'More of the singer and less of the square — the walker passes behind.', x: [3900, 4900], z: [-900, 900], h: [1500, 1800] },
+    { id: 'closer', label: 'Closer to the singer, past the walkway', band: 'An idea to try: about 1–2 m from the singer, beyond the walkway, ears at standing height.', tendency: 'More of the singer and less of the square — the walker passes behind.', x: [3900, 4900], z: [-900, 900], h: [1500, 1800] },
   ],
   event: [
     { id: 'listen', label: 'In the audience, between the PA loudspeakers', band: 'At the audience’s listening point, about 1.5–1.8 m up, centered between the PAs.', tendency: 'The event as the audience hears it: the PA, the crowd and the place.', x: [-800, 1500], z: [-1200, 1200], h: [1500, 1800] },
@@ -853,7 +853,7 @@ const PLACE_ZONES: Record<'plaza' | 'event', PlaceZone[]> = {
   ],
 };
 
-/** Where a rig's stand may not stand (the public footpath, the wall, the
+/** Where a rig's stand may not stand (the public walkway, the wall, the
  *  singer's space; the stage, the PA). */
 /** Where a ZONE pick puts the rig's center (fix round 2026-11-14, F9 phase 2:
  *  F10 had no ZONE key). The zone's middle, at mid height, else the first
@@ -872,7 +872,7 @@ function blockedAt(variant: string, c: Vec3): string | null {
     for (const b of PA_BOXES) if (Math.abs(c.x - (b.min.x + b.max.x) / 2) < 700 && Math.abs(c.z - (b.min.z + b.max.z) / 2) < 700) return 'the PA loudspeaker';
     return null;
   }
-  if (c.x >= PLAZA.path.x0 - 200 && c.x <= PLAZA.path.x1 + 200) return 'the public footpath';
+  if (c.x >= PLAZA.path.x0 - 200 && c.x <= PLAZA.path.x1 + 200) return 'the public walkway';
   if (c.x <= PLAZA.wallX + 400) return 'the wall';
   if (Math.hypot(c.x - PLAZA.singerMouth.x, c.z - PLAZA.singerMouth.z) < 900) return 'the singer’s space';
   return null;
@@ -895,7 +895,7 @@ function F10Placement(p: PageProps) {
     { title: 'WHERE TO BEGIN', text: 'At the listener’s point: where a listener would be for the experience you are making — in the middle of the square or among the audience, clear of where people walk.', view: 'top' as ViewId },
     { title: 'THE HEIGHT', text: `The ears about ${fmtMFt(EAR_STANDING)} up for a standing listener, about ${fmtMFt(EAR_SEATED)} seated — on a stable stand.`, view: 'side' as ViewId },
     { title: 'THE FRONT', text: 'The face (or the front mark, or the front Mid) toward the scene front: left and right labeled, the front written in the log.', view: 'top' as ViewId },
-    { title: 'CLEARANCE', text: 'Clear of the public footpath and of people, the stand weighted against wind, the cables secured — and nothing within 3 m (10 ft) of a power line, more for higher voltages or if unsure.', view: 'top' as ViewId },
+    { title: 'CLEARANCE', text: 'Clear of the public walkway and of people, the stand weighted against wind, the cables secured — and nothing within 3.1 m (10 ft) of a power line, more for higher voltages or if unsure.', view: 'top' as ViewId },
     { title: 'THE DESTINATION', text: 'For a binaural head: headphones. Check the take on them before moving on — a pleasing headphone image is not proof of accurate direction for every listener.', view: 'top' as ViewId },
   ];
   const pc = pieces[ex];
@@ -1120,7 +1120,7 @@ function F10Placement(p: PageProps) {
         <>
           <Body>After our research, each blue zone is where we suggest you begin for that point of view — measured from the ground, facing the scene front. They are starting points, not rules: walk and listen at other places, and use your ears and the place. Experimentation is encouraged.</Body>
           <Body>Height, place and facing are separate decisions; change one at a time and log each — the front, the height, the channel map — with the take.</Body>
-          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, nothing within 3 m (10 ft) of a power line (more for higher voltages, or if unsure), and ${SAFETY_WORDS.lightning.split(' — ')[0].replace('If', 'if')}.`}</Note>
+          <Note tone="warn">{`Clearance comes first: never in a public route, the stand weighted against wind, nothing within 3.1 m (10 ft) of a power line (more for higher voltages, or if unsure), and ${SAFETY_WORDS.lightning.split(' — ')[0].replace('If', 'if')}.`}</Note>
         </>
       ),
     },
@@ -1259,7 +1259,7 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
     { kind: 'toggle', id: 'link', label: s.linked ? 'LINKED' : 'UNLINKED', value: s.linked, onToggle: () => setS((q) => ({ ...q, linked: !q.linked })) },
     { kind: 'options', id: 'format', label: 'OUTPUT', valueLabel: s.format ? (s.format === 'fuma' ? 'FuMa' : 'ambiX') : '—', selectedId: s.format, onSelect: (id) => setS((q) => ({ ...q, format: id as 'fuma' | 'ambix' })), options: [{ id: 'ambix', label: 'ambiX', blurb: 'Channels W, Y, Z, X; W not scaled down.' }, { id: 'fuma', label: 'FuMa', blurb: 'Channels W, X, Y, Z; W 3 dB down.' }] },
     { kind: 'toggle', id: 'lfe', label: s.lfe ? 'LFE FED' : 'LFE CLEAR', value: s.lfe, onToggle: () => setS((q) => ({ ...q, lfe: !q.lfe })) },
-    { kind: 'options', id: 'source', label: 'SOURCE', valueLabel: src.label.toUpperCase().slice(0, 8), selectedId: srcId, onSelect: setSrcId, options: TEST_SOURCES.map((q) => ({ id: q.id, label: `A test source ${q.label}`, blurb: 'Where a sound really is; the amber dot shows where it lands after the conversion.' })) },
+    { kind: 'options', id: 'source', label: 'SOURCE', valueLabel: src.label.toUpperCase().slice(0, 8), selectedId: srcId, onSelect: setSrcId, options: TEST_SOURCES.map((q) => ({ id: q.id, label: `A test source ${q.label}`, blurb: 'Where a sound really is; the solid dot shows where it lands after the conversion.' })) },
   ];
   return {
     key: 'drill',
@@ -1284,10 +1284,10 @@ function useDrillStep(onInteractive: (id: string) => void, done: boolean): Mikin
           {(px) => <DrillArt s={s} sel={sel} src={src} px={px} />}
         </FieldStage>
       ),
-      badge: 'Green light = the capsule the converter expects · white ring = where the test source is · amber dot = where it lands · a simplified picture of the conversion',
+      badge: 'Green light = the capsule the converter expects · white ring = where the test source is · solid dot = where it lands (red = off target, amber = on target) · a simplified picture of the conversion',
       bezel: [
         { k: 'ORDER', v: wrong.length ? `TRACKS ${wrong.join(',')}` : 'OK', tint: wrong.length ? '#ff5a48' : '#5bff85', flex: 1.1 },
-        { k: 'GAINS', v: spread > 0.5 ? `±${spread.toFixed(1)} dB` : s.linked ? 'LINKED' : 'UNLINKED', tint: spread > 0.5 || !s.linked ? '#ff5a48' : '#5bff85', flex: 1 },
+        { k: 'GAINS', v: spread > 0.5 ? `DIFF ${spread.toFixed(1)} dB` : s.linked ? 'LINKED' : 'UNLINKED', tint: spread > 0.5 || !s.linked ? '#ff5a48' : '#5bff85', flex: 1 },
         { k: 'OUTPUT', v: s.format ? (s.format === 'fuma' ? 'FuMa' : 'ambiX') : '—', tint: s.format ? undefined : '#ff5a48', flex: 0.8 },
         { k: 'LFE', v: s.lfe ? 'FED' : 'CLEAR', tint: s.lfe ? '#ff5a48' : '#5bff85', flex: 0.7 },
       ],

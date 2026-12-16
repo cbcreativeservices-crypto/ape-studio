@@ -223,11 +223,11 @@ const scenarios: MikingScenario[] = [
     id: 'spk.place.2',
     page: 'placement',
     prompt: 'You slide the mic from the center of the cone toward its edge, keeping the same distance. What should you expect?',
-    options: ['A mellower sound, as a tendency to check', 'A louder sound with a fixed lift in the bass', 'No change, since the distance has not moved'],
+    options: ['A mellower sound, as a tendency to check', 'A louder sound with a fixed amount of extra bass', 'No change, since the distance has not moved'],
     correct: 'A mellower sound, as a tendency to check',
     explain: 'Most often the edge sounds mellower or warmer than the center — speakers vary, so listen. Keeping the distance fixed means you hear the effect of the move across the cone, nothing else.',
     why: {
-      'A louder sound with a fixed lift in the bass': 'These are tendencies, not fixed amounts. Toward the edge most often sounds mellower, not louder.',
+      'A louder sound with a fixed amount of extra bass': 'These are tendencies, not fixed amounts. Toward the edge most often sounds mellower, not louder.',
       'No change, since the distance has not moved': 'The spot on the cone matters as well as the distance: that is why you keep one fixed while changing the other.',
     },
   },

@@ -40,7 +40,7 @@ const pages: LessonPages = {
     title: 'Before any mic',
     goal: 'Know what else reaches the mic — handling, stand and table vibration, the room — and the water and electrical rules to settle before any stand goes up: the splash marked with the mic absent, electronics away from the wet area.',
     credit: { scenarios: ['f04.set.1', 'f04.set.2', 'f04.set.hear'], note: 'Answer the three checks.' },
-    takeaway: 'Mark the splash with the mic absent and set the stand outside it; keep power, cables and connectors away from water; a windscreen is not a water barrier; never energize wet equipment. Hearing comes first.',
+    takeaway: 'Mark the splash with the mic absent and set the stand outside it; keep power, cables and connectors away from water; a windscreen is not a water barrier; never energize wet equipment. Protect your hearing first.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -140,7 +140,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Will a foam windscreen keep splashes off the mic?',
     options: ['No — a windscreen is not a water barrier', 'Yes — foam soaks up the water before it reaches the mic', 'Yes — as long as it is a thick, furry windscreen'],
     correct: 'No — a windscreen is not a water barrier',
-    explain: 'A windscreen is for wind and handling, not water. A splash on one gives a loud thump and can ruin the take — less water and more distance, not a windscreen, keep the mic safe.',
+    explain: 'A windscreen is for wind and breath, not water. A splash on one gives a loud thump and can ruin the take — less water and more distance, not a windscreen, keep the mic safe.',
     why: {
       'Yes — foam soaks up the water before it reaches the mic': 'Wet foam passes water on and thumps when hit. Keep the mic outside the splash.',
       'Yes — as long as it is a thick, furry windscreen': 'A furry windscreen is still not waterproof, and a hit still thumps.',
@@ -150,10 +150,10 @@ const scenarios: MikingScenario[] = [
   {
     id: 'f04.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · Which part of a pour is the loudest, briefest moment?',
+    prompt: 'FROM EARLIER · Which part of a pour is its attack, the first sharp moment?',
     options: ['The entry: the splash as it hits the surface', 'The drips: the tail after the pour has ended', 'The bubbles: the sound inside the water'],
     correct: 'The entry: the splash as it hits the surface',
-    explain: 'The entry and its splash are the attack — loudest and briefest; set the gain on it. The drips are the long, quiet tail.',
+    explain: 'The entry and its splash are the attack: the first, sharp moment. Bubbles follow as the body, and the drips are the long, quiet tail. Set the gain on the loudest part of a rehearsed pour.',
     why: {
       'The drips: the tail after the pour has ended': 'The drips are the quiet, long tail.',
       'The bubbles: the sound inside the water': 'Bubbles are part of the body, after the entry.',
@@ -481,7 +481,7 @@ const diagnostic: DiagnosticItem[] = [
     correct: 'Outside the splash: water can cause shock',
     explain: 'Water inside a mic can cause fire or electric shock; a windscreen is not a water barrier. Mark the splash with the mic absent and keep every mic, stand, cable and power supply outside it.',
     why: {
-      'Close over the water, behind a foam windscreen': 'A windscreen is for wind and handling, not water — and over the water is inside the splash.',
+      'Close over the water, behind a foam windscreen': 'A windscreen is for wind and breath, not water — and over the water is inside the splash.',
       'Inside the splash, if it is an old spare mic': 'The risk is fire and shock, not the value of the mic.',
     },
   },
@@ -533,7 +533,7 @@ export const F04_LESSON: Lesson & { sp: SpExtra } = {
   sound: {
     stages: [
       { title: 'The hand drives it', text: 'The block falls, the jug pours, the brush starts its stroke — with a repeatable, safe force.' },
-      { title: 'The attack', text: 'The sharp, brief start.', byVariant: { impact: 'The block meets the table: the contact — the attack, the loudest moment.', live: 'The block meets the table: the contact — the attack, the loudest moment.', water: 'The water enters the surface: the entry and the splash — the loudest, briefest moment.', texture: 'The bristles catch and drag across the fabric: a friction that starts and keeps going along the line.' } },
+      { title: 'The attack', text: 'The sharp, brief start.', byVariant: { impact: 'The block meets the table: the contact — the attack, the loudest moment.', live: 'The block meets the table: the contact — the attack, the loudest moment.', water: 'The water enters the surface: the entry and the splash — the first, sharp moment.', texture: 'The bristles catch and drag across the fabric: a friction that starts and keeps going along the line.' } },
       { title: 'The body', text: 'The larger part answers.', byVariant: { impact: 'The table top rings on under the hit: the body and its decay.', live: 'The table top rings on under the hit: the body and its decay.', water: 'Bubbles and flow, and the container’s wall ringing: the body of the water.', texture: 'The board under the fabric answers the stroke: its own resonance.' } },
       { title: 'The tail and the room', text: 'The decay, the long drip tail or the stroke’s natural end — and the room carries it on.' },
     ],

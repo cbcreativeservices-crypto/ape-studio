@@ -37,7 +37,7 @@ export const brassFeedback = (id: string, noun: string): Symptom => ({
   firstChecks: 'Lower the offending level; change where the mic, monitor and player sit, and the number of open mics.',
   options: ['Lower the level; then change the layout and open mics', `Boost the ${noun} channel so it rides over the ring`, 'Swap to an omni mic, which is less likely to feed back'],
   correct: 'Lower the level; then change the layout and open mics',
-  explain: 'Feedback is a sound-system condition: reduce the level first, then move the mic or the wedge, aim the pattern’s rejection and close mics you do not need. Avoid uncontrolled feedback.',
+  explain: 'Feedback is a loop: the mic hears the speaker and sends that sound out again. Reduce the level first, then move the mic or the wedge, aim the pattern’s rejection and close mics you do not need. Avoid uncontrolled feedback.',
   why: {
     [`Boost the ${noun} channel so it rides over the ring`]: 'More gain feeds the loop. Lower the level first.',
     'Swap to an omni mic, which is less likely to feed back': 'An omni has no null to aim at the monitor: it usually makes feedback more likely, not less.',

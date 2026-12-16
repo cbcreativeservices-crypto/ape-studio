@@ -85,7 +85,7 @@ export const F13_ZONES: DocumentedZone[] = [
     requires: { variant: 'room', micTypeIds: RX },
     drawn: { side: { u0: 3000, u1: 7600, v0: earY - 100, v1: earY + 100 }, top: { u0: 3000, u1: 7600, v0: 2300, v1: 2800 } },
     start: toward(F13_START.side, SRC0),
-    tendency: 'A real seat with a wall close by: a strong early reflection, and a decay that can differ from mid-audience. Keep it in the set; do not average it away.',
+    tendency: 'A real seat with a wall close by: an early reflection, strong off a bare wall and softer off curtains, and a decay that can differ from mid-audience. Keep it in the set; do not average it away.',
     checks: ['Its distance from the wall written down', 'Not pushed into a corner', 'The same setup as A and B'],
   },
   {

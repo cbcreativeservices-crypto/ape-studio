@@ -125,7 +125,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass / 808",
         "cut": "HPF 30–35 Hz; −2 dB at 200–300 Hz",
-        "boost": "+2 dB at 60–80 Hz; +1–2 dB at 700 Hz–1 kHz",
+        "boost": "+2 dB at 80–100 Hz (electric bass) or 40–55 Hz (808 / synth bass); +1–2 dB at 700 Hz–1 kHz",
         "notes": "Sidechain lightly to kick in dance tracks"
       },
       {

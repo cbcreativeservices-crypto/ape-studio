@@ -562,7 +562,7 @@ registerRuleLogic({
     if (bytesPerSample === 0) return false; // "undecided"
     const bytes = channels * rate * bytesPerSample * hours * 3600;
     const gb = bytes / 1e9;
-    return available < gb * STORAGE_MARGIN * 2; // the backup needs the space again
+    return available < gb * STORAGE_MARGIN; // the smaller drive must hold one full copy
   },
 
   'schedule-day-overruns': (ctx) => {

@@ -19,7 +19,7 @@ const SPEC = ensembleHandSpec({
   firstZone: 'ch.main',
   firstMic: 'arrCard',
   mic: {
-    intro: 'A transducer category alone does not decide tone, spill or headroom: read the real mic’s specifications. For the main array, matched cardioids (X/Y, the 17 cm pair) or omnis (a spaced pair, a tree); a figure-8 for an M/S Side; cardioids for supports and spots. The condensers here need phantom power; if the Side mic is a ribbon, check its manual first. Each needs a stable stand.',
+    intro: 'A mic type (dynamic, condenser or ribbon) alone does not decide tone, spill or headroom: read the real mic’s specifications. For the main array, matched cardioids (X/Y, the 17 cm pair) or omnis (a spaced pair, a tree); a figure-8 for an M/S Side; cardioids for supports and spots. The condensers here need phantom power; if the Side mic is a ribbon, check its manual first. Each needs a stable stand.',
     mountLine: () => 'Mount: a tall stand with a wide base, clear of the players, their bows, slides and pedals; anything suspended is the venue’s rated rigging',
     extra: ARRAY_CARDS,
   },

@@ -81,7 +81,7 @@ function F12Sound({ lesson, answers, onAnswered }: PageProps) {
       badge: 'Straight paths at 20 °C · dashed rings = reflections, as if from a mirror-image source · a simplified picture',
       prompt: 'Drag TIME and watch each sound arrive; change POINT between receiver A, receiver B and the wall.',
       looking: 'The site',
-      note: 'As if the car and the air unit each made one click at the same instant. Receiver B and the wall position also hear the facade’s reflection; receiver A, out in the open, does not. A real road is a line of moving sources, and the ground’s reflection depends on what it is made of — the picture shows the paths, not the levels.',
+      note: 'As if the car and the air unit each made one click at the same instant. Receiver B and the wall position also hear the car’s reflection off the facade; receiver A, out in the open, does not. A real road is a line of moving sources, and the ground’s reflection depends on what it is made of — the picture shows the paths, not the levels.',
       arrived: 'arrived after',
       pending: 'arrives after',
       subject: 'the site',
@@ -121,7 +121,7 @@ const F12Before = makeBeforePage({
     { title: 'ORDINARY OPERATION', text: 'Measure the source as it normally runs. Never raise a level to make a meter respond, and use hearing protection where the staff need it.' },
   ],
   safety: [
-    'Overhead power lines: keep any pole, mast or stand at least 3 m (10 ft) away from them — farther if you are unsure, and if you cannot be sure, do not raise it.',
+    'Overhead power lines: keep any pole, mast or stand at least 3.1 m (10 ft) away from them — farther if you are unsure, and if you cannot be sure, do not raise it.',
     'Lightning: if you hear thunder or the sky looks bad, get into a solid building or a hard-topped car at once — not under a tree, a tent or an open shelter. Wait 30 minutes after the last lightning or thunder before you go back out.',
   ],
 });

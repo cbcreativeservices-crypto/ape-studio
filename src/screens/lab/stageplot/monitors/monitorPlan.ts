@@ -742,7 +742,7 @@ export const SPM_FROM_CONSOLE = '__console__';
 /** What a return is, for the help popup (the student's voice). */
 export const SPM_RETURNS_HELP =
   'A return is an output on a stage box. It brings a signal from the console back to the stage. A wedge mix uses one return: a cable runs from the return to the wedge, or to the amplifier that drives it. A stereo mix uses two returns side by side, such as 1 and 2. ' +
-  'A mix your band makes on its own mixer does not use the venue’s returns. Your choice of return is a suggestion: on the venue’s own boxes, the venue decides which return each mix uses.';
+  'A mix your band makes on its own mixer uses the venue’s returns only when you ask the venue for return lines. Your choice of return is a suggestion: on the venue’s own boxes, the venue decides which return each mix uses.';
 
 /** In-ear mixes and returns, for their own help popup. */
 export const SPM_IEM_RETURN_HELP =

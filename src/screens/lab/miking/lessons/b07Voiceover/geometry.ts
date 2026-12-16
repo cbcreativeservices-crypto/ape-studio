@@ -100,7 +100,7 @@ const parts: Part[] = [
   { id: 'b7.desk', label: 'the desk', short: 'desk', role: 'A hard top under the mouths: it reflects the voice up into the mics.', solid: { kind: 'box', ...DESK }, variants: ['desk', 'guest'], prov: DD },
   arm.part,
   armG.part,
-  { id: 'b7.monitor', label: 'the monitor loudspeaker', short: 'monitor', role: 'A loudspeaker on the desk: kept off while the mics are open — the talent hears the program on headphones.', variants: ['desk', 'guest'], prov: DD },
+  { id: 'b7.monitor', label: 'the monitor loudspeaker', short: 'monitor', role: 'A loudspeaker on the desk: kept off while the mics are open — the talent (the people on air) hear the program on headphones.', variants: ['desk', 'guest'], prov: DD },
   REACH_PART,
 ];
 

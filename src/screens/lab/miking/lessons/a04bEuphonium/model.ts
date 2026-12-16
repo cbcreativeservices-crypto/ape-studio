@@ -49,7 +49,7 @@ const ABOVE_FIRST = ['lbLdc', 'sdcCard', 'lbRibbon', 'smallDynCard'];
 /** The player standing up: the space in front of the chair stays clear. */
 export const STAND_UP: Envelope = {
   id: 'env.standUp',
-  label: 'the player’s path to stand',
+  label: 'the player’s room to stand up',
   shape: { kind: 'box', min: v(180, -1750, -280), max: v(780, 0, 280) },
   prov: ill('the stand-up path: a box 600 mm deep in front of the chair (euphonium/GEOMETRY_PROPOSAL.md, a drawing default)'),
 };
@@ -110,7 +110,7 @@ export const EUPH_ZONES: DocumentedZone[] = [
     draw: coneDraw(FRONT.bell.rim, FRONT.bell.axis, null, 305, 610, 12, 50),
     start: poseAt(FRONT.bell.rim, SIDE_FRONT_DIR, 460),
     tendency: 'A direct, projecting euphonium: a front bell beams its overtones at the mic. Off axis softens it; on axis brightens it.',
-    checks: ['The player’s path to stand and their sight line', 'Bright, brittle top notes', 'The wedges in front of the mic'],
+    checks: ['The player’s room to stand up and their sight line', 'Bright, brittle top notes', 'The wedges in front of the mic'],
   },
   {
     id: 'eu.far',

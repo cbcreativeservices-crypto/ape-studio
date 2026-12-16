@@ -74,9 +74,10 @@ describe('Lab 6 review (2026-10-08)', () => {
     assert.doesNotMatch(text, /boom must follow|must follow the head|must be turned with the head|must be aimed precisely/);
   });
 
-  it('F13: the headroom key says "no output limiter", not "unlimited output"', () => {
+  // D98 11-97 (2026-12-16): "no output limiting" — the signal stays out of the limiter; the limiter itself stays in.
+  it('F13: the headroom key says "no output limiting", not "unlimited output"', () => {
     assert.doesNotMatch(JSON.stringify(lesson('F13')), /unlimited output/);
-    assert.match(item('F13', 'ra.prac.gain').correct, /no output limiter/);
+    assert.match(item('F13', 'ra.prac.gain').correct, /no output limiting/);
   });
 
   it('F10: the drill’s GAIN dock value is the number only', () => {

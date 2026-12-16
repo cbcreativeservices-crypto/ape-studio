@@ -40,10 +40,11 @@ describe('figure V2 players (set 3d)', () => {
     assert.equal(L.art.view, 'restFlatThumb');
     // the right hand's fingers reach onto the head's face (inside its face-on ellipse)
     const tip = R.at({ u: 150, v: 0 });
-    const inHead = ((tip.u - TG.T_H0.x) / TM.T_R) ** 2 + ((tip.v - TG.T_H0.y) / (TM.T_R * 0.954)) ** 2 < 1;
+    // (the face-on ellipse's height is R·cos tilt; the drum lies level since 06-102, 2026-12-16 — it was 0.954)
+    const inHead = ((tip.u - TG.T_H0.x) / TM.T_R) ** 2 + ((tip.v - TG.T_H0.y) / (TM.T_R * TG.T_N.z)) ** 2 < 1;
     assert.ok(inHead, `fingertips at ${tip.u.toFixed(0)}, ${tip.v.toFixed(0)}`);
     // the left hand's palm line lies at the head's top edge (± 20 mm)
-    const headTop = TG.T_H0.y - TM.T_R * 0.954;
+    const headTop = TG.T_H0.y - TM.T_R * TG.T_N.z;
     const palm = L.at({ u: 60, v: 27 });
     assert.ok(Math.abs(palm.v - headTop) < 20, `palm at ${palm.v.toFixed(0)}, head top ${headTop.toFixed(0)}`);
     const top = TON.tonbakTopPlan();

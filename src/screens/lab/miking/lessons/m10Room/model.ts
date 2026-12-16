@@ -95,7 +95,7 @@ export const M10_ZONES: DocumentedZone[] = [
     box: { min: { x: -5000, y: yAt(700), z: -5000 }, max: { x: 9000, y: yAt(150), z: 5000 }, prov: ill('"low": below 70 cm (a drawing default)') },
     drawn: { side: { u0: KICK_FRONT.x + 900, u1: KICK_FRONT.x + 1100, v0: yAt(700), v1: yAt(150) }, top: { u0: KICK_FRONT.x + 900, u1: KICK_FRONT.x + 1100, v0: -320, v1: 320 } },
     start: { p: LOW_A, az: 0, el: 0 },
-    tendency: 'An integrated kit picture from low and close: kick body present, the snare and cymbals farther off. Listen for whether the kick stays full without the snare or cymbals turning distant — and check the pair in mono.',
+    tendency: 'A picture of the whole kit as one sound, from low and close: kick body present, the snare and cymbals farther off. Listen for whether the kick stays full without the snare or cymbals turning distant — and check the pair in mono.',
     checks: ['Clear of the kick’s front head and anyone walking past', 'Kick body against a distant snare', 'The pair in mono'],
   },
   {

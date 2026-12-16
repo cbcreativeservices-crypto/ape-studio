@@ -103,7 +103,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The artist crumples the jacket into a ball. What tends to happen to the sound?',
     options: ['Noise without shape, whatever the mic', 'A cleaner sound, as the fabric is quieter', 'The same sound, only a little louder overall'],
     correct: 'Noise without shape, whatever the mic',
-    explain: 'Bunched up, the fabric rubs everywhere at once: undifferentiated noise instead of a movement. Use the whole item, moved precisely and strategically — the mic can only hear what the performance makes.',
+    explain: 'Bunched up, the fabric rubs everywhere at once: noise without a shape instead of a movement. Use the whole item, moved precisely — the mic can only hear what the performance makes.',
     why: {
       'A cleaner sound, as the fabric is quieter': 'Crumpling makes more rubbing, not less — and none of it follows the action.',
       'The same sound, only a little louder overall': 'The character changes: a shaped movement becomes noise.',
@@ -139,7 +139,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Will a lav clipped under the costume record a faithful cloth pass?',
     options: ['No — that is unwanted rustle, a different problem', 'Yes — that close to the fabric it sounds truest', 'Yes — if it is taped tightly so it cannot move'],
     correct: 'No — that is unwanted rustle, a different problem',
-    explain: 'A Foley cloth pass is a performance miked from outside. Fabric rubbing on a dialogue lav is unwanted noise under speech — a different problem, which is why bed scenes are often boomed instead.',
+    explain: 'A Foley cloth pass is a performance miked from outside. Fabric rubbing on a dialogue lav is unwanted noise under speech — a different problem, and one reason a boom mic is often used when the actors are under blankets.',
     why: {
       'Yes — that close to the fabric it sounds truest': 'Contact with the capsule is not the garment’s sound; it is rubbing noise at the mic.',
       'Yes — if it is taped tightly so it cannot move': 'Taping helps a dialogue lav; it does not make a lav under fabric a faithful cloth pass.',
@@ -165,7 +165,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Quiet cloth sounds hissy under a low-output mic and high gain. A fair thing to compare?',
     options: ['A lower-noise mic and a quiet gain chain', 'More treble, to lift the cloth over the hiss', 'A louder, faster crumple of the garment'],
     correct: 'A lower-noise mic and a quiet gain chain',
-    explain: 'For subtle fabric, a mic with low self-noise and a quiet gain chain can matter — check the real specifications and the noise in the room. A louder crumple changes the sound into noise.',
+    explain: 'For subtle fabric, a mic with low self-noise and a quiet gain chain (a preamp and recorder that add little hiss) can matter — check the real specifications and the noise in the room. A louder crumple changes the sound into noise.',
     why: {
       'More treble, to lift the cloth over the hiss': 'Treble lifts the hiss too. The noise has to be lower at the source.',
       'A louder, faster crumple of the garment': 'That turns a shaped move into noise. Lower the noise instead.',
@@ -533,7 +533,7 @@ export const F02_LESSON: Lesson & { sp: SpExtra } = {
       { id: 'gesture', label: 'the hands’ and the garment’s whole gesture', short: 'THE GESTURE', note: 'Rehearse the largest move: the garment never brushes the mic, mount, cable or stand.', prov: { kind: 'illustrative', reason: 'F02 L8' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'breath', label: 'breath, jewelry, steps and other clothes', short: 'THE PERFORMER', note: 'All close to a quiet sound: aim at the active cloth, keep the face and feet off the axis.', prov: { kind: 'illustrative', reason: 'F02 L6, L45' }, tag: 'SPILL', scene: 'all' },
       { id: 'room', label: 'the room: ventilation, hum, traffic', short: 'THE ROOM', note: 'Cloth is quiet: the room’s noise comes up with the gain. Inspect it before setting the mic, and record a quiet baseline.', prov: { kind: 'illustrative', reason: 'F02 L6' }, tag: 'NOISE', scene: 'studio' },
-      { id: 'lav', label: 'a dialogue lav under the costume', short: 'A DIALOGUE LAV', note: 'A different problem: rustle on a lav is unwanted noise under speech, not a cloth pass. Coordinate the boom and body mics with the production sound team and the costume department.', prov: { kind: 'illustrative', reason: 'F02 L27, HAYES' }, tag: 'NOT THIS', scene: 'all' },
+      { id: 'lav', label: 'a dialogue lav under the costume', short: 'A DIALOGUE LAV', note: 'A different problem: rustle on a lav (a tiny clip-on mic) is unwanted noise under speech, not a cloth pass. Coordinate the boom and body mics with the production sound team and the costume department.', prov: { kind: 'illustrative', reason: 'F02 L27, HAYES' }, tag: 'NOT THIS', scene: 'all' },
       { id: 'pa', label: 'the PA and the wedge', short: 'PA · WEDGE', note: 'Live, a quiet sound has little margin before feedback: a close mic, the wedge in its rejection, one open channel if needed.', prov: { kind: 'illustrative', reason: 'S-3REASONS, S-LIVE' }, tag: 'FEEDBACK PATH', scene: 'stage' },
     ],
     stage: 'LIVE: a close directional mic at a fixed station, the wedge in its rejection, the gain checked with the operator — never by making it ring.',

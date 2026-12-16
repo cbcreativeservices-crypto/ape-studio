@@ -81,7 +81,7 @@ const CASES: { id: string; file: string; now: string; gone: string | null }[] = 
   {"id": "R057724", "file": "src/features/tools/tuner/centerLock.ts", "now": "'G2 D3 A3 D4 · low two often in octave pairs'", "gone": "'G2 D3 A3 D4 · octave pairs on the low two'"},
   {"id": "R058241", "file": "src/features/ear/modules/dynamics.ts", "now": "Hard clipping sprays new distortion products across the spectrum, most visibly at the top.", "gone": "Hard clipping sprays new distortion product right across the top of the spectrum."},
   {"id": "R058252", "file": "src/features/ear/modules/tone.ts", "now": "playbackNote: 'Phone speakers lose most of the low end: 63–80 Hz is absent, and tones up to about 200 Hz are weak. Use headphones, volume turned down first, for the low trials.',", "gone": "playbackNote: '63–80 Hz is genuinely absent on phone speakers.',"},
-  {"id": "R059820", "file": "src/features/production/postprod/logic2.ts", "now": "label: 'Caption timing is verified against the final master and across the series'", "gone": "label: 'Caption timing is verified against the final master and the series compared across'"},
+  {"id": "R059820", "file": "src/features/production/postprod/logic2.ts", "now": "label: 'Caption timing is verified against the final master, and the episode is compared across the series'", "gone": "label: 'Caption timing is verified against the final master and the series compared across'"},
   {"id": "R060339", "file": "src/features/production/preprod/stage6.data.ts", "now": "hz_control: \"Monitor engineer holds levels; ear protection offered on stage and at the desk\"", "gone": "hz_control: \"Monitor engineer holds levels; ear protection at the desk\""},
 ];
 

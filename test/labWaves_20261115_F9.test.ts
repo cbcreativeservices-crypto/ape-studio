@@ -218,7 +218,8 @@ describe('MK-03 · the zone card says TENDS TO HEAR, and the two-mic line is in 
     for (const f of [`${M}/pages/PTwoMic.tsx`, `${M}/lessons/shared/hand/handPages.tsx`, `${M}/lessons/shared/handdrums/pages/HTwoMic.tsx`, `${M}/lessons/m09Overheads/PTwoOverheads.tsx`]) {
       const s = code(f);
       assert.doesNotMatch(s, /odd multiples of 1 ÷ \(2 Δt\)|whole multiples of 1 ÷ Δt\./, f);
-      assert.match(s, /the dips in the comb drawing\. The 1ST NOTCH readout is the lowest one\./, f);
+      // D98 (2026-12-16): HTwoMic adds one sentence on the spacing before the readout line.
+      assert.match(s, /the dips in the comb drawing\.( [^.]+\.)? The 1ST NOTCH readout is the lowest one\./, f);
     }
   });
 });

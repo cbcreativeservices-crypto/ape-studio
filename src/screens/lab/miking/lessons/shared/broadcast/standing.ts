@@ -123,17 +123,26 @@ export const TORSO_DIMS = {
 /** Who wears it — and what a mount must never touch (illustrative regions,
  *  not rule geometry; the real gear and the real rules decide). */
 export type Wearer = 'coach' | 'official' | 'athlete';
-export type KeepOut = { id: string; label: string; short: string; shape: Shape3 };
+/** `approval`: a mic may sit here only where the athlete and the team approve (owner 2026-12-16, review 12-35); without it the region is NEVER a mount. */
+export type KeepOut = { id: string; label: string; short: string; shape: Shape3; approval?: true };
 
 /** The keep-out regions on a wearer (frame V on them). An athlete in
  *  contact kit: a helmet, shoulder pads, shin pads. A coach and an official:
  *  none drawn — their own communications equipment is said in words. */
+/** The keep-outs in words for a screen reader: the approval-only regions and the never regions said apart (review 12-35). */
+export function keepOutWords(kos: readonly KeepOut[]): string {
+  const names = (l: readonly KeepOut[]) => [...new Set(l.map((k) => k.short.toLowerCase()))].join(', ');
+  const ok = kos.filter((k) => k.approval);
+  const never = kos.filter((k) => !k.approval);
+  return `${ok.length ? ` A mic only with the athlete’s and the team’s approval on: ${names(ok)}.` : ''}${never.length ? ` Never mount on: ${names(never)}.` : ''}`;
+}
+
 export function keepOutsOf(w: Wearer): KeepOut[] {
   if (w !== 'athlete') return [];
   return [
-    { id: 'ko.helmet', label: 'the helmet — not drilled, altered or moved for a mic without the team’s approval', short: 'HELMET', shape: { kind: 'capsule', a: HEAD_C, b: HEAD_C, r: HEAD_R + 34 } },
-    { id: 'ko.padsR', label: 'the shoulder pads — not displaced to make room without the team’s approval', short: 'PADS', shape: { kind: 'capsule', a: v3(N.x - 40, N.y + 40, 60), b: v3(N.x - 40, N.y + 60, 250), r: 92 } },
-    { id: 'ko.padsL', label: 'the shoulder pads — not displaced to make room without the team’s approval', short: 'PADS', shape: { kind: 'capsule', a: v3(N.x - 40, N.y + 40, -60), b: v3(N.x - 40, N.y + 60, -250), r: 92 } },
+    { id: 'ko.helmet', label: 'the helmet — not drilled, altered or moved for a mic without the team’s approval', short: 'HELMET', approval: true, shape: { kind: 'capsule', a: HEAD_C, b: HEAD_C, r: HEAD_R + 34 } },
+    { id: 'ko.padsR', label: 'the shoulder pads — not displaced to make room without the team’s approval', short: 'PADS', approval: true, shape: { kind: 'capsule', a: v3(N.x - 40, N.y + 40, 60), b: v3(N.x - 40, N.y + 60, 250), r: 92 } },
+    { id: 'ko.padsL', label: 'the shoulder pads — not displaced to make room without the team’s approval', short: 'PADS', approval: true, shape: { kind: 'capsule', a: v3(N.x - 40, N.y + 40, -60), b: v3(N.x - 40, N.y + 60, -250), r: 92 } },
     { id: 'ko.shins', label: 'the shin pads and the contact zones of the legs', short: 'SHIN PADS', shape: { kind: 'box', min: v3(N.x - 40, N.y + 1000, -170), max: v3(N.x + 150, FLOOR_Y - 90, 170) } },
   ];
 }

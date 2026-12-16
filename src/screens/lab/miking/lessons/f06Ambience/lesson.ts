@@ -663,6 +663,6 @@ export const F06_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every place, day and weather is different: listen first, move the mic, experiment, and trust your ears and the room around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: two illustrated sites, birds and mics drawn larger than life on the plans, textbook mic patterns, each source as a point in open air, and an image position that is a simplified picture of level and time. An ordinary recording is not a calibrated measurement.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every place, day and weather is different: listen first, move the mic, experiment, and trust your ears and the place around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: two illustrated sites, birds and mics drawn larger than life on the plans, textbook mic patterns, each source as a point in open air, and an image position that is a simplified picture of level and time. An ordinary recording is not a calibrated measurement.',
   copy: F06_COPY,
 };

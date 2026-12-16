@@ -27,7 +27,7 @@ const W: Words = { noun: 'body', player: 'wearer', moving: 'the head, the arms a
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the wearer and the approval',
-    goal: 'Get to know a person in sport as a mic’s place — where the voice leaves, where a body mic, its pack and its cable can sit, what is never touched, and the systems that are theirs, not yours — before any microphone.',
+    goal: 'Get to know a person in sport as a mic’s place — where the voice leaves, where a body mic, its pack and its cable can sit, what is never altered, and the systems that are theirs, not yours — before any microphone.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
     takeaway: 'The voice leaves through the mouth; approval, protective equipment and the person’s own communications decide where a mic may go at all.',
   },
@@ -624,7 +624,7 @@ export const B11_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'A microphone on a person taking part — a coach, an official, an athlete — for broadcast pickup. It is an equipment and access decision before it is an audio one.', src: 'LESSON' },
     { title: 'WHERE YOU MEET IT', text: 'A coach’s chest mic or headset at the sideline, an official’s announcement headset to the PA, an approved low-profile mic on an athlete — and, where none is allowed, a perimeter mic or an interview.', src: 'LESSON' },
     { title: 'WHAT IT DOES', text: 'It brings very close speech from someone moving — only where approved, only to the approved destination — kept apart from their own communications.', src: 'LESSON' },
-    { title: 'NO SINGLE RIGHT PLACE', text: 'Rules, kit, bodies and mics differ: no one chest position or mouth offset fits every uniform. Begin at the approved place, test with safe movement, and adjust by listening. Experimentation is encouraged — inside the approval.', src: 'LESSON' },
+    { title: 'NO SINGLE RIGHT PLACE', text: 'Rules, gear, bodies and mics differ: no one chest position or mouth offset fits every uniform. Begin at the approved place, test with safe movement, and adjust by listening. Experimentation is encouraged — inside the approval.', src: 'LESSON' },
   ],
   sound: {
     stages: [
@@ -669,6 +669,6 @@ export const B11_LESSON: Lesson = {
   ],
   live: { wedges },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — once it is approved — ideas and concepts to consider, not rules. Every person, kit, rule and mic is different: move the mic, experiment within the approval, and trust your ears. The lab is silent and draws a simplified picture: a generic figure, illustrative keep-out regions, textbook patterns. Distances are rounded to about 5 mm below 1 m and more coarsely above it, also shown in feet from 3 m, and measured from the lips to the mic’s front (a shotgun’s capsule, about 20 cm behind its tip). Approval first; protective equipment never touched; never into play.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — once it is approved — ideas and concepts to consider, not rules. Every person, piece of gear, rule and mic is different: move the mic, experiment within the approval, and trust your ears. The lab is silent and draws a simplified picture: a generic figure, illustrative keep-out regions, textbook patterns. Distances are rounded to about 5 mm below 1 m and more coarsely above it, also shown in feet from 3 m, and measured from the lips to the mic’s front (a shotgun’s capsule, about 20 cm behind its tip). Approval first; protective equipment never altered; never into play.',
   copy: B11_COPY,
 };

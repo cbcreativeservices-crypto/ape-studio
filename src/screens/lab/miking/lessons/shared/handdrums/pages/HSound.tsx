@@ -309,7 +309,7 @@ export function HSound({ lesson, art, answers, onAnswered, onInteractive, intera
             <Point title={stroke.label.toUpperCase()}>{stroke.text}</Point>
           </Card>
           {stroke.frac != null ? (
-            <Body>{`At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak), and the lowest shape (0,1) ${Math.round(shares[0] * 100)} %. ${stroke.frac < 0.35 ? 'Near the center the ring-shaped shapes dominate — a rounder, lower sound.' : 'Toward the edge the shapes with still lines across the head join in — more of the higher shapes.'}`}</Body>
+            <Body>{`A struck head vibrates in several shapes at once. Each has a name like (1,1): the first number counts the still lines across the head, the second the still circles, with the rim as one. At this spot the strike drives ${HEAD_SHAPES[top.i].label} most (${Math.round(top.v * 100)} % of its peak), and the lowest shape (0,1) ${Math.round(shares[0] * 100)} %. ${stroke.frac < 0.35 ? 'Near the center the ring-shaped shapes dominate — a rounder, lower sound.' : 'Toward the edge the shapes with still lines across the head join in — more of the higher shapes.'}`}</Body>
           ) : null}
           <Note>{H.strokes.note}</Note>
         </>

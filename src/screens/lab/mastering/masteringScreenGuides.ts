@@ -401,7 +401,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'The notes tell you, in plain words, what is wrong or missing.',
-          'COMPLETE needs a monitor controller and at least four of the five jobs: playback, conversion, level, amplification and sound.',
+          'COMPLETE needs a monitor controller and all five jobs: playback, conversion, level, amplification and sound. One device can do two jobs.',
           'An AMP in front of ACTIVE monitors reads CHECK: active monitors already have their own amplifiers built in.',
         ],
         teaches: [
@@ -517,7 +517,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           '▶ DRAW MIX appears for EDITING and METERS. It reads the client’s mix once, silently, and draws it.',
         ],
         changes: [
-          'EQ and ANALOG tilt by the same amount at both ends, up to ±3.0 dB. DYNAMICS ratio runs 1.0 : 1 to 20.0 : 1 against a −12 dB threshold.',
+          'EQ tilts: one end goes up as the other goes down, up to ±3.0 dB. ANALOG moves its low band (120 Hz) and its highs up or down together, up to 3.0 and 2.5 dB. DYNAMICS ratio runs 1.0 : 1 to 20.0 : 1 against a −12 dB threshold.',
           'STEREO width runs ×0.00 to ×2.00. Wider means lower correlation: the two channels share less.',
           'METERS: LEVEL is a plain gain change of ±8 dB, and every loudness number moves with it.',
         ],
@@ -694,7 +694,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'With MATCH on, moving the fader updates the version you’re hearing and plays it again, so you can compare right away.',
         ],
         changes: [
-          'WITH EQ adds the tilt plus a +2 dB output trim — the way a “better” setting usually sneaks in louder. The −0.3 dBFS SAFETY ceiling holds its peaks.',
+          'WITH EQ adds the tilt plus a +2 dB output trim — the way a “better” setting usually sneaks in louder. The −0.3 dBFS SAFETY ceiling would catch any peak that went over it.',
           'A tilt moves the LUFS reading up or down, depending on where the mix’s energy sits.',
           'With MATCH on, whichever version reads louder is turned down by the difference, so only the tone is judged.',
         ],
@@ -771,7 +771,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
       key: 'numbers', title: 'The four numbers', rack: true,
       guide: {
         intro: {
-          learning: 'Peak, true peak, integrated loudness and dynamic range answer four different questions, and gain moves them together without changing the gaps between them.',
+          learning: 'Peak, true peak, integrated loudness and dynamic range answer four different questions. Gain moves the first three together, so dynamic range, the gap, stays the same.',
           start: 'Pick a SIGNAL, then ride the GAIN fader and watch PEAK, TRUE PK and LUFS move together. Switch FACE between Sample peak meter and Loudness meter to compare.',
         },
         seeing: [
@@ -877,7 +877,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
           'If ▶ DRAW MIX shows, tap it first: it draws the mix once, with no sound.',
         ],
         changes: [
-          'Small speaker: little below 150 Hz. Phone speaker: almost nothing below about 400 Hz, folded to MONO.',
+          'Small speaker: little below 150 Hz. Phone speaker: the level falls away below about 400 Hz, folded to MONO.',
           'Car: the bass lifted, the top shelved down. Headphones: a small lift in presence and bass.',
           'These are illustrative shapes, not measurements of any product: real systems vary.',
         ],
@@ -970,7 +970,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         teaches: [
           'Every destination has its own current requirements, and every client has a request. You confirm both before exporting, instead of assuming one setting fits every release.',
-          'Red Book CD audio is fixed: 16-bit, 44.1 kHz, two channels, about 74 minutes. With those numbers fixed, a WAV file’s size follows from its length alone.',
+          'Red Book CD audio is fixed: 16-bit, 44.1 kHz, two channels. With those numbers fixed, a WAV file’s size follows from its length alone. A disc holds about 74 to 80 minutes.',
         ],
         tryThis: [
           'Read the constant card: the EP runs 16.8 minutes and takes 177 MB as Red Book WAV. Does it fit on one CD with room to spare?',
@@ -996,14 +996,14 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         changes: [
           'Each destination has its own list and keeps its own check marks when you switch away and back.',
-          'Read the two kinds of line differently. A FACT is fixed. An EXAMPLE is labeled as an example: verify it against the destination’s current spec, because it isn’t the rule.',
+          'Read the two kinds of line differently. A FACT rarely changes. An EXAMPLE is labeled as an example: verify it against the destination’s current spec, because it isn’t the rule.',
         ],
         teaches: [
           'A clean delivery means confirming the destination’s current spec and the client’s request, delivering exactly that, and writing down what you sent.',
           'Order matters: sample-rate conversion first, then dither to 16-bit as the very last step, once. Any change after dither would need dither again.',
         ],
         tryThis: [
-          'Ride DESTINATION to CD preparation, open CONFIRM and check every line: CONFIRMED turns green. Which lines were FACTS, and which were EXAMPLES?',
+          'Ride DESTINATION to CD preparation, open CONFIRM and check every line: CONFIRMED turns green. Then read the notes: which lines there are FACTS, and which are EXAMPLES?',
           'Switch to Vinyl preparation and back. CD preparation still has its check marks, because each destination keeps its own.',
         ],
       },
@@ -1163,7 +1163,7 @@ export const MASTERING_GUIDE_STEPS: Record<MasteringModuleId, readonly Mastering
         ],
         control: [
           'GAP fader: 0 to 6 s of silence between tracks, in 0.5 s steps. It starts at 2.0 s.',
-          'ORDER: Opener first, quiet song last (OPENER→QUIET); Quiet song in the middle (QUIET MID); Build to the opener (BUILD UP).',
+          'ORDER: Opener first, quiet song last (OPENER→QUIET); Quiet song in the middle (QUIET MID); Loudest song last (BUILD UP).',
           'CROSSFADE overlaps neighbors by 2 s with no gap. GAP is locked while it’s on.',
         ],
         changes: [

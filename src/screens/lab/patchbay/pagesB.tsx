@@ -9,7 +9,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useNavigation } from '@react-navigation/native';
 import { safeGoBack } from '../../../lib/safeGoBack';
 import { BACK_HIT_SLOP } from '../../../components/backHitSlop';
-import { CollapsibleSection } from '../LabShell';
 import { colors, fonts } from '../../../theme/tokens';
 import type { PageCtx, PageDef } from '../kit/PagedLab';
 import { Body, Card, Eyebrow, Lead, Prompt, useMarkWhen } from '../tuning/components/primitives';
@@ -264,7 +263,8 @@ function PageWrap(_: { ctx: PageCtx }) {
           Normal / Half-Normal / Thru labeling — Samson. */}
       {/* PB-04 (owner 2026-11-15: "build waves 1 thru 3", D62): part one ends here, so the page says it
           is a good place to stop and offers the way back to the labs; the sources card folds (a line
-          in, a line out; its words unchanged). Leaving here never marks the page: NEXT still does. */}
+          in, a line out; its words unchanged). Leaving here never marks the page: NEXT still does.
+          D98 15-7 (owner 2026-12-16): the SOURCES card is gone: no citations in learner text. */}
       <Card>
         <Eyebrow>GOOD PLACE TO STOP</Eyebrow>
         <Body>Part one ends here. Stop if you like, and start part two on the next page another time.</Body>
@@ -272,15 +272,6 @@ function PageWrap(_: { ctx: PageCtx }) {
           <Text style={local.stopText}>STOP HERE · BACK TO THE LABS ›</Text>
         </Pressable>
       </Card>
-      <CollapsibleSection title="SOURCES BEHIND THIS LAB" startOpen={false}>
-        <Card>
-          <Eyebrow>SOURCES BEHIND THIS LAB</Eyebrow>
-          <Body>
-            Patch-panel maker documentation and patchbay manuals: normalling definitions and the half-normalled top/bottom
-            variants, tap/mult behavior, the source-above / destination-below layout, and Normal / Half-Normal / Thru labeling.
-          </Body>
-        </Card>
-      </CollapsibleSection>
       <Card>
         <Eyebrow>PART TWO STARTS ON THE NEXT PAGE</Eyebrow>
         <Body>

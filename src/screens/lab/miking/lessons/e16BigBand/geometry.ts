@@ -12,7 +12,7 @@
  *              suggested trial), the hall example at about 3 m (S-SM27-XEP).
  *              Close mics: trumpets 30–50 cm, slightly off the bell's axis
  *              (DPA-TPT); trombones a ribbon 30–60 cm each (ROY-BRASS 1–2 ft)
- *              above and beside the slide; saxes 30–60 cm with a view of body
+ *              above the slide, facing its player squarely; saxes 30–60 cm with a view of body
  *              and bell (the lesson's trial); one mic for two neighbours
  *              0.8–1.2 m (trial). Rhythm: the piano from outside its curve
  *              30 cm–1 m (C11), the bass 15–30 cm in front of the strings
@@ -39,8 +39,20 @@ type Spot = ReturnType<typeof spotAt>;
 
 /* ── close mics (each from its own instrument lesson's start) ── */
 const tptSpot = (q: Seat): Spot => spotAt(bellOf(q), inFrame(q, Math.cos((15 * Math.PI) / 180), Math.sin((15 * Math.PI) / 180), 0), 400);
-/** A ribbon on a trombone, above and beside the slide on the bell's side (ROY-BRASS 1–2 ft; A02). */
-const tbnSpot = (q: Seat): Spot => spotAt(bellOf(q), inFrame(q, 0.6, -0.6, 0.5), 450);
+/**
+ * A figure-8 ribbon facing its own player SQUARELY (owner ruling 2026-12-16,
+ * text review 10-99/10-100: "turn the drawn ribbons"): in front of and above
+ * the source, with no sideways offset, so its axis is square to the row and
+ * both side nulls point along the row, toward the neighbors. 30 cm, the near
+ * end of the lesson's 30–60 cm (ROY-BRASS 1–2 ft): the neighbors arrive at
+ * atan(spacing ÷ distance) off the axis — the closer, the nearer the nulls.
+ * (They came in from one side, so one neighbor sat only 31–36° off the axis.)
+ */
+const squareRibbon = (q: Seat, src: Vec3): Spot => spotAt(src, inFrame(q, 0.8, 0, 0.6), 300);
+/** A ribbon on a trombone: above the slide, over the bell, facing the player (ROY-BRASS 1–2 ft; A02). */
+const tbnSpot = (q: Seat): Spot => squareRibbon(q, bellOf(q));
+/** A ribbon on a horseshoe sax: in front of and above the bell, facing the player (the lesson's 30–60 cm trial). */
+const saxRibbon = (q: Seat): Spot => squareRibbon(q, soundPoint(q));
 /** A sax: 45 cm out, beside the bell on the player's right and a little above (the lesson's 30–60 cm trial). */
 const saxSpot = (q: Seat): Spot => spotAt(soundPoint(q), inFrame(q, 0.75, 0.55, 0.35), 450);
 /** A ribbon in front of a horseshoe trumpet: 45 cm out, about 15 cm below the bell line (ROY-BRASS). */
@@ -94,7 +106,7 @@ export const BB_OH = kitOver(seat(BB, 'dr.1'));
 /* the horseshoe */
 export const HS_MS1 = v3(-1000, -1500, -2300);
 export const HS_MS2 = v3(1000, -1500, -2300);
-export const HS_SAX = ['sax.t1', 'sax.a2', 'sax.a1', 'sax.t2', 'sax.bari'].map((id) => saxSpot(seat(HS, id)));
+export const HS_SAX = ['sax.t1', 'sax.a2', 'sax.a1', 'sax.t2', 'sax.bari'].map((id) => saxRibbon(seat(HS, id)));
 export const HS_TBN = ['tbn.2', 'tbn.1', 'tbn.3', 'tbn.4'].map((id) => tbnSpot(seat(HS, id)));
 export const HS_TPT = ['tpt.2', 'tpt.1', 'tpt.3', 'tpt.4'].map((id) => tptRibbon(seat(HS, id)));
 export const HS_OH = kitOver(seat(HS, 'dr.1'));
@@ -111,7 +123,7 @@ export const E16_ZONES: DocumentedZone[] = [
   mainZone({
     id: 'bb.main',
     label: 'In front of the horns, from an elevated view',
-    band: 'Start a main horn pair about 2–3 m (6.5–10 ft) in front of the horn rows, from an approved elevated view (about 2.2–3 m up), then compare fore and aft and the height.',
+    band: 'Start a main horn pair about 2–3 m (6.5–10 ft) in front of the horn rows, from an approved elevated view (about 2.2–3 m up), then compare nearer, farther, higher and lower.',
     kind: 'trial',
     src: 'LESSON-BIGBAND',
     quote: 'start roughly 2–3 m in front of the horn rows from an approved elevated view (L64, a suggested trial); one hall example used a pair about 10 ft in front (S-SM27-XEP)',
@@ -242,7 +254,7 @@ export const E16_SETUPS: EnsembleSetup[] = [
   { id: 'bbPair', role: 'MAIN PAIR · COINCIDENT', title: 'An X/Y pair in front of the horns', variants: ['rows'], rig: bbRig('xy', BB_C), mics: 'Two matched cardioid small condensers, capsules together, on one tall stand.', start: 'About 2–3 m (6.5–10 ft) in front of the horn rows, from an elevated view about 2.4 m up; 90° to start.', line: 'A concert perspective: the rows as the hall hears them. Section balance depends on the seating and this position — fixes are limited.', core: true, view: 'section' },
   { id: 'bbHall', role: 'MAIN PAIR · SPACED', title: 'A spaced pair about 3 m out', variants: ['rows'], rig: bbRig('ab', BB_C10, { spacing: 500 }), mics: 'Two omni small condensers, 50 cm (20 in) apart on one bar.', start: 'About 3 m (10 ft) in front of the horns, about 2.7 m up — one hall’s example, not a fixed rule.', line: 'More room and width; listen for a weak middle and check mono with the full band.', core: true, view: 'section' },
   { id: 'bbRhythm', role: 'MAIN PAIR + RHYTHM SUPPORT', title: 'The pair with the rhythm section’s mics', variants: ['rows'], rig: bbRig('xy', BB_C), singles: BB_RHYTHM, mics: 'The X/Y pair, plus a condenser outside the piano’s curve, one in front of the bass, a dynamic on the guitar amp and one overhead above the kit.', start: 'Piano 30 cm–1 m outside its curve, level with the rim; bass 15–30 cm in front of the strings above the bridge; amp 1.5–5 cm from the grille; the overhead about 1 m over the snare.', line: 'The concert view with clearer bass, piano and time; each support only for a stated need.', core: true, view: 'plan' },
-  { id: 'bbSections', role: 'SECTION MICS', title: 'A mic for every two horns', variants: ['rows'], singles: [...BB_SAX2.map((s, i) => sgl(`s${i}`, s, i === 2 ? 'BARI' : 'SAXES', { art: 'sdc' })), ...BB_TBN_M, ...BB_TPT2.map((s, i) => sgl(`t${i}`, s, 'TRUMPETS', { art: 'sdc', foot: tpt2Foot(s) }))], mics: 'Cardioid condensers, each shared by two saxes or two trumpets, the baritone on its own; a ribbon on each trombone, its sides toward the neighbors.', start: 'Shared mics 0.8–1.2 m from the two players’ middle; the trumpets’ on stands between the trombone chairs; the ribbons 30–60 cm from each trombone bell, above the slide.', line: 'A middle ground: some control per section with fewer mics. The nearest player can dominate a shared mic.', core: true, view: 'plan' },
+  { id: 'bbSections', role: 'SECTION MICS', title: 'Shared sax and trumpet mics, a ribbon per trombone', variants: ['rows'], singles: [...BB_SAX2.map((s, i) => sgl(`s${i}`, s, i === 2 ? 'BARI' : 'SAXES', { art: 'sdc' })), ...BB_TBN_M, ...BB_TPT2.map((s, i) => sgl(`t${i}`, s, 'TRUMPETS', { art: 'sdc', foot: tpt2Foot(s) }))], mics: 'Cardioid condensers, each shared by two saxes or two trumpets, the baritone on its own; a ribbon on each trombone, its sides toward the neighbors.', start: 'Shared mics 0.8–1.2 m from the two players’ middle; the trumpets’ on stands between the trombone chairs; the ribbons 30–60 cm from each trombone bell, above the slide.', line: 'A middle ground: some control per section with fewer mics. The nearest player can dominate a shared mic.', core: true, view: 'plan' },
   { id: 'bbEach', role: 'ONE MIC PER HORN + THE PAIR', title: 'A mic on every horn, and the pair', variants: ['rows'], rig: bbRig('xy', BB_C), singles: [...BB_SAX_M, ...BB_TBN_M, ...BB_TPT_M], mics: 'Supercardioid dynamics beside each sax, a ribbon on each trombone, cardioid dynamics on the trumpets — plus the X/Y pair.', start: 'Saxes 30–60 cm with a view of body and bell; trombones 30–60 cm above the slide; trumpets 30–50 cm, a little off the bell’s axis, on stands on the riser.', line: 'Detailed balance for changing soloists or a loud stage — more spill paths and open channels; individual tones must still blend.', core: true, view: 'plan' },
   { id: 'bbOrtf', role: 'MAIN PAIR · NEAR-COINCIDENT', title: 'A 17 cm, 110° pair in front of the horns', variants: ['rows'], rig: bbRig('ortf', BB_C), mics: 'Two cardioid small condensers 17 cm (6.7 in) apart, 110° between them.', start: 'The same place as the X/Y; move the whole pair, never its spacing.', line: 'A wider picture from time and level; check the ends of the rows and mono.', core: false, view: 'plan' },
   { id: 'hsMS', role: 'TWO MID-SIDE PAIRS', title: 'Two M/S pairs inside the U', variants: ['horseshoe'], rig: hsRig(HS_MS1, 270), extraRigs: [hsRig(HS_MS2, 90)], mics: 'Two M/S pairs: each a forward cardioid (Mid) with a sideways figure-8 (Side) just above it.', start: 'Inside the U at about head height, one facing the saxes, one facing the trombones.', line: 'Each side of the U as its own stereo picture. They do not make every close mic phase-coherent by themselves — check in mono.', core: true, view: 'plan' },

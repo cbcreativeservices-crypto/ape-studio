@@ -267,9 +267,9 @@ function PageGainStaging({ ctx }: { ctx: PageCtx }) {
   // then offers B matched back to A (i.e., identical audio — the point).
   const variants = useMemo<readonly MixVariant[]>(
     () => [
-      { id: 'a', label: 'MIX A', settings: {} },
-      { id: 'b', label: 'MIX B', settings: {}, masterDb: 3 },
-      { id: 'c', label: 'B, MATCHED', settings: {}, masterDb: 3, matchTo: 'a' },
+      { id: 'a', label: 'MIX A', settings: {}, masterDb: -3 },
+      { id: 'b', label: 'MIX B', settings: {} },
+      { id: 'c', label: 'B, MATCHED', settings: {}, matchTo: 'a' },
     ],
     [],
   );
@@ -322,7 +322,7 @@ function PageGainStaging({ ctx }: { ctx: PageCtx }) {
                 ? 'Most people vote B. Here is the trap: B is the SAME mix, 3 dB louder — nothing else changed.'
                 : verdict === 'a'
                   ? 'Interesting — most vote B. B is the SAME mix, 3 dB louder; louder usually FEELS better even when nothing else changed.'
-                  : 'Close listen! They are the same mix — B is simply 3 dB louder, and louder usually FEELS better.'}{' '}
+                  : 'Good listening! They are the same mix — B is simply 3 dB louder, and louder usually FEELS better.'}{' '}
               Now play B, MATCHED — B pulled back to A’s measured loudness:
             </Body>
             <AbPlayer pb={pb} variants={[variants[0], variants[2]]} note="Every comparison in this lab that changes loudness is level-matched by measured RMS before you judge it. Hold this rule for life." />

@@ -250,7 +250,7 @@ export function useNearSeatStep(spec: { prediction?: Prediction; words: { lookin
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
           <Point title={B.dominates ? '✕ ONE PERSON DOMINATES' : 'THE SECTION, NOT ONE SEAT'}>{words}</Point>
-          <Point title="WHY HEIGHT HELPS">{`Raised above and a little in front, the mic is nearly as far from the front row as from the middle: the section arrives together. Low, the nearest clapper or talker is much closer than everyone else — more than about ${DOMINATE_DB} dB (one doubling of distance) and one person can dominate.`}</Point>
+          <Point title="WHY HEIGHT HELPS">{`Raised above and a little in front, the front row is less than twice as near as the middle: the section arrives at a similar level. Low, the nearest clapper or talker is much closer than everyone else — more than about ${DOMINATE_DB} dB (one doubling of distance) and one person can dominate.`}</Point>
         </Card>
         {seen.low && seen.high ? <Note tone="ok">{spec.words.done}</Note> : <Body>Bring the mic down low, then raise it high, and watch ONE PERSON.</Body>}
         <Body>Distances are calculated from the drawing; levels by distance alone. A real section adds reflections, the PA and the room.</Body>
@@ -442,7 +442,7 @@ export function usePaAngleStep(spec: { onDone: () => void; prediction?: Predicti
         {spec.prediction ? <PredictCard p={spec.prediction} value={predicted} onPick={setPredicted} /> : null}
         <Landing looking={spec.words.looking} prompt={spec.words.prompt} />
         <Card>
-          <Point title="THE PA">{`The left PA cluster sits ${Math.round(pa.deg)}° off the mic’s axis: the ideal ${pattern} takes it ${Math.abs(pa.db).toFixed(1)} dB below the faces in front. ${pa.deg >= 110 ? 'Well toward its rejection.' : 'Too near its front — the PA arrives nearly as loud as the people.'}`}</Point>
+          <Point title="THE PA">{`The left PA cluster sits ${Math.round(pa.deg)}° off the mic’s axis: the ideal ${pattern} takes it ${Math.abs(pa.db).toFixed(1)} dB below the faces in front. ${pa.deg >= 110 ? 'Well toward its rejection.' : 'Not far enough round — the pattern takes less off the PA here.'}`}</Point>
           <Point title="THE FACES">{faces.deg <= 35 ? 'The section’s faces are in front of the mic: it hears the people first.' : `The section is ${Math.round(faces.deg)}° off the mic’s axis: it hears less of the people it is there for.`}</Point>
         </Card>
         {good ? <Note tone="ok">{spec.words.done}</Note> : <Body>Aim at the faces with the PA toward the mic’s rejection — try TILT and PLACE as well as TURN.</Body>}

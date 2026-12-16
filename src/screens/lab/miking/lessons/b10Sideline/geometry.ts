@@ -55,7 +55,7 @@ export const LENS = v3(2500, -80, -320);
 export const CAMERA_BOX = { min: v3(2400, -175, -400), max: v3(2720, 15, -240) };
 export const TRIPOD = { head: v3(2560, 15, -320), spread: 520 };
 
-/** The touchline behind the talkers and the play area beyond it. */
+/** The sideline behind the talkers and the play area beyond it. */
 export const TOUCHLINE_X = -1300;
 /** The clear exit route to the guest's right (a corridor kept open). */
 export const EXIT_Z = 1150;
@@ -107,7 +107,7 @@ export const LAV_P = TORSO.sternum;
 export const LAV_CLIP = v3(TORSO.sternum.x - 5, TORSO.sternum.y + 15, 0);
 
 export const B10_VARIANTS: Variant[] = [
-  { id: 'sideline', label: 'SIDELINE', blurb: 'A sideline interview: one handheld in the reporter’s hand, moved to whoever speaks; the camera in front, the touchline and the play area behind, the exit route kept clear.', phrase: 'at the sideline' },
+  { id: 'sideline', label: 'SIDELINE', blurb: 'A sideline interview: one handheld in the reporter’s hand, moved to whoever speaks; the camera in front, the sideline and the play area behind, the exit route kept clear.', phrase: 'at the sideline' },
   { id: 'twoMics', label: 'TWO HANDHELDS', blurb: 'The reporter and the guest each hold their own handheld — when a handoff is not practical and both know how to use one.', phrase: 'with two handhelds' },
   { id: 'postEvent', label: 'POST-EVENT', blurb: 'A post-event mark in front of a backdrop: a body mic on a scheduled guest, with approval — or a boom held by an operator outside the frame.', phrase: 'at a post-event mark' },
 ];
@@ -137,7 +137,7 @@ const parts: Part[] = [
   { id: 'b10R.neck', label: 'the reporter: neck', short: 'neck', role: 'The reporter’s neck: the voice leaves from just above it; aim the handheld at the mouth, not the chin.', solid: RS.neck, listIn: [], prov: FIG },
   { id: 'b10R.legs', label: 'the reporter: legs', short: 'legs', role: 'Standing: keep cables clear of the reporter’s feet.', solid: RS.legs, listIn: [], prov: FIG },
   { id: 'b10.camera', label: 'the camera', short: 'camera', role: 'The shot decides how close a mic may come without being seen — but a nice shot is no reason for a mic far from the mouth. The mic and its flag stay out of the lens’s way.', solid: { kind: 'box', ...CAMERA_BOX }, prov: DD },
-  { id: 'b10.play', label: 'the play area', short: 'play area', role: 'Behind the touchline: nobody steps into play — or into a medical, official, athlete or security route — for a better sound.', variants: ['sideline'], prov: DD },
+  { id: 'b10.play', label: 'the play area', short: 'play area', role: 'Behind the sideline: nobody steps into play — or into a medical, official, athlete or security route — for a better sound.', variants: ['sideline'], prov: DD },
   { id: 'b10.exit', label: 'the clear exit route', short: 'exit', role: 'Kept open the whole time: if play, the crowd, the weather or the venue’s people make the spot unsafe, the interview stops or moves.', variants: ['sideline', 'twoMics'], prov: DD },
   { id: 'b10.pa', label: 'the PA', short: 'PA', role: 'High beyond the camera: every open mic hears it. Where it sits against the mic’s pattern matters — a supercardioid has a small lobe behind.', variants: ['sideline'], prov: DD },
   { id: 'b10.crowd', mark: { side: AROUND, top: AROUND }, label: 'the crowd', short: 'crowd', role: 'Around the stadium: a mic close to the speaking mouth keeps the voice ahead of it. The crowd’s own mics are separate.', prov: DD },

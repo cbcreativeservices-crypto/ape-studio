@@ -40,7 +40,7 @@ import { SR } from '../../../features/ear/earDsp';
 import { runSoon } from '../../../lib/afterInteractions';
 import { ART, ArtFrame, Btn, CompFace, FS, Headphones, Knob, Monitor, Strip, T, Wire, type CompSettings } from './advArt';
 import { eqResponseDb, PEAK_RED, type EqBand } from './advPlots';
-import { BEAT_S, FLAT, keyedGainDb, kickStemForDrawing, snareStemForDrawing, type MixSettings, type TrackSettings } from './audio/mixAudio';
+import { BEAT_S, FLAT, keyedGainDb, kickStemForDrawing, lookaheadGainDb, snareStemForDrawing, type MixSettings, type TrackSettings } from './audio/mixAudio';
 import { SESSION_TRACKS, TRACK_IDS, correlatedSumPeakDb, track, type DimensionId, type TrackId } from './engine/mixModel';
 import { CHANNEL_PATH, type StationId } from './engine/routing';
 
@@ -722,8 +722,10 @@ const HIT_COLS = 280;
 
 function hitData(c: CompSettings): HitData {
   const snare = snareStemForDrawing();
-  const g = keyedGainDb(snare, c.ratio, c.thresholdDb, c.attackMs, c.releaseMs);
-  // earDsp.compress RMS-matches its output to its input over the whole stem.
+  // The SAME gain the renderer applies: its look-ahead insert compressor when
+  // the page sets one (D98), else earDsp.compress's detector.
+  const g = c.lookaheadMs ? lookaheadGainDb(snare, c.ratio, c.thresholdDb, c.attackMs, c.releaseMs, c.lookaheadMs) : keyedGainDb(snare, c.ratio, c.thresholdDb, c.attackMs, c.releaseMs);
+  // Both RMS-match their output to their input over the whole stem.
   let e0 = 0;
   let e1 = 0;
   for (let i = 0; i < snare.length; i++) {
@@ -766,7 +768,7 @@ function hitData(c: CompSettings): HitData {
 
 export function CompArt({ settings }: { settings: CompSettings | null }) {
   const [data, setData] = useState<HitData | null>(null);
-  const key = settings ? `${settings.attackMs}|${settings.ratio}|${settings.thresholdDb}|${settings.releaseMs}` : 'off';
+  const key = settings ? `${settings.attackMs}|${settings.ratio}|${settings.thresholdDb}|${settings.releaseMs}|${settings.lookaheadMs ?? 0}` : 'off';
   useEffect(() => {
     if (!settings) {
       setData(null);

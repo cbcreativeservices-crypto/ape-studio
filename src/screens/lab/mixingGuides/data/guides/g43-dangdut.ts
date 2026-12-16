@@ -272,7 +272,7 @@ export const GUIDE: MixingGuide = {
   "loudness": [
     {
       "label": "Live:",
-      "text": "Village stages, kampung (village) festivals and touring OM shows usually run 96–102 dBA LAeq,15min at FOH, peaks 110–115 dBA, C-weighted LCeq around 112–120 dBC. East Java’s “sound horeg” speaker-truck events, often playing koplo (fast East-Java style) remixes, have measured 120–130 dB; in August 2025 the province capped stationary systems at 120 dBA and moving units at 85 dBA. A C-minus-A gap of 20 dB or more at 100 dBA signals excessive sub; dangdut needs controlled low-mids for the dhut, not EDM sub. NIOSH advises no more than about 15 minutes a day at 100 dBA, and outdoor shows run 3–5 hours, so offer earplugs and protect your own hearing."
+      "text": "Village stages, kampung (village) festivals and touring OM shows usually run 96–102 dBA LAeq,15min at FOH, peaks 110–115 dBA, C-weighted LCeq around 112–120 dBC. East Java’s “sound horeg” speaker-truck events, often playing koplo (fast East-Java style) remixes, have measured 120–130 dB; in August 2025 the province capped stationary systems at 120 dBA and moving units at 85 dBA. The 120 dBA cap is a legal limit, not a safe listening level. A C-minus-A gap of 20 dB or more at 100 dBA signals excessive sub; dangdut needs controlled low-mids for the dhut, not EDM sub. NIOSH advises no more than about 15 minutes a day at 100 dBA, and outdoor shows run 3–5 hours, so offer earplugs and protect your own hearing."
     },
     {
       "label": "Studio / streaming:",

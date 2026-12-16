@@ -199,7 +199,7 @@ export function brassModel(P: HornPose, o: BrassModelOpts): InstrumentModel {
     name: o.name,
     parts,
     regions: [
-      { id: 'r.bell', partId: 'br.bell', label: 'the bell', anchor: { x: 0, y: 0, z: 0 }, prov: bellProv, note: 'Nearly all the sound leaves at the bell: the low notes spread out all around it, and the higher the pitch, the more it beams straight ahead along the bell’s axis.' },
+      { id: 'r.bell', partId: 'br.bell', label: 'the bell', anchor: { x: 0, y: 0, z: 0 }, prov: bellProv, note: 'Nearly all the sound leaves at the bell: the low frequencies spread out all around it, and the higher the frequency, the more it beams straight ahead along the bell’s axis.' },
       { id: 'r.lips', partId: 'br.mouthpiece', label: 'the mouthpiece', anchor: P.mouthpiece.cup, prov: ill('the cup'), note: 'The buzzing lips start the sound inside the cup; breath and lip noise leave here too, faintly.' },
       ...(P.valves.length ? [{ id: 'r.valves', partId: 'br.leadpipe', label: 'the valves', anchor: P.valves[1].c, prov: ill('the middle valve'), note: 'The valves click and the air rushes as they move — a close mic near them hears it.' }] : []),
       ...(P.slide ? [{ id: 'r.slide', partId: 'br.slide', label: 'the slide', anchor: P.slide.crook, prov: ill('the crook'), note: 'The slide carries the air column out and back; it makes little sound of its own.' }] : []),

@@ -647,7 +647,7 @@ registerActivityChecks({
     },
     {
       id: 'no-heavy-repair-on-subtle',
-      label: 'Nothing barely audible is being re-recorded or replaced with ADR',
+      label: 'Nothing barely audible is being repaired, re-recorded or replaced with ADR',
       met: (c) =>
         !rows(c.get('edit', 'problem_list')).some(
           (r) =>
@@ -749,7 +749,8 @@ registerActivityChecks({
         if (scope.length === 0) return true; // abandoned is a valid answer
         const decision = str(c.get('build', 'correction_decision'));
         if (decision === 'not_discussed' || decision === 'prohibited') return false;
-        if (scope.includes('pitch') && str(c.get('build', 'correction_target')) === '') return false;
+        // The key-and-scale question is music and live only: a podcast never sees it (D98 14-27).
+        if (c.project.pathway !== 'podcast' && scope.includes('pitch') && str(c.get('build', 'correction_target')) === '') return false;
         if (many(c.get('build', 'correction_guards')).length === 0) return false;
         return str(c.get('build', 'correction_compared')) === 'yes';
       },
@@ -810,7 +811,7 @@ registerActivityChecks({
     },
     {
       id: 'mix-hygiene',
-      label: 'A separate mix version, a gain structure, a cross-check and a steady monitoring level',
+      label: 'A separate mix version, a gain structure, a cross-check, level-matched comparisons and a steady monitoring level',
       met: (c) =>
         str(c.get('mix', 'mix_version_created')) === 'yes' &&
         str(c.get('mix', 'headroom_plan')) !== '' &&
@@ -883,7 +884,7 @@ registerActivityChecks({
     },
     {
       id: 'captions-and-collection',
-      label: 'Caption timing is verified against the final master and across the series',
+      label: 'Caption timing is verified against the final master, and the episode is compared across the series',
       met: (c) =>
         ['yes', 'na'].includes(str(c.get('finish', 'access_timing_checked'))) &&
         many(c.get('finish', 'collection_checks')).length > 0,
@@ -961,7 +962,7 @@ registerActivityChecks({
     },
     {
       id: 'archive-is-an-archive',
-      label: 'Two copies in recorded locations, a tested restore, and the session, originals, masters and README',
+      label: 'Two copies in recorded locations, a tested restore, an agreed retention period, and the session, originals, masters and README',
       met: (c) => {
         const contents = many(c.get('deliver', 'archive_contents'));
         const copies = num(c.get('deliver', 'archive_copies'));

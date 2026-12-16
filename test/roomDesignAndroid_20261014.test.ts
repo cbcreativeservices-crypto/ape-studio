@@ -60,13 +60,13 @@ describe('Module 3: a seat that is not in front of the speakers is no triangle',
     assert.equal(g.inFront, false);
     const a = analyze(dd);
     assert.ok(!a.suggestions.some((s) => /listening angle is/.test(s.text)), 'no "listening angle is N°" advice');
-    assert.ok(a.suggestions.some((s) => /not in front of both speakers/.test(s.text)));
-    assert.ok(placementConflicts(dd, a).some((c) => /behind the listening position/.test(c.text)));
+    assert.ok(a.suggestions.some((s) => /not far enough in front of both speakers/.test(s.text)));
+    assert.ok(placementConflicts(dd, a).some((c) => /level with the listening position, or behind it/.test(c.text)));
   });
   it('the module and the plan say so instead of "within tolerance" / an angle', () => {
     const mon = strip(read(`${LAB}modules/modMonitoring.tsx`));
     assert.match(mon, /st && !st\.inFront \?/);
-    assert.match(mon, /No stereo triangle: the listener is not in front of both speakers/);
+    assert.match(mon, /No stereo triangle: the listener is not far enough in front of both speakers/);
     assert.match(mon, /st\.inFront \? \{ k: 'ANGLE'/);
     const plan = strip(read(`${LAB}RoomPlanView.tsx`));
     assert.match(plan, /'NO TRIANGLE'/);

@@ -70,7 +70,7 @@ describe('FX-R2-01..03 — true-peak margin agrees; gate key controls are not in
     assert.match(l, /lossy delivery often uses −2 dBTP/);
     assert.doesNotMatch(l, /RECOMMENDED CEILING/);
     const m = read('src/screens/lab/mastering/masteringContent.ts');
-    assert.match(m, /lossy delivery often uses −2 dBTP — confirm the destination\\'s current spec/);
+    assert.match(m, /some services suggest −2 dBTP for louder masters — confirm the destination\\'s current spec/); // D98 2026-12-16
   });
   it('Gate: sidechain, key filter and listen are marked not in this lab', () => {
     const c = read('src/features/lab/guidedLessons/content.ts');

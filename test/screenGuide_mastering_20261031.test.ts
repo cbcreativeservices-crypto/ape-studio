@@ -189,7 +189,7 @@ describe('2. each guide quotes its step’s real names', () => {
     'project:brief': ['IN THIS MODULE', 'Night Signal — EP', 'Low Orbit (fictional)', 'THE MIX FILES, AS INSPECTED', 'Tide Table', 'Night Signal'],
     'project:problems': ['‹ PREV CARD', 'NEXT CARD ›'],
     'project:checks': ['☐', '☑', 'Ready?', 'REVEAL THE KEY ›', 'Needed:', 'Not this:'],
-    'project:sequence': ['ORDER', 'GAP', 'MAX STEP', 'TOTAL', 'THE DELIVERY PLAN', 'Opener first, quiet song last', 'OPENER→QUIET', 'Quiet song in the middle', 'QUIET MID', 'Build to the opener', 'BUILD UP', 'CROSSFADE', 'XF'],
+    'project:sequence': ['ORDER', 'GAP', 'MAX STEP', 'TOTAL', 'THE DELIVERY PLAN', 'Opener first, quiet song last', 'OPENER→QUIET', 'Quiet song in the middle', 'QUIET MID', 'Loudest song last', 'BUILD UP', 'CROSSFADE', 'XF'],
     'project:qc': ['☐', '☑', 'QC complete', 'Delivered', 'KEY TERMS', 'TAKEAWAY', 'FINISH'],
   };
   it('a name list for every step', () => {

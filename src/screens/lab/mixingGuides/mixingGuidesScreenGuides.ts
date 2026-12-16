@@ -84,7 +84,7 @@ export const MIXING_GUIDE_READER_GUIDE: ScreenGuide = {
     'Of the two ⓘ keys in the header, the first explains the level figures; the far-right one opens this guide. The ‹ at the top goes back to the menu.',
   ],
   changes: [
-    'In the tables — EQ starting points, Compression & dynamics processing, Effects & amounts, Live vs studio — each row shows as a card: its heading on top, then labeled lines.',
+    'In the tables — EQ starting points, Compression & dynamics processing, Effects & amounts, Live vs studio — each row shows as a card: its heading on top, then labeled lines. HPF (high-pass filter) removes lows; LPF (low-pass filter) removes highs.',
     'Sections you open stay open on the next style.',
     '✓ READ shows only once the reading is recorded; a preview records nothing and says so.',
   ],

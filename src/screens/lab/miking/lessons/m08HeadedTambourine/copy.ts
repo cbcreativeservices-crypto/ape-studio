@@ -13,7 +13,7 @@ export const TAMB_COPY: LessonCopy = {
   viewTag: { side: 'SIDE · EDGE-ON', top: 'TOP' },
   axes: {
     x: { plus: 'toward the mic side', minus: 'toward the player', label: 'FRONT–BACK', blurb: 'Toward the audience and the mic, or toward the player (x).' },
-    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Distances are read from the tambourine, the head or the rim the zone names.' },
+    y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Distances are measured from the part the zone names: the tambourine, the head or the rim.' },
     z: { plus: 'to player’s right', minus: 'to player’s left', label: 'ACROSS', blurb: 'Toward the player’s left or right (z) — the way a shake swings.' },
     origin: { held: { x: 0, y: -1150, z: 0 }, shaken: { x: 0, y: -1150, z: 0 }, mounted: { x: 0, y: -900, z: 0 } },
   },

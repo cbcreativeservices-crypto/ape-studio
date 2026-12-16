@@ -50,7 +50,7 @@ export const CLARINET_ART: LessonArt = windLessonArt({
   sound: {
     fig: { L: SOUND_FIG, box: { u0: -260, u1: 420, v0: -190, v1: 790 }, side: -1, subject: 'A B♭ clarinet on its side, keys toward you, its air column drawn open' },
     other: 'open',
-    notesNote: 'A simplified fingering: real clarinet fingerings close some holes and open others past the first open one, and the throat notes use small keys — but the place most of the note leaves still moves up the body as the pitch rises.',
+    notesNote: 'A simplified fingering: real clarinet fingerings close some holes and open others past the first open one, and the throat notes (the top few notes of the low register) use small keys — but the place most of the note leaves still moves up the body as the pitch rises.',
     pipeNote: 'The clarinet is close to the ideal closed cylinder: its low register is rich in the odd partials, and its fingerings repeat a twelfth apart. Real tone holes and the bell bend the picture a little.',
     silentNote: 'This lab never plays a sound and draws no frequency curve for the clarinet: how a real clarinet sounds depends on the instrument, the reed, the player and the room. The pictures show where the sound is made and where it leaves.',
     reveal: 'Most notes leave from an open hole on the body; only the lowest — every hole closed — leave mainly from the bell.',

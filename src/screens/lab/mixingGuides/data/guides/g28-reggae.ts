@@ -69,7 +69,7 @@ export const GUIDE: MixingGuide = {
   ],
   "balance": [
     {
-      "text": "Loudest to quietest: bass and lead vocal at roughly equal perceived weight, kick and rim click, skank (offbeat chord chop) and organ bubble, horns (up for their lines), lead guitar, piano, percussion, harmonies, effects returns. The bass owns 40–120 Hz with a round fundamental and little top; the kick is a tight 50–80 Hz thump with short decay and a touch of click, so it reads as a “drop,” not a second bass note. Don’t boost both at the same frequency; a 1–2 dB sidechain duck of bass from kick helps live. Vocal, kick, snare and bass center; skank and piano 20–40% opposite each other, organ off center, horns and harmonies spread. Classic Jamaican mixes were near-mono; don’t over-widen."
+      "text": "Loudest to quietest: bass and lead vocal at roughly equal perceived weight, kick and rim click, skank (offbeat chord chop) and organ bubble, horns (up for their lines), lead guitar, piano, percussion, harmonies, effects returns. The bass owns 40–80 Hz with a round fundamental and little top; the kick is a tight 80–100 Hz thump just above it with short decay and a touch of click, so it reads as a “drop,” not a second bass note. Don’t boost both at the same frequency; a 1–2 dB sidechain duck of bass from kick helps live. Vocal, kick, snare and bass center; skank and piano 20–40% opposite each other, organ off center, horns and harmonies spread. Classic Jamaican mixes were near-mono; don’t over-widen."
     }
   ],
   "eq": {
@@ -77,7 +77,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Kick",
         "cut": "HPF 35–40 Hz; −4 to −6 dB at 250–400 Hz",
-        "boost": "+2–3 dB at 60–70 Hz; +1–2 dB at 2.5–4 kHz",
+        "boost": "+2–3 dB at 80–100 Hz; +1–2 dB at 2.5–4 kHz",
         "notes": "Short and dry; gate or tight decay so it doesn’t blur into the bass"
       },
       {
@@ -95,7 +95,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass (DI + amp)",
         "cut": "HPF 30–35 Hz; LPF 2.5–4 kHz; −2–3 dB at 250 Hz if woolly",
-        "boost": "+2–4 dB at 60–100 Hz; small lift at 600–800 Hz",
+        "boost": "+2–4 dB at 50–80 Hz; small lift at 600–800 Hz",
         "notes": "Round and dark; the midrange lift helps small speakers"
       },
       {
@@ -132,7 +132,7 @@ export const GUIDE: MixingGuide = {
         "source": "Nyabinghi (Rastafarian ritual) drums",
         "cut": "HPF 60–80 Hz; −2 dB at 300–500 Hz",
         "boost": "+2 dB at 100–200 Hz; +2 dB at 3–5 kHz",
-        "notes": "Below the kit"
+        "notes": "Keep them quieter than the kit"
       }
     ],
     "notes": []

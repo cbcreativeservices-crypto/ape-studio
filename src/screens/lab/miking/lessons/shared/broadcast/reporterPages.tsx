@@ -205,9 +205,9 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
     pattern === 'omni'
       ? Math.abs(s - 0.5) < 0.08
         ? 'Shared, the omni favors neither voice — fine in a quiet place, and it needs no rushed aiming. It hears the loud source from every side just as well: being a dynamic does not make it pick out a voice.'
-        : `Moved ${where}: the speaker is ${Math.round(R.distDb)} dB above the other voice by distance alone — and above the street by the same closeness. The pattern adds nothing: an omni hears all around.`
+        : `Moved ${where}: ${R.distDb >= 0 ? `the speaker is ${Math.round(R.distDb)} dB above the other voice by distance alone, and closer than the street.` : `the speaker is ${Math.round(-R.distDb)} dB BELOW the other voice: the mic is nearer the wrong mouth.`} The pattern adds nothing: an omni hears all around.`
       : aimMode === 'between'
-        ? `Pointed between the mouths, the cardioid serves neither: each voice arrives about ${Math.round(R.offSpeaker / 5) * 5}° off its front. Turn it to whoever is speaking.`
+        ? `Pointed between the mouths, the cardioid serves neither: the speaking voice arrives about ${Math.round(R.offSpeaker / 5) * 5}° off its front. Turn it to whoever is speaking.`
         : `Its front on ${whoWord}: the other voice arrives ${Math.round(R.offOther / 5) * 5}° off its front, ${Math.abs(Math.round(R.patternDb))} dB less by the pattern. A missed aim or a turned head costs the speaker the same way.`;
   return {
     key: 'interview',

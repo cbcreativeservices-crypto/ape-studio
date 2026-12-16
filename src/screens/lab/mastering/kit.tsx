@@ -389,7 +389,7 @@ export function PlaybackStatus({ versions, active, pending, rendering, matched, 
 
 /** The volume warning (safety review 2026-10-01, finding 1a), printed live
  *  from the two measured loudness estimates. */
-export function unmatchedWarning(mixLufs: number | undefined, loudLufs: number | undefined, loudName = 'LOUDER', fallback = '8–11'): string {
+export function unmatchedWarning(mixLufs: number | undefined, loudLufs: number | undefined, loudName = 'LOUDER', fallback = '6–11'): string {
   const step = mixLufs != null && loudLufs != null && Number.isFinite(mixLufs) && Number.isFinite(loudLufs) ? Math.max(0, loudLufs - mixLufs) : null;
   return `Turn your volume down first — unmatched, ${loudName} steps up by about ${step != null ? step.toFixed(0) : fallback} dB.`;
 }

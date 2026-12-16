@@ -480,7 +480,7 @@ export function EnsembleSetups(p: PageProps) {
           {sel ? <SetupCard s={sel} seating={s} /> : <Note>No starting setup for this seating — try another in the controls below.</Note>}
           {eq ? (
             <Card>
-              <Point title={`EQUAL DISTANCE · ${fmtDist(eq.spread)} SPREAD`}>{`The players are ${fmtDist(eq.near)} to ${fmtDist(eq.far)} from the array’s center (the white dotted ring, seen from above). The closer those distances, the more evenly the array hears them — moving a player is often the simplest balance control.`}</Point>
+              <Point title={`EQUAL DISTANCE · ${fmtDist(eq.spread)} SPREAD`}>{`The players are ${fmtDist(eq.near)} to ${fmtDist(eq.far)} from the array’s center (the white dotted ring, seen from above). The more alike those distances are, the more evenly the array hears the players — moving a player is often the simplest balance control.`}</Point>
             </Card>
           ) : null}
           {plot ? <PlotCard r={plot} /> : null}
@@ -607,7 +607,7 @@ export function EnsemblePlacement(p: PageProps) {
     ? [
         { title: 'WHERE TO BEGIN', text: `${worked!.title}. ${WW.begin}`, view: av('plan'), cell: 0 },
         { title: single ? 'THE MIC' : 'THE ARRAY', text: `${ARRAYS[exRig.id].name}: ${ARRAYS[exRig.id].what}`, view: av('plan'), cell: 0 },
-        { title: 'THE HEIGHT', text: WW.height ?? `${fmtStage(-exC.y)} above the floor — high enough to see past the front players to the rows behind. Higher hears more of the back rows and the hall; lower, more of the front desks (the front music stands and their players).`, view: av('section'), cell: 1 },
+        { title: 'THE HEIGHT', text: WW.height ?? `${fmtStage(-exC.y)} above the floor — high enough to see past the nearest players to the ones behind. Higher hears more of the players at the back and the hall; lower, more of the nearest players.`, view: av('section'), cell: 1 },
         { title: 'HOW FAR FORWARD', text: WW.forward ?? `${exC.z >= 0 ? `${fmtStage(exC.z)} in front of the front row` : `${fmtStage(-exC.z)} behind the front row`}${s.podium ? ', over or just behind the podium' : ''}. Closer tends to give more direct sound and more weight to the nearest players; farther back, more blend and more of the room.`, view: av('section'), cell: 2 },
         { title: 'THE AIM', text: WW.aim ?? `${ARRAYS[exRig.id].recordingAngle ? `Facing the middle of the ensemble; its ${ARRAYS[exRig.id].recordingAngle}° recording angle (the amber wedge) should take in the whole width.` : 'Facing the middle of the ensemble, tilted down toward it.'} Move the whole array to change what it covers — not one mic of it.`, view: av('plan'), cell: 3 },
         { title: 'CLEARANCE', text: WW.clearance, view: av('front'), cell: 3 },

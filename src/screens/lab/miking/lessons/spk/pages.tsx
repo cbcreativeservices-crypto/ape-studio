@@ -279,7 +279,7 @@ export function SpkInstrument({ lesson, journey, hidden }: PageProps) {
               <Point title={lp.title}>{lp.text}</Point>
             </Card>
           ) : (
-            <Note>A rotary cabinet is two turning speakers in one box: a horn at the top for the highs and a drum at the bottom for the lows. The motion is part of the sound.</Note>
+            <Note>A rotary cabinet has two turning parts in one box: a horn at the top for the highs and a drum at the bottom for the lows. The motion is part of the sound.</Note>
           )}
           <Note tone="warn">Never open a rotary cabinet, and never push a mic, cable, finger or tool through a louver: there are turning parts, hot parts and dangerous voltages inside. Its connection to the organ is installed equipment — never a mic input.</Note>
         </>
@@ -449,7 +449,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
       },
       well: (
         <>
-          <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then move the MIC off the axis." />
+          <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide FREQUENCY from low to high and watch the spread narrow. Then move the MIC off the axis." />
           <Card>
             <Point title={half == null ? 'LOW PITCH: IT SPREADS WIDE' : 'HIGHER PITCH: IT BEAMS'}>
               {half == null
@@ -1053,14 +1053,14 @@ export function SpkPlacement({ lesson, answers, onAnswered, onInteractive, inter
       layout: 'rack',
       rack: {
         render: (w, h) => <LeslieDisplay w={w} h={h} rig={les} view={lView} mics={mics} showStrip={power} accessibilityLabel={`The rotary cabinet ${lView === 'plan' ? 'from above, both rotor levels' : 'from the front'}, with ${mics.length} mic${mics.length === 1 ? '' : 's'} outside: ${mics.map((m) => `${m.label}, ${fmtLen(distanceFromCabinet(m))} out`).join('; ')}. The cabinet is ${power ? 'on' : 'off'}.`} />,
-        badge: power ? 'Cabinet ON · a mic lights while a horn bell (or the drum’s opening) points at it · no mic moves while it runs' : 'Cabinet OFF · place every mic outside, clear of the openings · amber = a mic',
+        badge: power ? 'Cabinet ON · a mic lights while the open horn bell (or the drum’s opening) points at it · no mic moves while it runs' : 'Cabinet OFF · place every mic outside, clear of the openings · amber = a mic',
         bezel: leslieBezel,
         params: leslieParams,
         initialParam: 'dist',
       },
       well: (
         <>
-          <Landing looking={`The rotary cabinet · ${ARR.find((a) => a.id === arr)!.label.toLowerCase()}`} prompt={power ? 'Run it, slow then fast: watch which mic each bell points at as it turns. Switch the cabinet OFF to move a mic.' : 'With the cabinet OFF, choose a PICKUP and set the DISTANCE. Build an upper-and-lower pickup inside the starting range — then switch it on.'} />
+          <Landing looking={`The rotary cabinet · ${ARR.find((a) => a.id === arr)!.label.toLowerCase()}`} prompt={power ? 'Run it, slow then fast: watch which mic the open bell points at as it turns. Switch the cabinet OFF to move a mic.' : 'With the cabinet OFF, choose a PICKUP and set the DISTANCE. Build an upper-and-lower pickup inside the starting range — then switch it on.'} />
           <Card>
             <Point title="WHERE WE SUGGEST YOU BEGIN">{`Start about 7.5–30 cm (3–12 in) outside the upper louvers, and the same outside a lower opening. Side mics can sit from a few centimeters to about 30 cm out, just under the top louvers. A pair farther back: about 2 m, in a good room.`}</Point>
           </Card>
@@ -1480,7 +1480,7 @@ export function SpkTwoMic({ lesson, answers, onAnswered, onInteractive, interact
 /* ═══════════════ 7 · PRACTICE ═══════════════ */
 export function SpkPractice(p: PageProps) {
   return GPractice(p, {
-    orderNote: 'A one-mic cabinet setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic cabinet setup, as a sequence: put the steps in order. If you tap a step too early, you see why it cannot come yet.',
     gainId: 'spk.prac.gain',
     secondId: 'spk.prac.3',
     mixIds: ['spk.mix.1', 'spk.mix.2', 'spk.mix.3'],

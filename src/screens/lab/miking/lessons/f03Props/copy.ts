@@ -42,7 +42,7 @@ export const F03_COPY: Partial<LessonCopy> = foleyCopy({
     looking: { keys: 'The key ring, drawn large · one action', paper: 'The sheet on the table, drawn large · one action', door: 'The door’s handle and latch, drawn large · one action', chair: 'The chair, drawn large · one action', live: 'The key ring, drawn large · one action' },
     cells: [
       { k: 'HAND', at: ['MOVES IT', 'HOLDS', 'HOLDS', 'LETS GO'], flex: 1 },
-      { k: 'CONTACT', at: ['—', 'SMALL CLICK', 'DONE', 'FINAL CONTACT'], flex: 1.1 },
+      { k: 'CONTACT', at: ['—', 'SMALL CLICK', 'DONE', 'FINAL CONTACT'], byVariant: { paper: ['—', 'CRACKLE', 'DONE', 'SET DOWN'], chair: ['—', 'SCRAPE', 'DONE', 'SET DOWN'] }, flex: 1.1 },
       { k: 'BODY', at: ['—', '—', 'ANSWERS', 'THE ROOM'], flex: 1 },
     ],
     reveal: 'A prop sound is several events in several places on the prop: the grasp, a small contact, the body answering, a final contact — decide which moments carry the scene and which would distract.',
@@ -75,7 +75,7 @@ export const F03_COPY: Partial<LessonCopy> = foleyCopy({
         blurb: 'The large part: the panel swinging and closing into the frame.',
         short: 'PANEL',
         title: 'THE PANEL AND FRAME',
-        card: 'The panel resonates as it swings and when it closes into the frame: a large, low sound spread over its whole face — the door’s body.',
+        card: 'The panel resonates when the hinge shakes it and when it closes into the frame: a large, low sound spread over its whole face — the door’s body.',
         v0: 'PANEL',
         sub0: 'the whole face',
         v1: 'RESONATES',

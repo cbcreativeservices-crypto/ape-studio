@@ -60,7 +60,7 @@ const pages: LessonPages = {
     title: 'Two microphones',
     goal: 'See why a close and a farther mic on one bass can lose body together, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
     credit: { scenarios: [`${P}.two.1`, `${P}.two.2`, `${P}.two.3`, `${P}.two.4`], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
-    takeaway: 'Two mics at different distances hear the bass at different times: some frequencies cancel — and on a bass the lows thin first. Move or rebalance first; polarity flips the sign and never removes a delay.',
+    takeaway: 'Two mics at different distances hear the bass at different times: some frequencies cancel, and the delay decides which ones. Move or rebalance first; polarity flips the sign and never removes a delay.',
   },
   troubleshoot: {
     title: 'Troubleshoot',

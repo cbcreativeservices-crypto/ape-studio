@@ -99,7 +99,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'cg.set.3',
     page: 'setting',
-    prompt: 'The player stands at three congas resting on the floor. Can you put a mic under each drum’s open end?',
+    prompt: 'Three congas rest on the floor. Can you put a mic under each drum’s open end?',
     options: ['No — the ends rest on the floor; work with the setup as it is', 'Yes — tip each drum back a little so a small mic fits under it', 'Yes — slide a thin mic under the rim where the floor is clear'],
     correct: 'No — the ends rest on the floor; work with the setup as it is',
     explain: 'On the floor, nothing goes under the drums. Don’t change the player’s floor or stand setup, or block the open end, to fit a mic: a bottom mic is an option only when the player chooses to raise the drums.',
@@ -327,7 +327,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'cg.two.3',
     page: 'twoMic',
-    prompt: 'One mic per conga. Does placing them by 3:1 — each mic at least three times nearer its own drum than the next mic is — help?',
+    prompt: 'One mic per conga. Does placing them by 3:1 — each mic at least three times as far from the next mic as from its own drum — help?',
     options: ['Yes — each hears less of the other drums; still check in mono', 'No — 3:1 applies only to two mics on the same drum', 'Yes — spaced 3:1, the mics can no longer comb at all'],
     correct: 'Yes — each hears less of the other drums; still check in mono',
     explain: '3:1 can reduce interacting pickup between mics on different sources — and one mic per conga is exactly that case. Each mic still hears the other drums a little, later, so judge the mics together by ear, in mono, on every stroke.',
@@ -666,7 +666,7 @@ export const M04A_LESSON: HandLesson = {
   setting: {
     items: [
       { id: 'drums', label: 'the congas', short: 'CONGAS', note: 'The quinto on the player’s left, the conga in the center, right in front of the player, and the tumba on the right — all three standing on the floor here, or raised on stands.', prov: { kind: 'sourced', src: 'LP-CLASSIC', quote: '11″ Quinto, 11-3/4″ Conga, 12-1/2″ Tumba, 30″ tall' }, tag: 'THE DRUMS', scene: 'all' },
-      { id: 'player', label: 'the player, standing behind the drums', short: 'PLAYER', note: 'Their hands work over the player’s side of all three heads; their wrists, knees and footing move all the time. Nothing of yours goes through that space.', prov: { kind: 'illustrative', reason: 'a standing player; no source gives the reach' }, tag: 'KEEP CLEAR', scene: 'all' },
+      { id: 'player', label: 'the player, behind the drums', short: 'PLAYER', note: 'Their hands work over the player’s side of all three heads; their wrists, knees and footing move all the time. Nothing of yours goes through that space.', prov: { kind: 'illustrative', reason: 'a standing player; no source gives the reach' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'kit', label: 'the drum kit', short: 'DRUM KIT', note: 'A loud neighbor. Its spill reaches an open conga mic — closer, directional mics help, and a distant mic hears more of it.', prov: { kind: 'illustrative', reason: 'a typical band layout; no source gives positions' }, tag: 'SPILL', scene: 'all' },
       { id: 'bass', label: 'the bass amp', short: 'BASS AMP', note: 'Low-frequency spill into a conga mic — especially a bottom mic or a distant one.', prov: { kind: 'illustrative', reason: 'a typical band layout; no source gives positions' }, tag: 'SPILL', scene: 'all' },
       { id: 'perc', label: 'other percussion (bongos, a bell)', short: 'PERCUSSION', note: 'The part may move between instruments: a fixed mic covers only the congas, and the player’s path between them stays clear.', prov: { kind: 'illustrative', reason: 'a typical percussion setup; no source gives positions' }, tag: 'MOVEMENT', scene: 'all' },

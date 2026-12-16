@@ -67,7 +67,7 @@ function useTools(): ReturnType<typeof useTurnStep>[] {
       prompt: 'Move the mic: level, low toward the desk, a little above — and nearer or farther. Watch the bounce and where the first dip falls.',
       surface: 'the desk',
       subject: 'a host at a desk with a mic in front of the mouth',
-      done: 'The nearer the mic is to the mouth — and the farther from the desk — the later and weaker the desk’s copy: it matters less. A mic low over a hard desk hears the bounce strongly. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.',
+      done: 'The nearer the mic is to the mouth, the weaker the desk’s copy against the voice: it matters less. Low over a hard desk, the bounce’s path is shorter and arrives stronger, although a mic aimed up at the mouth turns its rear toward the desk. Lift the capsule away from the desk where you can; a soft cloth on the desk is another idea to try.',
     },
   });
   const mics = useOpenMicStep({
@@ -153,7 +153,7 @@ const B01Setting = makeBroadcastSetting({
         done: 'Each host on their own channel to the stream and the recorder, the guest heard on headphones, the guest’s return without their own voice, the producer on talkback only: a clean plan.',
       },
       points: [
-        { title: 'DIFFERENT DESTINATIONS', text: 'A remote guest’s return, the producer’s talkback, the headphones, the stream and the recorder are different destinations. Label and check each route before the show.' },
+        { title: 'DIFFERENT DESTINATIONS', text: 'A remote guest’s return (what they hear), the producer’s talkback (a private line to the hosts), the headphones, the stream and the recorder are different destinations. Label and check each route.' },
         { title: 'HEADPHONES, NOT A LOUDSPEAKER', text: 'Hear the program on headphones: a loudspeaker near an open mic sends it back into the mic. On a live show the PA goes where the system design puts it, and unused mics stay closed.' },
       ],
     }),

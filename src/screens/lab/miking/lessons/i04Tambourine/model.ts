@@ -139,7 +139,7 @@ function zonesFor(s: TmbState): DocumentedZone[] {
   const above = targetZone({
     id: `tmb.above.${v}`,
     label: `Slightly above the playing zone${tag}`,
-    band: `${BAND}, slightly above it and a little in front, looking down at the jingles — so a side-to-side motion changes the distance less.`,
+    band: `${BAND}, slightly above it and a little in front, looking down at the jingles, clear of the hand and the arm.`,
     kind: 'trial',
     src: 'LESSON-TAMB-HL',
     quote: 'Place one mic slightly above or to the side of the normal playing zone, with the capsule facing the moving jingles',
@@ -156,7 +156,7 @@ function zonesFor(s: TmbState): DocumentedZone[] {
     variants: [v],
     micTypeIds: BOTH,
     clear: { line: `clear.${v}`, min: 30 },
-    tendency: 'A view down onto the jingles that a lateral shake passes under — the distance tends to change less than from the front. Check the hand and the arm stay clear.',
+    tendency: 'A view down onto the jingles: compare its attack and shimmer with the front position by ear. Check the hand and the arm stay clear.',
     checks: ['The arm and the hand below it', 'The level through the whole part', 'Peaks on the hardest strokes'],
   });
   if (v !== 'struck') return [front, above];

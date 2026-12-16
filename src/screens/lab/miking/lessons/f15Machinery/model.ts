@@ -65,7 +65,7 @@ export const F15_ZONES: DocumentedZone[] = [
   {
     id: 'mp.B',
     label: 'Position B: the same radius, to the side',
-    band: 'Then the same 1 m radius and height, a quarter-turn to the other side of the fan — only the angle changes.',
+    band: 'Then the same 1 m radius and height, on the other side of the fan, at a right angle to its airflow — only the angle changes.',
     kind: 'trial',
     src: 'F15-LESSON',
     quote: 'Choose a fixed reference coordinate relative to product housing and a second useful angle at the same documented distance (F15 L14)',

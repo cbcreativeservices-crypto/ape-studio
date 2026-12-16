@@ -9,11 +9,11 @@ export const B12_COPY: Partial<LessonCopy> = {
   variantKey: 'WHERE',
   variantShort: { field: 'practice field' },
   sceneSubject: { field: 'a practice field, the dish operator at M' },
-  viewTag: { side: 'SIDE · ALONG THE TOUCHLINE', top: 'TOP · FROM ABOVE' },
+  viewTag: { side: 'SIDE · ALONG THE SIDELINE', top: 'TOP · FROM ABOVE' },
   axes: {
-    x: { plus: 'along the touchline to the right', minus: 'along the touchline to the left', label: 'ALONG', blurb: 'Along the touchline (x).' },
+    x: { plus: 'along the sideline to the right', minus: 'along the sideline to the left', label: 'ALONG', blurb: 'Along the sideline (x).' },
     y: { plus: 'lower', minus: 'higher', label: 'HEIGHT', blurb: 'Up or down (y). Heights are read from the ground.' },
-    z: { plus: 'back from the field', minus: 'toward the field', label: 'OUT · IN', blurb: 'Back from the touchline or toward the play (z).' },
+    z: { plus: 'back from the field', minus: 'toward the field', label: 'OUT · IN', blurb: 'Back from the sideline or toward the play (z).' },
   },
   instrument: {
     figureBadge: 'The dish, cut along its axis',
@@ -25,7 +25,7 @@ export const B12_COPY: Partial<LessonCopy> = {
   },
   placement: {
     workedZone: { field: 'pb.dish.A' },
-    workedLine: 'This starting point also reads how far the dish is from the touchline.',
+    workedLine: 'This starting point also reads how far the dish is from the sideline.',
     workedAim: 'Put the dish’s axis on the target — the lab counts it within about {tol}°.',
     workedClear: 'In the approved operating place, turning only inside the arc.',
     blocked: {},

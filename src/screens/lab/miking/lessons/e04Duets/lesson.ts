@@ -46,7 +46,7 @@ const pages: LessonPages = {
     title: 'Placement Studio',
     goal: 'Start from a setup and move the mic yourself — toward one singer, higher, back — and see what each singer’s distance does to the duet.',
     credit: { scenarios: ['du.place.1', 'du.place.2', 'du.place.3', 'du.rec.2'], interactive: 'twoZones', note: 'Rest the mic, clear of the singers, in two different suggested starting points, and answer the four checks. The worked example alone does not count toward this module.' },
-    takeaway: 'At one mic, distance is balance: matched for a matched duet; 15 cm closer is a clear jump. Move the singers before adding mics, and keep both on the same acoustic plane.',
+    takeaway: 'At one mic, distance is balance: matched for a matched duet; 15 cm closer is a clear jump. Move the singers before adding mics, and keep both mouths the same distance from the mic.',
   },
   context: {
     title: 'Live and studio',
@@ -356,7 +356,7 @@ const symptoms: Symptom[] = [
   {
     id: 'du.s.comp',
     observation: 'The live level jumps after compression',
-    firstChecks: 'Heavy gain reduction lifting the level between phrases? Reduce the compression; steady the mic technique first.',
+    firstChecks: 'Is heavy compression, turned back up afterwards, raising the stage sound between phrases? Reduce the compression; steady the mic technique first.',
     options: ['Less compression; steady technique', 'More compression to hold it still', 'Raise the gain to fill the gaps'],
     correct: 'Less compression; steady technique',
     explain: 'Heavy compression brings the stage up between phrases. Ease it off and rehearse steady distances before adding gain.',

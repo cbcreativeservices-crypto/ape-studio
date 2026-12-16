@@ -14,7 +14,7 @@ const SIDE = ['steelSide'] as const;
 export const C04_SPEC: AmpPagesSpec = {
   rig: 'combo',
   who: 'steel',
-  intro: 'This lesson is about putting a microphone on the amp of a pedal steel or a lap steel. First the instruments: the bar, the pedals and knee levers, the pickup, and how a string’s pitch and signal are made; then the amp, and where the player sits — with their feet and knees busy. Then the microphones, a worked example and your own placements on the amp. Nothing here makes a sound: the lab is silent and shows the physics instead. (The speaker itself is covered in full in the Amplified Speakers and Leslie module.)',
+  intro: 'This lesson is about putting a microphone on the amp of a pedal steel or a lap steel. First the instruments: the bar, the pedals and knee levers, and the pickup; then the amp, and where the player sits, with their feet and knees busy. Then the microphones, a worked example and your own placements on the amp. Nothing here makes a sound: the lab is silent and shows the physics instead. (The speaker itself is covered in full in the Amplified Speakers and Leslie module.)',
   shows: [
     { id: 'steelSide', label: 'PEDAL STEEL, FROM THE SEAT', blurb: 'The pedal steel on its legs, seen from the player’s seat (the player left out): the changer, the keyhead, the knee levers, the pedal rods and pedals, and the volume pedal.' },
     { id: 'steelTop', label: 'PEDAL STEEL, FROM ABOVE', blurb: 'From above: the strings from the keyhead to the changer, the fret markers, the pickup near the changer, the bar on the strings — and the player’s seat and keep-clear zone.' },
@@ -57,11 +57,11 @@ export const C04_SPEC: AmpPagesSpec = {
   notes: {
     beam: 'A steel’s long, high sustains sit where a 12 in cone beams: off the axis, the highs fall away first. Keep the mic on the speaker’s axis for clarity, or move off it to soften.',
     spots: 'On a steel amp, the dust cap’s edge is a common first aim. Toward the center tends to brighten bar attacks and high notes — sometimes too sharp; toward the edge, smoother. Check by ear.',
-    place: 'These are general amp starting points, tested on a steel’s amp — not steel-specific coordinates. The open back’s zone starts outside the clear air space the amp needs behind it.',
+    place: 'These are general amp starting points to test on a steel’s amp, not steel-specific coordinates. The open back’s zone starts outside the clear air space the amp needs behind it.',
     context: 'Keep the stand low and stable at the amp, out of the pedal, knee-lever and volume-pedal zone, and make sure a tilted amp cannot tip.',
   },
   liveCards: [
-    { title: 'CLEAR, ARTICULATE CLEAN STEEL', text: 'Start at the cap’s edge and listen for harmonics and pitch movement in the band. If it is too hard, slide outward before broad EQ.' },
+    { title: 'CLEAR, ARTICULATE CLEAN STEEL', text: 'Start at the cap’s edge and listen for harmonics and pitch movement in the band. If the sound is too sharp, slide the mic outward before you try broad EQ.' },
     { title: 'ROUNDER, LESS POINTED STEEL', text: 'Compare the outer cone and a modestly farther view — and check the steel stays distinct beside keys and guitar.' },
     { title: 'DRIVEN LAP STEEL', text: 'Through pedals or an overdriven amp: judge picked attacks and long slides. The center can stress upper harmonics and noise; off-center may balance better.' },
     { title: 'STUDIO', text: 'One good close mic first. A second mic, a room mic or a direct path only for a stated goal, each heard alone and together in mono.' },

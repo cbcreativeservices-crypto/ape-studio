@@ -60,7 +60,7 @@ import { ScreenGuideHost } from '../../../features/lab/screenGuide';
 import { MIXING_GUIDE_READER_GUIDE, MIXING_GUIDES_END_GUIDE } from './mixingGuidesScreenGuides';
 
 const ACCURACY_DETAIL =
-  'The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and certified loudness metering.';
+  'The SPL and loudness figures are typical ranges, for learning. Always follow venue limits and local rules, and measure with a calibrated SPL meter and certified loudness metering. LAeq,15min is the A-weighted level averaged over 15 minutes; dBC readings count more of the bass. LUFS-I is the average loudness of a whole track, and dBTP is its true peak.';
 
 const UNITS = MIXING_GUIDE_INDEX.map((g) => ({ id: g.id, title: g.title }));
 
@@ -244,7 +244,7 @@ export function MixingGuideScreen() {
                 </View>
               </>
             ) : (
-              <Text style={styles.para}>This guide could not be opened. Use ‹ PREV, NEXT › or CONTENTS to pick another style.</Text>
+              <Text style={styles.para}>This guide could not be opened. Use ‹ PREV or NEXT ›, or tap the style name between them for the list of styles.</Text>
             )}
           </ScrollView>
         )}

@@ -313,7 +313,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Nothing: polarity flips the sign; the delay stays the same',
     explain: 'Polarity inversion reverses the signal’s sign. It does not remove a delay caused by sound reaching the mics at different times. The notches and peaks swap places; Δt does not.',
     why: {
-      'It drops to zero, so the two arrivals now line up in time again': 'Flipping polarity changes the sign, not when the sound arrives — the mics are still the same distance apart.',
+      'It drops to zero, so the two arrivals now line up in time again': 'Flipping polarity changes the sign, not when the sound arrives — each mic is still the same distance from the drum.',
       'Cut in half: the flipped copy cancels half of it': 'Polarity has no time in it. Only moving a mic changes when the sound arrives.',
     },
   },
@@ -524,8 +524,8 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 1 · An existing port in the front head. A loud club show; the drummer wants a defined attack. One channel; phantom power is available.',
     setups: [
       { id: 'a', label: 'Supercardioid kick dynamic inside, 5 to 7.5 cm from the batter head, slightly off the beater line', ok: true, power: 'none', feedback: 'A suggested starting point, close and directional for a loud stage; attack is its tendency.' },
-      { id: 'b', label: 'Boundary plate resting on the pillow, 25 to 152 mm from the batter head, grille uncovered', ok: true, power: 'phantom', feedback: 'Made to rest on cushioning, low profile inside; it needs the phantom power this channel has.' },
-      { id: 'c', label: 'Supercardioid kick dynamic inside, 20 to 30 cm from the batter head, on the beater line', ok: true, power: 'none', feedback: 'A suggested starting point: softer attack, balanced — fine if the whole assembly clears the port edge and damping.' },
+      { id: 'b', label: 'Boundary plate resting on the pillow, 2.5 to 15 cm from the batter head, grille uncovered', ok: true, power: 'phantom', feedback: 'Made to rest on cushioning, low profile inside; it needs the phantom power this channel has.' },
+      { id: 'c', label: 'Supercardioid kick dynamic inside, 20 to 30 cm from the batter head, on the beater line', ok: true, power: 'none', feedback: 'A suggested starting point, but with a softer attack than at 5 to 7.5 cm: check that it is defined enough for this drummer. The whole assembly must clear the port edge and damping.' },
       { id: 'd', label: 'Small condenser laid on the pillow inside, so that it cannot move about', ok: false, power: 'phantom', feedback: 'A small condenser is not made to lie on the pillow: it can rattle, slide or touch the damping. Mount it clear instead.' },
       { id: 'e', label: 'Kick dynamic touching the batter head, to get the most attack possible', ok: false, power: 'none', feedback: 'Keep the mic off the head: the head is a moving part, and contact can damage both.' },
     ],

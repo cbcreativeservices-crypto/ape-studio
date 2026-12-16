@@ -235,7 +235,8 @@ describe('the four lessons', () => {
       assert.doesNotMatch(text, /Shown, never played/);
       assert.match(l.accuracyDetail, /After our research/);
       assert.match(l.accuracyDetail, /Experimentation is encouraged/);
-      assert.match(l.accuracyDetail, /trust your ears and the room/);
+      // D98 11-131 (owner 2026-12-16): the outdoor lessons say "the place", indoor ones keep "the room".
+      assert.match(l.accuracyDetail, ['F06', 'F07', 'F08'].includes(id) ? /trust your ears and the place/ : /trust your ears and the room/);
       assert.equal(l.labId, 'field');
     });
     it(`${id}: a six-item quick check with a critical item; ONE MIC first in every variant`, () => {

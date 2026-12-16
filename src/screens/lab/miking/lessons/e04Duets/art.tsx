@@ -48,7 +48,7 @@ const SPEC = ensembleHandSpec({
     looking: 'Two mics · A the higher singer’s handheld, B the lower singer’s',
     prompt: 'Flip MIC B POLARITY both ways, then move a mic. Then change SOURCE: each singer reaches their own mic first and the other one later.',
     label: 'The duet, each singer with a handheld: A the higher voice’s, B the lower voice’s',
-    warn: 'This simplified graph shows one point source and straight paths, no room. Real voices move and turn: mute-check each mic, then the sum in stereo and in mono.',
+    warn: 'This simplified graph shows one point source and straight paths, no room. Real voices move and turn: listen to each mic alone, then to the sum in stereo and in mono.',
     learn: [
       'Each singer reaches their own mic first and the other’s later and quieter. The relevant distance is the difference in paths from that singer to each mic — 1 m is about 2.9 ms.',
       'Spaced 3:1 or more, the other voice’s copy is quiet and the comb shallow. When close spacing is unavoidable: fewer mics, mics closer to the singers, directional patterns — and check mono.',

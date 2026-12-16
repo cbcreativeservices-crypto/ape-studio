@@ -142,7 +142,7 @@ export const GUIDE: MixingGuide = {
         "source": "Backing vocals",
         "cut": "HPF 150–200 Hz; −2–3 dB at 3 kHz",
         "boost": "Shelf at 10 kHz",
-        "notes": "Duller and wider than the lead"
+        "notes": "Less presence and wider than the lead"
       },
       {
         "source": "Synth bass / pads (variété)",

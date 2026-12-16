@@ -123,7 +123,7 @@ export const STAGE7_FINISH: StageDef = {
           fieldId: "measured_lra",
           label: "Measured loudness range",
           kind: "number",
-          help: "How much the loudness varies across the program. A very low number on speech usually means it has been flattened.",
+          help: "How much the loudness varies across the program. A very low number can mean the program has been flattened, though one steady voice can also read low.",
           unit: "LU"
         },
         {
@@ -449,7 +449,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "blocker",
       kind: "mismatch",
       title: "The program misses its loudness target",
-      detail: "The measured integrated loudness is outside the target and tolerance recorded in the brief. Delivered as it stands, it will either be rejected or normalized by the platform, and a platform turning it down is not the same as you turning it down.",
+      detail: "The measured integrated loudness is outside the target and tolerance recorded in the brief. Delivered as it stands, it may be rejected, or the platform may change its level and you will not have heard the result.",
       fixHint: "Overall gain first. Reach for compression or limiting only if the loudness range is genuinely the problem, and re-measure the exported file rather than the session.",
       needsLogic: true,
       logicIntent: "Fire when brief.loudness_target is a number and measured_integrated is a number and the difference exceeds brief.loudness_tolerance, or exceeds a default tolerance that ccode chooses when none is set. Do not fire when either measurement is empty.",
@@ -474,7 +474,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "True peak above 0 dBTP, with no ceiling to check it against",
-      detail: "The measured true peak is above 0 dBTP: the waveform between the samples goes past full scale, so most converters and encoders will clip it. The brief carries no true-peak ceiling, so nothing in this plan says how far below zero it has to sit.",
+      detail: "The measured true peak is above 0 dBTP: the waveform between the samples goes past full scale, so it can clip when it is converted to analog or decoded from a compressed file. The brief carries no true-peak ceiling, so nothing in this plan says how far below zero it has to sit.",
       fixHint: "Record the delivery's true-peak ceiling in stage 1 (most specifications sit between −1 and −2 dBTP). Then lower the limiter's ceiling or take overall gain off, and re-measure the exported file.",
       needsLogic: true,
       logicIntent: "Fire when measured_true_peak is a number above 0 and brief.true_peak_max is empty."
@@ -583,8 +583,8 @@ export const STAGE7_FINISH: StageDef = {
       watches: ["finish.automated_checks", "finish.qc_log"],
       severity: "info",
       kind: "mismatch",
-      title: "The QC log contains only what a machine can find",
-      detail: "Every issue logged is a technical measurement. A pass that finds no editorial issues at all in a whole program has usually not been looking for them.",
+      title: "Automated checks done, and nothing logged from listening",
+      detail: "The automated checks are recorded, the file was played in full, and the QC log is empty. A listen that finds nothing at all in a whole program has usually not been looking.",
       fixHint: "Listen for the human faults: missing words, abrupt ambience, automation that misses a transition, a level jump between sections.",
       needsLogic: true,
       logicIntent: "Fire when automated_checks has four or more entries and qc_log is empty while full_playback_review is yes."
@@ -661,7 +661,7 @@ export const STAGE7_FINISH: StageDef = {
       severity: "attention",
       kind: "mismatch",
       title: "Captions timed against a version that no longer exists",
-      detail: "Caption or description timing was verified against an earlier cut. Any change to the program's duration or edit points since then has moved them, and captions that drift are worse than none because a viewer trusts them until they notice.",
+      detail: "Caption or description timing was verified against an earlier cut, or not verified at all. Any change to the program's duration or edit points since then has moved them, and captions that drift are worse than none because a viewer trusts them until they notice.",
       fixHint: "Re-verify the timing against the final master, and re-verify it again after any further revision.",
       needsLogic: true,
       logicIntent: "Fire when access_timing_checked is earlier_version or no, while access_deliverables includes captions, audio_desc or transcript."

@@ -112,7 +112,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass (slap)",
         "cut": "−2–4 dB at 300–600 Hz (only if boxy)",
-        "boost": "+2 dB at 60–80 Hz; +2–3 dB at 2.5–4 kHz (thumb/pop)",
+        "boost": "+2 dB at 80–100 Hz; +2–3 dB at 2.5–4 kHz (thumb/pop)",
         "notes": "Classic “scoop” sounds good solo but vanishes in the band; keep some 800 Hz"
       },
       {

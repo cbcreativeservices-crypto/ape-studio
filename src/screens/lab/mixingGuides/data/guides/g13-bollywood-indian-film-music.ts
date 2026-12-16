@@ -14,7 +14,7 @@ export const GUIDE: MixingGuide = {
   "expects": "The multigenerational audience knows every word, follows favorite playback singers for decades, and sings the mukhda (refrain) back at full volume.",
   "glance": {
     "origin": "Bombay (Mumbai), India, from the first Hindi talkie Alam Ara (1931); playback singing became standard by the early 1950s; also Chennai, Hyderabad and Kolkata film industries",
-    "tempo": "70–100 BPM for romantic ballads; 100–130 BPM for dance and “item” numbers; qawwali-style (Sufi devotional-song) builds accelerate to 140+",
+    "tempo": "70–100 BPM for romantic ballads; 100–130 BPM for dance songs and “item” numbers (showy dance songs placed in a film); qawwali-style (Sufi devotional-song) builds accelerate to 140+",
     "ensemble": "Studio: programmed bed plus session players and string sections; live: 8–20 piece band (drums, Indian percussion, keys, guitars, bass, flute/strings) with 2–4 singers and tracks",
     "priority": "The playback vocal — melody and lyric — clear, polished and in front at all times",
     "liveSpl": "95–102 dBA LAeq,15min in arenas and stadiums; 110–120 dBC; outdoor shows in India face boundary limits of 75 dB(A) or lower and a 10 pm curfew",
@@ -115,7 +115,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Sitar (long-necked plucked lute) / santoor (hammered dulcimer)",
         "cut": "HPF 120–150 Hz; −2 dB at 250–400 Hz",
-        "boost": "+2 dB at 3–5 kHz (jawari buzz / hammer attack)",
+        "boost": "+2 dB at 3–5 kHz (the sitar’s jawari, or curved-bridge, buzz / the santoor’s hammer attack)",
         "notes": "Most of the sitar’s shimmer (jawari buzz and sympathetic strings) shows up as bright overtones above about 5 kHz — protect it"
       },
       {

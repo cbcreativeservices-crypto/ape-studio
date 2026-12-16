@@ -28,7 +28,7 @@ const pages: LessonPages = {
   sound: {
     title: 'How it makes its sound',
     goal: 'See how pipes speak — why an open and a stopped pipe differ, and why 16′ and 32′ name a pitch — how the divisions arrive at a listener at different times, and how the room shapes the pedal notes.',
-    credit: { scenarios: ['org.snd.1', 'org.snd.2', 'org.snd.3'], interactive: 'soundPath', note: 'Listen from all three positions on the second step, and answer the three checks.' },
+    credit: { scenarios: ['org.snd.1', 'org.snd.2', 'org.snd.3'], interactive: 'soundPath', note: 'Choose all three LISTEN AT positions on the second step, and answer the three checks.' },
     takeaway: 'Each flue pipe is an air column: open sounds about c ÷ 2L, stopped an octave lower. The divisions sound from different places and arrive at different times; the room’s low resonances make the pedal change over a short move.',
   },
   setting: {
@@ -190,10 +190,10 @@ const scenarios: MikingScenario[] = [
   {
     id: 'org.rec.1',
     page: 'microphone',
-    prompt: 'FROM EARLIER · Close to the Great, how do the other divisions arrive?',
+    prompt: 'FROM EARLIER · Close to the Great, how do the Swell and the Pedal arrive?',
     options: ['Later and quieter than the Great', 'At the same instant as the Great', 'Before the Great, because they are taller'],
     correct: 'Later and quieter than the Great',
-    explain: 'A spot near one division hears it first and loudest; the others arrive later, from farther away — a narrower view of the organ.',
+    explain: 'A spot near the Great hears it early and strongly; the Swell and the Pedal arrive later, from farther away — a narrower view of the organ.',
     why: {
       'At the same instant as the Great': 'They are farther away, so their sound takes longer.',
       'Before the Great, because they are taller': 'Height does not speed sound up; distance sets the time.',
@@ -253,7 +253,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A service: should the distant room pair feed the room’s own PA?',
     options: ['Not at high gain: it is for the stream or recording', 'Yes — it carries the organ to the whole room', 'Yes, as loud as the PA allows before feedback'],
     correct: 'Not at high gain: it is for the stream or recording',
-    explain: 'A distant room pair hears the PA too; sending it back into the same room at high gain invites feedback and wash. Keep it for the stream or recording; reinforce only if needed, from local spots.',
+    explain: 'A distant room pair hears the PA too; sending it back into the same room at high gain invites feedback and a blurred, washed-out sound. Keep it for the stream or recording; reinforce only if needed, from local spots.',
     why: {
       'Yes — it carries the organ to the whole room': 'The organ already fills the room; the pair would feed the PA back to itself.',
       'Yes, as loud as the PA allows before feedback': 'Never work at the edge of feedback; lower levels and fix the routing.',
@@ -452,7 +452,7 @@ const setupTasks: SetupTask[] = [
 ];
 
 const predictions: Lesson['predictions'] = {
-  sound: { prompt: 'Before you look: close to the Great, how do the other divisions arrive?', options: ['Later', 'At the same moment', 'Earlier'], after: 'Now try the pipes, then LISTEN AT all three positions and watch the arrival times.' },
+  sound: { prompt: 'Before you look: close to the Great, how do the Swell and the Pedal arrive?', options: ['Later', 'At the same moment', 'Earlier'], after: 'Now try the pipes, then LISTEN AT all three positions and watch the arrival times.' },
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Off to one side of the rear'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you move the pair from the fourth pew to the back. What changes most?', options: ['More room, a blended organ', 'More attack', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   context: { prompt: 'The PA sits high on the arch, to the side of the spot mic and a little behind it. Can a pattern’s null reach it?', options: ['Yes — aim the rejection toward it', 'No — only an omni can', 'It is directly in front'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
@@ -549,7 +549,7 @@ export const A12_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'Wind', text: 'A blower fills the wind chests; each stop drawn (pulled out) turns on its rank, and a key lets the wind into one pipe of each chosen rank.' },
-      { title: 'The pipe speaks', text: 'At a flue pipe’s mouth, the wind sets the air column inside the pipe swinging: its length L sets the pitch — open about c ÷ 2L, stopped about c ÷ 4L (c = the speed of sound).' },
+      { title: 'The pipe speaks', text: 'At the mouth of a flue pipe (the most common kind, which works like a whistle), the wind sets the air column inside swinging: its length L sets the pitch — open about c ÷ 2L, stopped about c ÷ 4L (c = the speed of sound).' },
       { title: 'Many places', text: 'The divisions stand in different places — towers, a shuttered box, a division in front, sometimes one far away — so their sounds arrive at a listener at different times.' },
       { title: 'The room answers', text: 'The direct sound, the early reflections and the long reverberation together are what a listener hears — and the room’s low resonances shape the pedal.' },
     ],

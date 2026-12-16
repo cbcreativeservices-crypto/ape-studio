@@ -85,7 +85,7 @@ function F08Sound({ lesson, answers, onAnswered, variant }: PageProps) {
     key: 'passVehicle',
     words: {
       title: 'A pass, on paper',
-      badge: 'A PAPER PLAN · straight line, free field, a steady tone at 20 m/s (about 72 km/h) · a simplified picture',
+      badge: 'A PAPER PLAN · straight line, free field, a steady tone at 20 m/s (about 45 mph) · a simplified picture',
       looking: 'The closed route, planned on paper',
       prompt: 'Drag SOURCE along the planned route and compare the level arc and the pitch with the walking pass.',
       after: 'At vehicle speed the same formula gives about a semitone (some 100 cents) up on the approach and down after it — but a real engine also changes pitch with its own speed, so a real pass never proves a Doppler number.',

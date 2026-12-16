@@ -503,7 +503,7 @@ const words: MalletWords & { sound: { damped: DampedStrike } } = {
       { k: 'SOUND', at: ['—', '—', '—', 'UP AND OUT'], flex: 1.1 },
     ],
     looking: 'One bar and its tube · seen from the low end · the player at the left',
-    reveal: 'The middle goes down while the ends come up: a bar bends about two still points, like a jump rope held in two places.',
+    reveal: 'The middle goes down while the ends come up: a bar bends about two still points, like a flexible ruler held loosely at two points.',
     after: 'Then the bar keeps ringing: how long depends on the pedal, the hand damping, the mallet and the room — all the player’s choices.',
     // PEDAL UP: the same four events, with the felt already on the bar.
     damped: {

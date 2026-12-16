@@ -235,7 +235,7 @@ export const PREPROD_STAGE_GUIDES: Record<string, ScreenGuide> = {
     control: CONTROL,
     changes: [
       'Blockers: a life-threatening hazard with no preventive action or owner, a missing rights item, and unsigned rigging or temporary power.',
-      'Each backup is checked for how you switch to it, how long that takes and who does it. One that can’t be reached in time is flagged.',
+      'Each backup is checked for how you switch to it, how long that takes and who does it. One with any of these missing, or never tested, is flagged.',
       'If nobody is named to decide whether the production continues, that is flagged.',
     ],
     teaches: [
@@ -337,7 +337,7 @@ export const PREPROD_ACTIVITY_GUIDES: Record<string, ScreenGuide> = {
       'A DI (direct box) turns an instrument’s output into a balanced, mic-level signal a console input can take.',
     ],
     tryThis: [
-      'The fresh list has 17 rows needing 19 channels on a 16-channel system, so “The summed channel count is no more than the channels available” starts ○. Decide what to sum or drop.',
+      'The fresh list has 17 rows asking for 19 channels on a 16-channel system, so “The summed channel count is no more than the channels available” starts ○. Decide what to sum or drop.',
       'In “Performer cue mixes” add a row with a Who and “click” in “What they need in it”: “At least one cue mix exists that carries the click” turns ✓.',
     ],
   },

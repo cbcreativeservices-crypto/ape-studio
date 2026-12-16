@@ -245,7 +245,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'An orchestra recording: the piccolo sits naturally in the main pair. Do you add a spot anyway?',
     options: ['Yes — each instrument in an orchestra needs its own spot', 'No — a spot by habit adds nothing here', 'Yes — a close spot sounds clearer'],
     correct: 'No — a spot by habit adds nothing here',
-    explain: 'Hear the main pickup first. If the piccolo is audible and sits naturally, a spot adds a delay and a combining check for nothing. Add one only for a stated balance.',
+    explain: 'Hear the main pickup first. If the piccolo is audible and sits naturally, a spot adds a delay and a combining check for nothing. Add one only when the balance needs it.',
     why: {
       'Yes — each instrument in an orchestra needs its own spot': 'A spot should earn its place; the main pair may carry the piccolo already.',
       'Yes — a close spot sounds clearer': 'A close spot can pull the piccolo unnaturally forward.',
@@ -296,7 +296,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'When is a piccolo spot justified in an ensemble recording?',
     options: ['Whenever the piccolo plays, as a rule', 'When the balance needs it and it holds in mono', 'When the piccolo is quieter than the flutes'],
     correct: 'When the balance needs it and it holds in mono',
-    explain: 'Hear the main pickup first. A spot earns its place by a stated balance need — then bring it in gently and check the mono sum and the depth.',
+    explain: 'Hear the main pickup first. A spot earns its place only when the balance needs it — then bring it in gently and check the mono sum and the depth.',
     why: {
       'Whenever the piccolo plays, as a rule': 'A spot by habit adds a delay and a combining check for nothing.',
       'When the piccolo is quieter than the flutes': 'The piccolo is seldom quiet, except low in its range — and level comes from the balance, not another mic.',
@@ -502,7 +502,7 @@ const copy: Partial<LessonCopy> = {
     workedAim: 'Aim between the lip plate and the first keys — the lab counts it while the mic points within about {tol}° of that spot — angled out of the air jet. It is the flute’s figure, a comparison to begin with.',
     workedClear: 'Clear of every part — the air jet, the head’s turn and the hands. Clearance comes first, before any number, and the player stops before a real mic moves.',
     blocked: {},
-    reveal: 'Farther tends to bring more room with fewer clicks and gusts; closer, more detail, breath and key action. Players vary, so “nothing changes” is the one answer to rule out. Each zone’s TENDS TO HEAR line is an idea to check by ear.',
+    reveal: 'Farther tends to bring more room with fewer clicks and gusts; closer, more detail, breath and key action. So “Fewer clicks, more room” is the likely answer. Each zone’s TENDS TO HEAR line is an idea to check by ear.',
     typeNotes: {
       sdcCard: 'Ideas to try: begin close, between the lip plate and the first keys, off the jet; then behind the head, or farther in front in a good room — at matched level, low to high.',
       wwHeadset: 'Ideas to try with a headset: keep the capsule beside the lips, out of the jet; change only its angle — and check the whole register.',
@@ -543,7 +543,7 @@ const copy: Partial<LessonCopy> = {
     shieldNote: 'The player and the piccolo can reflect stage sound into a mic aimed at them — the free-field pattern (measured with nothing nearby) cannot show that. Listen with the monitors on.',
     studioId: 'pc.ctx.studio',
     studioPrompt: 'An orchestra session, the main pair up: does the piccolo need its own mic?',
-    studioNote: 'In an ensemble recording, hear the main pickup first; a piccolo spot earns its place by a stated balance need. Switch back to LIVE for the monitor exercise.',
+    studioNote: 'In an ensemble recording, hear the main pickup first; a piccolo spot earns its place only when the balance needs it. Switch back to LIVE for the monitor exercise.',
     learn: {
       intro: 'These are scenario-based comparisons, not restrictions.',
       points: [

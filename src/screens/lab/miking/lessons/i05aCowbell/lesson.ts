@@ -81,7 +81,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Where does a cowbell’s sound leave the instrument?',
     options: ['From the whole steel body — walls and mouth', 'Only from the mouth, like the bell of a trumpet', 'Only from the spot where the stick struck it'],
     correct: 'From the whole steel body — walls and mouth',
-    explain: 'The whole metal body rings after the strike; the mouth’s shape and any damping matter, but a brass-bell analogy is unsound.',
+    explain: 'The whole metal body rings after the strike; the mouth’s shape and any damping matter, but it does not work like a trumpet’s bell.',
     why: {
       'Only from the mouth, like the bell of a trumpet': 'A cowbell is struck metal, not a horn: the walls radiate too.',
       'Only from the spot where the stick struck it': 'The strike starts the ring; the whole body then vibrates.',
@@ -192,7 +192,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The spot hears more cymbal than bell. What do you change first?',
     options: ['The mic’s position and aim relative to bell and cymbal', 'An EQ cut on the cymbal’s frequencies in the bell spot', 'The overall gain on the spot, turned up for the bell'],
     correct: 'The mic’s position and aim relative to bell and cymbal',
-    explain: 'Improve the bell-to-mic versus cymbal-to-mic relationship by placement and pattern; EQ cannot separate them in one spot.',
+    explain: 'Move and aim the mic so the bell is closer to it than the cymbal, and the cymbal sits where the pattern rejects; EQ cannot separate them in one mic.',
     why: {
       'An EQ cut on the cymbal’s frequencies in the bell spot': 'Bell and cymbal overlap; EQ cannot separate them.',
       'The overall gain on the spot, turned up for the bell': 'Gain raises the cymbal spill equally.',
@@ -226,8 +226,8 @@ const scenarios: MikingScenario[] = [
     id: 'bell.ctx.1',
     page: 'context',
     prompt: 'Live, the kit overheads already hear the bell. When is a spot worth adding?',
-    options: ['When the bell needs its own level and beats its spill', 'As a habit, so the bell has its own fader for the show', 'When the overheads have been turned down for the cymbals'],
-    correct: 'When the bell needs its own level and beats its spill',
+    options: ['When the bell needs its own level and is louder than the spill', 'As a habit, so the bell has its own fader for the show', 'When the overheads have been turned down for the cymbals'],
+    correct: 'When the bell needs its own level and is louder than the spill',
     explain: 'A spot’s useful bell level must exceed its snare and cymbal spill enough to justify another open mic.',
     why: {
       'As a habit, so the bell has its own fader for the show': 'An unneeded spot adds spill and a second arrival.',
@@ -418,7 +418,7 @@ const diagnostic: DiagnosticItem[] = [
     correct: 'A struck metal idiophone: its whole body vibrates',
     explain: 'The metal body vibrates after the beater strikes it. “Bell” names the percussion instrument, not a trumpet’s bell.',
     why: {
-      'A small brass horn whose sound leaves only from its bell': 'It is struck metal; brass-wind thinking does not transfer.',
+      'A small brass horn whose sound leaves only from its bell': 'It is struck metal; it does not work like a brass horn.',
       'A drum with a metal head stretched over a box': 'There is no head: the steel body itself sounds.',
     },
   },

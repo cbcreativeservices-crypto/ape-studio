@@ -26,7 +26,7 @@ import { feedbackSymptom, fewerMics, GROUP_BRAND, hangDiag, NO_PROVOKE_REASON, n
 import { E06_31, E06_MODEL, E06_PLACE, E06_SETUPS, E06_WEDGES, E06_ZONES, PAIR_FAR } from './geometry.ts';
 
 /** The exposure line (research childrens_choir/SOURCES.md §b, proposed L7/L106 wording, no names). */
-export const EXPOSURE = 'Lower the level at the source first. Measure at the children’s own positions with a sound level meter — an A-weighted 15-minute average and a C-weighted peak. Some rules for shows aimed at children under six set about 94 dB, A-weighted, over 15 minutes, and a common guide keeps children’s peaks under 120 dB: keep well below both. Keep soundchecks short and quiet; a child’s discomfort, ringing ears or not hearing instructions is never a normal part of a soundcheck.';
+export const EXPOSURE = 'Lower the level at the source first. Measure at the children’s own positions with a sound level meter — an A-weighted 15-minute average and a C-weighted peak. Some rules for shows aimed at children up to age six set about 94 dB, A-weighted, over 15 minutes, and a common guide keeps children’s peaks under 120 dB: keep well below both. Keep soundchecks short and quiet; a child’s discomfort, ringing ears or not hearing instructions is never a normal part of a soundcheck.';
 /** The safeguarding line (childrens_choir/SOURCES.md §a, no names). */
 export const SAFEGUARDING = 'Children are supervised at all times. A responsible adult or qualified crew member controls the setup, the access and every change to a mic; a headset or a transmitter is fitted only by an authorized adult, with the child’s agreement and comfort first, and with a quick way to mute or remove it. Follow the venue’s child-safeguarding policy and the local law.';
 
@@ -65,7 +65,7 @@ const pages: LessonPages = {
     title: 'A pair and a soloist’s mic',
     goal: 'The choir’s pair and the soloist’s stand mic: see how much earlier the close mic hears the child, what polarity changes and what it does not.',
     credit: { scenarios: ['cc.first', 'cc.two.1', 'cc.two.2'], interactive: 'polarityVsDelay', note: 'Flip mic B’s polarity both ways AND move a mic so the delay changes, then answer the three checks.' },
-    takeaway: 'The close mic hears the soloist long before the pair: summed, the late copy can comb. Balance the soloist with the close mic’s level, keep the pair as the choir’s reference, and judge in mono.',
+    takeaway: 'The close mic hears the soloist a few milliseconds before the pair: summed, the late copy can comb. Balance the soloist with the close mic’s level, keep the pair as the choir’s reference, and judge in mono.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
@@ -110,7 +110,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'cc.meet.3',
     page: 'meet',
-    prompt: 'Why plan for young voices that change level quickly?',
+    prompt: 'What makes young singers harder to mic evenly?',
     options: ['A steady mic distance is harder to keep', 'Children’s voices are usually very loud', 'Young voices leave from the chest'],
     correct: 'A steady mic distance is harder to keep',
     explain: 'Young singers vary widely in loudness, confidence and how still they stand: a repeatable distance, a stable stand and conservative gain help more than any one setting.',
@@ -188,7 +188,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The front row dominates the pair. First change?',
     options: ['Raise it or angle it toward the middle', 'Add a spot for each child at the back', 'Ask the front row to sing more quietly'],
     correct: 'Raise it or angle it toward the middle',
-    explain: 'Too low or too close, the pair favors the front row. Raise or angle it toward the acoustic center, or move it back — and recheck the words.',
+    explain: 'Too low or too close, the pair favors the front row. Raise or angle it toward the middle of the choir, or move it back — and recheck the words.',
     why: {
       'Add a spot for each child at the back': 'Close mics first hide a placement problem — and add stands near children.',
       'Ask the front row to sing more quietly': 'Their singing is the performance; move the pair.',

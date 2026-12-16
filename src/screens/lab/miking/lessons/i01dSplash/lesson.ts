@@ -81,7 +81,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Compared with a crash, why does a splash speak fast and fade so soon?',
     options: ['It is smaller and thinner, so it responds fast and rings short', 'It is struck much harder, so it uses up all its energy at once', 'It is held tightly on its stand, so it cannot ring on'],
     correct: 'It is smaller and thinner, so it responds fast and rings short',
-    explain: 'A small, thin plate rings in the same kinds of shapes as a crash, but higher, and gives its energy away quickly — a short accent.',
+    explain: 'A small, thin plate rings higher than a crash and gives its energy away quickly — a short accent.',
     why: {
       'It is struck much harder, so it uses up all its energy at once': 'Splashes are often struck lightly. Their size and thinness make them short.',
       'It is held tightly on its stand, so it cannot ring on': 'It sits loose on its felts like any cymbal. Its size and weight decide.',
@@ -252,7 +252,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · What hangs above the splash on its arm, here?',
     options: ['The 16 in crash, which swings too', 'The ride, which the player keeps time on', 'Nothing: a splash hangs highest of all'],
     correct: 'The 16 in crash, which swings too',
-    explain: 'The splash sits below and in front of the 16 in crash: two plates that swing, close together — a mic keeps clear of both.',
+    explain: 'The splash sits below and beside the 16 in crash: two plates that swing, close together — a mic keeps clear of both.',
     why: {
       'The ride, which the player keeps time on': 'The ride is on the other side, over the floor tom.',
       'Nothing: a splash hangs highest of all': 'Here the crash hangs above it. Splashes go wherever the player reaches them.',

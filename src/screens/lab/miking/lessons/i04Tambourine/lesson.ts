@@ -58,7 +58,7 @@ const pages: LessonPages = {
     title: 'Two microphones',
     goal: 'See how two mics hearing one moving tambourine interact — arrival times, comb-filter notches, and what polarity does and does not change.',
     credit: { scenarios: ['tmb.two.1', 'tmb.two.2', 'tmb.two.3', 'tmb.two.4'], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
-    takeaway: 'Moving arrival times can change the color from stroke to stroke. Polarity flips the sign; it does not remove a delay. Mono alone often serves.',
+    takeaway: 'Moving arrival times can change the sound from stroke to stroke. Polarity flips the sign; it does not remove a delay. Mono alone often serves.',
   },
   troubleshoot: {
     title: 'Troubleshoot',
@@ -95,7 +95,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The sound is thin in the lows. Will aiming the mic at the middle of the ring add body?',
     options: ['No — there is no head there to give a low body', 'Yes — the middle of a tambourine is where the lows are', 'Yes, if the mic is moved much closer to the middle'],
     correct: 'No — there is no head there to give a low body',
-    explain: 'A headless tambourine has no head tone to preserve: a mic aimed at a nonexistent skin cannot find an absent low sound.',
+    explain: 'A headless tambourine has no drumhead, so the open middle makes no low drum sound for a mic to pick up.',
     why: {
       'Yes — the middle of a tambourine is where the lows are': 'Only a headed tambourine has a head body; this ring is open.',
       'Yes, if the mic is moved much closer to the middle': 'Closer to empty air adds nothing; the jingles are the source.',
@@ -184,7 +184,7 @@ const scenarios: MikingScenario[] = [
     correct: 'The tambourine itself, at its normal playing position',
     explain: 'The start is from the instrument as played. The gap to the nearest stroke is a separate CLEAR readout — and comes first.',
     why: {
-      'The player’s chest, wherever the tambourine happens to be': 'That is another starting point some use (about 20 cm from the player); this one is from the instrument.',
+      'The player’s chest, wherever the tambourine happens to be': 'The tambourine is played well in front of the chest, and it moves. Measure from the instrument itself.',
       'The farthest point of the biggest swing, to be safe': 'The swing sets the clearance; the start is from the instrument as played.',
     },
   },
@@ -203,10 +203,10 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tmb.place.3',
     page: 'placement',
-    prompt: 'Why can a mic slightly above the playing zone help a side-to-side shake?',
+    prompt: 'Why can a mic slightly above the playing zone help when the shake goes toward and away?',
     options: ['The distance to the jingles changes less as they pass', 'Sound rises, so a higher mic hears it louder', 'The jingles point up, so the mic is on their axis'],
     correct: 'The distance to the jingles changes less as they pass',
-    explain: 'From above, a lateral motion moves the instrument across the mic’s view, not toward and away — though it depends on the arc and the pattern.',
+    explain: 'In front, each forward stroke comes straight at the mic. From above, the same stroke passes under the mic, so the distance changes less, though it depends on the arc and the pattern.',
     why: {
       'Sound rises, so a higher mic hears it louder': 'Sound does not rise; the geometry of the motion is the point.',
       'The jingles point up, so the mic is on their axis': 'Jingles radiate all around; the steadier distance is the point.',
@@ -277,7 +277,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tmb.two.3',
     page: 'twoMic',
-    prompt: 'Two mics hear one shaken tambourine. Why can the sum change color from stroke to stroke?',
+    prompt: 'Two mics hear one shaken tambourine. Why can the combined sound change from stroke to stroke?',
     options: ['The moving instrument changes the arrival times', 'The jingles change pitch as they move', 'The mics’ patterns widen as the jingles approach'],
     correct: 'The moving instrument changes the arrival times',
     explain: 'When more than one mic hears a moving instrument, the arrival times keep changing — and so does the comb. Check each alone and the sum in mono.',
@@ -379,7 +379,7 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 1 · A studio overdub: a headless tambourine, shaken and struck into the hand. Phantom power is available.',
     setups: [
       { id: 'a', label: 'Small condenser about 20 cm in front of the tambourine as played, facing the jingles', ok: true, power: 'phantom', feedback: 'The suggested start, outside the arc; it needs the phantom this channel has.' },
-      { id: 'b', label: 'Small condenser about 25 cm slightly above the playing zone, looking down', ok: true, power: 'phantom', feedback: 'Also fair: a lateral shake changes the distance less — compare by ear.' },
+      { id: 'b', label: 'Small condenser about 25 cm slightly above the playing zone, looking down', ok: true, power: 'phantom', feedback: 'Also fair: a view down onto the jingles, outside the arc. Compare by ear.' },
       { id: 'c', label: 'A mic 5 cm from the jingles, inside the swing', ok: false, power: 'phantom', feedback: 'Inside the arc: the frame could strike it, and every stroke would jump.' },
       { id: 'd', label: 'A mic aimed at the middle of the ring for the body', ok: false, power: 'phantom', feedback: 'There is no head: the middle is empty air.' },
       { id: 'e', label: 'Ask the player to swing toward the capsule on the accents', ok: false, power: 'none', feedback: 'Never ask a player to swing toward an exposed capsule.' },
@@ -439,7 +439,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'tmb.q.3',
     covers: 'sound',
-    prompt: 'Why do a tambourine’s peaks catch out a slow meter?',
+    prompt: 'Why does a slow meter miss a tambourine’s peaks?',
     options: ['Its transients are much higher than its average', 'Its sound is far too low for a slow meter to read', 'Its jingles confuse the meter’s pitch sensing'],
     correct: 'Its transients are much higher than its average',
     explain: 'Brief, bright peaks far above the average: use a peak indication and set headroom from the loudest passage.',

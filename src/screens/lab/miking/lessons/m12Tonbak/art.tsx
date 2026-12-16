@@ -1,8 +1,8 @@
 /**
  * M12 TONBAK — the look (charter §2 layer 3), drawn ONLY from geometry.ts's
  * anchors and model.ts's profile, in millimetres of each view's plane:
- *   side  u = x, v = y — seen from the player's right: the head nearly
- *         face-on (tilted up), the goblet behind it, the player in profile;
+ *   side  u = x, v = y — seen from the player's right: the head face-on
+ *         (the drum lying level), the goblet behind it, the player in profile;
  *   top   u = x, v = z — seen from above: the goblet's whole profile lying
  *         across the lap, the head edge-on toward the player's right.
  * A wooden tonbak with a skin head (the museum's wooden example's size);
@@ -35,6 +35,8 @@ const SIN_T = -T_N.y;
 /** The axis projected into the top view: z falls by cos(tilt) per mm. */
 const zOf = (s: number) => T_H0.z - s * COS_T;
 const yOf = (s: number) => T_H0.y + s * SIN_T;
+/** The head seen from above: half its foreshortened depth (|sin tilt|·R), at least the skin's 3 mm edge. */
+const HEAD_HALF = Math.max(3, T_R * Math.abs(SIN_T));
 
 type Built = ReturnType<typeof buildTop> | ReturnType<typeof buildSide>;
 const built: Partial<Record<ViewId, Built>> = {};
@@ -62,11 +64,12 @@ function buildTop() {
     grooves.moveTo(-r + 3, zOf(s));
     grooves.quadTo(0, zOf(s) - 6, r - 3, zOf(s));
   }
-  // The head, edge-on but tilted: a thin ellipse at the wide end.
+  // The head, edge-on: a thin ellipse at the wide end (a level drum shows the
+  // skin's edge over the rim; a tilt would open it into an ellipse).
   const head = Skia.PathBuilder.Make();
-  head.addOval(Skia.XYWHRect(-T_R, T_H0.z - T_R * SIN_T, 2 * T_R, 2 * T_R * SIN_T + 0.01), false, 1);
+  head.addOval(Skia.XYWHRect(-T_R, T_H0.z - HEAD_HALF, 2 * T_R, 2 * HEAD_HALF), false, 1);
   const lip = Skia.PathBuilder.Make();
-  lip.addOval(Skia.XYWHRect(-T_R - 4, T_H0.z - T_R * SIN_T - 3, 2 * T_R + 8, 2 * T_R * SIN_T + 6), false, 1);
+  lip.addOval(Skia.XYWHRect(-T_R - 4, T_H0.z - HEAD_HALF - 3, 2 * T_R + 8, 2 * HEAD_HALF + 6), false, 1);
   // The lower opening at the foot (an ellipse seen from above).
   const rf = radiusAt(T_LEN);
   const opening = Skia.PathBuilder.Make();
@@ -80,9 +83,10 @@ function buildTop() {
 }
 
 function buildSide() {
-  // Seen from the player's right the drum is nearly end-on: the union of the
+  // Seen from the player's right the drum is end-on: the union of the
   // goblet's cross-sections (circles of r(s) round the axis, foreshortened by
-  // the tilt) — the bowl, and the foot peeking out below it.
+  // any tilt) — level, the bowl's bulge shows just round the head and the
+  // foot hides behind it.
   const sil = Skia.PathBuilder.Make();
   const N = 40;
   for (let i = 0; i <= N; i++) {
@@ -271,7 +275,7 @@ export function tonbakLabels(view: ViewId): ArtLabel[] {
   if (view === 'top') {
     const sb = 0.2 * T_LEN;
     return [
-      { id: 'head', text: 'HEAD · FACING THE PLAYER’S RIGHT', short: 'HEAD', u: 0, v: T_H0.z + T_R * SIN_T + 34, align: 'center' },
+      { id: 'head', text: 'HEAD · FACING THE PLAYER’S RIGHT', short: 'HEAD', u: 0, v: T_H0.z + HEAD_HALF + 34, align: 'center' },
       { id: 'bowl', text: 'BOWL', u: radiusAt(sb) + 20, v: zOf(sb), align: 'left', tone: 'muted' },
       { id: 'neck', text: 'NECK', u: radiusAt(0.62 * T_LEN) + 20, v: zOf(0.62 * T_LEN), align: 'left', tone: 'muted' },
       { id: 'foot', text: 'FOOT · OPENING', short: 'OPENING', u: radiusAt(T_LEN) + 20, v: zOf(T_LEN) + 4, align: 'left', tone: 'muted' },
@@ -290,7 +294,7 @@ export function tonbakLabels(view: ViewId): ArtLabel[] {
 
 export function tonbakHitTest(view: ViewId, _variant: VariantId, u: number, v: number, tol: number): string | null {
   if (view === 'top') {
-    if (Math.abs(v - T_H0.z) <= T_R * SIN_T + tol && Math.abs(u) <= T_R + tol) return 'tb.head';
+    if (Math.abs(v - T_H0.z) <= HEAD_HALF + tol && Math.abs(u) <= T_R + tol) return 'tb.head';
     const s = (T_H0.z - v) / COS_T;
     if (s < -tol || s > T_LEN + tol) return null;
     if (Math.abs(u) > radiusAt(Math.max(0, Math.min(T_LEN, s))) + tol) return null;
@@ -303,7 +307,7 @@ export function tonbakHitTest(view: ViewId, _variant: VariantId, u: number, v: n
   if (r <= T_R - 22) return 'tb.head';
   if (r <= T_R + tol * 0.5) return 'tb.rim';
   if (r <= T_R + 10 + tol) return 'tb.bowl';
-  // The foot peeks out below the bowl.
+  // The foot, where it peeks out below the bowl (a drum tipped up; level, it hides behind the head).
   const ff = T_F;
   if (Math.abs(u - ff.x) <= radiusAt(T_LEN) + tol && v >= T_H0.y && v <= ff.y + radiusAt(T_LEN) + tol) return 'tb.foot';
   return null;

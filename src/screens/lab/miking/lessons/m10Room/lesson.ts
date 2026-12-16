@@ -516,7 +516,7 @@ const setupTasks: SetupTask[] = [
     page: 'practice',
     brief: 'BRIEF 1 · Studio, a good-sounding live room, nobody else playing. The producer wants a natural room around the kit; overheads and close mics are up; the mix may be checked in mono. One or two channels for the room.',
     setups: [
-      { id: 'a', label: 'A low omni pair about 1 m in front of the kick, checked in mono', ok: true, power: 'phantom', feedback: 'An integrated, kick-rich room picture; the mono check covers the pair.' },
+      { id: 'a', label: 'A low omni pair about 1 m in front of the kick, checked in mono', ok: true, power: 'phantom', feedback: 'The whole kit as one sound, with plenty of kick; the mono check covers the pair.' },
       { id: 'b', label: 'One large condenser 1–2 m in front of the kit, facing it', ok: true, power: 'phantom', feedback: 'A mono room-and-kit picture with more kick; simple, with no pair to check — then check its blend with the close mics in mono.' },
       { id: 'c', label: 'A coincident pair farther out, facing the kit, compared with a mono spot', ok: true, power: 'phantom', feedback: 'Width with a stable mono sum inside the pair — then the blend with the close mics.' },
       { id: 'd', label: 'Two mics taped to the side walls, as far apart as the room allows', ok: false, power: 'phantom', feedback: 'Nothing is fixed to the walls without the studio’s okay and qualified people. And the widest pair is not always the best.' },
@@ -630,7 +630,7 @@ export const M10_LESSON: Lesson = {
   labId: 'drums',
   title: 'Drum Room Mics',
   subtitle: 'The kit and its room — close, low in front, farther out, in the corners',
-  noun: { one: 'drum room', many: 'drum rooms', subject: 'drum kit' },
+  noun: { one: 'drum kit', many: 'drum kits', subject: 'drum kit' },
   model: M10_MODEL,
   micTypeIds: ['roomLdc', 'roomPencil', 'ohLdc'],
   zones: M10_ZONES,
@@ -643,7 +643,7 @@ export const M10_LESSON: Lesson = {
   orient: [
     { title: 'WHAT THEY ARE', text: 'Room mics hear the kit after its parts have begun to blend in the space — and the room answering back: early reflections from the floor, the walls and the ceiling, then the decay.', src: 'M10-LESSON' },
     { title: 'WHERE YOU MEET THEM', text: 'In studio drum recordings with a useful room, and as separate feeds for live recordings and broadcasts. A room feed is optional — the right choice may be none.', src: 'S-REC1' },
-    { title: 'THEIR JOB', text: 'To add space: an integrated kit picture from low and close, a natural room from farther out, or wide ambience. No distance is a “room mic” by itself — what it hears depends on the room, the kit, the pattern and the aim.', src: 'M10-LESSON' },
+    { title: 'THEIR JOB', text: 'To add space: a picture of the whole kit as one sound, from low and close, a natural room from farther out, or wide ambience. No distance is a “room mic” by itself — what it hears depends on the room, the kit, the pattern and the aim.', src: 'M10-LESSON' },
     { title: 'THIS ROOM', text: 'A studio live room about 6.5 × 5.4 m with a 3 m ceiling, the kit near the back wall, the door behind the drummer’s right — an example, not a rule. Your room is the one that counts.', src: 'ROOM-DD' },
   ],
   sound: {

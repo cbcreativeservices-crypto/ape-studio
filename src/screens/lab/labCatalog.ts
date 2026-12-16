@@ -337,7 +337,7 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     labs: [
       // Both labs LIVE (overnight build 2026-09-11; owner ratification pending).
       { name: 'Beginning Mixing', blurb: 'A repeatable process from session prep to a clear, balanced stereo mix — faders first, plugins later.', route: 'BeginningMixingLab', member: true, tileBlurb: 'A repeatable mixing process: faders first, plugins later.' },
-      { name: 'Advanced Mixing', blurb: 'Complex routing, parallel paths, phase, translation, stems and professional delivery — repair and ship real mixes.', route: 'AdvancedMixingLab', member: true, tileBlurb: 'Routing, parallel paths, phase, stems and delivery.' },
+      { name: 'Advanced Mixing', blurb: 'Complex routing, parallel paths, phase, translation, stems and professional delivery — repair and deliver a practice mix.', route: 'AdvancedMixingLab', member: true, tileBlurb: 'Routing, parallel paths, phase, stems and delivery.' },
       // Mastering Lab (owner build order 2026-10-01): the stage after the
       // mix — what mastering can and cannot change, the room, the tools, the
       // workflow, loudness at matched level, delivery, a fictional EP.

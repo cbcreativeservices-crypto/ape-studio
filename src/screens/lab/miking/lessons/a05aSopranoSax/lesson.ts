@@ -31,7 +31,7 @@ export const A05A_LESSON: Lesson = buildSaxLesson({
   use: { worked: 'ss.above', live: 'ss.above', twoA: 'ss.into', twoB: 'ss.front', twoBType: 'saxLdc' },
   orient: [
     { title: 'WHAT IT IS', text: 'The soprano saxophone is the highest of the four common saxophones, pitched in B♭. Most are straight — mouthpiece, neck and body in one line — so its bell points down and forward instead of curving up. A cane reed on the mouthpiece sets the air in its conical brass tube vibrating; keys open and close the tone holes.', src: 'Y-HUB-SAX' },
-    { title: 'WHERE YOU MEET IT', text: 'Jazz and pop features, saxophone quartets, big bands (often doubled by an alto player), film and studio sessions. This lesson covers studio recording and live sound.', src: 'LESSON' },
+    { title: 'WHERE YOU MEET IT', text: 'Jazz and pop features, saxophone quartets, big bands (often played by an alto player who switches horns), film and studio sessions. This lesson covers studio recording and live sound.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'A bright, singing lead voice that cuts through. Ask what the music needs: a direct, focused line for a loud stage, or a rounder, warmer sound in a quiet room.', src: 'LESSON' },
     { title: 'ITS SIZE', text: 'About 70 cm long with its mouthpiece. Its lowest note sounds an A♭ near 208 Hz. Some sopranos have a curved neck or even a curved bell; this lab draws the common straight one, held down and forward.', src: 'DPA-TABLE' },
   ],

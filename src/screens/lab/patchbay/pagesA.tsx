@@ -30,7 +30,7 @@ import { CollapsibleSection } from '../LabShell';
 
 /** Page 1's lead (PB-01, PB-04): what a patchbay is, the one convention, and the two parts. */
 export const PB_PAGE1_LEAD =
-  'This is a patchbay: every cable in a studio ends here. On most bays, and on every bay in this lab, the top row is OUT and the bottom row is IN; some bays are wired the other way, so check the label. The lab has two parts, and part one ends on page 13: a good place to stop.';
+  'This is a patchbay: the studio’s main audio inputs and outputs meet here. On most bays, and on every bay in this lab, the top row is OUT and the bottom row is IN; some bays are wired the other way, so check the label. The lab has two parts, and part one ends on page 13: a good place to stop.';
 
 /** The single pair most pages teach on. */
 const SRC = 'CONSOLE OUT 1';

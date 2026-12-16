@@ -16,7 +16,7 @@ export const GUIDE: MixingGuide = {
     "origin": "Hollywood studio orchestras from the 1930s; hybrid orchestra-plus-synth scoring grew out of Los Angeles and London from the 1980s–2000s; game scores went orchestral from the late 1990s",
     "tempo": "Follows picture, not a dance pulse: 60–90 BPM for drama, 120–160 BPM for action cues; tempo maps often shift bar to bar to hit cuts",
     "ensemble": "40–100-piece orchestra plus choir, overdubbed percussion (taiko, toms, anvils), synths and sound-design layers; live “in concert” shows 45–100 players plus band and playback",
-    "priority": "Serving the picture: clarity of the main theme without masking dialogue, and stems that the dub stage or game engine can actually use",
+    "priority": "Serving the picture: clarity of the main theme without masking dialogue, and stems (separate group mixes) that the film’s final mix or the game engine can actually use",
     "liveSpl": "Film-in-concert 85–92 dBA Leq with crescendos to about 100 dBA; arena hybrid score shows average near 90 dBA",
     "studioLoudness": "Theatrical and streaming mixes are dialogue-anchored (a major streaming spec: −27 LKFS dialogue-gated, −2 dBTP); games −24 LUFS console / −16 to −18 mobile, −1 dBTP; soundtrack albums −16 to −10 LUFS-I; most streaming services normalize to about −14 LUFS, some to −16"
   },
@@ -119,7 +119,7 @@ export const GUIDE: MixingGuide = {
         "source": "Taiko (big Japanese drums) / epic toms",
         "cut": "HPF 30–35 Hz; −3–4 dB at 300–500 Hz (box)",
         "boost": "+2–4 dB at 50–80 Hz; +2 dB at 3–5 kHz (stick)",
-        "notes": "Keep below synth sub or carve with dynamic EQ"
+        "notes": "Keep the drums quieter than the synth sub, or make room for the sub with dynamic EQ"
       },
       {
         "source": "Timpani",
@@ -278,7 +278,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Cinema screen channels are calibrated to 85 dBC each at reference (surrounds lower, usually 82 dBC); mixes are balanced around dialogue level, and many theaters play below reference. A major streaming delivery spec asks for −27 LKFS dialogue-gated (±2 LU) with −2 dBTP and a mix loudness range of 4–18 LU, mixed near-field at around 79 dB SPL. Games target −24 LUFS integrated (±2 LU) on console and −16 to −18 LUFS on mobile, −1 dBTP, measured over at least 30 minutes of representative play. Soundtrack albums commonly land −16 to −12 LUFS-I (hybrid action scores up to about −10); most streaming services normalize to about −14 LUFS, some to −16, with −1 dBTP suggested."
+      "text": "Cinema screen channels are calibrated to 85 dBC each at reference (surrounds lower, usually 82 dBC); mixes are balanced around dialogue level, and many theaters play below reference. A major streaming delivery spec asks for −27 LKFS dialogue-gated (±2 LU) with −2 dBTP and a mix loudness range of 4–18 LU, mixed near-field at around 79 dB SPL. Games target −24 LUFS integrated (±2 LU) on console and −16 to −18 LUFS on mobile, −1 dBTP, measured over at least 30 minutes of representative play. Soundtrack albums commonly land −16 to −12 LUFS-I (hybrid action scores up to about −10); most streaming services normalize to about −14 LUFS, some to −16, with −1 dBTP suggested (−2 dBTP for albums louder than −14 LUFS)."
     }
   ],
   "liveStudio": {

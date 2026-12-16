@@ -13,7 +13,7 @@
  *                   (F16 L64 "sketch how a larger array or alternative
  *                   viewpoint could resolve an ambiguity")
  *
- * The specialist kit (the intensity probe, the acoustic camera, the
+ * The specialist gear (the intensity probe, the acoustic camera, the
  * hydrophone, the ultrasonic detector) is drawn as objects with a qualified
  * operator, never placed by hand here (D-6B-4).
  */

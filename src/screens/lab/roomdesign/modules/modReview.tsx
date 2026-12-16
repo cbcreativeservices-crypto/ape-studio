@@ -23,6 +23,7 @@ import {
   compareMeasured,
   diffLayouts,
   earlyUntreatedWallReflections,
+  firstModeName,
   fmtDelta,
   fmtHz,
   fmtLen,
@@ -150,7 +151,7 @@ export function ReviewModule({ ctx }: { ctx: RoomLabCtx }) {
           const centred = !st || Math.abs(st.axisOffset) < 0.1;
           const note = z.mode.axis === 'W' && z.zone === 'null' && centred ? ' · center line: expected, keep it' : z.mode.axis === 'H' && z.zone === 'null' ? ' · ⓘ normal at seated ear height' : z.mode.axis === 'L' && z.zone !== 'between' ? ' · move fore/aft to test' : '';
           const tint = z.mode.axis !== 'L' && z.zone === 'null' ? colors.textSub : z.zone === 'peak' ? '#ff5a48' : z.zone === 'null' ? '#2f74ff' : colors.green;
-          return <KV key={i} k={`${z.mode.axis}-axis ${fmtHz(z.mode.f)}`} v={`${Math.round(z.pressure * 100)}% — ${z.zone === 'peak' ? 'pressure peak' : z.zone === 'null' ? 'null' : 'between'}${note}`} tint={tint} />;
+          return <KV key={i} k={firstModeName(z.mode)} v={`${Math.round(z.pressure * 100)}% — ${z.zone === 'peak' ? 'pressure peak' : z.zone === 'null' ? 'null' : 'between'}${note}`} tint={tint} />;
         })}
         <Caption>Mode shape only — not how strongly the speakers excite each mode. A centered pair barely drives the odd width modes; the length axis is the one worth moving along.</Caption>
         <Text style={styles.sub}>LIKELY EARLY REFLECTIONS (FIRST ORDER, IMAGE-SOURCE)</Text>
@@ -319,7 +320,7 @@ function imagingJudgement(a: ReturnType<typeof analyze>): string {
   // The same rule as SUGGESTED NEXT STEPS (earlyUntreatedWallReflections).
   const early = earlyUntreatedWallReflections(a.reflections).length;
   const sym = s.pathDiff <= SYM_TOL && Math.abs(s.wallL.side - s.wallR.side) <= 0.15;
-  return `Stereo imaging: ${sym ? 'the geometry is matched left and right' : 'the two sides do not match'}${early > 0 ? `, and ${early} untreated wall reflection${early > 1 ? 's' : ''} inside 15 ms will blur the image and widen the center` : ', and the early wall reflections are treated or late'}.`;
+  return `Stereo imaging: ${sym ? 'the geometry is matched left and right' : 'the two sides do not match'}${early > 0 ? `, and ${early} untreated wall reflection${early > 1 ? 's' : ''} inside 15 ms will blur the image and widen the center` : ', and the early wall reflections are treated, late or weak'}.`;
 }
 
 function translationJudgement(a: ReturnType<typeof analyze>): string {
@@ -328,7 +329,7 @@ function translationJudgement(a: ReturnType<typeof analyze>): string {
   if (imb && imb.ratio > 1.5 && a.rt60Mid <= 0.4) return `Mix translation: the mids and highs are damped but the bass still rings about ${imb.ratio.toFixed(1)}× longer (125 Hz ${imb.low.toFixed(2)} s vs 2 kHz ${imb.high.toFixed(2)} s) — a room that sounds dead yet boomy, where low-end decisions drift. Depth (corner traps, thicker panels) evens it, not more thin panels.`;
   if (a.rt60Mid > 0.5) return 'Mix translation: a lively decay like this adds the room to everything you hear, so reverb and balance decisions tend to be too dry when played elsewhere.';
   if (a.rt60Mid < 0.15) return 'Mix translation: a very dead room makes mixes feel dry here and wet everywhere else; keep some life in the room.';
-  return 'Mix translation: the decay estimate is in the range small mix rooms aim for, and the bass and treble decays are in step; what remains is the bass and the early reflections above.';
+  return 'Mix translation: the mid-band decay estimate is in or close to the 0.2–0.4 s small mix rooms aim for; what remains is the bass and the early reflections above.';
 }
 
 const styles = StyleSheet.create({

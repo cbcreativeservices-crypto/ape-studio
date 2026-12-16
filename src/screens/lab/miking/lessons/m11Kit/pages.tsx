@@ -298,7 +298,7 @@ export function PRouting({ lesson, answers, onAnswered, onInteractive, interacti
     { k: 'IN THE PA', v: live ? `${openIn(r, 'pa')}` : '—', sub: 'open mics', flex: 1 },
     { k: 'IN MONITORS', v: live ? `${openIn(r, 'mon')}` : '—', flex: 1.1 },
     { k: 'RECORDED', v: `${openIn(r, 'rec')}`, flex: 1 },
-    { k: 'ROOM IN PA', v: !live ? '—' : roomInPa ? 'YES' : 'NO', tint: live && !roomInPa ? '#5bff85' : live ? '#ff6b5e' : undefined, flex: 1.1 },
+    { k: 'ROOM PA/MON', v: !live ? '—' : roomInPa ? 'YES' : 'NO', tint: live && !roomInPa ? '#5bff85' : live ? '#ff6b5e' : undefined, flex: 1.1 },
   ];
   const steps: MikingStep[] = [
     {

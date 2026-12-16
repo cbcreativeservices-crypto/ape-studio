@@ -280,7 +280,7 @@ describe('4. TRY THIS numbers are what the model prints for the default design',
 
   it('review: TRY FIRST = the 34.3 Hz length null; 34 Hz → axial (1,0,0) 0.3 Hz above; 0.45 s → deader by 18%; 0.55 s estimate', () => {
     const firstCheck = a.suggestions.find((s: { level: string }) => s.level === 'check')!;
-    assert.match(firstCheck.text, /near a null of the L-axis mode 34\.3 Hz/);
+    assert.match(firstCheck.text, /near a null of the first length mode \(34\.3 Hz\)/);
     const cmp = M.compareMeasured({ ...d, measured: { rt60Mid: 0.45, modeHz: 34 } }, a).map((x: { text: string }) => x.text);
     assert.match(cmp[0], /vs the Sabine estimate 0\.55 s \(the room is deader than the model by 18%\)/);
     assert.match(cmp[1], /axial \(1,0,0\) at 34\.3 Hz, 0\.3 Hz above what you measured\. That is a close match for a simple model\./);

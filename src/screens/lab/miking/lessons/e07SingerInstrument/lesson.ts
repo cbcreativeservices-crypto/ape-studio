@@ -453,7 +453,7 @@ const orderTasks: OrderTask[] = [
       { text: 'Mute the outputs; then switch phantom on where a mic needs it', early: 'Power comes after the mics are placed and connected.' },
       { text: 'Set gain on the loudest vocal and instrument passages, with headroom', early: 'Gain is set once the mics are connected and powered.' },
       { text: 'Listen to each alone, then the pair in mono', early: 'Check the pair once the levels are set.' },
-      { text: 'Secure the stands and cables; record a short test, then the take', early: 'Secure everything last, then test.' },
+      { text: 'Recheck the stands and cables; record a short test, then the take', early: 'The final check comes once the mics and the levels are set.' },
     ],
     explain: 'A sensible order. Phantom: mute the outputs and lower monitoring before switching it, and follow your own equipment’s manual. Gain: the loudest real passages, with conservative headroom.',
   },

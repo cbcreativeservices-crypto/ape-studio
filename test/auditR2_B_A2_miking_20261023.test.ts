@@ -82,7 +82,7 @@ const PINS: [string, string, string][] = [
   ['lessons/shared/sax/saxLesson.ts', 'cannot cleanly restore what the filter took away', 'cannot restore what the filter removed'],
   ['lessons/shared/sax/saxLesson.ts', 'hardly changes the pitch', 'hardly takes part'],
   ['lessons/f13RoomAcoustics/lesson.ts', 'EDT needs less range and may still hold', 'report insufficient range for that band'],
-  ['lessons/m07aConcertBassDrum/copy.ts', 'between about 25° and {tol}° off the head’s axis', '{tol}° off its axis'],
+  ['lessons/m07aConcertBassDrum/copy.ts', 'between about 20° and {tol}° off the head’s axis', '{tol}° off its axis'],
   ['lessons/m07aConcertBassDrum/lesson.ts', 'There is no such rule', 'No source establishes such a rule'],
   ['lessons/e04Duets/lesson.ts', 'most crews mute a mic before it is passed', 'or passes a live mic'],
   ['lessons/e07SingerInstrument/copy.ts', 'a pop screen at least 10 cm in front of it', 'its screen at least 10 cm'],
@@ -138,8 +138,10 @@ describe('Round B: code-checked facts', () => {
     assert.doesNotMatch(bridge(C03_MODEL), /Glued to the top/);
     assert.match(bridge(C05B_MODEL), /floating|movable/i);
   });
-  it('the concert bass drum aim copy matches the zone’s 25° floor', () => {
-    assert.match(read('lessons/m07aConcertBassDrum/model.ts'), /aim: \{ minOffAxis: 25, maxOffAxis: 75/);
-    assert.match(read('lessons/m07aConcertBassDrum/copy.ts'), /between about 25° and \{tol\}°/);
+  // D98 06-51 (2026-12-16): the worked spot is cbd.spot, which counts from 20° (25° is cbd.close's).
+  it('the concert bass drum aim copy matches the worked zone’s 20° floor', () => {
+    assert.match(read('lessons/m07aConcertBassDrum/model.ts'), /aim: \{ minOffAxis: 20, maxOffAxis: 70/);
+    assert.match(read('lessons/m07aConcertBassDrum/copy.ts'), /workedZone: \{ set: 'cbd\.spot' \}/);
+    assert.match(read('lessons/m07aConcertBassDrum/copy.ts'), /between about 20° and \{tol\}°/);
   });
 });

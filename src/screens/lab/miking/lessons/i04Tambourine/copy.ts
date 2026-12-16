@@ -92,7 +92,7 @@ export const TMB_COPY: LessonCopy = spCopy({
   placement: {
     workedZone: { shaken: 'tmb.front.shaken', struck: 'tmb.front.struck', crescent: 'tmb.front.crescent', mounted: 'tmb.front.mounted' },
     workedAim: 'Face the jingles — the starting point counts while the mic faces the tambourine within {tol}°. Distance, height and angle are separate things to try.',
-    reveal: 'From the front, the jingles’ attack tends to come through focused; slightly above, a side-to-side shake tends to change the distance less; farther back, more room and a softer edge. Tambourines and players vary, so “it depends” is fair too.',
+    reveal: 'From the front, the jingles’ attack tends to come through focused; slightly above, a toward-and-away shake tends to change the distance less; farther back, more room and a softer edge. Tambourines and players vary, so “it depends” is fair too.',
     typeNotes: { smallDynCard: 'If the jingles sound too cutting through a condenser, a dynamic (or a ribbon, kept well out of the motion, in a studio) can give a gentler balance — compare by ear.' },
     note: 'Clearance comes first: stop the player before moving a real mic. The CLEAR readout is the gap to the nearest stroke; 15–30 cm is a starting distance from the instrument, not a safety clearance. Watch PEAK meters.',
     learn: {
@@ -122,7 +122,7 @@ export const TMB_COPY: LessonCopy = spCopy({
     B: 'tmb.above.shaken',
     learn: [
       'A common situation: the tambourine spot, and another mic that hears it too — a vocal mic, a percussion area mic, or a second angle. Each hears it at a different time, and a moving instrument changes that time on every shake.',
-      'Compare each mic alone, then their sum in MONO, through real playing. If the color changes oddly, move, re-aim or rebalance first; try polarity as a diagnostic, not a fixed switch.',
+      'Compare each mic alone, then their sum in MONO, through real playing. If the sound changes oddly, move, re-aim or rebalance first; try polarity as a diagnostic, not a fixed switch.',
     ],
   },
   facing: 'facing the jingles',

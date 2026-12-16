@@ -62,7 +62,7 @@ export function useDescriptorsStep({ words, onDone }: { words: DescriptorWords; 
     { k: 'LAeq,T', v: f1(d.laeq), sub: `${mins} min`, tint: d.laeq !== null ? splColorForDba(d.laeq) : undefined, flex: 1 },
     { k: 'LAFmax', v: f1(d.lafmax), tint: PEAK_RED, flex: 1 },
     { k: 'L90', v: f1(d.l90), flex: 0.9 },
-    { k: 'MEAN OF dB', v: f1(d.meanOfDb), sub: 'not an average', flex: 1.1 },
+    { k: 'MEAN OF dB', v: f1(d.meanOfDb), sub: 'not the LAeq', flex: 1.1 },
   ];
   const a11y = `A made-up level history at receiver ${rx}: ten minutes of A-weighted fast readings. Over the first ${mins} minutes, LAeq ${f1(d.laeq)} dB, LAFmax ${f1(d.lafmax)} dB, L10 ${f1(d.l10)}, L50 ${f1(d.l50)}, L90 ${f1(d.l90)} dB; the plain mean of the decibel readings is ${f1(d.meanOfDb)} dB.`;
   return {

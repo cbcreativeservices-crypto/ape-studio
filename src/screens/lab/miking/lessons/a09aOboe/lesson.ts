@@ -269,8 +269,8 @@ const scenarios: MikingScenario[] = [
     id: 'ob.two.4',
     page: 'twoMic',
     prompt: 'In an orchestra recording with the main pair up, how do you use an oboe spot?',
-    options: ['Bring it up only for a stated balance, and check it in mono', 'Make it the loudest channel whenever the oboe has the tune', 'Leave the main pair out while the oboe plays its solo'],
-    correct: 'Bring it up only for a stated balance, and check it in mono',
+    options: ['Bring it up only when the balance needs it, and check it in mono', 'Make it the loudest channel whenever the oboe has the tune', 'Leave the main pair out while the oboe plays its solo'],
+    correct: 'Bring it up only when the balance needs it, and check it in mono',
     explain: 'The main pair carries the ensemble image; a spot supports it. Bring it in gently, watch that the oboe does not leap ahead of the woodwinds, and check the mono sum.',
     why: {
       'Make it the loudest channel whenever the oboe has the tune': 'A loud spot pulls the oboe unnaturally forward.',
@@ -509,7 +509,7 @@ const copy: Partial<LessonCopy> = {
         { title: 'PERSPECTIVE', text: 'Studio: a solo may want the room and a blend of reed, holes and bell. Live: an oboe among drums and amps needs a closer or bell-near sound.' },
         { title: 'SPILL AND FEEDBACK', text: 'Studio: the room and the neighbors. Live: monitors, the PA and the band. A closer mic, the right pattern and aim help — nothing alone prevents feedback.' },
         { title: 'MOVEMENT', text: 'An oboe pivots as the player breathes and reads. A stand mic has a working zone; a miniature on a clip keeps one distance as the player moves.' },
-        { title: 'IN A SECTION', text: 'With a main pair up, an oboe mic is a spot: bring it up only for a stated balance, and check it in mono. A section spot can sit between two oboes at about head height.' },
+        { title: 'IN A SECTION', text: 'With a main pair up, an oboe mic is a spot: bring it up only when the balance needs it, and check it in mono. A section spot can sit between two oboes at about head height.' },
       ],
       body: 'With a wedge in front of the player, a pattern’s rejection is a tool to aim — tilting as well as turning. Some stage sound in an oboe mic is normal; the question is how much the music can take.',
       warn: 'No mic position alone prevents feedback: the pattern, the other open mics, the monitors, the system level and the room all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level.',
@@ -566,7 +566,7 @@ export const A09A_LESSON: WindLesson = {
     { title: 'WHAT IT IS', text: 'A woodwind with a double reed — two thin blades of cane — on a narrow conical wooden tube with small tone holes, a dense keywork and a small flared bell. Octave keys lift its fingerings an octave.', src: 'Y-OB-MECH2' },
     { title: 'WHERE YOU MEET IT', text: 'Orchestras, wind bands and chamber groups, film scores and studio sessions; the English horn and the oboe d’amore are its larger relatives and take the same approach. This lesson covers one oboe: a studio solo, a loud stage and a spot in a section.', src: 'DPA-OB' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'It carries focused, singing melodies — most orchestras tune to it — and its tone cuts through. Ask what the music needs: a natural orchestral color, an intimate solo, or a separated line over a band.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'About 55 cm without its reed, the bell about 6 cm across. Its lowest note, B♭3, is about 233 Hz. This lab draws an oboe about that size, held 40° out from the body — seated, or standing.', src: 'MET-OB' },
+    { title: 'ITS SIZE', text: 'About 65 cm long with its reed, the bell about 6 cm across. Its lowest note, B♭3, is about 233 Hz. This lab draws a slightly shorter oboe, held 40° out from the body — seated, or standing.', src: 'MET-OB' },
   ],
   sound: {
     stages: [
@@ -586,7 +586,7 @@ export const A09A_LESSON: WindLesson = {
       { id: 'stand', label: 'the music stand', short: 'MUSIC STAND', note: 'In front of the player, shared with the second oboe. They must see the music and the conductor: a mic stand should not block that line.', prov: { kind: 'illustrative', reason: 'a typical layout' }, tag: 'SIGHT LINE', scene: 'kit', planIds: ['stand.ob'] },
       { id: 'ob2', label: 'the second oboe beside', short: 'OBOE 2', note: 'In a section another oboe sits close by; a spot between the two at about head height can hear both.', prov: { kind: 'illustrative', reason: 'a typical seating' }, tag: 'SPILL · SECTION', scene: 'kit' },
       { id: 'flutes', label: 'the flutes beside, in the front row', short: 'FLUTES', note: 'The other half of the front row: an oboe mic hears them too.', prov: { kind: 'illustrative', reason: 'a typical seating' }, tag: 'SPILL', scene: 'kit', planIds: ['fl1', 'fl2', 'picc'] },
-      { id: 'bassoons', label: 'the bassoons behind', short: 'BASSOONS', note: 'Right behind the oboes: their bells rise above the players’ heads, close to an oboe mic’s rear.', prov: { kind: 'illustrative', reason: 'a typical seating' }, tag: 'SPILL', scene: 'kit', planIds: ['bsn1', 'bsn2'] },
+      { id: 'bassoons', label: 'the bassoons behind', short: 'BASSOONS', note: 'Right behind the oboes, their bells above the players’ heads: a mic in front, aimed back at the oboe, points toward them too.', prov: { kind: 'illustrative', reason: 'a typical seating' }, tag: 'SPILL', scene: 'kit', planIds: ['bsn1', 'bsn2'] },
       { id: 'wedge', label: 'the player’s wedge (monitor)', short: 'WEDGE', note: 'On a stage, a floor monitor in front, facing back at the player — loud, and close to an oboe mic.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'side', label: 'another player’s wedge', short: 'SIDE WEDGE', note: 'Off to one side, facing another player.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'audience', label: 'audience and the PA', short: 'AUDIENCE · PA', note: 'Live, the audience already hears the acoustic oboe; the PA adds what the room needs.', prov: { kind: 'illustrative', reason: 'direction only' }, tag: 'FRONT SIDE', scene: 'stage', planIds: ['audience', 'pa'] },

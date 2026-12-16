@@ -28,13 +28,13 @@ function PageParallel({ ctx }: { ctx: PageCtx }) {
       {
         id: 'insert',
         label: 'INSERT COMP',
-        settings: { ...DRUMS_ONLY, kick: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90 } }, snare: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90 } }, perc: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90 } } },
+        settings: { ...DRUMS_ONLY, kick: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, lookaheadMs: 10 } }, snare: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, lookaheadMs: 10 } }, perc: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, lookaheadMs: 10 } } },
         matchTo: 'dry',
       },
       {
         id: 'parallel',
         label: 'PARALLEL (NY)',
-        settings: { ...DRUMS_ONLY, kick: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6 } }, snare: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6 } }, perc: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6 } } },
+        settings: { ...DRUMS_ONLY, kick: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6, lookaheadMs: 10 } }, snare: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6, lookaheadMs: 10 } }, perc: { comp: { thresholdDb: -30, ratio: 8, attackMs: 1, releaseMs: 90, parallelBlendDb: -6, lookaheadMs: 10 } } },
         matchTo: 'dry',
       },
     ],
@@ -258,7 +258,7 @@ function PagePhase({ ctx }: { ctx: PageCtx }) {
   const peaks = ms != null ? combPeaksHz(ms, 3) : null;
   return (
     <View style={styles.page}>
-      <Lead>Two microphones on one source arrive at different times. Summed, some frequencies cancel and some reinforce — a COMB rakes through the tone. This page gives you the arithmetic that predicts exactly where.</Lead>
+      <Lead>The same sound reaches two microphones at different times. Summed, some frequencies cancel and some reinforce — a COMB rakes through the tone. This page gives you the arithmetic that predicts exactly where.</Lead>
       <Card>
         <Eyebrow>THE COMB CALCULATOR</Eyebrow>
         <Prompt>Pick the delay between two paths and read where the notches land. First notch = 1 / (2 × delay).</Prompt>

@@ -212,7 +212,7 @@ const SPEC: HandSpec = {
   partsBox: { top: { u0: -700, u1: 560, v0: -520, v1: 330 }, side: { u0: -560, u1: 560, v0: -1000, v1: -240 } },
   figure: { view: 'top', box: { u0: -700, u1: 560, v0: -520, v1: 330 }, title: 'TONBAK', badge: 'A wooden tonbak across the player’s lap, from above · one possible posture — players differ', label: 'The tonbak from above, lying across a seated player’s lap: the skin head at the wide end facing the player’s right, the bowl, the narrow neck and the flared foot, open at the end.' },
   partsBadge: 'A wooden tonbak · tap a part to name it · one possible posture — players differ',
-  partsLooking: (v) => (v === 'top' ? 'From above · the drum across the lap' : 'From the player’s right · the head nearly face-on'),
+  partsLooking: (v) => (v === 'top' ? 'From above · the drum across the lap' : 'From the player’s right · the head face-on'),
   partsNote: 'The fingers and hands strike the head; the bowl and the air inside shape the sound; some leaves the open lower end. Switch the view to see the head face-on.',
   partsWarn: 'The drum is the player’s. Clamp nothing to the rim unless they agree, put nothing inside the opening, and do not move the drum to suit a mic.',
   plan: {

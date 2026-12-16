@@ -699,7 +699,7 @@ describe('analysis bundle, suggestions and comparison', () => {
   it('per-axis null copy (audio 7, safety 1, cognitive 3): only the LENGTH axis says "move"; the centre-line width null is OK; the height null is ⓘ', () => {
     const a = analyze(design()); // centred, seated: null of L1, W1 and H1
     assert.deepEqual(a.listenerZones.map((z) => `${z.mode.axis}:${z.zone}`), ['L:null', 'W:null', 'H:null']);
-    const L = a.suggestions.find((s) => /L-axis mode 34\.3 Hz/.test(s.text))!;
+    const L = a.suggestions.find((s) => /first length mode \(34\.3 Hz\)/.test(s.text))!;
     assert.equal(L.level, 'check');
     assert.match(L.text, /Move fore\/aft — try the seat at roughly 35–40% of the room length/);
     const W = a.suggestions.find((s) => /every odd width mode/.test(s.text))!;

@@ -6,7 +6,9 @@
  * Frame H (congas/GEOMETRY_PROPOSAL.md): origin = the floor under the head's
  * centre; +x toward the audience; +y DOWN (floor y = 0); +z to the player's
  * right. The player sits at −x with the drum across the lap, the head toward
- * the player's right, tilted up — a DRAWING DEFAULT the owner checks on the
+ * the player's right, the drum lying level, the head upright (owner ruling
+ * 2026-12-16, text review 06-102: the usual posture lies level or tips
+ * slightly down, never up) — a DRAWING DEFAULT the owner checks on the
  * phone (the lesson leaves the posture to the player: "note the head
  * orientation"). Every tonbak position in the lesson is the lesson's own
  * TRIAL; they are shown as suggested starting points (owner ruling).
@@ -31,7 +33,8 @@ export const TONBAK = {
   waistAt: placeholder(0.64, 'where the waist sits along the drum (fraction of its length): drawing default 0.64'),
   /** Posture (drawing defaults, the owner checks them on the phone). */
   headHeight: placeholder(620, 'the head’s height above the floor in the player’s lap: drawing default 620'),
-  tilt: placeholder(15, 'how far the head is tilted up from the player’s right: drawing default 15°'),
+  /** + tips the head up, − tips it down; 0 = the drum level, the head upright (06-102: never up). */
+  tilt: placeholder(0, 'how far the head is tilted from upright (+ up, − down): drawing default 0°, the drum lying level'),
 } as const;
 
 export const T_LEN = TONBAK.length.mm;

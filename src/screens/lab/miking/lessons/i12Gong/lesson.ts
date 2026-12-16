@@ -94,8 +94,8 @@ const scenarios: MikingScenario[] = [
     id: 'gg.snd.2',
     page: 'sound',
     prompt: 'Why can a stroke on a bossed gong’s boss sound more like one pitch?',
-    options: ['A center stroke drives mostly the ring-shaped shapes', 'The boss is tuned so that it makes no other sounds at all', 'The boss stops the rest of the face moving'],
-    correct: 'A center stroke drives mostly the ring-shaped shapes',
+    options: ['A center stroke drives mostly the shapes made of rings', 'The boss is tuned so that it makes no other sounds at all', 'The boss stops the rest of the face moving'],
+    correct: 'A center stroke drives mostly the shapes made of rings',
     explain: 'A stroke drives a shape only as much as the face moves where it lands. At the center, every shape with a still line across it stands still — so fewer shapes ring, and the sound centers on a pitch. (The boss shapes it further.)',
     why: {
       'The boss is tuned so that it makes no other sounds at all': 'The face still rings in several shapes; the center stroke favors fewer of them.',
@@ -443,7 +443,7 @@ const predictions: Lesson['predictions'] = {
   microphone: { prompt: 'Before you move anything: where will a cardioid pick up LEAST?', options: ['Straight behind it (180°)', 'At its sides (90°)', 'Off to one side of the rear'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
   placement: { prompt: 'Predict: you back the mic away from 60 cm to 120 cm. What changes most?', options: ['More bloom and room', 'More presence', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   context: { prompt: 'The wedge sits downstage, behind and below the mic. Can a pattern’s null reach it?', options: ['Yes — with the right pattern and aim', 'No — only an omni can', 'It is already at the side'], after: 'Now turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
-  twoMic: { prompt: 'A front mic and a room mic about 2 m apart. If you flip mic B’s polarity, what happens to Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
+  twoMic: { prompt: 'A front mic and a room mic about 1.3 m apart. If you flip mic B’s polarity, what happens to Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };
 
 const diagnostic: DiagnosticItem[] = [
@@ -487,8 +487,8 @@ const diagnostic: DiagnosticItem[] = [
     id: 'gg.q.4',
     covers: 'sound',
     prompt: 'Why does a stroke on the boss favor fewer vibration shapes?',
-    options: ['At the center, the shapes with still lines stand still', 'The boss is far too thick to vibrate at all, so it stays still', 'The two cords hold the center of the face still'],
-    correct: 'At the center, the shapes with still lines stand still',
+    options: ['Shapes with a still line across the center are not driven there', 'The boss is far too thick to vibrate at all, so it stays still', 'The two cords hold the center of the face still'],
+    correct: 'Shapes with a still line across the center are not driven there',
     explain: 'A stroke drives a shape only as much as the face moves there; at the center only the ring-shaped ones move.',
     why: {
       'The boss is far too thick to vibrate at all, so it stays still': 'The boss vibrates with the face; it is which shapes are driven.',
@@ -537,7 +537,7 @@ export const I12_LESSON: Lesson = {
     stages: [
       { title: 'The mallet lands', text: 'The soft mallet strikes the face a little off center. That contact is the ATTACK — softened by the mallet’s felt.', byVariant: { bossed: 'The soft mallet strikes the boss. That contact is the ATTACK — softened by the mallet’s felt.' } },
       { title: 'Broad shapes first', text: 'The face moves first in a few broad shapes — drawn here, much larger than life, as blue and amber regions.' },
-      { title: 'The build-up', text: 'Then the energy spreads into many finer shapes across the face: the sound SWELLS after the stroke — the bloom. The order of events, not their speed.', byVariant: { bossed: 'Struck on the boss, the face rings mostly in its ring-shaped shapes, around the boss: a steadier, more pitch-centered tone.' } },
+      { title: 'How the sound develops', text: 'Then the energy spreads into many finer shapes across the face: the sound SWELLS after the stroke — the bloom. The order of events, not their speed.', byVariant: { bossed: 'Struck on the boss, the face rings mostly in the shapes made of rings, around the boss: a steadier, more pitch-centered tone.' } },
       { title: 'Front and back', text: 'The plate pushes air from both faces as it rings, and the whole gong swings gently on its cords. It decays slowly unless the player damps it.' },
     ],
     attack: 'The mallet’s contact: soft and broad with a felt mallet, harder with a harder one. A close mic near the struck area tends to hear more of the impact and of that local area of the face.',

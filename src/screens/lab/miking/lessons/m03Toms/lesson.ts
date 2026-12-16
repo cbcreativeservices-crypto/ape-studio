@@ -55,7 +55,7 @@ const pages: LessonPages = {
   },
   twoMic: {
     title: 'Top and bottom',
-    goal: 'See how a top and a bottom tom mic start out of step, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
+    goal: 'See how a top and a bottom tom mic start in opposite polarity, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
     credit: { scenarios: ['tm.two.1', 'tm.two.2', 'tm.two.3', 'tm.two.4'], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the four checks.' },
     takeaway: 'A tom’s bottom mic hears its resonant head, not wires. Two mics on one drum start opposite when they face opposite heads; polarity flips the sign, it does not remove a delay. Check both states in mono — no one setting is always right.',
   },
@@ -301,7 +301,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'tm.two.1',
     page: 'twoMic',
-    prompt: 'A top and a bottom mic on a floor tom: why might they start out of step?',
+    prompt: 'A top and a bottom mic on a floor tom: why might they start in opposite polarity?',
     options: ['The heads move the same way: one mic hears a push, one a pull', 'The bottom mic is farther from the stick, and that inverts it', 'The legs of the drum invert the sound under it'],
     correct: 'The heads move the same way: one mic hears a push, one a pull',
     explain: 'As the batter head moves down, away from the top mic, the bottom head moves down, toward the bottom mic. Distance adds a delay on top — a separate thing.',
@@ -554,7 +554,7 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'q.1',
     covers: 'instrument',
-    prompt: 'What is under a tom’s bottom head that a snare has and a tom does not?',
+    prompt: 'A snare has wires under its bottom head. What does a tom have there?',
     options: ['Nothing: a tom has no snare wires under it', 'Wires, just like a snare’s, but looser', 'A strainer that turns the low end on and off'],
     correct: 'Nothing: a tom has no snare wires under it',
     explain: 'A tom has a batter head and a resonant head, with no wire assembly: its bottom head adds ring, not buzz.',

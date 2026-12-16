@@ -101,7 +101,7 @@ export function Mod3Room({ onAnswered }: ModuleProps) {
                 <Point title="Measure, don't guess">A calibrated SPL meter (C-weighted, slow) at the listening position. A common calibration — EXAMPLE figures — is pink noise at −20 dBFS RMS from one channel reading about 83 dB SPL C in a large room, lower (76–80) in a small room. Pick the number for your room, write it on the controller, return to it.</Point>
                 <Point title="Headphones hide the level">The room meter cannot measure headphone level, and headphone listening is usually louder than it feels. Treat the daily limit as reached sooner, not later.</Point>
                 <Point title="Listening fatigue">Judgment drifts with time and level. Short breaks, the same level, and the room's silence in between are part of the method.</Point>
-                <Point title="Hearing safety">The scale on the display follows hearing-safety guidance: the orange band begins where the daily exposure limit is approached. Exposure limits are quoted A-weighted; a C-weighted music reading is a few dB higher, so this scale errs on the safe side. Mastering never needs the red.</Point>
+                <Point title="Hearing safety">The scale on the display follows hearing-safety guidance: the orange band begins where the daily exposure limit is approached. Exposure limits are quoted A-weighted; a C-weighted music reading is a few dB higher, so this scale errs on the safe side. Mastering never needs a level that reads HOT or UNSAFE.</Point>
               </Card>
             </>
           ),

@@ -1,7 +1,7 @@
 /**
  * THE SENSING-MEDIUM CARD, drawn (medium.ts holds the words): three panels
- * side by side, the same basin in each — AIR (a small condenser above the
- * water, outside the splash), WATER (a hydrophone in the water, its cable
+ * side by side, the same basin in each — AIR (a small condenser beside the
+ * basin, outside the splash), WATER (a hydrophone in the water, its cable
  * out over the rim) and STRUCTURE (a contact sensor on the dry outside wall).
  * Static, silent; one accessible canvas with its words in the label.
  */
@@ -15,7 +15,11 @@ import { Basin } from './props';
 import { BASIN } from './propGeom.ts';
 import { MEDIA } from './medium.ts';
 
-export const MEDIUM_BOX = { u0: -330, u1: 1730, v0: -560, v1: 230 };
+// D98 11-73 (2026-12-16): the AIR mic stands BESIDE the basin, outside the splash envelope
+// (splashKeepOut: a 2.5 × R = 500 mm cylinder up to 400 mm above the water), so the box reaches
+// further left to hold it; its capsule aims at the water's middle.
+export const AIR_MIC = { u: -540, v: -200 };
+export const MEDIUM_BOX = { u0: -700, u1: 1730, v0: -560, v1: 230 };
 const STEP = 700;
 
 function Hydrophone({ x, y }: { x: number; y: number }) {
@@ -69,7 +73,7 @@ export function MediumCardArt({ w, h }: { w: number; h: number }) {
         <Group key={m.id} transform={[{ translateX: i * STEP }]}>
           <Basin view="side" splash={false} />
           {m.id === 'air' ? (
-            <Group transform={[{ translateX: 120 }, { translateY: -360 }, { rotate: -0.32 }]}>
+            <Group transform={[{ translateX: AIR_MIC.u }, { translateY: AIR_MIC.v }, { rotate: Math.PI - Math.atan2(-AIR_MIC.u, -AIR_MIC.v) }]}>
               <SdcMic r={10.5} len={104} />
             </Group>
           ) : null}

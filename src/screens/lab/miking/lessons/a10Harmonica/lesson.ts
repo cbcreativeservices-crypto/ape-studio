@@ -185,7 +185,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A close directional stand mic makes the harmonica boomy. First thought?',
     options: ['Proximity effect: compare a little more distance', 'The harmonica is too low; cut the bass on the desk', 'The mic needs a windscreen to stop the boom'],
     correct: 'Proximity effect: compare a little more distance',
-    explain: 'A directional mic very close to a source lifts the lows. Compare distance and angle before EQ — and do not assume an omni will fix room sound.',
+    explain: 'A directional mic very close to a source lifts the lows. Compare distance and angle before EQ. An omni has no proximity effect, but it hears more of the room.',
     why: {
       'The harmonica is too low; cut the bass on the desk': 'Check the mic’s distance first — closeness can add that low end.',
       'The mic needs a windscreen to stop the boom': 'A windscreen helps with breath and pops; proximity effect comes from distance.',
@@ -532,7 +532,7 @@ export const A10_LESSON: Lesson = {
   id: 'A10',
   labId: 'winds',
   title: 'Harmonica',
-  subtitle: 'Acoustic on a stand, cupped through an amp, or the amp’s speaker — three paths',
+  subtitle: 'Acoustic on a stand, a cupped harp mic to the PA, or a mic on the harp amp',
   noun: { one: 'harmonica', many: 'harmonicas' },
   model: A10_MODEL,
   micTypeIds: ['smallDynCard', 'sdcCard', 'harpBullet'],

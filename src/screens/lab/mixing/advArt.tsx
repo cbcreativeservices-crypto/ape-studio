@@ -321,7 +321,9 @@ export const outPin = (s: { x: number; y: number; w: number; h: number }) => ({ 
 
 /* ── the compressor faceplate ────────────────────────────────────────────── */
 
-export type CompSettings = { thresholdDb: number; ratio: number; attackMs: number; releaseMs: number };
+/** `lookaheadMs` (D98): the renderer's look-ahead insert compressor; a drawing
+ *  of the gain must use the same detector (lookaheadGainDb) when it is set. */
+export type CompSettings = { thresholdDb: number; ratio: number; attackMs: number; releaseMs: number; lookaheadMs?: number };
 
 const logFrac = (v: number, lo: number, hi: number) => Math.log(v / lo) / Math.log(hi / lo);
 const fmtMs = (ms: number) => (ms < 10 ? `${ms} ms` : `${Math.round(ms)} ms`);

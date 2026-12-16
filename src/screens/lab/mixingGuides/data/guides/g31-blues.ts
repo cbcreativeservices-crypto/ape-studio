@@ -120,8 +120,8 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass (electric/upright)",
         "cut": "HPF 35–45 Hz; −2–3 dB at 200–300 Hz",
-        "boost": "+2 dB at 60–80 Hz; +2 dB at 700 Hz–1 kHz (definition)",
-        "notes": "Upright: HPF 50 Hz, watch boomy 100–150 Hz resonances"
+        "boost": "+2 dB at 80–100 Hz; +2 dB at 700 Hz–1 kHz (definition)",
+        "notes": "Upright: HPF 35–40 Hz; watch boomy 100–150 Hz resonances"
       },
       {
         "source": "Kick",

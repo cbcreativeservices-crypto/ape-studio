@@ -264,7 +264,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'In the minimal layout, the action mic fails. What carries the event?',
     options: ['The audience pair', 'The commentary mic', 'Nothing until it is fixed'],
     correct: 'The audience pair',
-    explain: 'The audience pair carries the venue’s identity when the action is lost. Plan the level so the change is not a jump — and never an unapproved plant as a stand-in.',
+    explain: 'The audience pair carries the venue’s identity when the action is lost. Plan the level so the change is not a jump — and never an unapproved plant (a mic fixed on the field of play) as a stand-in.',
     why: {
       'The commentary mic': 'Commentary spill is not a venue bed.',
       'Nothing until it is fixed': 'The audience pair is there exactly for this.',

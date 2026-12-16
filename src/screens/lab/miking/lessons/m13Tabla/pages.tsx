@@ -80,7 +80,7 @@ function TablaSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
       sticky: true,
       options: [
         { id: 'dayan', label: 'DAYAN', blurb: 'The smaller, wooden drum: its black patch in the middle.' },
-        { id: 'bayan', label: 'BAYAN', blurb: 'The larger kettle drum: its black patch off-center (drawn toward the player).' },
+        { id: 'bayan', label: 'BAYAN', blurb: 'The larger kettle drum: its black patch off-center (drawn away from the player).' },
       ],
     },
     {
@@ -142,7 +142,7 @@ function TablaSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
             h={h}
             focus={focus}
             press={press}
-            accessibilityLabel={`The two heads from above, as the player sees them: the bayan on the left with its black patch off-center toward the player, the dayan on the right with its black patch in the middle.${press >= 0.05 ? ' The heel of the hand presses the bayan near the player: its tension and its pitch rise.' : ''}`}
+            accessibilityLabel={`The two heads from above, as the player sees them: the bayan on the left with its black patch off-center away from the player, the dayan on the right with its black patch in the middle.${press >= 0.05 ? ' The heel of the hand presses the bayan near the player: its tension and its pitch rise.' : ''}`}
           />
         ),
         badge: 'From above, as the player sees them · sizes and the patch offset are approximate · silent',
@@ -159,7 +159,7 @@ function TablaSound({ lesson, answers, onAnswered, onInteractive, interactiveDon
             </Card>
           ) : (
             <Card>
-              <Point title="THE BAYAN · PATCH OFF-CENTER">The bayan’s patch sits off-center (drawn here toward the player). The heel of the hand rests on the head beside it; pressing raises the head’s tension and bends the pitch up — the glide is part of the music.</Point>
+              <Point title="THE BAYAN · PATCH OFF-CENTER">The bayan’s patch sits off-center (drawn here away from the player). The heel of the hand rests on the wider area of skin nearer the player; pressing raises the head’s tension and bends the pitch up — the glide is part of the music.</Point>
             </Card>
           )}
           {pressed && predicted != null ? <Note tone="ok">{`You predicted “${predicted}”. It is the bayan: pressing its head while it rings bends the pitch. Its hand moves across the head all the time — leave it room.`}</Note> : null}
@@ -196,7 +196,7 @@ const SPEC: HandSpec = {
   art: TABLA_ART,
   intro: 'This lesson is about putting microphones on a tabla — one instrument made of two drums. First the pair itself: what it is, how it makes its sound, and where it sits with its player. Then the microphones, a worked example and your own placements. Nothing here makes a sound: the lab is silent and shows the physics instead.',
   partsBox: { top: { u0: -760, u1: 420, v0: -420, v1: 380 }, side: { u0: -700, u1: 520, v0: -860, v1: 40 } },
-  figure: { view: 'top', box: { u0: -760, u1: 420, v0: -420, v1: 380 }, title: 'TABLA', badge: 'The pair from above, as it sits in front of the player · a right-handed layout', label: 'The tabla pair from above, in front of a player seated on the floor: the smaller dayan on the player’s right with its black patch in the middle, the larger bayan on the left with its black patch off-center toward the player, both laced and sitting in cloth rings.' },
+  figure: { view: 'top', box: { u0: -760, u1: 420, v0: -420, v1: 380 }, title: 'TABLA', badge: 'The pair from above, as it sits in front of the player · a right-handed layout', label: 'The tabla pair from above, in front of a player seated on the floor: the smaller dayan on the player’s right with its black patch in the middle, the larger bayan on the left with its black patch off-center away from the player, both laced and sitting in cloth rings.' },
   partsBadge: 'A tabla pair · tap a part to name it · players’ layouts differ',
   partsLooking: (v) => (v === 'top' ? 'From above · both heads nearly face-on' : 'From the player’s right · the dayan in front, the bayan behind'),
   partsNote: 'Two drums, one instrument: the dayan for ringing and damped strokes, the bayan for the low tones and the pitch glides. Switch the view to see the patches.',

@@ -94,7 +94,7 @@ export function WaterHitTail({ w, h, mode, swing, accessibilityLabel }: { w: num
   const t = (swing + 1) / 2; // 0 … 1 through the action
   const labels: StaticLabel[] = [
     { id: 't', text: t < 0.15 ? 'BEFORE THE ENTRY' : hitMode ? 'THE HIT: THE CROWN OF THE SPLASH' : 'THE TAIL: DRIPS AND RIPPLES', short: hitMode ? 'THE HIT' : 'THE TAIL', u: 0, v: -265, align: 'center', tone: 'amber' },
-    { id: 'n', text: hitMode ? 'SHARP · BRIEF · LOUDEST' : 'QUIET · LONG · EASY TO CUT OFF', short: hitMode ? 'SHARP' : 'LONG', u: 0, v: 105, align: 'center', tone: 'blue' },
+    { id: 'n', text: hitMode ? 'SHARP · BRIEF' : 'QUIET · LONG · EASY TO CUT OFF', short: hitMode ? 'SHARP' : 'LONG', u: 0, v: 105, align: 'center', tone: 'blue' },
     { id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: 290, v: -235, align: 'right', tone: 'illustrative' },
   ];
   // The crown grows over the whole travel, from the moment it clears the rim

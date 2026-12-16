@@ -430,7 +430,7 @@ export function useKitStep({ words, onDone }: { words: KitWords; onDone: () => v
   const fTop = topK * 1000;
   const keeps = nyquistOk(rate, fTop);
   const params: DockParam[] = [
-    { kind: 'options', id: 'kit', label: 'KIT', valueLabel: kit === 'camera' ? 'CAMERA' : kit === 'ultra' ? 'ULTRASONIC' : 'HYDROPHONE', selectedId: kit, onSelect: (id) => setKit(id as Kit), sticky: true, options: [
+    { kind: 'options', id: 'kit', label: 'GEAR', valueLabel: kit === 'camera' ? 'CAMERA' : kit === 'ultra' ? 'ULTRASONIC' : 'HYDROPHONE', selectedId: kit, onSelect: (id) => setKit(id as Kit), sticky: true, options: [
       { id: 'camera', label: 'An acoustic camera', blurb: 'A planar array around a lens: a map of where sound seems to come from.' },
       { id: 'ultra', label: 'An ultrasonic detector', blurb: 'A detector and mic for sound above the audible band.' },
       { id: 'hydro', label: 'A hydrophone on its mooring', blurb: 'An underwater pressure sensor, rated and calibrated for its deployment.' },

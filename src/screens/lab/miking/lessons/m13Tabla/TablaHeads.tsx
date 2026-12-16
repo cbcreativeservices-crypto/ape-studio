@@ -2,7 +2,7 @@
  * M13 TABLA — the two heads seen from above, side by side as the PLAYER sees
  * them (the player at the bottom, the audience at the top; the bayan on the
  * left, the dayan on the right in this layout): the black patch CENTRED on
- * the dayan and OFF-CENTRE (toward the player) on the bayan, the outer ring of
+ * the dayan and OFF-CENTRE (on the far side, about one o'clock) on the bayan, the outer ring of
  * skin and the braided rim; and, on the bayan, the heel of the hand pressing
  * the head — the PRESS fader is the learner's, nothing moves by itself (D8).
  *
@@ -29,10 +29,13 @@ function patchOffset(d: TablaDrum): number {
   const dy = d.patchC.y - d.H.y;
   return dx * d.ex.x + dy * d.ex.y;
 }
+/** In the head's plane, toward the player's right (+z, drawn to the right here). */
+const patchAcross = (d: TablaDrum): number => d.patchC.z - d.H.z;
 
 function Head({ d, focus }: { d: TablaDrum; focus: boolean }) {
   const p = POS[d.id];
   const off = patchOffset(d);
+  const pu = p.u + patchAcross(d);
   return (
     <Group opacity={focus ? 1 : 0.72}>
       <Circle cx={p.u + 10} cy={p.v + 14} r={d.headR + 24} color="#000" opacity={0.5}>
@@ -46,10 +49,10 @@ function Head({ d, focus }: { d: TablaDrum; focus: boolean }) {
         <RadialGradient c={vec(p.u - d.headR * 0.4, p.v - d.headR * 0.45)} r={d.headR * 1.7} colors={SKIN} />
       </Circle>
       <Circle cx={p.u} cy={p.v} r={d.headR - 12} style="stroke" strokeWidth={2} color="#9c8256" opacity={0.75} />
-      <Circle cx={p.u} cy={p.v - off} r={d.patchR}>
-        <RadialGradient c={vec(p.u - d.patchR * 0.35, p.v - off - d.patchR * 0.4)} r={d.patchR * 1.5} colors={PATCH} />
+      <Circle cx={pu} cy={p.v - off} r={d.patchR}>
+        <RadialGradient c={vec(pu - d.patchR * 0.35, p.v - off - d.patchR * 0.4)} r={d.patchR * 1.5} colors={PATCH} />
       </Circle>
-      <Circle cx={p.u - d.patchR * 0.35} cy={p.v - off - d.patchR * 0.38} r={d.patchR * 0.22} color="#ffffff" opacity={0.14}>
+      <Circle cx={pu - d.patchR * 0.35} cy={p.v - off - d.patchR * 0.38} r={d.patchR * 0.22} color="#ffffff" opacity={0.14}>
         <BlurMask blur={d.patchR * 0.2} style="normal" />
       </Circle>
       {/* the centre, dotted, so "off-centre" can be seen, not only read */}

@@ -26,7 +26,7 @@ export const GUIDE: MixingGuide = {
   "instruments": [
     {
       "label": "Drums:",
-      "text": "simple acoustic kit. Defining patterns: the fast “skate” beat (kick on the beat, snare on every upbeat), hardcore’s D-beat, sloshy open hats, and pop-punk half-time breakdowns.",
+      "text": "simple acoustic kit. Defining patterns: the fast “skate” beat (kick on the beat, snare on every upbeat), hardcore’s D-beat (a galloping kick-and-snare pattern named after the band Discharge), sloshy open hats, and pop-punk half-time breakdowns.",
       "bullet": true
     },
     {
@@ -94,7 +94,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass",
         "cut": "HPF 35–40 Hz; −2–3 dB at 200–300 Hz if muddy",
-        "boost": "+1.5–3 dB at 60–80 Hz; +2–4 dB at 800 Hz–1.5 kHz (grind); +2 dB at 2–3 kHz (pick)",
+        "boost": "+1.5–3 dB at 100–150 Hz; +2–4 dB at 800 Hz–1.5 kHz (grind); +2 dB at 2–3 kHz (pick)",
         "notes": "Blend DI, amp mic and a distortion channel; push mids in choruses"
       },
       {

@@ -33,7 +33,7 @@ import { personTopPlan } from '../shared/figureV2/topPerson.ts';
 import type { TopPlan } from '../shared/figureV2/topPlan.ts';
 import { add, P, sub, type Pt } from '../shared/figureV2/geom.ts';
 import { tonbakPose } from './art';
-import { T_H0 } from './geometry.ts';
+import { T_H0, T_N } from './geometry.ts';
 import { T_R } from './model.ts';
 
 export const TONBAK_PLAYER = castFor('player.tonbak');
@@ -42,7 +42,7 @@ export const TONBAK_PLAYER = castFor('player.tonbak');
 export const SEAT_TOP = -560;
 
 /** The head's top edge in the side view (its face-on ellipse: x ±T_R, y ±T_R·cos tilt round T_H0). */
-const HEAD_TOP = T_H0.y - T_R * 0.954;
+const HEAD_TOP = T_H0.y - T_R * T_N.z;
 
 /** Side view: the right hand's wrist just off the head's near rim, the fingers across the head toward its middle. */
 export const R_WRIST_SIDE = P(-T_R - 30, T_H0.y - 30);

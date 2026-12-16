@@ -47,7 +47,7 @@ export const STAGE6_READINESS: StageDef = {
           fieldId: "rights_register",
           label: "Rights and permissions register",
           kind: "table",
-          help: "One row per permission the production needs. Status is what you can prove today, not what you have been promised.",
+          help: "One row per permission the production needs. A released song can need two: one for the composition (the song itself) and one for the existing recording (the master). Status is what you can prove today, not what you have been promised.",
           required: true,
           columns: [
             {
@@ -425,7 +425,7 @@ export const STAGE6_READINESS: StageDef = {
           showWhen: { field: "change_freeze", notEquals: ["not_applicable"] },
           label: "Freeze date",
           kind: "date",
-          help: "The date after which nothing is updated. Not frozen yet? Set the date it will be — straight after the last full test. Any test done before the freeze was a test of a different system.",
+          help: "The date after which nothing is updated. Not frozen yet? Set the date it will be — straight after the last full test. If anything is updated after that test, test the whole system again.",
           required: false
         },
         {
@@ -1151,6 +1151,6 @@ export const STAGE6_READINESS: StageDef = {
       "readiness.declared_by": ""
     },
     passWhen: "The recorder row has a switch method, a switch time and a named person, and the switch is marked tested or the untested switch is recorded as an accepted condition with an approver; the lead vocal wireless row has a backup, which may be a wired microphone, with a switch method and owner; the cable-run hazard has a preventive action and an owner and is marked controlled; a decision authority is named with triggers written; the simplest deliverable-preserving version is described and keeps the live recording; and any risk accepted, such as the console having no backup, appears in the conditions table with an owner, a resolve-by date and the name of the person who accepted it.",
-    debrief: "Nothing that went wrong was unusual, and none of it needed new equipment to solve: a laptop already in the case, a wired microphone on a stand, a cable ramp and a name. What the plan lacked was not backups but the switch, the time and the person, and a hazard that everyone had noticed and nobody owned. Notice that the console with no backup was allowed to stay that way, because a named person accepted the risk in writing. That is the difference between Ready With Approved Conditions and Not Ready: not whether something is unresolved, but whether someone has looked at it and said so."
+    debrief: "Nothing that went wrong was unusual, and none of it needed new equipment to solve: a laptop already in the case, a wired microphone on a stand, a cable ramp and a name. The recorder already had a backup, but no way to switch to it, no time and no person. The wireless microphone had no backup at all, and nobody owned a hazard that everyone had noticed. Notice that the console with no backup was allowed to stay that way, because a named person accepted the risk in writing. That is the difference between Ready With Approved Conditions and Not Ready: not whether something is unresolved, but whether someone has looked at it and said so."
   }
 };

@@ -175,7 +175,7 @@ export const DETECTIVE_CASES: DetectiveCase[] = [
     question: 'What configuration must this pair be using?',
     answer: 'half',
     explain:
-      'A default path existed (rules out thru), and a top insertion did not break it (rules out full-normal). Only half-normal taps the top while the normal keeps flowing.',
+      'A default path existed (rules out thru), and a top insertion did not break it (rules out full-normal). Of these three choices, only half-normal taps the top while the normal keeps flowing.',
     wrong: [
       'Check Test 2 against that configuration’s rule: what would a TOP insertion have done to the mixer’s feed?',
       undefined,

@@ -64,7 +64,7 @@ export function c15ZoneSpecs(sc: LuteScene): LuteZoneSpec[] {
       micTypeIds: STAND,
       start: { p: v(30, 300, 380), aimAt: v(0, 0, 10) },
       drawHalf: 85,
-      tendency: 'More of each note’s start — and maybe more pick click or buzz than the music wants. Tell the instrument’s intended buzz apart from what the mic is adding.',
+      tendency: 'More of each note’s start — and maybe more finger click or buzz than the music wants. Tell the instrument’s intended buzz apart from what the mic is adding.',
       checks: ['The hand’s path stays clear', 'Buzz: intended, or added by the aim?', 'Compare with the plate aim at matched levels'],
     },
   ];

@@ -4,7 +4,7 @@
  * source_text/F09-Location-Speech-and-Practical-Sounds-Miking-Technique.txt,
  * cited "L<n>" in COMMENTS only) with the fixes logged in
  * docs/labs/miking/CORRECTIONS_LOG.md ("Lab 6 · group 6") applied — among
- * them the power-line clearance the lesson left out (at least 3 m / 10 ft,
+ * them the power-line clearance the lesson left out (at least 3.1 m / 10 ft,
  * L30/L42), the lightning wait (30 minutes after the last lightning or
  * thunder, L42), and the institutional wording (L2, L3, L44–L53).
  *
@@ -39,7 +39,7 @@ const pages: LessonPages = {
     title: 'Before any mic',
     goal: 'Know what to settle before any mic goes up on location: the scene map, permission and privacy, asking before touching anyone, separate channels, power lines and weather.',
     credit: { scenarios: ['loc.set.1', 'loc.set.2', 'loc.set.3', 'loc.set.4'], note: 'Answer the four checks.' },
-    takeaway: 'Map the scene, ask first, keep each mic on its own channel, never hide a mic to record anyone secretly, keep at least 3 m (10 ft) from power lines (more for higher voltages, or if unsure), and stop for lightning.',
+    takeaway: 'Map the scene, ask first, keep each mic on its own channel, never hide a mic to record anyone secretly, keep at least 3.1 m (10 ft) from power lines (more for higher voltages, or if unsure), and stop for lightning.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -257,12 +257,12 @@ const scenarios: MikingScenario[] = [
     id: 'loc.place.3',
     page: 'placement',
     prompt: 'Outdoors there is a power line overhead behind the talker. How far must the pole stay?',
-    options: ['At least 3 m (10 ft) — farther if unsure', 'About 1 m, so long as the pole is not touching', 'Closer is fine, while the mic is not raised high'],
-    correct: 'At least 3 m (10 ft) — farther if unsure',
-    explain: 'Keep the pole, the stands and every mic at least 3 m (10 ft) from overhead power lines — farther for higher voltages or if you do not know the voltage. If you cannot be sure of the clearance, do not raise the pole.',
+    options: ['At least 3.1 m (10 ft) — farther if unsure', 'About 1 m, so long as the pole is not touching', 'Closer is fine, while the mic is not raised high'],
+    correct: 'At least 3.1 m (10 ft) — farther if unsure',
+    explain: 'Keep the pole, the stands and every mic at least 3.1 m (10 ft) from overhead power lines — farther for higher voltages or if you do not know the voltage. If you cannot be sure of the clearance, do not raise the pole.',
     why: {
-      'About 1 m, so long as the pole is not touching': 'Electricity can jump a gap: 1 m is far too close. At least 3 m (10 ft).',
-      'Closer is fine, while the mic is not raised high': 'The pole’s whole length counts. At least 3 m (10 ft) from the line, and if unsure, keep it down.',
+      'About 1 m, so long as the pole is not touching': 'Electricity can jump a gap: 1 m is far too close. At least 3.1 m (10 ft).',
+      'Closer is fine, while the mic is not raised high': 'The pole’s whole length counts. At least 3.1 m (10 ft) from the line, and if unsure, keep it down.',
     },
   },
   {
@@ -482,10 +482,10 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'A body mic on the chest, plus a boom in fur above the medium shot', ok: true, power: 'phantom', feedback: 'A suggested start: the body mic holds the wide shot, the boom the medium — each on its own channel, the pole well away from the line.' },
       { id: 'b', label: 'A boom in fur just above the frame, the pole kept clear of the line', ok: true, power: 'phantom', feedback: 'A suggested start if the frame lets it come close enough — check the wide shot and the clearance from the line.' },
       { id: 'c', label: 'The camera mic alone, turned up for the wide shot', ok: false, power: 'none', feedback: 'At the camera the voice is weak against the wind and the street. Get a mic closer.' },
-      { id: 'd', label: 'A boom raised high over the talker toward the line', ok: false, power: 'phantom', feedback: 'Never near a power line: keep the pole and the mic at least 3 m (10 ft) away, and if unsure, keep it down.' },
+      { id: 'd', label: 'A boom raised high over the talker toward the line', ok: false, power: 'phantom', feedback: 'Never near a power line: keep the pole and the mic at least 3.1 m (10 ft) away, and if unsure, keep it down.' },
       { id: 'e', label: 'A body mic hidden without the guest knowing', ok: false, power: 'pack', feedback: 'Never hide a mic to record anyone secretly. Ask, and fit it with their agreement.' },
     ],
-    reasons: [docReason('the lips'), clearReason('the shot, the talker and the power line (at least 3 m)'), { id: 'r.consent', label: 'The guest agreed before the body mic was fitted', role: 'required', feedback: 'Say how consent was handled: ask first.' }, { id: 'r.wind', label: 'The fur slows the wind; it does not keep rain out', role: 'optional', feedback: 'A fair outdoor reason.' }, BRAND_REASON('location shoot'), LOUD_REASON],
+    reasons: [docReason('the lips'), clearReason('the shot, the talker and the power line (at least 3.1 m)'), { id: 'r.consent', label: 'The guest agreed before the body mic was fitted', role: 'required', feedback: 'Say how consent was handled: ask first.' }, { id: 'r.wind', label: 'The fur slows the wind; it does not keep rain out', role: 'optional', feedback: 'A fair outdoor reason.' }, BRAND_REASON('location shoot'), LOUD_REASON],
     explain: 'More than one setup passes. What passes is the reasoning: a starting point measured from the lips, out of the shot, clear of the power line, consent asked, and each mic on its own channel.',
   },
   {
@@ -542,12 +542,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'Outdoors, how far must the boom pole and mic stay from an overhead power line?',
-    options: ['At least 3 m (10 ft), farther if unsure', 'About 1 m, as long as nothing is touching', 'Only clear enough to avoid the wires'],
-    correct: 'At least 3 m (10 ft), farther if unsure',
-    explain: 'Keep the pole, the stands and every mic at least 3 m (10 ft) from overhead power lines — farther for higher voltages or if you do not know the voltage; if you cannot be sure, keep the pole down.',
+    options: ['At least 3.1 m (10 ft), farther if unsure', 'About 1 m, as long as nothing is touching', 'Only clear enough to avoid the wires'],
+    correct: 'At least 3.1 m (10 ft), farther if unsure',
+    explain: 'Keep the pole, the stands and every mic at least 3.1 m (10 ft) from overhead power lines — farther for higher voltages or if you do not know the voltage; if you cannot be sure, keep the pole down.',
     why: {
-      'About 1 m, as long as nothing is touching': 'Electricity can jump a gap. At least 3 m (10 ft).',
-      'Only clear enough to avoid the wires': 'Clear of the wires is not enough: at least 3 m (10 ft).',
+      'About 1 m, as long as nothing is touching': 'Electricity can jump a gap. At least 3.1 m (10 ft).',
+      'Only clear enough to avoid the wires': 'Clear of the wires is not enough: at least 3.1 m (10 ft).',
     },
   },
   {
@@ -632,7 +632,7 @@ export const F09_LESSON: Lesson = {
       { id: 'frame', label: 'the camera’s frame', short: 'THE FRAME', note: 'No mic, pole or shadow in the shot: the boom stays just above the frame’s top edge. A wider shot pushes it away.', prov: { kind: 'illustrative', reason: 'location.ts SHOTS (drawing defaults)' }, tag: 'KEEP OUT', scene: 'all' },
       { id: 'keys', label: 'the keys on the counter', short: 'KEYS', note: 'A practical sound with its own moment. A planted mic can cover it on its own channel; it may need priority over the words for a second.', prov: { kind: 'illustrative', reason: 'the lesson’s exercise (L45): keys on a table' }, tag: 'THE ACTION', scene: 'studio' },
       { id: 'noise', label: 'air conditioning, traffic and hard walls', short: 'NOISE · ROOM', note: 'What else the mics hear. Change what you can at the source — switch off, move away, soften — before relying on noise reduction later.', prov: { kind: 'illustrative', reason: 'the lesson L5' }, tag: 'SPILL', scene: 'all' },
-      { id: 'line', label: 'an overhead power line', short: 'POWER LINE', note: 'Outdoors: the pole and every mic at least 3 m (10 ft) away — farther if unsure; if you cannot be sure, the pole stays down.', prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, tag: 'SAFETY', scene: 'all' },
+      { id: 'line', label: 'an overhead power line', short: 'POWER LINE', note: 'Outdoors: the pole and every mic at least 3.1 m (10 ft) away — farther if unsure; if you cannot be sure, the pole stays down.', prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, tag: 'SAFETY', scene: 'all' },
       { id: 'pa', label: 'the PA and the wedge', short: 'PA · WEDGE', note: 'Live: the audience hears the loudspeakers as it happens, and every open mic hears them too. The fewest open mics; the wedge in the pattern’s rejection.', prov: { kind: 'illustrative', reason: 'a typical small stage' }, tag: 'FEEDBACK', scene: 'stage' },
     ],
     stage: 'LIVE: a close handheld, a headset or a well-fitted body mic; the wedge where the pattern rejects most; the fewest open mics; the stream, the recorder and the PA checked as separate paths. Avoid uncontrolled feedback.',
@@ -656,11 +656,11 @@ export const F09_LESSON: Lesson = {
     { text: 'The boom’s distance: no source gives one. The start is 15 cm above the frame’s top edge (the proposal’s drawing default) and 45° above the mouth’s axis (the lab’s); the zone runs 35–120 cm from the lips.', dims: [] },
     { text: 'The body mic’s distance from the mouth: no source gives one ("above the sternum" is sourced) — read from the drawing (about 21 cm).', dims: [] },
     { text: 'The pole’s reach (2.5 m) and thickness, the operator’s stance and grip, the counter, the keys, the jar and the planted mic’s place — drawing defaults.', dims: [] },
-    { text: 'The power line’s height (5.2 m) and place (1.2 m behind the talker) — drawing defaults; its 3 m (10 ft) keep-out is sourced and drawn exact.', dims: [] },
+    { text: 'The power line’s height (5.2 m) and place (1.2 m behind the talker) — drawing defaults; its 3.1 m (10 ft) keep-out is sourced and drawn exact.', dims: [] },
     { text: 'The short shotgun is drawn as a supercardioid (a simplified picture: its tube narrows only the higher frequencies). The head turns about the head’s center (a drawing default).', dims: [] },
   ],
   live: { wedges },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every talker, place and shot is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one talker in a typical standing pose, a camera with three example shot sizes, mic patterns and the two-mic comb as textbook shapes, the shotgun drawn as a supercardioid. Distances are measured from the lips to the mic’s capsule, rounded to about 5 mm below 1 m and more coarsely above it; from 3 m up, the value in brackets is in feet, not inches. Safety is exact: at least 3 m (10 ft) from overhead power lines, more for higher voltages or if unsure, and 30 minutes after the last lightning or thunder. Put a mic on a person only with their agreement, and never record anyone secretly.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every talker, place and shot is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one talker in a typical standing pose, a camera with three example shot sizes, mic patterns and the two-mic comb as textbook shapes, the shotgun drawn as a supercardioid. Distances are measured from the lips to the mic’s capsule, rounded to about 5 mm below 1 m and more coarsely above it; from 3 m up, the value in brackets is in feet, not inches. Safety is exact: at least 3.1 m (10 ft) from overhead power lines, more for higher voltages or if unsure, and 30 minutes after the last lightning or thunder. Put a mic on a person only with their agreement, and never record anyone secretly.',
   copy: F09_COPY,
 };

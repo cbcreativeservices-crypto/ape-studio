@@ -625,7 +625,7 @@ export const B01_LESSON: Lesson = {
       { title: 'The throat and mouth shape it', text: 'The throat, the tongue, the lips and the open mouth shape the buzz into vowels and words; the tongue, the teeth and the lips add the consonants.' },
       { title: 'It leaves the mouth', text: 'Almost all of it leaves through the open mouth — on m, n and ng it leaves through the nose instead. That is where every distance here is measured from: the lips.' },
     ],
-    attack: 'P, B and T push a puff of air straight out of the lips; S sends a narrow hiss forward. A close desk mic in that path hears pops and harsh S sounds — a small offset above or to one side, or a pop screen, keeps them off the capsule.',
+    attack: 'P, B and T push a puff of air straight out of the lips; S sends a narrow hiss forward. A close desk mic in that path hears pops and harsh S sounds. A small offset above or to one side softens both; a pop screen stops the puffs, not the hiss.',
     body: 'The vowels carry most of the level and the tone. Close to a directional mic they gain low end (the proximity effect); farther, more of the room and the other host join in. Tendencies, to check by ear.',
     head: { diameterMm: 0, rods: 0, label: 'the mouth', strikeSrc: 'LESSON' },
   },

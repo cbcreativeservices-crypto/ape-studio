@@ -200,7 +200,7 @@ const HAND: HandSpec = {
     warn: 'This simplified graph shows one point source and straight paths, no reflections. A real accordion sounds from two sides at once, and one of them moves — so the comb-filter notches change all through the phrase. Read the notch depths as illustrative only, and judge the pair by ear, in mono, over full opening and closing strokes.',
     learn: [
       'Two channels are a balance decision, not an automatic hard stereo pair. First solo each mic while the player plays the part for that side; set gain so peaks do not clip; then balance them for the musical role.',
-      'The moving sides change each mic-to-side distance, so a fixed phase correction or a calculated delay cannot hold for the whole phrase. If the sum hollows, move or rebalance — or let one mic carry the sound.',
+      'The moving bass side changes its distance to each mic, so a fixed phase correction or a calculated delay cannot hold for the whole phrase. If the sum hollows, move or rebalance — or let one mic carry the sound.',
     ],
   },
   practice: {

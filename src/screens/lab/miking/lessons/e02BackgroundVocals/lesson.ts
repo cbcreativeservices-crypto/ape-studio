@@ -386,7 +386,7 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 2 · A bluegrass trio in a small room; few or no monitors; one channel for the voices. Phantom power is available.',
     setups: [
       { id: 'a', label: 'One large condenser, the trio around its front, the floor marked', ok: true, power: 'phantom', feedback: 'The shared-mic way: they mix themselves by distance.' },
-      { id: 'b', label: 'An X/Y pair in the middle, the trio across its front', ok: true, power: 'phantom', feedback: 'Fair: the same self-balanced group. With one channel, sum the pair to mono: X/Y sums cleanly.' },
+      { id: 'b', label: 'An X/Y pair in the middle, the trio across its front', ok: true, power: 'phantom', feedback: 'Fair if you have two mic inputs: the same self-balanced group. Sum the pair to one channel: X/Y sums cleanly in mono.' },
       { id: 'c', label: 'Three handhelds passed around while live', ok: false, power: 'none', feedback: 'A live mic passed around is handling noise and a risk — and three are not one channel.' },
       { id: 'd', label: 'One mic, the loudest singer standing closest', ok: false, power: 'phantom', feedback: 'The loudest steps BACK; closest makes them louder still.' },
       { id: 'e', label: 'An omni in the middle of a loud stage with wedges', ok: false, power: 'phantom', feedback: 'An omni hears the wedges and the stage as much as the voices.' },

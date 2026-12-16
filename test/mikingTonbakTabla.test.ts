@@ -3,10 +3,12 @@
  * §9.2):
  *   • the tonbak is the wooden museum example's size (16 in long, a 10 in
  *     head); its waist and foot follow the brass example's proportions; the
- *     head faces the player's right, tilted up (a drawing default), and the
- *     lower opening is at the far end of the axis;
+ *     head faces the player's right, the drum lying level — never tipped up
+ *     (a drawing default; owner ruling 2026-12-16, 06-102) — and the lower
+ *     opening is at the far end of the axis;
  *   • the tabla pair is the museum pair's largest extents; the black patch is
- *     CENTRED on the dayan and OFF-CENTRE toward the player on the bayan;
+ *     CENTRED on the dayan and OFF-CENTRE on the bayan, on the far side of
+ *     its head (owner ruling 2026-12-16, 06-103);
  *   • both lessons validate; every zone's start is clear of the drum, inside
  *     its zone and inside its drawn band, and outside the player's hands and
  *     body;
@@ -68,10 +70,10 @@ describe('M12 tonbak: the drum is the museum example’s, the posture a drawing 
   it('posture numbers are flagged placeholders (the owner checks them)', () => {
     for (const k of ['headHeight', 'tilt', 'openingD', 'waistAt'] as const) assert.equal(TONBAK[k].placeholder, true, k);
   });
-  it('the head faces the player’s right, tilted up; the opening is at the far end of the axis', () => {
+  it('the head faces the player’s right, the drum level (never tipped up); the opening is at the far end of the axis', () => {
     const { T_H0, T_N, T_F } = tg;
     assert.ok(near(len(T_N), 1));
-    assert.ok(T_N.z > 0.9 && T_N.y < 0, 'toward +z (the player’s right), tipped up (−y)');
+    assert.ok(T_N.z > 0.9 && T_N.y >= 0, 'toward +z (the player’s right), level or tipped down — never up (−y) (06-102)');
     assert.ok(near(Math.asin(-T_N.y) * (180 / Math.PI), TONBAK.tilt.mm));
     assert.ok(near(len({ x: T_F.x - T_H0.x, y: T_F.y - T_H0.y, z: T_F.z - T_H0.z }), T_LEN));
     assert.ok(near(T_H0.y, -TONBAK.headHeight.mm));
@@ -91,10 +93,10 @@ describe('M13 tabla: the pair’s sizes, and the patch centred on the dayan, off
   it('the dayan’s patch is CENTRED', () => {
     assert.ok(near(len({ x: DAYAN.patchC.x - DAYAN.H.x, y: DAYAN.patchC.y - DAYAN.H.y, z: DAYAN.patchC.z - DAYAN.H.z }), 0));
   });
-  it('the bayan’s patch is OFF-CENTRE, toward the player, inside the head', () => {
+  it('the bayan’s patch is OFF-CENTRE, on the far side (away from the player), inside the head', () => {
     const d = { x: BAYAN.patchC.x - BAYAN.H.x, y: BAYAN.patchC.y - BAYAN.H.y, z: BAYAN.patchC.z - BAYAN.H.z };
     assert.ok(near(len(d), BAYAN.headR * TABLA.bayanOffset.mm));
-    assert.ok(d.x < 0, 'toward the player (−x)');
+    assert.ok(d.x > 0, 'away from the player (+x) — 06-103');
     assert.ok(near(d.x * BAYAN.u.x + d.y * BAYAN.u.y + d.z * BAYAN.u.z, 0), 'in the head’s plane');
     assert.ok(len(d) + BAYAN.patchR < BAYAN.headR);
   });

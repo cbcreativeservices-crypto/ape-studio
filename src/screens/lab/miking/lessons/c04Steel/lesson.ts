@@ -48,7 +48,7 @@ const pages: LessonPages = {
     title: 'Placement Studio',
     goal: 'Start where we suggest you begin on the steel’s amp — close, at the dust cap’s edge — then move across the cone or away from it, one change at a time.',
     credit: { scenarios: ['ps.place.1', 'ps.place.2', 'ps.place.3', 'ps.rec.2'], interactive: 'twoZones', note: 'Rest the mic in two different suggested starting points, clear of every part, and answer the four checks.' },
-    takeaway: 'General amp practice, tested on a steel amp: measure from the grille on the real speaker, change one thing at a time, and set the gain for the biggest attack and the volume pedal’s full travel.',
+    takeaway: 'General amp practice, to test on the steel’s amp: measure from the grille on the real speaker, change one thing at a time, and set the gain for the biggest attack and the volume pedal’s full travel.',
   },
   context: {
     title: 'Studio or live',

@@ -54,7 +54,7 @@ export const F01_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f01.close',
     label: 'Close, in front or to one side',
-    band: 'A suggested start: about 0.8–1.0 m from the middle of the steps, in front or to one side, aimed across or down at where the feet land — and farther back if any part of the movement comes near it.',
+    band: 'A suggested start: about 0.8–1.0 m (2.6–3.3 ft) from the middle of the steps, in front or to one side, aimed across or down at where the feet land — and farther back if any part of the movement comes near it.',
     kind: 'trial',
     src: 'LESSON-F01',
     quote: 'place a securely supported directional capsule roughly 0.8–1.0 m from the center of a bounded step area … This range is an exercise design, not a published rule.',
@@ -90,7 +90,7 @@ export const F01_ZONES: DocumentedZone[] = [
   foleyZone({
     id: 'f01.room',
     label: 'The room mic, higher and farther back',
-    band: 'With the close mic kept, a second mic about 3 m (10 ft) out and about 2 m (6.5 ft) up, aimed at the pit — recorded on its own channel.',
+    band: 'With the close mic kept, a second mic about 3 m (10 ft) from the middle of the steps and about 2 m (6.5 ft) above the floor, aimed at the pit — recorded on its own channel.',
     kind: 'sourced',
     src: 'MIX-2005',
     quote: 'KMR 82 shotguns close, "a Neumann U67 functioning as room microphone"; another stage used "two mics: one close and one far away"',

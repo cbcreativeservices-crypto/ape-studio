@@ -247,10 +247,10 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.ctx.studio`,
     page: 'context',
-    prompt: 'A quiet studio, solo veena. What do you hear before adding a second mic?',
-    options: ['Only the lowest note, since it shows the resonator best', 'Nothing: start with three mics and choose in the mix', 'The plate start alone, through melody, gamakas and drone'],
-    correct: 'The plate start alone, through melody, gamakas and drone',
-    explain: 'Hear the main start before adding channels, across the whole range — a single bass note does not represent the instrument. Compare a farther view if the room contributes.',
+    prompt: 'A quiet studio, solo veena. What do you listen to before adding a second mic?',
+    options: ['Only the lowest note, since it shows the resonator best', 'Nothing: start with three mics and choose in the mix', 'The plate mic alone, through melody, gamakas and drone'],
+    correct: 'The plate mic alone, through melody, gamakas and drone',
+    explain: 'Listen to the main mic before adding channels, across the whole range — a single bass note does not represent the instrument. Compare a farther view if the room contributes.',
     why: {
       'Only the lowest note, since it shows the resonator best': 'One note does not represent the veena. Include melody and drone gestures.',
       'Nothing: start with three mics and choose in the mix': 'Several mics at once hide what each one adds. Build from one.',

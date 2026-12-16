@@ -293,7 +293,7 @@ const scenarios: MikingScenario[] = [
     explain: 'In the ideal model a walker at 1.4 m/s shifts a steady tone by about +7 cents approaching and −7 receding — barely audible.',
     why: {
       'About a whole tone either way': 'That would need a far faster source.',
-      'About an octave either way': 'An octave would need the source near the speed of sound.',
+      'About an octave either way': 'An octave up would need about half the speed of sound; an octave down, the full speed of sound.',
     },
   },
   {
@@ -622,7 +622,7 @@ export const F08_LESSON: Lesson = {
   },
   setting: {
     items: [
-      { id: 'env', label: 'the path’s envelope', short: 'ENVELOPE', note: 'Nothing and nobody inside the path, its deviation or its stopping room.', prov: { kind: 'sourced', src: 'LESSON-F08', quote: 'Keep microphones, stands, crew and cables outside active traffic and travel paths, including the subject’s possible deviation and stopping area (L37)' }, tag: 'KEEP CLEAR', scene: 'all' },
+      { id: 'env', label: 'the path’s envelope', short: 'ENVELOPE', note: 'The envelope is the path plus the space the source needs if it strays or has to stop. Keep mics, stands, cables and crew out of it.', prov: { kind: 'sourced', src: 'LESSON-F08', quote: 'Keep microphones, stands, crew and cables outside active traffic and travel paths, including the subject’s possible deviation and stopping area (L37)' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'traffic', label: 'traffic', short: 'TRAFFIC', note: 'Never on an active roadway; a stand or a cone is not traffic control.', prov: { kind: 'sourced', src: 'OSHA-WZ', quote: 'workers are exposed to hazards from passing motor vehicle traffic' }, tag: 'SAFETY', scene: 'all' },
     ],
     stage: 'LIVE: a fixed, safe array on a predictable route, only the needed channels routed, and the gain before feedback checked.',
@@ -641,6 +641,6 @@ export const F08_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every route, source and day is different: move the mic between passes, experiment, and trust your ears and the room around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: a straight path, each source as a point in open air, textbook patterns, and the ideal pitch shift of a steady tone — a real pass never proves a Doppler number. Mics are drawn larger than life on the plans. A vehicle appears only as a paper plan.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every route, source and day is different: move the mic between passes, experiment, and trust your ears and the place around you. Experimentation is encouraged. The lab is silent and draws a simplified picture: a straight path, each source as a point in open air, textbook patterns, and the ideal pitch shift of a steady tone — a real pass never proves a Doppler number. Mics are drawn larger than life on the plans. A vehicle appears only as a paper plan.',
   copy: F08_COPY,
 };

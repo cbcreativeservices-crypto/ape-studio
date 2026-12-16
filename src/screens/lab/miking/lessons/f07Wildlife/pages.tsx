@@ -102,7 +102,7 @@ function F07Microphone({ lesson, answers, onAnswered, onInteractive, interactive
       title: 'The dish and the wavelength',
       badge: 'A dish cut through its axis, drawn to its true shape · wavefronts at the true wavelength · a simplified picture',
       looking: 'A parabolic dish, its capsule at the focus',
-      prompt: 'Move PITCH below and above the dish’s line, and change DISH.',
+      prompt: 'Move FREQ below and above the dish’s line, and change DISH.',
       after: 'Where the wavelength is shorter than the dish, the bowl gathers the sound to the focus; where it is longer, the dish gives little help and the capsule hears the sound directly. A bigger dish lowers that line — it belongs to each dish.',
     },
     onTried: done,

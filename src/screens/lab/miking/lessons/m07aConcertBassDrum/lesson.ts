@@ -139,12 +139,12 @@ const scenarios: MikingScenario[] = [
     id: 'cbd.mic.1',
     page: 'microphone',
     prompt: 'Someone suggests a ribbon mic close to the concert bass drum. What is the concern?',
-    options: ['Each hit moves a lot of air, which can damage a ribbon', 'Ribbons cannot pick up a bass drum’s low frequencies at all', 'Ribbons need more phantom power than a desk supplies'],
+    options: ['Each hit moves a lot of air, which can damage a ribbon', 'Ribbons cannot pick up a bass drum’s low frequencies at all', 'Ribbons need more phantom power than a mixer supplies'],
     correct: 'Each hit moves a lot of air, which can damage a ribbon',
     explain: 'Close to a bass drum, the air moved by each hit can distort or tear a delicate ribbon. Keep ribbons well away from the blast, and follow the maker’s own limits for any ribbon.',
     why: {
       'Ribbons cannot pick up a bass drum’s low frequencies at all': 'Ribbons can pick up lows; the concern here is the air blast damaging the ribbon.',
-      'Ribbons need more phantom power than a desk supplies': 'Most ribbons need no phantom at all; the concern is the air blast.',
+      'Ribbons need more phantom power than a mixer supplies': 'Most ribbons need no phantom at all; the concern is the air blast.',
     },
   },
   {
@@ -168,7 +168,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',
     why: {
       'The small condenser, if it sits farther from the head': 'Distance does not change what this condenser needs: it still needs phantom power.',
-      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the desk.',
+      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the mixer.',
     },
   },
   {
@@ -352,8 +352,8 @@ const symptoms: Symptom[] = [
     id: 'cbd.s.thump',
     observation: 'A low thump without definition',
     firstChecks: 'The spot’s aim and level; the player’s intended mallet and playing area.',
-    options: ['The spot’s aim and level, then the playing-side diagonal start', 'Ask the player to use a harder mallet for the mic', 'Boost the highs on the channel until the thump sounds clear again'],
-    correct: 'The spot’s aim and level, then the playing-side diagonal start',
+    options: ['The spot’s aim and level, then the 45 cm starting point', 'Ask the player to use a harder mallet for the mic', 'Boost the highs on the channel until the thump sounds clear again'],
+    correct: 'The spot’s aim and level, then the 45 cm starting point',
     explain: 'Try the diagonal playing-side starting point and a gentle blend; the mallet and the playing area are the player’s choices.',
     why: {
       'Ask the player to use a harder mallet for the mic': 'Mallets are a musical choice; change the mic first.',
@@ -385,7 +385,7 @@ const setupTasks: SetupTask[] = [
   {
     id: 'cbd.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · A symphony recording in a good hall. The bass drum’s hits sound woolly in the main pair. One spot channel; phantom power is available.',
+    brief: 'BRIEF 1 · A symphony recording in a good hall. The bass drum’s hits sound dull and unclear in the main pair. One spot channel; phantom power is available.',
     setups: [
       { id: 'a', label: 'Small condenser above the playing head, about 45 cm away, looking diagonally down, blended low', ok: true, power: 'phantom', feedback: 'The suggested starting point for the transient; it needs the phantom power this channel has.' },
       { id: 'b', label: 'Small dynamic a little closer, above the playing head and looking down at it, blended low', ok: true, power: 'none', feedback: 'A closer variant of the same idea; check the mallet and hands, and blend it under the main pair.' },
@@ -439,7 +439,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Who may unlock, tilt or move the drum in its stand?',
     options: ['The percussion crew, following the stand’s manual', 'The sound engineer, whenever a mic needs a bit more room', 'Anyone, once all four casters are unlocked'],
     correct: 'The percussion crew, following the stand’s manual',
-    explain: 'The stand’s brakes and pivot bolts are set by the player or crew following its manual (two people to lift). The engineer moves the mic, never the drum.',
+    explain: 'The stand’s brakes and pivot bolts are set by the player or crew following its manual (at least two people to lift it). The engineer moves the mic, never the drum.',
     why: {
       'The sound engineer, whenever a mic needs a bit more room': 'Never: move the mic, not the drum.',
       'Anyone, once all four casters are unlocked': 'Unlocking is itself the crew’s job; a falling drum can injure someone.',

@@ -95,7 +95,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "pan_law",
           label: "Pan law",
           kind: "choice",
-          help: "It changes the level of anything panned away from a hard side. Worth knowing rather than inheriting, especially if a session moves between rooms.",
+          help: "How much quieter a sound is made in the center than at hard left or right, so it seems equally loud everywhere. Worth knowing rather than inheriting, especially if a session moves between rooms.",
           options: [
             { value: "0", label: "0 dB" },
             { value: "-2_5", label: "−2.5 dB" },
@@ -317,7 +317,7 @@ export const STAGE3_SESSION: StageDef = {
           fieldId: "drift_diagnosis",
           label: "If anything drifts, why",
           kind: "choice",
-          help: "The cause decides the cure. A constant offset is moved; a drift is stretched or reconformed; a sample-rate mismatch is converted.",
+          help: "The cause decides the cure. A constant offset is moved; a drift is stretched or reconformed; a sample-rate mismatch is converted. Pull-up and pull-down are the 0.1% speed changes between film and video rates.",
           options: [
             { value: "none", label: "Nothing drifts" },
             { value: "constant_offset", label: "Constant offset only" },
@@ -399,7 +399,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "attention",
       kind: "missing",
       title: "A 29.97 session with no start time recorded. Is that intended?",
-      detail: "At 29.97 the difference between drop-frame and non-drop accumulates to roughly three and a half seconds an hour. Without a recorded start timecode there is nothing to check the session against.",
+      detail: "At 29.97 the difference between drop-frame and non-drop adds up to about 3.6 seconds an hour. Without a recorded start timecode there is nothing to check the session against.",
       fixHint: "Record the program start timecode from the picture department, and confirm which of drop-frame or non-drop their timecode is.",
       needsLogic: true,
       logicIntent: "Fire when session_frame_rate is either 29.97 variant and session_start is empty.",
@@ -411,7 +411,7 @@ export const STAGE3_SESSION: StageDef = {
       severity: "attention",
       kind: "unrealistic",
       title: "Several recorders on their own clocks",
-      detail: "Independent clocks drift apart. Over a short take it is inaudible; over an hour it is a flam — a doubled, smeared hit — on every shared source, and it cannot be fixed by nudging the head back into place.",
+      detail: "There are several recorders on their own clocks, or nobody knows how many there are. Independent clocks drift apart. Over a short take it is inaudible; over an hour it is a flam — a doubled, smeared hit — on every shared source, and it cannot be fixed by nudging the head back into place.",
       fixHint: "Check sync at the END of the longest recording, not just at the start, and correct by stretching or reconforming rather than moving.",
       needsLogic: true,
       logicIntent: "Fire when recorder_count is several_free or unknown, and sync_checked_at_end is not yes."
@@ -556,6 +556,6 @@ export const STAGE3_SESSION: StageDef = {
       ]
     },
     passWhen: "Sync is checked at the end of the longest file; the drift is diagnosed as something other than unknown; the correction matches the cause, which means the steadily drifting backup is stretched, resampled or reconformed rather than moved or accepted; every row in the synchronization table has a method that is no longer manual-only and a hold state that is no longer unchecked; and a real synchronization source is recorded alongside the manual one.",
-    debrief: "Three sources, two different problems, and only one of them had been noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks, like the backup recorder's. And the main multitrack, the one with timecode, needed nothing. Notice that the fix for all of this was available in stage 2, where somebody could have decided the conversion policy once. Post-production problems are very rarely where you find them."
+    debrief: "Three sources, two different problems, and only one of them had been noticed. The backup recorder was free-running, so it drifts — and moving it, which is what had already been done, lines up the moment you are looking at and leaves every other moment wrong. That is why the diagnosis has to come before the cure. The remote guest's file was never checked at the tail at all. It is at a different sample rate: left unconverted, it plays at the wrong speed and pitch, so it is converted once to the session rate. It was also made on the guest's own clock, so even converted it can drift like the backup, and only a check at the end shows that. A slow, steady slide comes from free-running clocks, like the backup recorder's. And the main multitrack, the one with timecode, needed nothing. Notice that the sample-rate fix was available in stage 2, where somebody could have decided the conversion policy once. Post-production problems are very rarely where you find them."
   }
 };

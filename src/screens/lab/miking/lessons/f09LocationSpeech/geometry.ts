@@ -10,7 +10,7 @@
  *            frame to the talker's left.
  *   outdoor  OUTDOORS: the same talker and camera, the boom in a fur
  *            windshield — and an overhead power line behind the talker, with
- *            its 3 m (10 ft) keep-out (SAFETY, exact).
+ *            its 3.1 m (10 ft) keep-out (SAFETY, exact).
  *   live     LIVE, ON A STAGE: the talker presenting with a handheld or a
  *            body mic, a floor wedge in front.
  *
@@ -86,7 +86,7 @@ export const WEDGE_P = v3(1000, FLOOR, 0);
 
 export const F09_VARIANTS: Variant[] = [
   { id: 'set', label: 'ON SET', blurb: 'Indoors on a set: the talker at a counter with keys on it, a camera 2.5 m in front framing a medium shot, a boom operator outside the frame.', phrase: 'on a set, indoors' },
-  { id: 'outdoor', label: 'OUTDOORS', blurb: 'Outdoors: the same shot, the boom in a fur windshield for the wind — and an overhead power line behind the talker, with its 3 m (10 ft) keep-out.', phrase: 'outdoors, under a power line' },
+  { id: 'outdoor', label: 'OUTDOORS', blurb: 'Outdoors: the same shot, the boom in a fur windshield for the wind — and an overhead power line behind the talker, with its 3.1 m (10 ft) keep-out.', phrase: 'outdoors, under a power line' },
   { id: 'live', label: 'LIVE', blurb: 'Live on a small stage: the talker presenting to an audience through a PA, a floor wedge in front, no camera frame to keep out of.', phrase: 'live, on a stage' },
 ];
 
@@ -111,14 +111,14 @@ const parts: Part[] = [
   { id: 'f9.counter', label: 'the counter', short: 'counter', role: 'Part of the set. A planted mic can hide here, in a prop, aimed at the action on top.', solid: { kind: 'box', ...COUNTER_BOX }, variants: ['set'], prov: DD },
   { id: 'f9.keys', label: 'the keys (the practical sound)', short: 'keys', role: 'A practical sound: real keys put down on the counter during the line. It has its own place and its own moment — a planted mic can cover it on its own channel.', variants: ['set'], prov: DD },
   { id: 'f9.operator', label: 'the boom operator', short: 'operator', role: 'A trained boom operator stands outside the frame and follows the talker with the mic from a rehearsed, safe position — the pole’s end in their hands.', solid: { kind: 'box', ...OPERATOR.box }, variants: ['set', 'outdoor'], prov: DD },
-  { id: 'f9.line', label: 'overhead power line', short: 'power line', role: 'Keep the pole, the stands and every mic at least 3 m (10 ft) from it — farther if you do not know the voltage. If you cannot be sure of the clearance, the pole stays down.', variants: ['outdoor'], prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' } },
+  { id: 'f9.line', label: 'overhead power line', short: 'power line', role: 'Keep the pole, the stands and every mic at least 3.1 m (10 ft) from it — farther if you do not know the voltage. If you cannot be sure of the clearance, the pole stays down.', variants: ['outdoor'], prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' } },
   // The reach of a pole or a clip: a stop the bezel can name (no solid).
   { id: 'clamp', label: 'how far the pole or the clip reaches', short: 'reach', role: 'A boom pole reaches only so far from the operator’s hands, and a clip only from where it grips.', listIn: [], prov: ill('the pole’s reach (2.5 m) and a clip’s (4 cm): drawing defaults') },
 ];
 
 const envelopes: Envelope[] = [
   { id: 'f9.headroom', label: 'the camera’s frame above the talker’s head', shape: headroomKeepOut(FRAME, HEAD_TOP), prov: ill('the medium shot’s headroom: between the ray to the top of the head and the frame’s top edge (location.ts)'), variants: ['set', 'outdoor'] },
-  { id: 'f9.power', label: '3 m (10 ft) from the power line', shape: powerLineKeepOut(POWER_LINE), prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, variants: ['outdoor'] },
+  { id: 'f9.power', label: '3.1 m (10 ft) from the power line', shape: powerLineKeepOut(POWER_LINE), prov: { kind: 'sourced', src: 'OSHA-ELEC', quote: 'Stay at least 10 feet away from overhead power lines.' }, variants: ['outdoor'] },
 ];
 
 const rims: Rim[] = [
@@ -134,7 +134,7 @@ export const F09_MODEL: InstrumentModel = {
   parts,
   regions: [
     ...voiceRegions(FRAME_V, { mouthPart: 'v.mouth', nosePart: 'v.nose' }),
-    { id: 'r.keys', partId: 'f9.keys', label: 'the keys', anchor: KEYS, prov: DD, variants: ['set'], note: 'Keys put down on the counter: a short, bright practical sound, about 40 cm in front of and below the talker’s mouth.' },
+    { id: 'r.keys', partId: 'f9.keys', label: 'the keys', anchor: KEYS, prov: DD, variants: ['set'], note: 'Keys put down on the counter: a short, bright practical sound, about 40 cm in front of the talker’s mouth and 65 cm below it.' },
   ],
   surfaces: [mouthSurface(FRAME_V, { partId: 'v.mouth' }), { id: 'keys', partId: 'f9.keys', label: 'the keys', point: KEYS, normal: v3(1, 0, 0), target: true, plus: { words: 'from', key: 'FROM' }, variants: ['set'] }],
   lines: [mouthLine(FRAME_V, {})],

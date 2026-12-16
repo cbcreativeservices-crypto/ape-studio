@@ -9,7 +9,7 @@
  *
  * Two scenes (the variants):
  *   plaza  A CITY SQUARE: a street singer 6 m in front (the stationary front
- *          source), a public footpath crossing between them with a walker on
+ *          source), a public walkway crossing between them with a walker on
  *          it (the moving source), a building's wall 3.5 m behind.
  *   event  AN OUTDOOR EVENT: a performer on a small stage 7 m in front, a PA
  *          loudspeaker on a pole either side of the stage facing the
@@ -69,7 +69,7 @@ export function figureSolids(mouth: Vec3): Record<'head' | 'neck' | 'torso' | 'l
 export const PLAZA = {
   /** The street singer's lips (1.55 m up), 6 m from the listener's point. */
   singerMouth: v3(5900, -1550, 0),
-  /** The public footpath across the square (its center line along z). */
+  /** The public walkway across the square (its center line along z). */
   path: { x0: 2200, x1: 3600 },
   /** The walker's walk along the path (left to right of the listener). */
   walk: { a: v3(2900, -1550, -5500), b: v3(2900, -1550, 5500) },
@@ -94,7 +94,7 @@ const paBox = (c: Vec3) => ({ min: v3(c.x - EVENT.paSize.x / 2, c.y - EVENT.paSi
 export const PA_BOXES = EVENT.pa.map(paBox);
 
 export const F10_VARIANTS: Variant[] = [
-  { id: 'plaza', label: 'CITY SQUARE', blurb: 'A city square: a street singer 6 m in front, a public footpath between with a walker on it, a building’s wall behind.', phrase: 'in a city square' },
+  { id: 'plaza', label: 'CITY SQUARE', blurb: 'A city square: a street singer 6 m in front, a public walkway between with a walker on it, a building’s wall behind.', phrase: 'in a city square' },
   { id: 'event', label: 'OUTDOOR EVENT', blurb: 'An outdoor event: a performer on a small stage 7 m in front, a PA loudspeaker on either side facing the audience — the listener’s point among the audience.', phrase: 'at an outdoor event' },
 ];
 
@@ -117,7 +117,7 @@ const parts: Part[] = [
   { id: 'sp.listener', label: 'the listener’s point', short: 'listener', role: 'Where a listener would be: the middle of the ears, at standing (1.7 m) or seated (1.2 m) height, facing the scene front. A spatial mic starts here.', prov: { kind: 'sourced', src: 'MEYER-MAPP', quote: 'mic heights 1.2 m (~4 ft.) for seated audience, 1.7 m (~5.6 ft.) for standing audience' } },
   { id: 'sp.singer', label: 'the street singer (the front source)', short: 'singer', role: 'The stationary source in front. Every spatial mic hears it — with the square, the traffic and the walker around it. A close mic on the singer is a separate channel.', solid: SING.head, variants: ['plaza'], prov: DD },
   ...bodyParts('sp.singer', 'the street singer', SING, 'plaza'),
-  { id: 'sp.walker', label: 'a walker on the footpath (a moving source)', short: 'walker', role: 'A moving source: a spatial capture should carry the walker across from one side to the other. Walk the route yourself at a safe distance to check it.', solid: { kind: 'box', min: v3(2700, -1760, -2000), max: v3(3100, 0, -1500) }, variants: ['plaza'], prov: DD },
+  { id: 'sp.walker', label: 'a walker on the walkway (a moving source)', short: 'walker', role: 'A moving source: a spatial capture should carry the walker across from one side to the other. Walk the route yourself at a safe distance to check it.', solid: { kind: 'box', min: v3(2700, -1760, -2000), max: v3(3100, 0, -1500) }, variants: ['plaza'], prov: DD },
   { id: 'sp.wall', label: 'a building’s wall behind', short: 'wall', role: 'A hard wall reflects the scene back to the listener’s point a little late — about 20 ms for the singer, as drawn here. Part of the place — and part of every capture there.', solid: { kind: 'box', min: v3(PLAZA.wallX - 400, -7000, -9000), max: v3(PLAZA.wallX, 0, 9000) }, variants: ['plaza'], prov: DD },
   { id: 'sp.stage', label: 'the stage', short: 'stage', role: 'A small outdoor stage. The performer on it is the front source; the PA beside it is what the audience mostly hears.', solid: { kind: 'box', ...EVENT.stage }, variants: ['event'], prov: DD },
   { id: 'sp.performer', label: 'the performer', short: 'performer', role: 'The front source at the event. For intelligible speech or song, a close mic on the performer — the spatial mic is the audience’s view.', solid: PERF.head, variants: ['event'], prov: DD },
@@ -127,7 +127,7 @@ const parts: Part[] = [
 ];
 
 const envelopes: Envelope[] = [
-  { id: 'sp.path', label: 'the public footpath (keep it clear)', shape: { kind: 'box', min: v3(PLAZA.path.x0, -2400, -9000), max: v3(PLAZA.path.x1, 0, 9000) }, prov: ill('do not block a public route with a stand or an array (the lesson L43); the path’s place a drawing default'), variants: ['plaza'] },
+  { id: 'sp.path', label: 'the public walkway (keep it clear)', shape: { kind: 'box', min: v3(PLAZA.path.x0, -2400, -9000), max: v3(PLAZA.path.x1, 0, 9000) }, prov: ill('do not block a public route with a stand or an array (the lesson L43); the path’s place a drawing default'), variants: ['plaza'] },
 ];
 
 /** The performer's headset grips over their right ear (the voice family's ear). */
@@ -140,7 +140,7 @@ export const F10_MODEL: InstrumentModel = {
   parts,
   regions: [
     { id: 'r.singer', partId: 'sp.singer', label: 'the street singer', anchor: PLAZA.singerMouth, prov: DD, variants: ['plaza'], note: 'The front source: a voice from 6 m in front of the listener’s point, facing it.' },
-    { id: 'r.walker', partId: 'sp.walker', label: 'the walker', anchor: v3(2900, -1550, -1750), prov: DD, variants: ['plaza'], note: 'A moving source on the footpath, crossing in front of the listener’s point from left to right.' },
+    { id: 'r.walker', partId: 'sp.walker', label: 'the walker', anchor: v3(2900, -1550, -1750), prov: DD, variants: ['plaza'], note: 'A moving source on the walkway, crossing in front of the listener’s point from left to right.' },
     { id: 'r.perf', partId: 'sp.performer', label: 'the performer', anchor: EVENT.perfMouth, prov: DD, variants: ['event'], note: 'The front source on the stage, 7 m in front.' },
     { id: 'r.pa', partId: 'sp.pa', label: 'the PA on the left', anchor: v3(EVENT.pa[0].x - EVENT.paSize.x / 2, EVENT.pa[0].y, EVENT.pa[0].z), prov: DD, variants: ['event'], note: 'The left PA loudspeaker, facing the audience.' },
   ],

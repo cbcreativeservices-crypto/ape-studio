@@ -26,7 +26,7 @@ const W: Words = { noun: 'interview', player: 'guest', moving: 'the heads, the h
 const pages: LessonPages = {
   instrument: {
     title: 'Meet the interview and the place',
-    goal: 'Get to know a sports interview — the guest and the reporter, where each voice leaves, the camera, the play area behind the touchline, the exit route, the crowd and the PA — before any microphone.',
+    goal: 'Get to know a sports interview — the guest and the reporter, where each voice leaves, the camera, the play area behind the sideline, the exit route, the crowd and the PA — before any microphone.',
     credit: { scenarios: [], note: 'Credited when you move on from the last step — explore as much as you like; there is nothing to answer here.' },
     takeaway: 'Two voices leave through two mouths; the handoff, the camera, the crowd, the wind and the approved area decide where a mic can be.',
   },
@@ -544,12 +544,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'A better angle means standing in an athletes’ route for a moment. What do you do?',
-    options: ['Keep the route clear; work from where you are', 'Step in quickly while the play is stopped for a moment', 'Ask a steward to hold the route open for you'],
+    options: ['Keep the route clear; work from where you are', 'Step in quickly while the play is stopped for a moment', 'Ask event staff to hold the route open for you'],
     correct: 'Keep the route clear; work from where you are',
     explain: 'Never step into play or block a medical, official, athlete or security route for a better sound.',
     why: {
       'Step in quickly while the play is stopped for a moment': 'A stoppage does not open a route to the crew.',
-      'Ask a steward to hold the route open for you': 'The route is for the athletes and the medical staff, not the crew.',
+      'Ask event staff to hold the route open for you': 'The route is for the athletes and the medical staff, not the crew.',
     },
   },
   {
@@ -663,7 +663,7 @@ export const B10_LESSON: Lesson = {
   unknowns: [
     { text: 'The standing guest and reporter: the lips 1550 mm above the ground, the reporter 0.65 m to the guest’s left, both facing the camera’s way (the research’s “about 60° apart” is said in words) — drawing defaults; the heads are the voice family’s.', dims: ['yFloor'] },
     { text: 'The handheld: under 15 cm and a little below the breath is frame V’s close handheld row as a suggested start (the lesson gives no distance); its size and the flag are drawing defaults. The arm holding it is the shared figure’s (upper arm 30 cm, forearm 29 cm).', dims: [] },
-    { text: 'The camera (2.5 m out), the touchline (1.3 m behind), the exit route, the PA (high beyond the camera), the backdrop, the boom operator and the boom’s 0.5–1 m trial band — drawing defaults.', dims: [] },
+    { text: 'The camera (2.5 m out), the sideline (1.3 m behind), the exit route, the PA (high beyond the camera), the backdrop, the boom operator and the boom’s 0.5–1 m trial band — drawing defaults.', dims: [] },
     { text: 'The handoff’s timeline is a strip of phases, not a clock; the levels it implies are by distance alone from point mouths (a simplified picture).', dims: [] },
   ],
   live: { wedges },

@@ -261,7 +261,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'caj.rec.3',
     page: 'context',
-    prompt: 'FROM EARLIER · Footsteps and chair noise reach the mic. Where do you look first?',
+    prompt: 'FROM EARLIER · Footsteps and thumps from the floor reach the mic. Where do you look first?',
     options: ['The stand, the cable, a clamp and the floor', 'The plate — it needs a firmer stroke from the player', 'The snare wires — they need tightening'],
     correct: 'The stand, the cable, a clamp and the floor',
     explain: 'Check the stand and cable contact, clamp vibration, the floor and the player’s movement.',
@@ -353,7 +353,7 @@ const symptoms: Symptom[] = [
   },
   {
     id: 'caj.s.thump',
-    observation: 'Footsteps or chair motion enter the mic',
+    observation: 'Footsteps or thumps from the floor enter the mic',
     firstChecks: 'Stand and cable contact, clamp vibration, the floor?',
     options: ['The stand, cable, clamp and floor', 'A high-pass on the front channel', 'A heavier mic on the stand, so it moves less'],
     correct: 'The stand, cable, clamp and floor',
@@ -491,7 +491,7 @@ export const I02_LESSON: SpLesson = {
   orient: [
     { title: 'WHAT IT IS', text: 'A wooden box the player sits on and strikes: a struck idiophone — the plate and the box vibrate, with no stretched head. Wires or strings inside can add a snare buzz.', src: 'GRIN-CAJ' },
     { title: 'WHERE YOU MEET IT', text: 'Acoustic sets, singer-songwriter stages, flamenco and pop — often beside a singer and an acoustic guitar.', src: 'LESSON-CAJON' },
-    { title: 'WHAT IT DOES IN THE MUSIC', text: 'A whole kit in a box: center strokes for the bass, top-corner slaps for the snare, ghost notes in between.', src: 'MEINL-JC50' },
+    { title: 'WHAT IT DOES IN THE MUSIC', text: 'A whole kit in a box: center strokes for the bass, top-corner slaps for the snare, ghost notes (very soft strokes) in between.', src: 'MEINL-JC50' },
     { title: 'ITS SIZE', text: 'One real cajón measures about 32 × 32 × 48 cm with an 18 cm port; the drawing here is that size.', src: 'GRIN-CAJ' },
   ],
   sound: {

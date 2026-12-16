@@ -330,7 +330,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'Instrument dynamic low toward the bridge and body, about 18–20 cm', ok: true, power: 'none', feedback: 'A suggested starting point; a dynamic needs no phantom. Listen for the decay.' },
       { id: 'b', label: 'Instrument dynamic 25–45 cm from the lower board, across the bridge', ok: true, power: 'none', feedback: 'A suggested start a little farther back; it needs no phantom.' },
       { id: 'c', label: 'Small condenser low toward the bridge, cardioid', ok: false, power: 'phantom', feedback: 'A fair position — but this input has no phantom power, and this condenser needs it.' },
-      { id: 'd', label: 'Small condenser with its omni capsule below the bridge', ok: false, power: 'phantom', feedback: 'A suggested spot in a quiet room — but this condenser needs phantom power, which this input does not have.' },
+      { id: 'd', label: 'Small condenser with its omni capsule below the bridge', ok: false, power: 'phantom', feedback: 'A suggested spot — but this condenser needs phantom power, which this input does not have.' },
       { id: 'e', label: 'Instrument dynamic resting on the board beside the bridge', ok: false, power: 'none', feedback: 'Never rest a mic on the instrument: it damps the board and can mark it.' },
     ],
     reasons: [DOC_REASON, clearReason(CLEAR), POWER_REASON, { id: 'r.decay', label: 'I will judge the sympathetic decay as well as the strong strokes', role: 'optional', feedback: 'A fair studio reason: the decay is part of the sitar.' }, brandReason(SITAR_N), LOUD_REASON],

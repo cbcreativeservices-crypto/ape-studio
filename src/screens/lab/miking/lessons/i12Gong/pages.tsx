@@ -180,7 +180,7 @@ const SPEC: MetalSpec = {
           ? 'The picture is a flat disc of even thickness. On a real bossed gong, the boss and shoulder shape and concentrate the main tone, so its RATIO numbers differ — the picture shows which shapes a stroke can reach.'
           : 'This is a flat disc of even thickness, unsupported at its edge. A real tam-tam hangs on cords through its rim; it is slightly domed with a turned rim, and hit hard its energy spreads into finer shapes after the stroke — the build-up you stepped through.',
       ],
-      tried: 'At the exact center only the ring-shaped shapes move; off center, nearly all of them do. Where the mallet lands is part of the gong’s color.',
+      tried: 'At the exact center only the shapes made of rings move; off center, nearly all of them do. Where the mallet lands is part of the gong’s color.',
     },
   },
 };

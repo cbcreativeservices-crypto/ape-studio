@@ -398,7 +398,7 @@ export const C05C_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'A small four-string instrument, most often with nylon-type strings, a wooden body and a round sound hole. The strings drive a bridge on the top; the top and the small body make the sound.', src: 'LESSON' },
     { title: 'WHERE YOU MEET IT', text: 'Pop, folk and Hawaiian music, solo or with a singer — often the player sings too. This lesson covers studio recording and live sound.', src: 'LESSON' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'Strummed rhythm, picked melodies and chord-melody. Ask about fingertips or a pick, a strap, singing and movement.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'This lab draws a soprano: a 34.5 cm (13.6 in) string length and a body about 24 cm long (drawn sizes). Concert, tenor and baritone ukuleles are larger, with longer strings — and the baritone often tuned differently.', src: 'MET-UKE' },
+    { title: 'ITS SIZE', text: 'This lab draws a soprano: a 34.5 cm (13.6 in) string length and a body about 24 cm (9.4 in) long (drawn sizes). Concert, tenor and baritone ukuleles are larger, with longer strings — and the baritone often tuned differently.', src: 'MET-UKE' },
   ],
   sound: {
     stages: [

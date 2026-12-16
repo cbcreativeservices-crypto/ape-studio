@@ -118,7 +118,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A mic above the script, at about eye level, aimed down at the mouth. What does it tend to help with?',
     options: ['The view of the script and the paper’s reflection', 'More bass, from a closer and more direct voice', 'Hearing more of the booth than of the voice'],
     correct: 'The view of the script and the paper’s reflection',
-    explain: 'Above the script, the reader looks under it to the page, and the stand’s reflection reaches it less. Check how the voice sounds a little off the mic’s axis, and that the mount is firm.',
+    explain: 'Above the script, the reader looks under it to the page; raised well above it, the mic can miss the stand’s reflection. Check how the voice sounds a little off the mic’s axis, and that the mount is firm.',
     why: {
       'More bass, from a closer and more direct voice': 'It is not closer — about 20–30 cm away — so less proximity bass, not more.',
       'Hearing more of the booth than of the voice': 'Aimed at the mouth, it still hears mostly the voice.',
@@ -143,7 +143,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A remote guest has a good external mic, but they sound distant and roomy. A first thing to check?',
     options: ['Which mic the call app has chosen as the input', 'Whether their room lights are bright enough', 'How loudly their headphones are playing'],
     correct: 'Which mic the call app has chosen as the input',
-    explain: 'A good external mic is no use if the laptop’s own mic is the active input. Confirm the chosen input and monitor device with the guest before the show.',
+    explain: 'A good external mic is no use if the laptop’s own mic is the active input. Confirm the chosen input and the headphones with the guest before the show.',
     why: {
       'Whether their room lights are bright enough': 'Lighting is a picture matter. The sound points to the wrong input or a distant mic.',
       'How loudly their headphones are playing': 'Headphone level does not change which mic is used.',
@@ -191,7 +191,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'An omni mic close to the mouth. What is true of its low end?',
     options: ['No proximity bass, but it hears all around', 'More bass close up than a cardioid ever gives', 'No low end at all, so it sounds thin'],
     correct: 'No proximity bass, but it hears all around',
-    explain: 'A pressure omni has no pressure-gradient proximity effect, and it is less fussy about small movements — but it hears from every direction.',
+    explain: 'An omni has no proximity effect, so close up it adds no extra bass, and it is less fussy about small movements — but it hears from every direction.',
     why: {
       'More bass close up than a cardioid ever gives': 'Proximity bass belongs to directional (pressure-gradient) mics, not an omni.',
       'No low end at all, so it sounds thin': 'An omni hears the low end fine; it just does not add proximity bass.',
@@ -263,7 +263,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · The script stand is close in front of the mouth. A fair change?',
     options: ['Tilt it, or put the mic above the script', 'Move the script stand directly under the mic', 'Turn the mic to face the script stand'],
     correct: 'Tilt it, or put the mic above the script',
-    explain: 'A tilted stand sends its copy of the voice away from the mic; above the script, the mic hears less of it and the reader keeps their view.',
+    explain: 'A tilted stand sends its copy of the voice away from the mic; raised well above the script, the mic can miss that copy, and the reader keeps their view.',
     why: {
       'Move the script stand directly under the mic': 'Under the mic, the stand’s copy reaches it even more strongly.',
       'Turn the mic to face the script stand': 'Aimed at the stand, the mic hears the reflection more and the voice less.',

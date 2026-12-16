@@ -471,7 +471,7 @@ describe('Phase 3 · decision 5: beginner core first, depth folded, nothing remo
     const listen = m.indexOf('What to listen for at matched level');
     const deeper = m.indexOf('<GoDeeper title="HOW THIS COMPARISON WORKS">');
     assert.ok(listen > 0 && deeper > listen, 'the beginner core sits above the fold');
-    for (const t of ['driven 8 dB into a peak limiter', 'TRUE PK reads over 0 dBTP here on purpose', 'The faceplate on the display', 'Honesty']) {
+    for (const t of ['driven 8 dB into a peak limiter', 'TRUE PK reads over 0 dBTP here on purpose', 'The faceplate on the display', 'What is measured here']) {
       assert.ok(m.indexOf(t) > deeper, `${t} is kept, inside the fold`);
     }
     assert.ok(m.indexOf('Before you switch MATCH off') < deeper, 'the volume warning stays in view');

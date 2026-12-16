@@ -43,7 +43,7 @@ const pages: LessonPages = {
     title: 'Before any mic',
     goal: 'Settle the pictured action, each mic’s job and the room before anything goes up — and keep every stand outside the artist’s path.',
     credit: { scenarios: ['f05.set.1', 'f05.set.2', 'f05.set.hear'], note: 'Answer the three checks.' },
-    takeaway: 'The shot, the mono destination, a job for each mic, the room checked against the picture, the path marked and clear. Hearing comes first, and feedback is never left uncontrolled.',
+    takeaway: 'The shot, whether it must work in mono, a job for each mic, the room checked against the picture, the path marked and clear. Protect your hearing first, and never leave feedback uncontrolled.',
   },
   microphone: {
     title: 'Choose the microphones',
@@ -391,7 +391,7 @@ const orderTasks: OrderTask[] = [
     page: 'practice',
     prompt: 'Tap the steps of a perspective session in the order you would do them.',
     steps: [
-      { text: 'Define the shot, the action and the mono destination', early: 'Start with what the picture needs.' },
+      { text: 'Define the shot, the action and whether it must work in mono', early: 'Start with what the picture needs.' },
       { text: 'Mark the path; rehearse the whole movement', early: 'Know the movement before anything is placed.' },
       { text: 'One mono mic for the whole cue; then nearer and farther', early: 'One mic first, before any second.' },
       { text: 'Add a room mic only if the scene asks; record separately', early: 'A second mic comes after the first works alone.' },

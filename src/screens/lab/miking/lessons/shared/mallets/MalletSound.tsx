@@ -237,8 +237,8 @@ export function BarStrike({ w, h, o, reveal, shown, damperUp, accessibilityLabel
   const labels: StaticLabel[] = [];
   if (shown >= 1) labels.push({ id: 's1', text: '① MALLET LANDS', short: '① STRIKE', u: b.z - 200, v: b.yTop - 230, align: 'center', tone: 'amber' });
   if (shown >= 2) labels.push({ id: 's2', text: '② STILL POINTS — CORDS', short: '② STILL POINTS', u: b.z + b.L / 2 + 20, v: b.yTop - 40, align: 'right', tone: 'blue' });
-  if (shown >= 3 && t) labels.push({ id: 's3', text: damperUp ? '③ TUBE AIR DAMPED' : '③ TUBE AIR RINGS', short: damperUp ? '③ DAMPED' : '③ TUBE AIR', u: t.z + (t.kind === 'helmholtz' ? 80 : t.d / 2 + 14), v: (t.yTop + t.yBot) / 2, align: 'left', tone: 'blue' });
-  if (shown >= 3 && !t) labels.push({ id: 's3', text: o.caseBox ? '③ THE CASE’S BOX' : '③ NO TUBE', u: b.z, v: b.yTop + b.t + 60, align: 'center', tone: 'blue' });
+  if (shown >= 3 && t) labels.push({ id: 's3', text: damperUp ? '③ RESONATOR AIR DAMPED' : '③ RESONATOR AIR RINGS', short: damperUp ? '③ DAMPED' : '③ AIR RINGS', u: t.z + (t.kind === 'helmholtz' ? 80 : t.d / 2 + 14), v: (t.yTop + t.yBot) / 2, align: 'left', tone: 'blue' });
+  if (shown >= 3 && !t) labels.push({ id: 's3', text: o.caseBox ? '③ THE CASE’S BOX' : '③ NO RESONATOR', u: b.z, v: b.yTop + b.t + 60, align: 'center', tone: 'blue' });
   if (shown >= 4) labels.push({ id: 's4', text: '④ SOUND LEAVES — UP AND OUT', short: '④ UP AND OUT', u: b.z, v: b.yTop - 175, align: 'center', tone: 'blue' });
   if (o.damper && damperUp) labels.push({ id: 'dp', text: 'DAMPER ON THE BAR', short: 'DAMPER ON', u: t ? t.z + t.d / 2 + 14 : b.z, v: b.yTop + b.t + 60, align: t ? 'left' : 'center', tone: 'amber' });
   labels.push({ id: 'ex', text: 'MOTION DRAWN LARGER', short: 'DRAWN LARGER', u: box.u1 - 10, v: box.v1 - 20, align: 'right', tone: 'illustrative' });
@@ -417,7 +417,7 @@ export function FanValve({ w, h, o, angle, accessibilityLabel }: { w: number; h:
   const labels: StaticLabel[] = [
     { id: 'shaft', text: 'SHAFT, END ON', short: 'SHAFT', u: (t ? t.z : 0) - 24, v: shaftY + 30, align: 'right', tone: 'muted' },
     { id: 'disc', text: 'FAN DISC', u: (t ? t.z : 0) + 26, v: shaftY + 30, align: 'left', tone: 'amber' },
-    { id: 'tube', text: 'TUBE MOUTH', u: box.u1 - 8, v: t ? t.yTop + 120 : 0, align: 'right', tone: 'blue' },
+    { id: 'tube', text: 'RESONATOR MOUTH', short: 'MOUTH', u: box.u1 - 8, v: t ? t.yTop + 120 : 0, align: 'right', tone: 'blue' },
   ];
   const look = LOOK[o.inst];
   return (

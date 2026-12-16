@@ -33,7 +33,7 @@ export function judgeSampling(ids: readonly SpotKind[]): SamplingVerdict {
   const dists = new Set(set.map((s) => s.distance));
   if (set.length >= 2 && !(dists.has('near') || dists.has('mid')) ) points.push('Every position is far from the source: add one nearer.');
   if (set.length >= 2 && !dists.has('far')) points.push('Nothing is far from the source: add a seat near the back.');
-  if (set.length >= 2 && !set.some((s) => s.boundary === 'wall')) points.push('Every position is out in the open: a side seat shows how a nearby wall changes the decay.');
+  if (set.length >= 2 && !set.some((s) => s.boundary === 'wall')) points.push('No side seat is chosen: a side seat shows how one nearby wall changes the decay.');
   if (set.some((s) => s.boundary === 'corner')) points.push('A corner is unrepresentative unless the corner itself is the question.');
   const ok = set.length >= 2 && dists.has('far') && (dists.has('near') || dists.has('mid')) && set.some((s) => s.boundary === 'wall') && !set.some((s) => s.boundary === 'corner');
   if (ok) points.unshift('These positions differ in distance and in their boundaries: together they can describe the room, as far as the method’s count allows.');

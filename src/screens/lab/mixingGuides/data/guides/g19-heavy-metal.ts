@@ -220,7 +220,7 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Vocal plate / hall",
         "appliedTo": "Lead vocal, clean choruses",
-        "setting": "1.2–2.0 s decay, 1/8-note pre-delay",
+        "setting": "1.2–2.0 s decay, 1/32-note pre-delay (about 35–75 ms)",
         "amount": "Subtle on screams, moderate on cleans"
       },
       {

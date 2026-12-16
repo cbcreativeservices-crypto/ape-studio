@@ -76,7 +76,7 @@ export function M10Sound({ lesson, answers, onAnswered, onInteractive, interacti
             <Point title="WHAT A ROOM MIC HEARS">The kit after its parts have begun to blend, plus the room’s answer. Closer, more direct kit; farther, more reflections and decay. The useful balance depends on this room, this kit and what you want — no distance is a room mic by itself.</Point>
           </Card>
           <Note>This lab never plays a sound and draws no frequency curve for the room: how a room sounds depends on its size, its surfaces, the kit and the player. The pictures show where the sound goes and when it arrives.</Note>
-          {!reachedAll ? <Note tone="warn">On step 2, drag TIME past the last reflection to earn this page’s credit.</Note> : null}
+          {!reachedAll ? <Note tone="warn">Before the checks, go back to “The room answers” and drag TIME past the last reflection to see every echo arrive.</Note> : null}
           <ScenarioList items={lesson.scenarios.filter((s) => s.page === 'sound')} answers={answers} onAnswered={onAnswered} />
         </>
       ),

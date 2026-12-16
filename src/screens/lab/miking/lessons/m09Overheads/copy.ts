@@ -40,7 +40,7 @@ export const M09_COPY: Partial<LessonCopy> = {
     before: [
       { title: 'ASK THE PLAYER FIRST', text: 'Have the drummer play grooves and fills at the level of the show — every cymbal, the hi-hat foot, snare accents and tom fills. Listen to the balance in the room. Then decide what the overheads are for: the main picture of the kit, mostly the cymbals, or something between.' },
       { title: 'WORK WITH THE KIT AS IT IS', text: 'The balance between drums and cymbals starts with the player and the kit. Change tuning, cymbals or playing only with the player. Moving the pair shifts the balance a little, but it cannot fix one loud cymbal on its own.' },
-      { title: 'NOTHING OVER THE PLAYER', text: 'Overheads hang above a moving player. Use stands and counterweights made for the load, the base outside the kit, and keep everything out of the sticks’ reach and the cymbals’ swing. Hanging a mic from a venue’s structure is for the venue’s qualified people to approve.' },
+      { title: 'NOTHING OVER THE PLAYER', text: 'Overheads hang above the kit, close to a moving player. Use stands and counterweights made for the load, the base outside the kit, and keep everything out of the sticks’ reach and the cymbals’ swing. Hanging a mic from a venue’s structure is for the venue’s qualified people to approve.' },
     ],
   },
   placement: {

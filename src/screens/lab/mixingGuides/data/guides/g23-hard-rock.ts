@@ -96,7 +96,7 @@ export const GUIDE: MixingGuide = {
       {
         "source": "Bass",
         "cut": "HPF 35–40 Hz; −2–3 dB at 200–300 Hz",
-        "boost": "+2 dB at 60–80 Hz; +2–4 dB at 800 Hz–1.2 kHz; lift 2–3 kHz for pick",
+        "boost": "+2 dB at 80–100 Hz; +2–4 dB at 800 Hz–1.2 kHz; lift 2–3 kHz for pick",
         "notes": "DI for lows, amp or drive layer for the midrange that glues to guitars"
       },
       {
@@ -235,8 +235,8 @@ export const GUIDE: MixingGuide = {
       {
         "effect": "Plate reverb",
         "appliedTo": "Snare, lead vocal",
-        "setting": "1.2–1.8 s decay, 20–40 ms pre-delay",
-        "amount": "Subtle on vocals (0.8–1.2 s is enough), moderate on snare"
+        "setting": "1.2–1.8 s decay on snare, 0.8–1.2 s on vocal; 20–40 ms pre-delay",
+        "amount": "Subtle on vocals, moderate on snare"
       },
       {
         "effect": "Room / ambience",

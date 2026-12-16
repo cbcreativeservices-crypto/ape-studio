@@ -170,7 +170,7 @@ export const TRI_MODEL: InstrumentModel = {
   parts,
   regions: [
     { id: 'r.base', partId: 'tri.base', label: 'the struck bar', anchor: at([0, B]), prov: TRI.side.prov, note: 'Where the beater usually lands: the attack starts here, and the whole rod rings.' },
-    { id: 'r.top', partId: 'tri.side', label: 'the top of the triangle', anchor: at(HELD.top), prov: TRI.side.prov, note: 'The far end of the rod from the stroke: the whole bent bar rings, so sound leaves all along it.' },
+    { id: 'r.top', partId: 'tri.side', label: 'the top of the triangle', anchor: at(HELD.top), prov: TRI.side.prov, note: 'The top corner, far from the stroke: the whole bent bar rings, so sound leaves all along it.' },
   ],
   surfaces: [{ id: 'tri', partId: 'tri.base', label: 'the triangle', point: P0, normal: N, target: true }],
   lines: [{ id: 'face', label: 'the line straight out of its face', point: P0, dir: N }],

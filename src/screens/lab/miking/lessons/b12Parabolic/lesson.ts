@@ -446,7 +446,7 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'a', label: 'The dish from the approved place, with a fixed fallback and ambience', ok: true, power: 'phantom', feedback: 'A suggested start: tracked detail inside the arc, a planned handoff, the bed under both.' },
       { id: 'b', label: 'Fixed perimeter mics into the far sectors, plus ambience', ok: true, power: 'phantom', feedback: 'A suggested start where tracking is not possible — less isolated detail.' },
-      { id: 'c', label: 'The operator walks the touchline to follow the play', ok: false, power: 'phantom', feedback: 'Stay in the approved place; never chase play.' },
+      { id: 'c', label: 'The operator walks the sideline to follow the play', ok: false, power: 'phantom', feedback: 'Stay in the approved place; never chase play.' },
       { id: 'd', label: 'A shotgun mounted at the dish’s focus for more reach', ok: false, power: 'phantom', feedback: 'Use the dish’s own capsule and design.' },
       { id: 'e', label: 'The dish with no cover, the gain turned right up', ok: false, power: 'phantom', feedback: 'Wind overload and no headroom.' },
     ],
@@ -564,7 +564,7 @@ export const B12_LESSON: Lesson = {
   predictions,
   orient: [
     { title: 'WHAT IT IS', text: 'A curved bowl that gathers sound arriving along its axis onto a small element at its focus. Operators use it to follow distant action — a kick, a call, a contact — from an approved place.', src: 'LESSON-B12' },
-    { title: 'WHAT IT DOES', text: 'It narrows and lifts the HIGH frequencies of whatever is on its axis. Low sound can still reach the element directly — that is not the bowl helping.', src: 'LESSON-B12' },
+    { title: 'WHAT IT DOES', text: 'It narrows the pickup and makes the HIGH frequencies of whatever is on its axis louder. Low sound can still reach the element directly — that is not the bowl helping.', src: 'LESSON-B12' },
     { title: 'ITS OWN SYSTEM', text: 'Each dish has its own capsule, focal reference, mount and cover. Use the maker’s, and measure the focus from the surface the maker names — never a shotgun swapped in by assumption.', src: 'LESSON-B12' },
     { title: 'THE PRACTICE', text: 'Here you practice from mark M on a practice field. These are suggested starting points — experimentation is encouraged; your ears and the venue decide.', src: 'LESSON-B12' },
   ],

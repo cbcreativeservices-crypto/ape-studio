@@ -116,7 +116,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'b6.snd.3',
     page: 'sound',
-    prompt: 'Why can a shared boundary mic between two panelists change more with each head turn?',
+    prompt: 'A panelist turns away. Why can their voice sink into the room more easily at a shared boundary mic?',
     options: ['It is farther from each mouth than a gooseneck', 'It hears only the talker on its left side', 'A boundary mic only works when people are silent'],
     correct: 'It is farther from each mouth than a gooseneck',
     explain: 'Farther away and low on the table, the voice is a smaller part of what it hears. When a turn dulls the voice, it sinks further into the room and the table — and the mic hears more of the neighbor.',
@@ -480,7 +480,7 @@ const setupTasks: SetupTask[] = [
   {
     id: 'b6.prac.setup1',
     page: 'practice',
-    brief: 'BRIEF 1 · A four-person panel with a lectern, a PA in the room, a live stream and audience questions.',
+    brief: 'BRIEF 1 · A four-person panel with a lectern, a PA in the room, audience questions, a remote guest, a live stream and a press feed.',
     setups: [
       { id: 'a', label: 'A gooseneck each, a lectern gooseneck, an aisle mic routed to every feed', ok: true, power: 'phantom', feedback: 'A suggested start: close mics, the question routed on purpose — check the open mics with the PA on.' },
       { id: 'b', label: 'Headsets on the panel and the presenter, an aisle mic to every feed', ok: true, power: 'phantom', feedback: 'A start that can pass — check fit, clothing noise and the lectern handoff.' },

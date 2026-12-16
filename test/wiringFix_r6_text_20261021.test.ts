@@ -82,7 +82,7 @@ describe('S2 R5-MAST-01 — dither is consistent: float → 24-bit is a reductio
   it('the streaming checklist and the project plan agree, hedged', () => {
     const st = DESTINATIONS.find((d) => d.id === 'streaming')!;
     assert.ok(!st.confirm.some((c) => /No dither on the 24-bit/.test(c)));
-    assert.ok(st.confirm.some((c) => /^Most mastering engineers dither 24-bit files too: float to 24-bit is a reduction$/.test(c)));
+    assert.ok(st.confirm.some((c) => /^That 24-bit files are dithered too: going from the DAW’s 32-bit float to 24-bit is a reduction$/.test(c)));
     const p = read('src/screens/lab/mastering/modules/mod8Project.tsx');
     assert.doesNotMatch(p, /No dither on the 24-bit/);
     assert.match(p, /float to 24-bit is still a reduction\. Most mastering engineers do, though it matters far less than at 16-bit\./);

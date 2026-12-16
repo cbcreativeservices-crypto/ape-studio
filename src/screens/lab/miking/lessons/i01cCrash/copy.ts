@@ -157,7 +157,7 @@ export const CRASH_CYM: CymbalExtra = {
     badge: 'Straight paths in air at 20 °C · when each sound arrives, not how loud it is',
     prompt: 'Drag TIME after a crash. At each POINT — the close mic, the tom mic below, an overhead — when does it arrive?',
     looking: 'The 16 in crash and the 10 in tom below it',
-    note: 'A crash reaches the close mic first, then the overhead and the tom mic below, each at its own moment — and a vocal mic nearby too. That is why every mic that hears the crash is compared in mono.',
+    note: 'A crash reaches the close mic first, then the tom mic below, then the overhead, each at its own moment — and a vocal mic nearby too. That is why every mic that hears the crash is compared in mono.',
     arrived: 'arrived after',
     pending: 'arrives after',
     sources: [

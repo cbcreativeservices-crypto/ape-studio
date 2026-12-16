@@ -231,7 +231,7 @@ export function spChoirRiserNote(c: SpChoir): string {
 
 /** The placement words every area-microphone package prints. */
 export const SP_CHOIR_MIC_HOW =
-  'About one microphone for every 2.5 m of choir width (each covers 15 to 20 voices), on tall stands 0.6 to 0.9 m in front of the front row and 0.3 to 0.6 m above the back row’s heads, aimed at the back row. Keep the microphones at least three times as far from each other as each one is from the front row, and use as few as cover the choir: every open microphone adds feedback. Leave about 0.9 m of clear floor in front of the choir for the stands.';
+  'About one microphone for every 2.5 m of choir width (each covers 15 to 20 voices), on tall stands 0.6 to 0.9 m in front of the front row and 0.3 to 0.6 m above the back row’s heads, aimed at the back row. Keep the microphones at least three times as far from each other as each one is from the front row, and use as few as cover the choir: every open microphone makes feedback more likely. Leave about 0.9 m of clear floor in front of the choir for the stands.';
 
 /** The names of `n` area microphones, stage right to stage left. */
 export function spChoirMicNames(n: number): string[] {

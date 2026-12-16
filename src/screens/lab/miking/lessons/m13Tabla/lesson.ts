@@ -95,7 +95,7 @@ const scenarios: MikingScenario[] = [
     explain: 'On the bayan the patch sits off-center — unlike the dayan’s centered patch. Do not copy one drum’s layout onto the other: look at the drum in front of you.',
     why: {
       'In the middle, as on the dayan': 'That is the dayan. The bayan’s patch is off-center.',
-      'Nowhere: the bayan’s head is plain': 'The bayan has a black patch too — off-center, beside where the heel of the hand rests and presses.',
+      'Nowhere: the bayan’s head is plain': 'The bayan has a black patch too — off-center, away from where the heel of the hand rests and presses.',
     },
   },
   {
@@ -583,7 +583,7 @@ const diagnostic: DiagnosticItem[] = [
     correct: 'By pressing the head with the heel of the hand',
     explain: 'Pressing raises the head’s tension, so the pitch glides — the hand moves across the head all the time.',
     why: {
-      'By turning a tuning peg between the strokes': 'Tuning is set before playing, at the straps or rings; the glide comes from the hand pressing the head.',
+      'By turning a tuning peg between the strokes': 'Tuning is set before playing, at the straps and the braided rim; the glide comes from the hand pressing the head.',
       'By striking the patch with more force': 'A harder stroke is louder, not a glide. The glide is pressure.',
     },
   },
@@ -647,7 +647,7 @@ export const M13_LESSON: Lesson = {
     { title: 'WHAT IT IS', text: 'The tabla is a pair of hand drums played as one instrument: the smaller, wooden dayan (also called dahina, or simply tabla) and the larger, kettle-shaped bayan, of metal or clay.', src: 'MET-TABLA' },
     { title: 'WHERE YOU MEET IT', text: 'In Hindustani classical music — solo and accompanying voice and instruments — and in many other styles, on stage and in the studio. Look at the pair in front of you: sizes and materials vary.', src: 'MET-ESSAY' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'Ringing and damped strokes on the dayan, open tones and pitch glides on the bayan, strokes on both together, and quiet finger work. Let the player name the strokes (bols), and agree on how prominent the bayan should be.', src: 'LESSON' },
-    { title: 'ITS SIZE', text: 'The pair drawn here: a dayan about 31 cm tall and 20 cm across, a bayan about 34 cm and 26 cm across (the largest sizes of one real pair). The player sits on the floor, the drums in cloth rings — shown one way here; players differ.', src: 'MET-TABLA' },
+    { title: 'ITS SIZE', text: 'The pair drawn here: a dayan about 31 cm tall and 20 cm across, a bayan about 34 cm tall and 26 cm across (one real pair, measured at its widest). The player sits on the floor, the drums in cloth rings — shown one way here; players differ.', src: 'MET-TABLA' },
   ],
   sound: {
     stages: [
@@ -687,7 +687,7 @@ export const M13_LESSON: Lesson = {
     ],
   },
   unknowns: [
-    { text: 'The heads’ diameters (dayan 145, bayan 230), the black patches’ sizes and the bayan patch’s offset toward the player: drawing defaults — the museum gives only the drums’ largest extents.', dims: [] },
+    { text: 'The heads’ diameters (dayan 145, bayan 230), the black patches’ sizes and the bayan patch’s offset away from the player: drawing defaults — the museum gives only the drums’ largest extents.', dims: [] },
     { text: 'The player’s seating, the layout (dayan on the right), the drums’ places, the support rings (60) and the tilts (15°, 10°): drawing defaults — a player’s check is needed.', dims: [] },
     { text: 'The hands’ reach, the body and the folded legs: ILLUSTRATIVE keep-outs for the owner to check.', dims: [] },
     { text: 'Only the close distance (3–4 in from the heads) has a source; every other tabla position is the lesson’s own trial.', dims: [] },

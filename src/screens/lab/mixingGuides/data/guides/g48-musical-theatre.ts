@@ -260,7 +260,7 @@ export const GUIDE: MixingGuide = {
     },
     {
       "label": "Studio / streaming:",
-      "text": "Cast albums are mastered more gently than pop: traditional orchestral scores often land around −16 to −13 LUFS-I, contemporary pop and hip-hop scores −11 to −9, with true peak at −1 dBTP. Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing. Keep a loudness range (LRA) of roughly 8–14 LU on orchestral albums — the dynamics are part of the drama."
+      "text": "Cast albums are mastered more gently than pop: traditional orchestral scores often land around −16 to −13 LUFS-I, contemporary pop and hip-hop scores −11 to −9, with true peak at −1 dBTP (−2 dBTP for masters louder than −14 LUFS). Most streaming services normalize to about −14 LUFS, some to −16, so over-limiting gains nothing. Keep a loudness range (LRA) of roughly 8–14 LU on orchestral albums — the dynamics are part of the drama."
     }
   ],
   "liveStudio": {

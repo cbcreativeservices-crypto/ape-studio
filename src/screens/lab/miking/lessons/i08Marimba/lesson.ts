@@ -497,7 +497,7 @@ const words: MalletWords = {
     learn: [
       'Two layouts to begin from, as alternatives: two mics aimed down about 46 cm (1½ ft) above the bars, either about 61 cm (2 ft) apart, or grilles together angled 135° apart — a coincident pair.',
       'Spaced: one mic toward the lower played region, one toward the higher, overlapping through the middle. On a widely played five-octave keyboard 61 cm may be too narrow: test the range and adjust spacing, height and aims. Coincident: no time gap between the two mics, so a clean mono sum and a coherent picture, with less separate register control.',
-      'Listen to each mic alone, both together, and summed to mono before reaching for automatic time alignment or the polarity switch. In a suitable studio a near-coincident pair (capsules a few cm apart, angled outward) or a wider pair can be tried too — judge the mono picture and the whole keyboard.',
+      'Listen to each mic alone, both together, and summed to mono before reaching for automatic time alignment or the polarity switch. In a suitable studio a near-coincident pair (capsules about 17–30 cm apart, angled outward) or a wider pair can be tried too — judge the mono picture and the whole keyboard.',
     ],
     warn: 'A simplified picture: one point on one bar, straight paths, no room. Judge a real pair by ear — each mic alone, both together, and in mono — at matched levels.',
   },

@@ -37,7 +37,7 @@ export const STAGES: readonly HeadroomStage[] = [
 
 export const EVENTS: Readonly<Record<EventId, { label: string; short: string; blurb: string }>> = {
   clap: { label: 'A gentle handclap', short: 'GENTLE', blurb: 'One quiet, repeatable clap at the target — an easy test, not the loudest moment.' },
-  loud: { label: 'The loudest safe rehearsal peak', short: 'LOUDEST', blurb: 'The nearest and loudest credible event you can make safely: an excited nearby voice, a natural bat or glove transient at a safe distance. Never a hazardous peak made for testing.' },
+  loud: { label: 'The loudest safe rehearsal peak', short: 'LOUDEST', blurb: 'The nearest and loudest credible event you can make safely: an excited nearby voice, or a firm clap at a safe distance. Never a hazardous peak made for testing.' },
   event: { label: 'A real-event surprise', short: 'EVENT', blurb: 'What the real match can do that a rehearsal cannot: a celebration, a whistle close by, a crowd peak.' },
 };
 export const EVENT_IDS: readonly EventId[] = ['clap', 'loud', 'event'];

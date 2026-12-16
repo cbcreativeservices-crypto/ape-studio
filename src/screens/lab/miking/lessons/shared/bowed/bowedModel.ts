@@ -229,7 +229,7 @@ export function bowedModel(P: Posture, o: BowedModelOpts): InstrumentModel {
       id: 'bw.pluck',
       label: 'the plucking hand’s path',
       short: 'pluck hand',
-      role: 'The plucking fingers work the strings a little above the bridge, up to the end of the fingerboard, pulling each string sideways.',
+      role: 'The plucking fingers work the strings between the bridge and the lower end of the fingerboard, usually nearer the fingerboard, pulling each string sideways.',
       moving: true,
       prov: ill('env.ub.pluck: x′ 60–300 above the bridge, ±60 (proposal drawing default)'),
       solid: cap(B({ x: 60, y: 0, z: stringZ(spec, 60) }), B({ x: 300, y: 0, z: stringZ(spec, 300) }), 60),

@@ -55,14 +55,14 @@ export const A02_ART: LessonArt = {
       fallback: 'tenor',
       bands: {
         tenor: {
-          low: 'Low down a trombone spreads its sound nearly all around, as a trumpet does: up to about 400 Hz it stays within about 3 dB of its loudest level in every direction, even behind the player.',
-          mid: 'From about 500 Hz the front starts to win.',
-          high: 'From about 1 kHz up, the sound gathers strongly along the bell’s axis — the bell works like a megaphone for the higher notes.',
+          low: 'At low frequencies a trombone spreads its sound nearly all around, as a trumpet does: up to about 400 Hz it stays within about 3 dB of its loudest level in every direction, even behind the player.',
+          mid: 'From about 500 Hz, more of the sound goes forward than to the sides or the back.',
+          high: 'From about 1 kHz up, the sound gathers strongly along the bell’s axis — the bell works like a megaphone for the higher frequencies.',
         },
         bass: {
-          low: 'Low down a bass trombone spreads its sound nearly all around, like the tenor.',
+          low: 'At low frequencies a bass trombone spreads its sound nearly all around, like the tenor.',
           mid: 'In the middle the front starts to win — its larger bell starts to beam a little lower in pitch than a tenor’s.',
-          high: 'Up high the sound gathers strongly along the bell’s axis. The bass is expected to behave like the tenor, shifted a little lower in pitch by its larger bell.',
+          high: 'At high frequencies the sound gathers strongly along the bell’s axis. The bass is expected to behave like the tenor, shifted a little lower in pitch by its larger bell.',
         },
       },
       mutes: {

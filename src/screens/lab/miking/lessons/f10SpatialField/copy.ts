@@ -25,14 +25,14 @@ export const F10_COPY: Partial<LessonCopy> = {
     figureLabel: 'An outdoor scene with the listener’s point marked.',
     partsBadge: 'Tap a part of the scene to name it',
     partsLooking: { side: 'Side view · from the listener’s right', top: 'Top view · from above' },
-    partsIdle: 'Tap the listener’s point, a source, the footpath or the wall.',
+    partsIdle: 'Tap the listener’s point, a source, the walkway or the wall.',
     variantNotes: {},
   },
   placement: {
     workedZone: { plaza: 'sp.head', event: 'sp.head' },
     workedLine: 'This starting point also tells you how far the mic is from the scene-front line through the listener’s point.',
     workedAim: 'Face it to the scene front — the lab counts it within about {tol}°.',
-    workedClear: 'Clear of the public footpath, on a stable stand, out of everyone’s way.',
+    workedClear: 'Clear of the public walkway, on a stable stand, out of everyone’s way.',
     blocked: {},
     reveal: '',
     typeNotes: {
@@ -40,7 +40,7 @@ export const F10_COPY: Partial<LessonCopy> = {
       spFoa: 'Ideas to try with the Ambisonic mic: upright, its front mark to the scene front, four matched and linked channels — log the mounting and the capsule order.',
       spDms: 'Ideas to try with Double M/S: mark the figure-8’s positive side first, keep three tracks, and decode on purpose.',
     },
-    note: 'Clearance comes first: clear of the footpath and of people, on a stable stand, away from power lines.',
+    note: 'Clearance comes first: clear of the walkway and of people, on a stable stand, away from power lines.',
     availableLead: 'Starting points for this mic',
     learn: {
       intro: 'After our research, each starting point is where we suggest you begin for that destination — at the listener’s point, facing the scene front. They are starting points, not rules: walk and listen at other places. Experimentation is encouraged.',
@@ -55,12 +55,12 @@ export const F10_COPY: Partial<LessonCopy> = {
     A: { typeId: 'spFoa', pattern: 'unstated', zone: 'sp.foa' },
     B: { typeId: 'vocDynCard', pattern: 'cardioid', zone: 'sp.close' },
     learn: [
-      'The close mic hears the singer about 6 m — about 17 ms — before the spatial mic does. Summed as they are, the two make a comb of notches packed close together, heard as color or as an echo.',
+      'The close mic is about 6 m nearer the singer, so it hears each sound about 17 ms before the spatial mic does. Summed as they are, the two make a comb of notches packed close together, heard as color or as a doubled voice.',
       'Keep them as two layers on their own channels: the spatial view, and the close voice an array cannot isolate. Any blend is a choice, judged by ear — polarity flips the sign and never removes a delay.',
     ],
     warn: 'This graph is simplified: the singer is one point, both mics hear the same sound on straight paths, and the square’s reflections are left out. A real spatial mic hears the whole place, the close mic mostly the voice — read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative.',
   },
-  practice: { gain: 'sp.prac.gain', second: 'sp.prac.3', mixed: ['sp.mix.1', 'sp.mix.2', 'sp.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: the deliverable first, the four tracks, and two layers in time.' },
+  practice: { gain: 'sp.prac.gain', second: 'sp.prac.3', mixed: ['sp.mix.1', 'sp.mix.2', 'sp.mix.3'], mixedIntro: 'Three cards from earlier modules, mixed: what a headphone check proves, the delay between two mics, and recording versus measuring.' },
   terms: {
     instrument: 'the scene',
     aimRef: 'the scene front',

@@ -13,7 +13,7 @@
  */
 
 const RULES: readonly [RegExp, string][] = [
-  [/^(1ST|FIRST) NOTCH$|^NOTCH$/, 'a dip in tone'],
+  [/^(1ST|FIRST) NOTCH$|^NOTCH$/, 'canceled here'],
   [/^(PATH|EXTRA PATH)\b/, 'extra distance'],
   [/^(DELAY )?Δt\b|^DELAY\b|^LATER BY$/, 'arrives later'],
   [/^EDGES Δt$/, 'side timing'],

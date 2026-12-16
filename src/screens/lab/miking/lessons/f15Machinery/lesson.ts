@@ -110,7 +110,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A, B and C sit 1 m from the fan. Why can they still differ?',
     options: ['Direction and room paths differ', 'The direct sound is later at C', 'Only the mic’s gain setting can differ'],
     correct: 'Direction and room paths differ',
-    explain: 'The direct path is the same length, but the fan sends more of some sounds one way, and the table, the floor and the wall reach each point by different paths.',
+    explain: 'The direct path is the same length, but the fan sends more of some sounds one way, and the wall’s bounce takes a different path to each point.',
     why: {
       'The direct sound is later at C': 'At the same radius the direct sound arrives together; the bounces differ.',
       'Only the mic’s gain setting can differ': 'With the gain fixed, the position itself changes what is heard.',
@@ -194,7 +194,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · A and C are at the same radius. Which differs between them?',
     options: ['The bounces each one hears', 'The direct sound’s arrival', 'The fan’s operating speed'],
     correct: 'The bounces each one hears',
-    explain: 'The direct sound arrives together at the same radius; the table, the floor and the wall reach each one by different paths.',
+    explain: 'The direct sound arrives together at the same radius; the wall’s bounce does not, because the wall is close to C and far from A.',
     why: {
       'The direct sound’s arrival': 'Same radius, same direct path length: it arrives together.',
       'The fan’s operating speed': 'The speed is the device’s state, held the same for every run.',

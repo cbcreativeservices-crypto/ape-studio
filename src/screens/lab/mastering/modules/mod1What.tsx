@@ -153,7 +153,7 @@ export function Mod1What({ onAnswered }: ModuleProps) {
               ) : null}
               <Card>
                 <Point title="The faceplate on the display">The limiter LOUDER went through, at its real settings: INPUT (the drive), CEILING and RELEASE, with the deepest gain reduction lit on GR. When THE MIX plays it reads BYP — bypassed, nothing processed.</Point>
-                <Point title="Honesty">An offline render of a synthesized session through this device's uncalibrated output: the comparison is real, the absolute numbers are estimates.</Point>
+                <Point title="What is measured here">An offline render of a synthesized session through this device's uncalibrated output: the comparison is real, the absolute numbers are estimates.</Point>
               </Card>
               </GoDeeper>
             </>

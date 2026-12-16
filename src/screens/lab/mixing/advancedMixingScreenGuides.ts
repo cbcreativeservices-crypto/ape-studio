@@ -167,8 +167,8 @@ export const ADVANCED_MIXING_SCREEN_GUIDES: Record<string, ScreenGuide> = {
     ],
     changes: [
       'ONE BUS COMP lights COMP on the DRUMS strip. PER-TRACK COMP puts a separate one on each drum.',
-      'PULL VCA −6 drops each channel 6 dB, and yellow ghost caps (dashed fader knobs) show where each fader moved to. PULL SUBGROUP −6 drops the DRUMS fader instead.',
-      'The readout line tells you where the 6 dB acts, and what that does to the sends and to the compressor you picked.',
+      'PULL VCA −6 drops each channel 6 dB, and yellow ghost caps (see-through fader knobs) show the level each channel now plays at. Each channel’s own fader stays put. PULL SUBGROUP −6 drops the DRUMS fader instead.',
+      'The readout line says where the 6 dB acts, and what that does to the sends and the compressor you picked.',
     ],
     teaches: [
       'Shared processing needs a shared audio path. One compressor on the summed kit reacts to every drum at once, so they move together; one per drum reacts to each alone.',

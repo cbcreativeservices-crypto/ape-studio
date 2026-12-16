@@ -9,7 +9,7 @@
  * Owner rulings: suggested starting points, never dogma; no source, brand,
  * model or standard number on screen (D-6B-3); safety exact in plain words
  * — no probe through a guard or into moving, hot or energized machinery;
- * never emit unverified ultrasound; specialist kit with a qualified operator
+ * never emit unverified ultrasound; specialist gear with a qualified operator
  * (D-6B-4, F16 L26 corrected to "a qualified operator"); the air/water units
  * never taught as a subtraction (correction G5-09); FULLY SILENT.
  */
@@ -36,7 +36,7 @@ const pages: LessonPages = {
     title: 'Before any element',
     goal: 'Settle the medium and the quantity, the origin and axes, the clock and the matching — and the safety lines — before any element goes up.',
     credit: { scenarios: ['ar.set.1', 'ar.set.2', 'ar.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'Origin, axes, one clock, matched channels, raw data kept. No probe into running machinery; no unverified ultrasound; specialist kit with a qualified operator.',
+    takeaway: 'Origin, axes, one clock, matched channels, raw data kept. No probe into running machinery; no unverified ultrasound; specialist gear with a qualified operator.',
   },
   microphone: {
     title: 'The array and its spacing',
@@ -57,9 +57,9 @@ const pages: LessonPages = {
     takeaway: 'Pressure has no direction; intensity has one: a probe reads the component along its axis, near zero at 90°. The spacer and calibration set its band. A survey is a method, run by a qualified operator.',
   },
   twoMic: {
-    title: 'Specialist kit and claims',
-    goal: 'Look at the specialist kit as objects — an acoustic camera, an ultrasonic detector, a hydrophone and its units — then judge which claims each setup can support.',
-    credit: { scenarios: ['ar.two.1', 'ar.two.2', 'ar.two.3'], interactive: 'kitClaims', note: 'In THE SPECIALIST KIT look at all three; on THE CLAIM LADDER judge every claim correctly for one setup; and answer the three checks.' },
+    title: 'Specialist gear and claims',
+    goal: 'Look at the specialist gear as objects — an acoustic camera, an ultrasonic detector, a hydrophone and its units — then judge which claims each setup can support.',
+    credit: { scenarios: ['ar.two.1', 'ar.two.2', 'ar.two.3'], interactive: 'kitClaims', note: 'In THE SPECIALIST GEAR look at all three; on THE CLAIM LADDER judge every claim correctly for one setup; and answer the three checks.' },
     takeaway: 'A hot spot is an estimate; a sample-rate label does not prove a frequency response; water and air levels are not directly comparable. Each claim no bigger than the setup behind it.',
   },
   troubleshoot: {
@@ -196,7 +196,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Which side was earlier, on one clock — not yet a direction, and not a power.',
     why: {
       'A unique source angle': 'A straight baseline has a front/back mirror.',
-      'The source’s power': 'Power needs a method, calibrated kit and a surface.',
+      'The source’s power': 'Power needs a method, calibrated gear and a surface.',
     },
   },
   {
@@ -653,6 +653,6 @@ export const F16_LESSON: Lesson = {
   ],
   live: { wedges: [] },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules: there is no single aperture (array size), spacing, scan density or distance for every site, and the array’s own method sets them. Experiment, and trust your ears and the room as well as the map. The lab is silent and draws a simplified picture: straight paths at 20 °C, a two-element baseline, a probe on paper, and specialist kit drawn as objects. Use specialist equipment only with a qualified operator.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules: there is no single aperture (array size), spacing, scan density or distance for every site, and the array’s own method sets them. Experiment, and trust your ears and the room as well as the map. The lab is silent and draws a simplified picture: straight paths at 20 °C, a two-element baseline, a probe on paper, and specialist gear drawn as objects. Use specialist equipment only with a qualified operator.',
   copy: F16_COPY,
 };

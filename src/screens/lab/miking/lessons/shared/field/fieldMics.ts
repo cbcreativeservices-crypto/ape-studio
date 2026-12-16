@@ -152,7 +152,7 @@ export const FIELD_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'first-order Ambisonic mic (Sennheiser AMBEO VR class)', fact: 'AMBEO-REC: four capsules "recorded separately on four tracks using identical microphone preamplifiers"; "Set the same gain for each of the four channels"; linked gain recommended; an upright basket recommended for that mic (not re-read: moisture warning).', src: 'AMBEO-REC' }],
     art: 'ambiTetra',
-    blurb: 'Four capsules on a small tetrahedron, recorded as four separate tracks and converted afterwards into a sound field that can be turned and rendered to headphones or speakers. Its front mark faces the scene’s front. Four matched, linked channels of phantom power.',
+    blurb: 'Four capsules on a small tetrahedron, recorded as four separate tracks and converted afterwards into a sound field that can be turned and rendered to headphones or speakers. Its front mark faces the scene’s front. Needs phantom power on four matched channels, their gains linked.',
   },
   spDms: {
     id: 'spDms',

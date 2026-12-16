@@ -270,7 +270,7 @@ describe('5. one physics, one set of constants', () => {
     const a = M.analyze(d);
     // The default design: suggest() raises the length-mode "!" and the
     // front-wall "▸"; the flags agree.
-    assert.ok(a.suggestions.some((s) => s.level === 'check' && s.text.includes('null of the L-axis mode')));
+    assert.ok(a.suggestions.some((s) => s.level === 'check' && s.text.includes('null of the first length mode')));
     assert.ok(a.suggestions.some((s) => s.level === 'try' && s.text.includes('from the front wall')));
     assert.deepEqual([...m.flags].sort(), ['front-notch', 'length-mode']);
   });

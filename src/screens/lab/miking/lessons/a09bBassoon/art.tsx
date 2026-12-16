@@ -68,7 +68,7 @@ export const BASSOON_ART: LessonArt = windLessonArt({
   setting: {
     before: [
       { title: 'ASK THE PLAYER FIRST', text: 'Seat strap or harness, and how much does the bassoon move? Which notes does the part use — the lowest B♭, the top? What sound do they want: the section’s foundation, a solo line, a separated part over a band? Hear the bassoon unamplified first, across its range, quiet and loud.' },
-      { title: 'WORK WITH THE BASSOON AS IT IS', text: 'The bocal is delicate, and the instrument is the player’s. Ask before touching it; nothing is clamped or taped to the bocal, a joint, a rod or a pad, and no clip goes on without their agreement.' },
+      { title: 'WORK WITH THE BASSOON AS IT IS', text: 'The bocal is delicate, and the instrument is the player’s. Ask before touching it; nothing is clamped or taped to the bocal, a rod or a pad, and no clip goes on without their agreement.' },
     ],
     hearing: 'Protect your hearing during rehearsals and soundcheck: the brass and percussion behind a woodwind section can be loud for long stretches. NIOSH advises no more than 85 dBA averaged over 8 hours a day, halving the time for every 3 dB above that; the US legal limit (OSHA) is 90 dBA for 8 hours, halving the time for every 5 dB above that. These are limits for PEOPLE, measured where a person listens — a mic’s maximum SPL rating says nothing about it. Keep monitor levels down and use hearing protection where it is loud.',
     sectionLanding: 'Tap anything in the section — or step through ITEM — to see what it means for a bassoon mic. There is nothing to answer yet.',

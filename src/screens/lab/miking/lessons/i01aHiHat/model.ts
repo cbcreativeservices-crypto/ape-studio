@@ -77,7 +77,7 @@ export const HAT_ZONES: DocumentedZone[] = [
     requires: { micTypeIds: ['sdcCard'] },
     drawn: bandDrawn(HAT, BAND.top),
     start: toward(BAND.top, { r: 0.55, h: 0.5 }, at(HAT, 40, TH_FAR, 0)),
-    tendency: 'A clear hi-hat with the stick’s detail, and the pair itself shading the snare. Toward the edge tends to bring more of the lower tones; toward the cup more of the high overtones — tendencies to check by ear.',
+    tendency: 'A clear hi-hat with the stick’s detail, and the pair itself shading the snare. Toward the edge tends to bring more of the lower frequencies; toward the cup more of the high overtones — tendencies to check by ear.',
     checks: ['The pair hides the snare from the mic', 'Clear of the stick and the player’s left arm', 'The pair opened all the way, and the mic still clear'],
   },
   {

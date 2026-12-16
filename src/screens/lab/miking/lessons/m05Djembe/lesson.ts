@@ -761,7 +761,7 @@ export const M05_LESSON: HandLesson = {
     },
     before: {
       ask: 'Ask for bass, tone, slap and the whole phrase at realistic dynamics, and every posture and movement: standing, sitting with the drum between the knees, holding or tilting it, or a stand. Note whether the opening stays clear and how the drum is supported.',
-      asIs: 'Never require the player to sit or stand unnaturally for a mic, alter how they support the drum, prop it precariously or block its opening in the name of a recipe.',
+      asIs: 'Never require the player to sit or stand unnaturally for a mic, alter how they support the drum, prop it up in an unsafe way or block its opening just to copy a mic setup.',
     },
     worked: { default: 'dj.top.near' },
     clearWords: 'Clear of every slap and stroke, the wrists and knees, the feet — and the drum itself if it tilts. Clearance comes first, before any number — and the player stops before a real mic moves.',
@@ -810,7 +810,7 @@ export const M05_LESSON: HandLesson = {
     ],
     pairLearn: [
       'The upper and lower mics hear different parts of the sound field, at different times, and the air may push them in opposite directions. Bring up the upper mic alone, then the lower at a musically useful level; test bass, tones and slaps in mono — not just one stroke.',
-      'If the blend loses body or changes attack, move or aim one mic, compare the polarity switch, and evaluate again with any other open mics. Never reverse a channel just because it sits below the drum.',
+      'If the blend loses body or changes attack, move or aim one mic, compare the polarity switch, and evaluate again with any other open mics. Flipping the low mic is a common first thing to try, because the two mics usually start opposite. Keep the flip only if it sounds better in mono, at matched level.',
       'What you just saw: sound reaches two mics at different times; summed, the delayed copy cancels at each frequency where it is half a period late, or 1½, 2½ … periods late. A 180° polarity flip swaps the notches and peaks; it does not remove the travel-time difference or align every frequency.',
     ],
     pairWarn: 'The notch POSITIONS follow from the arrival-time difference; their DEPTH depends on the two levels, which this model takes from distance alone (1/r) — that does not hold this close to a drumhead, so read the depths as illustrative only. Judge the pair by ear, in mono, at matched levels.',

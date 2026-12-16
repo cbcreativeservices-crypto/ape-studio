@@ -336,7 +336,7 @@ export const STAGE4_EDIT: StageDef = {
       notices: [
         {
           kind: "safety",
-          text: "Judge restoration at a normal listening level, and take breaks. Repeated close listening to the same damaged passage at high level is a common way for people working in audio to lose hearing, and it does not feel loud while it is happening."
+          text: "Judge restoration at a normal listening level, and take breaks. Listening to the same damaged passage again and again at a high level can damage your hearing for good, and it often does not feel loud while it is happening."
         }
       ],
       fields: [
@@ -344,7 +344,7 @@ export const STAGE4_EDIT: StageDef = {
           fieldId: "problem_list",
           label: "Problems found",
           kind: "table",
-          help: "One row per problem. The chosen action is the decision this whole stage exists to make well.",
+          help: "One row per problem. The chosen action is the decision this whole stage exists to make well. ADR means re-recording a spoken line in a studio, in time with the original.",
           columns: [
             { columnId: "pb_where", label: "Where", kind: "text" },
             {
@@ -620,7 +620,7 @@ export const STAGE4_EDIT: StageDef = {
   activity: {
     activityId: "repair-without-overprocessing",
     title: "Repair without overprocessing",
-    prompt: "An interview has come out of the assembly with five things wrong with it, and somebody enthusiastic has already decided what to do about all five. Two of those decisions will make the program worse than leaving the problem alone. Work out which, fix the decisions, and put a working method around them so the next five are judged properly.",
+    prompt: "An interview has come out of the assembly with five things wrong with it, and somebody enthusiastic has already decided what to do about four of them. Two of those decisions will make the program worse than leaving the problem alone. Work out which, fix the decisions, and put a working method around them so the next five are judged properly.",
     onlyFor: ["podcast", "live"],
     seed: {
       "edit.review_done": "all",
@@ -644,6 +644,6 @@ export const STAGE4_EDIT: StageDef = {
       ]
     },
     passWhen: "Every problem row carries an action, including the dropout that had none; neither of the two subtle problems is still set to re-record or ADR; a processing order is written down; the comparison method includes listening to the removed signal and level-matched comparison; the artifact check is no longer outstanding; breaths are no longer being removed wholesale; and the preferred take records a reason beyond being the quietest.",
-    debrief: "Two of the five original decisions were the expensive kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session, a favor and a performance that will not match the one around it — and ADR for the same reason is worse. Meanwhile the one row with no decision at all was the genuinely serious one: half a word missing from the remote feed, which no amount of processing repairs and which needs either the guest's local file or a re-record of that line. Notice the pattern. Effort was being spent in inverse proportion to severity, which is what happens whenever repairs are judged soloed and one at a time. The working method fixes it better than any individual decision: listen to what you are removing, match the levels, and judge it in the mix."
+    debrief: "Two of the four original decisions were the wrong kind. Re-recording a guest to remove a mouth noise nobody would notice costs a session, a favor and a performance that will not match the one around it. Repairing clicks that are only audible when you listen for them can leave marks that are easier to hear than the clicks. Meanwhile the one row with no decision at all was the genuinely serious one: half a word missing from the remote feed, which no amount of processing repairs and which needs either the guest's local file or a re-record of that line. Notice the pattern. Effort was being spent in inverse proportion to severity, which is what happens whenever repairs are judged soloed and one at a time. The working method fixes it better than any individual decision: listen to what you are removing, match the levels, and judge it in the mix."
   }
 };

@@ -29,7 +29,7 @@ const pages: LessonPages = {
     title: 'How it makes its sound',
     goal: 'See how a stroke becomes sound — the bar bends, rings in many shapes at once, and sends sound out all around — and why it must hang freely.',
     credit: { scenarios: ['tri.snd.1', 'tri.snd.2', 'tri.snd.3'], interactive: 'soundPath', note: 'Step the stroke through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'The triangle is a bar, bent: struck, it rings in many shapes at once whose pitches are not whole-number steps apart — a shimmer, not one note. It rings only while it hangs freely; a hand on the metal stops it.',
+    takeaway: 'The triangle is a bar, bent: struck, it rings in many shapes at once whose pitches are not whole-number multiples of the lowest — a shimmer, not one note. It rings only while it hangs freely; a hand on the metal stops it.',
   },
   setting: {
     title: 'Where it sits',
@@ -82,12 +82,12 @@ const scenarios: MikingScenario[] = [
     id: 'tri.snd.1',
     page: 'sound',
     prompt: 'Why does a triangle sound like a shimmer rather than one clear note?',
-    options: ['Its bar rings in many shapes whose pitches are not whole-number steps apart', 'The open corner lets air rush out of the triangle and whistle at its own pitch', 'The beater bounces several times on each single stroke'],
-    correct: 'Its bar rings in many shapes whose pitches are not whole-number steps apart',
+    options: ['Its bar rings in many shapes whose pitches are not whole-number multiples of the lowest', 'The open corner lets air rush out of the triangle and whistle at its own pitch', 'The beater bounces several times on the bar on each single stroke'],
+    correct: 'Its bar rings in many shapes whose pitches are not whole-number multiples of the lowest',
     explain: 'A struck bar rings in many shapes at once. For a bar held at neither end their pitches sit about 1 : 2.76 : 5.40 … — not the 1 : 2 : 3 of a plain note — so the ear hears a bright shimmer with no single fixed pitch.',
     why: {
       'The open corner lets air rush out of the triangle and whistle at its own pitch': 'There is no air column: the metal bar itself vibrates. The open corner lets the bar ring freely around its bends.',
-      'The beater bounces several times on each single stroke': 'One clean stroke still shimmers: the shimmer is in the bar’s own shapes.',
+      'The beater bounces several times on the bar on each single stroke': 'One clean stroke still shimmers: the shimmer is in the bar’s own shapes.',
     },
   },
   {
@@ -287,8 +287,8 @@ const scenarios: MikingScenario[] = [
     id: 'tri.rec.3',
     page: 'context',
     prompt: 'FROM EARLIER · Why is a live triangle spot kept out of the player’s wedge?',
-    options: ['Its attack can feed back or sound too sharp in it', 'The triangle simply cannot be heard in a wedge at all', 'A wedge changes the triangle’s pitch as it rings'],
-    correct: 'Its attack can feed back or sound too sharp in it',
+    options: ['It adds feedback risk and can sound too sharp there', 'The triangle simply cannot be heard in a wedge at all', 'A wedge changes the triangle’s pitch as it rings'],
+    correct: 'It adds feedback risk and can sound too sharp there',
     explain: 'The bright, brief attack is easy to hear acoustically nearby; in a wedge it raises the feedback risk and can sound uncomfortably sharp. Send only what the player needs.',
     why: {
       'The triangle simply cannot be heard in a wedge at all': 'It can — the question is whether it helps the player, and at what risk.',
@@ -475,12 +475,12 @@ const diagnostic: DiagnosticItem[] = [
     id: 'tri.q.3',
     covers: 'sound',
     prompt: 'Why has a triangle no single fixed pitch?',
-    options: ['Its bar’s shapes ring at pitches not in whole-number steps', 'The open corner lets the pitch slowly leak away while it rings', 'It is retuned to a new note before each concert'],
-    correct: 'Its bar’s shapes ring at pitches not in whole-number steps',
+    options: ['Its bar’s pitches are not whole-number multiples of the lowest', 'The open corner lets the pitch slowly leak away while it rings', 'It is retuned to a new note before each concert it plays'],
+    correct: 'Its bar’s pitches are not whole-number multiples of the lowest',
     explain: 'A struck bar rings in many shapes whose pitches are not 1 : 2 : 3 — the ear hears a shimmer, not a note.',
     why: {
       'The open corner lets the pitch slowly leak away while it rings': 'The open corner lets the bar ring freely; the shimmer comes from its shapes.',
-      'It is retuned to a new note before each concert': 'It is not tuned to a note; the shimmer is the bar’s nature.',
+      'It is retuned to a new note before each concert it plays': 'It is not tuned to a note; the shimmer is the bar’s nature.',
     },
   },
   {
@@ -529,7 +529,7 @@ export const I06A_LESSON: Lesson = {
   predictions,
   orient: [
     { title: 'WHAT IT IS', text: 'A steel rod bent into a triangle, with one corner left open. It hangs freely from a clip by a thin line and is struck with a steel beater. The metal itself vibrates: an idiophone.', src: 'PAS-ECV01' },
-    { title: 'WHERE YOU MEET IT', text: 'In orchestras, concert bands and percussion sections, in the studio and on stage — often one of several small instruments a percussionist moves between. (Whole percussion sections and the orchestra come later, in Lab 5.)', src: 'LESSON-TRI' },
+    { title: 'WHERE YOU MEET IT', text: 'In orchestras, concert bands and percussion sections, in the studio and on stage — often one of several small instruments a percussionist moves between. (Whole percussion sections and the orchestra are in Miking Lab 5: Ensembles & Voice.)', src: 'LESSON-TRI' },
     { title: 'WHAT IT DOES IN THE MUSIC', text: 'Bright accents, a long shimmering ring, rolls inside a closed corner — and cutoffs, when the player closes their fingers around it. The end of each note is played too.', src: 'PAS-1906' },
     { title: 'ITS SIZE', text: 'Concert triangles run from about 10 to 30 cm (4–12 in) a side; 15–23 cm (6–9 in) is typical. This lab draws an 8 in (20 cm) triangle of ½ in (13 mm) steel rod.', src: 'PAS-ECV01' },
   ],
@@ -537,7 +537,7 @@ export const I06A_LESSON: Lesson = {
     stages: [
       { title: 'The beater strikes', text: 'The steel beater strikes the base with a push away from the player. That brief contact is where the ATTACK begins.', byVariant: { mounted: 'A beater (or two) strikes a lower side of the mounted triangle. That brief contact is where the ATTACK begins.' } },
       { title: 'The bar bends', text: 'The rod bends in its lowest shapes — drawn here much larger than it really moves. The triangle is a bar, bent around two corners.' },
-      { title: 'It rings in many shapes', text: 'The whole rod rings in many shapes at once. Their pitches are not whole-number steps apart, so the ear hears a bright shimmer — no single fixed pitch.' },
+      { title: 'It rings in many shapes', text: 'The whole rod rings in many shapes at once. Their pitches are not whole-number multiples of the lowest, so the ear hears a bright shimmer — no single fixed pitch.' },
       { title: 'Sound leaves all around', text: 'Sound leaves all along the rod, in many directions. Hanging freely from its line, it rings on — until the player lets it fade or closes their fingers around it.' },
     ],
     attack: 'The start of each stroke: the steel beater’s brief contact with the bar. A mic close to where the beater lands, or aimed straight at it, tends to hear more of a metallic tick; the beater and the spot change it before the mic does.',

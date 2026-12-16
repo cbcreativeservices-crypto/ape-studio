@@ -79,7 +79,7 @@ type ZoneT = Omit<DocumentedZone, 'start'>;
 export const BASS_FRONT: ZoneT = {
   id: 'ub.front',
   label: 'Out in front, just above the bridge',
-  band: 'Start about 15–30 cm (6–12 in) out in front of the strings, a little above the bridge — about 6–15 cm up the strings from it — aimed back at the bridge and top.',
+  band: 'Start about 15–30 cm (6–12 in) out in front of the strings, a little above the bridge — about 6–15 cm (2.5–6 in) up the strings from it — aimed back at the bridge and top.',
   kind: 'sourced',
   src: 'S-BWS',
   quote: 'Place the microphone 6 inches to 1 foot out in front of the instrument above the bridge to create a well-defined, natural sound.',
@@ -117,7 +117,7 @@ export const BASS_FHOLE: ZoneT = {
 export const BASS_UNDER: ZoneT = {
   id: 'ub.under',
   label: 'Miniature under the strings, by the bridge',
-  band: 'Clip it to the two outer strings below the bridge and bring the capsule about 4–11 cm from the bridge’s foot, under the strings on the tailpiece side — between the strings and the top.',
+  band: 'Clip it to the two outer strings below the bridge and bring the capsule about 4–11 cm (1.5–4.5 in) from the bridge’s foot, under the strings on the tailpiece side — between the strings and the top.',
   kind: 'sourced',
   src: 'DPA-DB',
   quote: 'The spot under the bridge, between the strings and the deck, is a good position to mount a microphone',

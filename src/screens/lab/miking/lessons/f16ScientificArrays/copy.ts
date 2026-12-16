@@ -49,7 +49,7 @@ export const F16_COPY: Partial<LessonCopy> = {
     gain: 'ar.prac.gain',
     second: 'ar.prac.3',
     mixed: ['ar.mix.1', 'ar.mix.2', 'ar.mix.3'],
-    mixedIntro: 'Three cards from earlier modules, mixed: a mirror, a sample rate, and two recorders.',
+    mixedIntro: 'Three cards from earlier modules, mixed: a mirror, a sample rate, and a swapped channel.',
   },
   words: {
     instrument: 'array',

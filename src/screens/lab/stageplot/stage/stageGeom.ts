@@ -1420,6 +1420,13 @@ export function stageAxisWords(p: SpProject, axis: 'x' | 'y', frac: number): str
     if (d.side === 'after') return `${n} past the stage left edge`;
     return unit === '%' ? `${d.value}% of the way across from stage right` : `${n} from the stage right edge`;
   }
+  // in the round there is no upstage or downstage: the move pad says FAR SIDE (D98 17-29)
+  if (spShapeOf(p.stage) === 'round') {
+    const ref = spRoundRef(p.stage);
+    if (d.side === 'before') return `${n} past the far side’s edge`;
+    if (d.side === 'after') return `${n} past the ${ref} side’s edge`;
+    return unit === '%' ? `${d.value}% of the way from the far side to the ${ref} side` : `${n} from the far side’s edge`;
+  }
   if (d.side === 'before') return `${n} behind the upstage edge`;
   if (d.side === 'after') return `${n} in front of the downstage edge`;
   return unit === '%' ? `${d.value}% of the way down from upstage` : `${n} from the upstage edge`;

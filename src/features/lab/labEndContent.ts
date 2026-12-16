@@ -260,7 +260,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'An advanced mix moves through stages: set priorities, organize and route, process, check translation, deliver stems and files, then diagnose and repair.',
       'Shared processing needs a shared audio path: one compressor on the summed kit reacts to every drum at once.',
       'Parallel processing keeps the untouched signal in charge, with a processed copy underneath.',
-      'Two mics on one source pick it up at different times, and summed they comb the tone; a polarity flip can’t undo a delay.',
+      'Two mics at different distances hear one source at different times; added together, they cancel some frequencies (comb filtering), and a polarity flip can’t undo the delay.',
       'Width added by turning up the side is energy a mono fold can’t keep.',
     ],
     next: { route: 'MasteringLab', title: 'Mastering Lab: From Final Mix to Release', why: 'the last listening, decision and delivery stage after the mix' },
@@ -705,7 +705,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
   'miking-winds': {
     recap: [
       MIKING_ORDER,
-      'A wind sound starts at the lips, a reed, an air jet or bellows, and leaves through a bell, open holes, the embouchure, reeds or pipes.',
+      'A wind sound starts at the lips, a reed or an air jet, and leaves through a bell, open holes, the embouchure, reeds or pipes.',
       'Starting points stay clear of the mouth, the hands, the bell, the slide, the keys, the breath and the player’s movement.',
       MIKING_STARTS,
     ],
