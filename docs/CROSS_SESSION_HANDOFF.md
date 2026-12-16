@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-16 10:30 · ccode · 69022e2e
+changed: Electronics Workbench: a lesson you come back to is as you left it for the session (bench, task lines, quick checks, card answers, case jobs); cleared on sign-out, account change, fresh Guest Mode and START OVER (owner's answer "Remember the bench") [MD:D89]
+affects other side: nothing for the backend (in-memory only, nothing written to the device, no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): at its request test/safetyAuditFixes_20261214 now lists the Electronics screen among the onStartOver users
+needs: nothing from the backend; the owner's answers to the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-16 09:40 · ccode · b91a404a
 changed: Electronics Workbench: second bug-hunt pass, four fixes (hint order POWER ON last in L12/14/15, Lesson 17 BLOCK steps bring the symptom card to their symptom, L9 part before POWER, the guide's Show me obeys the bench's power lock and seven circuit steps keep POWER OFF first) [MD:D89]
 affects other side: nothing for the backend (lab code and guide data; no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): BenchLessonPage's Show me now checks the dock lock before a change; the shared guide engine was not touched
