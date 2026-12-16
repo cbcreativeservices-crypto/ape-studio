@@ -318,7 +318,7 @@ export const LESSON_14: ElectronicsLessonDef = {
   walkthrough: [
     {
       id: 'power_on',
-      anchor: ['ew.14.power', 'ew.14.readouts'],
+      anchor: ['ew.14.power', 'ew.14.drawing', 'ew.14.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
         'The input is 500 mV peak and the output 1 V peak, rising and falling with the input. The output trace covers the dashed trace: the gain of 2 gets all it asks for.',
@@ -327,7 +327,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     },
     {
       id: 'power_off',
-      anchor: ['ew.14.power', 'ew.14.readouts'],
+      anchor: ['ew.14.power', 'ew.14.drawing', 'ew.14.readouts'],
       do: 'Tap POWER and pick OFF.',
       notice: 'All three traces lie flat at 0 V. With the supply off, CIRCUIT and RF can be changed.',
       why: 'Changing a circuit while it is powered can damage parts and gives readings that mean nothing. The supply goes off before every circuit change.',
@@ -352,7 +352,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     },
     {
       id: 'power_on_inverting',
-      anchor: ['ew.14.power', 'ew.14.readouts'],
+      anchor: ['ew.14.power', 'ew.14.drawing', 'ew.14.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
         'The input is 500 mV peak and the output 1 V peak, upside down: when the input rises, the output falls. NON-INVERTING with RF 10 kΩ gives the same size the right way up.',
@@ -361,7 +361,7 @@ export const LESSON_14: ElectronicsLessonDef = {
     },
     {
       id: 'input_3v',
-      anchor: ['ew.14.input', 'ew.14.readouts'],
+      anchor: ['ew.14.input', 'ew.14.drawing', 'ew.14.readouts'],
       do: 'Tap INPUT and pick 3 V.',
       notice:
         'The dashed trace asks for 6 V peak, but the output runs flat at +4 V and −4 V, the limits in this model. The flat tops and bottoms are clipping.',

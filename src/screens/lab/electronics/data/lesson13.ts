@@ -292,7 +292,7 @@ export const LESSON_13: ElectronicsLessonDef = {
   walkthrough: [
     {
       id: 'power_on',
-      anchor: ['ew.13.power', 'ew.13.readouts'],
+      anchor: ['ew.13.power', 'ew.13.drawing', 'ew.13.readouts'],
       do: 'Tap POWER and pick ON.',
       notice:
         'The collector reads 5 V with CURRENT at 0 mA. No current flows through the 1 kΩ resistor, so no voltage is lost across it. The transistor is off: this is called cutoff.',
@@ -301,7 +301,7 @@ export const LESSON_13: ElectronicsLessonDef = {
     },
     {
       id: 'set_saturation',
-      anchor: ['ew.13.current', 'ew.13.readouts'],
+      anchor: ['ew.13.current', 'ew.13.drawing', 'ew.13.readouts'],
       do: 'Tap CURRENT and pick 4.8 mA.',
       notice:
         'The collector reads 200 mV (millivolts). 4.8 mA × 1 kΩ = 4.8 V is lost across the resistor, leaving 200 mV. The transistor is fully on: this is called saturation.',

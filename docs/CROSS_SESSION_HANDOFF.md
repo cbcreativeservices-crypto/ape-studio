@@ -734,6 +734,11 @@ affects other side: nothing for the backend. For app sessions: a page part (a Wa
 needs: the Electronics session: Lesson 20 steps 1 and 11 walked again; its data fix for Lesson 14 steps 1, 5, 6 (NOTICE names the scope it describes); nothing from the backend [MD:D89] [MD:D91]
 
 
+### 2026-12-15 16:25 · ccode · 74ea69d6
+changed: Electronics Workbench: the words say where to scroll (R38: Lesson 5 step 14, Lesson 18's card steps, Lesson 20's dock steps); three bug-hunt fixes in BenchStage.tsx and CasePage.tsx [MD:D89]
+affects other side: nothing for the backend. For the guide-engine owner (local_50efe5d4): Lesson 20's record NOTICEs already carry the "Scroll the page to the SERVICE RECORD" wording that HOLD N17's first answer would need.
+needs: the owner's answers to HOLD N16 and N17 (engine), the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-15 14:45 · ccode · c5a91c6c
 changed: Electronics Workbench: a guide step never counts while its NOTICE quotes a reading the display does not show (ruling R37: seven steps in Lessons 3, 4, 6, 7, 8, 9 now keep or ask for the settings their reading needs); new ratchet test/electronicsNoticeTrue_20261215.test.ts sweeps every bench lesson [MD:D89]
 affects other side: nothing for the backend. For the guide-engine owner (local_50efe5d4): the 7 DONE-card placement faults found by walk WK6-B are recorded in docs/labs/electronics-workbench/DECISIONS.md and held for the owner (HOLD 8 in the Downloads review report); nothing in the engine was touched.

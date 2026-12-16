@@ -294,3 +294,15 @@ describe('LEAD (code bug hunt, 2026-12-15): three small faults fixed', () => {
     assert.match(s, /\$\{e\.id in p\.before \? `Logged: \$\{p\.before\[e\.id\]\}` : 'Not taken yet'\}/);
   });
 });
+
+describe('LEAD (engine owner note, 2026-12-15): a NOTICE about the traces has the drawing among its spots', () => {
+  const step = (n: number, id: string) => LESSONS.find((l: { num: number }) => l.num === n).walkthrough.find((s: { id: string }) => s.id === id);
+  it('Lesson 14 steps 1, 2, 5, 6 (the traces) and Lesson 13 steps 1, 2 (the drawing prints VC and the current) light the drawing', () => {
+    for (const id of ['power_on', 'power_off', 'power_on_inverting', 'input_3v']) assert.ok(step(14, id).anchor.includes('ew.14.drawing'), `14 ${id}`);
+    for (const id of ['power_on', 'set_saturation']) assert.ok(step(13, id).anchor.includes('ew.13.drawing'), `13 ${id}`);
+  });
+  it('Lesson 13 step 3 keeps the strip only: its NOTICE quotes IB 25 µA, which only the strip shows', () => {
+    assert.deepEqual(step(13, 'set_bias_middle').anchor, ['ew.13.current', 'ew.13.readouts']);
+    assert.match(step(13, 'set_bias_middle').notice, /IB, the base current, reads 25 µA/);
+  });
+});
