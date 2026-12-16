@@ -334,7 +334,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
     {
       title: 'Not a substitute for site training',
       body: [
-        'This lab teaches awareness and judgment. It does not replace a site induction (the safety briefing a venue or employer gives before you start work), a risk assessment, the maker’s instructions, local law, workplace training or a specialist’s qualification.',
+        'This lab teaches awareness and judgment. It does not replace a site orientation (the safety briefing a venue or employer gives before you start work), a risk assessment, the maker’s instructions, local law, workplace training or a specialist’s qualification.',
       ],
     },
   ],

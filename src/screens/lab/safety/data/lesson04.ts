@@ -24,8 +24,8 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
   points: [
     'Control the task first, then choose PPE. Protective equipment is the last line of defense and never makes an uncontrolled major hazard acceptable.',
     'Hearing protection must fit, be in good condition, work with what you need to hear, and block enough sound without cutting you off more than necessary.',
-    'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program that includes training and a fit check.',
-    'Gloves can catch in moving machinery, so they are not worn everywhere. No glove or generic PPE protects against live electricity or permits work on energized equipment.',
+    'Match equipment to the task: protective footwear and suitable handling gloves for moving gear; eye protection where particles can fly; head protection where an area requires it; high-visibility clothing around vehicles. Breathing protection is only for a task that calls for it, under a program that includes a medical check, a fit test and training.',
+    'Gloves can catch in moving machinery, so they are not worn everywhere. No ordinary glove or general-purpose PPE protects against live electricity, and none permits work on energized equipment.',
     'Use the right tool for the job, inspect it first, secure the work, and never improvise cutting or prying. Cut cable ties with a flush cutter, away from people, with eye protection, and take damaged tools out of use.',
   ],
   figure: {
@@ -363,7 +363,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     {
       title: 'Breathing protection',
       body: [
-        'Choosing a respirator depends on what is in the air and how much. It needs an assessment, fitting and training under a program. This lab does not teach respirator selection; it teaches when to hold and ask for that assessment.',
+        'Choosing a respirator depends on what is in the air and how much. It needs an assessment, a medical check, a fit test and training under a program. This lab does not teach respirator selection; it teaches when to hold and ask for that assessment.',
       ],
     },
     {

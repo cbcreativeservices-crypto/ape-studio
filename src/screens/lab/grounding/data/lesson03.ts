@@ -27,15 +27,15 @@ export const LESSON_03: LessonDef = {
     'Plan from the input current printed on each device’s rating label (its nameplate), in amps. An amplifier’s audio output watts are not its AC power draw, and a speaker’s peak watt figure cannot be turned into the current it draws from the wall.',
     'For AC equipment, volts times amps gives volt-amperes (VA). Real watts are VA times the power factor, a number from 0 to 1 that depends on the equipment. So dividing watts by volts gives the right amps only when the power factor is 1. That is why the maker’s current figure and its start-up information come first.',
     'The weakest rating in the path sets the limit: the circuit, a power strip, an extension cord or a connector. A 15 A strip on a 20 A circuit is still a 15 A path.',
-    'Cords and reels have limits too: long runs lose voltage, and a coiled reel under heavy load can overheat, so follow the maker’s rating. Power strips are never plugged one into another (daisy-chained), and power distribution is never put together from whatever cords and strips are at hand.',
+    'Cords and reels have limits too: long runs lose voltage, and a coiled reel under heavy load can overheat, so follow the maker’s rating. Power strips are never plugged one into another (daisy-chained), and power distribution is never put together from whatever cords and strips are at hand. An ordinary power strip plugs straight into a wall outlet, not into an extension cord, unless its maker’s instructions allow it.',
   ],
   figure: {
     caption:
-      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits (each is the wiring fed by one breaker); 230 V systems follow the same idea. Each runs from its breaker through a rated cord and strip to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
+      'A conceptual drawing (not a wiring guide) of two verified 120 V branch circuits (each is the wiring fed by one breaker); 230 V systems follow the same idea. Each runs from its breaker through the venue’s rated feed to a strip or distribution unit, and on to equipment cards showing nameplate current. A meter beside each circuit compares its total with the weakest rating in its path.',
     key: [
       'Breaker (circuit rating, A)',
       'Circuit A / Circuit B',
-      'Rated cord (A)',
+      'Rated feed (A)',
       'Power strip / rack distribution (A)',
       'Equipment card (nameplate input current, A)',
       'Existing load (already on the circuit)',
@@ -187,7 +187,7 @@ export const LESSON_03: LessonDef = {
   ],
   checkUnit: 'l03_check',
   takeaway:
-    'Plan power from real nameplate currents and verified distribution (circuit, cord and strip), never from free outlets or assumptions.',
+    'Plan power from real nameplate currents and verified distribution (circuit, feed and strip), never from free outlets or assumptions.',
   // Exact live glossary names only (Comp A check 2026-11-29 + cable lab list 2026-08-15).
   glossary: ['Circuit Breaker', 'Branch circuit', 'Power Factor', 'Inrush Current', 'Voltage Drop'],
   details: [
@@ -227,12 +227,12 @@ export const LESSON_03: LessonDef = {
     {
       id: 't_drawing',
       anchor: 'ge.03.drawing',
-      says: 'The drawing shows two separate circuits, A and B. Each one runs from its breaker through a cord and a strip or distribution unit, and each part has a rating in A (amperes).',
+      says: 'The drawing shows two separate circuits, A and B. Each one runs from its breaker through a rated feed to a strip or distribution unit, and each part has a rating in A (amperes).',
     },
     {
       id: 't_key',
       anchor: 'ge.03.key',
-      says: 'The key names the breaker, the cord, the strip, the equipment cards, the existing load and the weakest rating.',
+      says: 'The key names the breaker, the feed, the strip, the equipment cards, the existing load and the weakest rating.',
     },
     {
       id: 't_cards',

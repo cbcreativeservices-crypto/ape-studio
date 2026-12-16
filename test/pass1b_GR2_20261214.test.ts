@@ -300,7 +300,7 @@ describe('G-ART2-004 · Lesson 3: the strip’s tag never covers the cord’s ta
         assert.ok(T.strip.x + T.strip.w <= box.strip.x + box.strip.w + 0.01, `${at}: the strip’s tag runs off the strip`);
         // the tag boxes counted are the real ones: the font's own widths
         assert.ok(OSWALD_MEDIUM.width(T.stripText, L.fs.part, 0.4) + 8 <= T.strip.w + 0.05, `${at}: strip tag wider than counted`);
-        assert.ok(OSWALD_MEDIUM.width(`CORD ${c === 'A' ? 15 : 20} A`, L.fs.part, 0.4) + 8 <= T.cord.w + 0.05, `${at}: cord tag wider than counted`);
+        assert.ok(OSWALD_MEDIUM.width(`FEED ${c === 'A' ? 15 : 20} A`, L.fs.part, 0.4) + 8 <= T.cord.w + 0.05, `${at}: cord tag wider than counted`); // the tag reads FEED since Comp B F-0022 (owner 2026-12-16)
         assert.ok(Math.abs(T.strip.h - (L.fs.part * 1.25 + 2)) < 1e-9);
       }
   });
@@ -341,7 +341,7 @@ describe('G-ART2-004 · Lesson 3: the strip’s tag never covers the cord’s ta
       const { L, box, T, p } = tagsAt(g, c, sb);
       const w = DIST.tagW(`${p[2].label} ${DIST_M.fmtA(p[2].ratingA)}`, L.fs.part);
       const strip: Rect = { x: box.strip.x + (box.strip.w - w) / 2, y: box.strip.y - 1 + (box.strip.h - T.strip.h) / 2, w, h: T.strip.h };
-      const cord: Rect = { ...T.cord, y: box.cordLabel.y - L.fs.part * 0.72 - 1 };
+      const cord: Rect = { ...T.cord, w: DIST.tagW(`CORD ${DIST_M.fmtA(p[1].ratingA)}`, L.fs.part), y: box.cordLabel.y - L.fs.part * 0.72 - 1 }; // the tag then read CORD (FEED since 2026-12-16)
       return { x: Math.min(cord.x + cord.w, strip.x + strip.w) - Math.max(cord.x, strip.x), y: cord.y + cord.h - strip.y };
     };
     const a = old(GLASS[4], 'B', '20');

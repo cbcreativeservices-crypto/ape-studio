@@ -128,7 +128,7 @@ export const LESSON_09: LessonDef = {
         id: 'l09_card_transformer',
         title: 'Route D: beside the dimmer rack',
         details: [
-          'The shortest path runs right alongside a dimmer rack with a large transformer.',
+          'This short path runs right alongside a dimmer rack with a large transformer.',
           'Dimmers can create buzz, and transformers create strong low-frequency magnetic fields.',
         ],
         choices: [
@@ -144,7 +144,7 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'c_short',
-            text: 'Fine, because it is the shortest path',
+            text: 'Fine, because it is a short path',
             why: 'Short is good, but being close to a strong source matters more than a few extra feet of cable.',
           },
         ],

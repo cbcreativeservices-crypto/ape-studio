@@ -43,17 +43,17 @@ export type PathPart = { part: 'breaker' | 'cord' | 'strip' | 'distribution'; la
 /** The short printed name of a part, for a strip too short for its full name
  *  beside the cord's tag. "DIST." is the page's own short word for the rack
  *  distribution (the B STRIP readout: "20 A DIST."). Pass-1 redo G-ART2-004. */
-export const PART_SHORT: Readonly<Record<PathPart['part'], string>> = { breaker: 'BREAKER', cord: 'CORD', strip: 'STRIP', distribution: 'DIST.' };
+export const PART_SHORT: Readonly<Record<PathPart['part'], string>> = { breaker: 'BREAKER', cord: 'FEED', strip: 'STRIP', distribution: 'DIST.' };
 export function pathParts(c: CircuitId, stripB: StripB): PathPart[] {
   if (c === 'A')
     return [
       { part: 'breaker', label: 'BREAKER', ratingA: 15 },
-      { part: 'cord', label: 'CORD', ratingA: 15 },
+      { part: 'cord', label: 'FEED', ratingA: 15 },
       { part: 'strip', label: 'STRIP', ratingA: 15 },
     ];
   return [
     { part: 'breaker', label: 'BREAKER', ratingA: 20 },
-    { part: 'cord', label: 'CORD', ratingA: 20 },
+    { part: 'cord', label: 'FEED', ratingA: 20 },
     stripB === '15' ? { part: 'strip', label: 'STRIP', ratingA: 15 } : { part: 'distribution', label: 'DISTRIBUTION', ratingA: 20 },
   ];
 }

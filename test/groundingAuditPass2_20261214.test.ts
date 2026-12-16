@@ -372,7 +372,7 @@ describe('3. the words each finding asked for', () => {
     assert.doesNotMatch(all(3), /\bsockets?\b/i);
     assert.doesNotMatch(guideText('l03_distribution'), /\bsockets?\b/i);
     has(guideText('l03_distribution'), 'An outlet is not a circuit', 'the Lesson 3 screen guide');
-    assert.equal(tourOf(3, 't_drawing'), 'The drawing shows two separate circuits, A and B. Each one runs from its breaker through a cord and a strip or distribution unit, and each part has a rating in A (amperes).');
+    assert.equal(tourOf(3, 't_drawing'), 'The drawing shows two separate circuits, A and B. Each one runs from its breaker through a rated feed to a strip or distribution unit, and each part has a rating in A (amperes).');
     has(all(3), 'No one has confirmed what else is on these circuits. Both meters show NOT VERIFIED instead of a total, because a total without every load would be a guess.', 'L3');
     gone(all(3), 'what else is on this circuit. The meter shows', 'L3');
     has(all(3), '(each is the wiring fed by one breaker)', 'L3');

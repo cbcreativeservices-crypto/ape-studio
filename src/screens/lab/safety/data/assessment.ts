@@ -352,7 +352,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_lane',
-        text: 'Stay out of the lift-truck lane. Use the pedestrian lane, and have the dock lead and the forklift operator agree a time and place to move the cases',
+        text: 'Stay out of the lift-truck lane. Use the pedestrian lane, and have the dock lead and the forklift operator agree on a time and place to move the cases',
         why: 'Right. Keep people out of the vehicle’s path and coordinate with the authorized people.',
       },
       {
@@ -532,7 +532,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'c_call',
-        text: 'Call emergency services and the site medical team at once. Start rapid cooling as the dispatcher directs, with shade and cool water on the skin, stay with them, and give no drinks while they are confused',
+        text: 'Call emergency services and the site medical team at once. Start rapid cooling right away and follow the dispatcher, with shade and cool water on the skin, stay with them, and give no drinks while they are confused',
         why: 'Right. Suspected heat stroke is an emergency: call for help and start rapid cooling while it comes.',
       },
       {
@@ -543,7 +543,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
     ],
     correctId: 'c_call',
-    rationale: 'Confusion and slurred speech in the heat are treated as an emergency: call for help and start rapid cooling as directed.',
+    rationale: 'Confusion and slurred speech in the heat are treated as an emergency: call for help and start rapid cooling at once.',
     lessonRef: 's12_outdoor',
   },
 

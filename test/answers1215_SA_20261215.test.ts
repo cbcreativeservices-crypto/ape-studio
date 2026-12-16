@@ -142,10 +142,10 @@ describe('owner answers 2026-12-15 · SA · T5: reference pages 16 and 17', () =
     assert.equal(item('during_zones'), 'Keep restricted zones in place.');
     assert.equal(item('after_transport'), 'Arrange transport with a rested driver.');
   });
-  it('the note names no mark the page does not have (it has one practice tick)', () => {
+  it('the note names no mark the page does not have (it has one practice check mark)', () => {
     assert.equal(
       REF.CHECKLIST_NOTE,
-      'This checklist is an educational reminder, not a real-site sign-off. A tick here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If a high-consequence item is unknown, hold and confirm before work goes ahead.',
+      'This checklist is an educational reminder, not a real-site sign-off. A check mark here is for practice only. On a real job, an item that seems not to apply, or that no one can confirm, does not mean there is no hazard. If a high-consequence item is unknown, hold and confirm before work goes ahead.',
     );
     assert.doesNotMatch(REF.CHECKLIST_NOTE, /marked|"/);
   });
@@ -166,7 +166,7 @@ describe('owner answers 2026-12-15 · SA · T5: reference pages 16 and 17', () =
         'Communicate hazards before they become incidents.',
       ],
     );
-    assert.equal(item('before_induction'), 'Complete the site induction.');
+    assert.equal(item('before_induction'), 'Complete the site orientation.');
     assert.equal(item('before_authorized'), 'Confirm the authorized personnel.');
     assert.equal(item('during_levels'), 'Monitor levels.');
     assert.equal((REF.PREPRODUCTION_CHECKLIST as AnyRec[]).flatMap((s) => s.items).length, 25);

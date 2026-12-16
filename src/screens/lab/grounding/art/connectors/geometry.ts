@@ -102,7 +102,7 @@ export const LABELS: readonly FigLabel[] = [
   { x: NEMA.bladeN.cx, y: 76, text: 'N', fs: 11, color: INK.N, align: 'center', w: 20, face: 'bold' },
   // 1 unit under the ground pin, as before the pin moved up 4.8 units (answer A2)
   { x: 60, y: 97.2, text: 'PE', fs: 10, color: INK.PE, align: 'center', w: 26, face: 'bold' },
-  { x: 60, y: 121, text: 'narrow L · wide N', fs: 9, color: INK.muted, align: 'center', w: 110, face: 'body' },
+  { x: 60, y: 121, text: 'L left · N right', fs: 9, color: INK.muted, align: 'center', w: 110, face: 'body' },
 
   { x: 180, y: 8, text: 'IEC C13 / C14', fs: 10, color: INK.title, align: 'center', w: 110 },
   { x: 180, y: 22, text: 'mating face', fs: 9.5, color: INK.muted, align: 'center', w: 110, face: 'body' },

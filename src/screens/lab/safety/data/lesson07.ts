@@ -76,7 +76,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         id: 'inside',
         label: 'b = 0.4 m, x = 0.1 m',
         caption:
-          'The projection is 0.1 m from center with 0.4 m to the edge: INSIDE the base in this idealized plane. That describes the model only, not an approved or stable installation.',
+          'The projection is 0.1 m from center and the edge is 0.4 m from center, so it has 0.3 m to spare: INSIDE the base in this idealized plane. That describes the model only, not an approved or stable installation.',
       },
       {
         id: 'threshold',
@@ -93,7 +93,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'cond_unknown_rating',
         label: 'Unknown rating',
-        caption: 'Even with the projection inside, no one knows whether the stand and mount are rated for this load. The ideal result does not decide.',
+        caption: 'Wherever the projection falls in the model, no one knows whether the stand and mount are rated for this load. The ideal result does not decide.',
         alert: 'HOLD. An unknown rating needs the maker’s information or a qualified check before use.',
       },
       {

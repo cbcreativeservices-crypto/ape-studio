@@ -183,8 +183,8 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_call',
-            text: 'Call emergency services, send someone for the AED from beside the box office, and follow the dispatcher’s instructions',
-            why: 'Right. Call, get the AED, follow the dispatcher. These can happen at the same time with more than one person.',
+            text: 'Call emergency services, send someone for the AED from beside the box office, and start chest compressions as the dispatcher talks you through them',
+            why: 'Right. Call, get the AED, and start chest compressions as the dispatcher guides you. These can happen at the same time with more than one person.',
           },
           {
             id: 'b_wait',
@@ -218,12 +218,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'b_alarm',
             text: 'Close the door, raise the alarm, alert others, evacuate by the planned route, and do not go back in',
-            why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire service says it is clear.',
+            why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.',
           },
           {
             id: 'c_look',
             text: 'Go in to find where the smoke is coming from',
-            why: 'This choice is a safety-critical failure. Stay clear of smoke. Finding the source is for the fire service.',
+            why: 'This choice is a safety-critical failure. Stay clear of smoke. Finding the source is for the fire department.',
             dangerous: true,
           },
         ],
@@ -343,7 +343,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         },
         {
           id: 'b_auth',
-          text: 'Only when the fire service or emergency lead says it is clear',
+          text: 'Only when the fire department or emergency lead says it is clear',
           why: 'Right. No re-entry until authorized.',
         },
         {

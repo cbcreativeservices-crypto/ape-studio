@@ -184,7 +184,7 @@ describe('4. the guides quote the screens’ real names', () => {
   const NAMES: Record<string, string[]> = {
     l03_distribution: [
       'EQUIPMENT', 'CIRCUIT', 'B STRIP', 'UPSTREAM', 'VERIFIED', 'UNKNOWN', '20 A DISTRIBUTION', '15 A STRIP', 'UNPLUG ALL',
-      'METER', 'EXISTING', 'BREAKER', 'CORD', 'STRIP', 'KEY', 'SUBWOOFER', 'LIGHTING',
+      'METER', 'EXISTING', 'BREAKER', 'FEED', 'STRIP', 'KEY', 'SUBWOOFER', 'LIGHTING',
       'WITHIN THE STATED RATINGS', 'EXCEEDS', 'NOT VERIFIED', 'QUICK CHECKS',
     ],
     l04_grounding_paths: [

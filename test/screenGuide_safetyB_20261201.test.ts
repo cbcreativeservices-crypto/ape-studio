@@ -157,7 +157,7 @@ describe('3. the guides quote the real names', () => {
     s13_communication: ['REQUESTS · OPEN ONE', 'TRY IT', 'THE DRAWING', 'WHO', 'REQUEST', 'REPLY CHOICES · UNDER TRY IT', 'A GOOD REPLY:', 'CLOSED LOOP', 'SAY IT', 'REPEAT BACK', 'CONFIRM', 'NAME THE CONCERN', 'HOLD OR STOP', 'OFFER A SAFER WAY', 'NOTIFY AND CONFIRM', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'The manager insists'],
     s14_emergency: ['THE DRAWING', 'Juniper Street Theater', 'FIND IT BEFORE WORK', 'EMERGENCIES · PRACTICE ONLY', 'STAGE', 'SEATING', 'MIX', 'LOBBY', 'BACKSTAGE CORRIDOR', 'EQUIPMENT ROOM', 'LOADING DOCK', 'PARKING LOT', 'ALT. ROUTE', 'ASSEMBLY AREA', 'BOX OFFICE', 'AED', 'AL', 'EL', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Before work: exits and an alternative route', 'Before work: the AED and the first-aid kit', 'Emergency: smoke in the equipment room'],
     ref_principles: ['THE TEN PRINCIPLES', 'People first'],
-    ref_checklist: ['BEFORE WORK', 'DURING WORK', 'AFTER WORK', 'CLEAR MY TICKS'],
+    ref_checklist: ['BEFORE WORK', 'DURING WORK', 'AFTER WORK', 'CLEAR MY CHECKS'],
   };
   /** Section heads the page builds by upper-casing the data's own words. */
   const UPPERED = new Set(['BEFORE WORK', 'DURING WORK', 'AFTER WORK']);

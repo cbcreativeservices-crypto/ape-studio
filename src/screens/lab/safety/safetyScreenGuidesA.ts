@@ -90,7 +90,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       start: 'Look at THE DRAWING: six task panels, each with its controls listed first and its PPE second, and the TOOL TRAY. Then answer the first of the TASK CARDS.',
     },
     seeing: [
-      'THE DRAWING: six task panels. Each lists its task controls first, beside a tick box, and its protective equipment second as chips: EAR, FOOT, GLOVE, EYE, HEAD and VEST.',
+      'THE DRAWING: six task panels. Each lists its task controls first, beside a check box, and its protective equipment second as chips: EAR, FOOT, GLOVE, EYE, HEAD and VEST.',
       'The OVERHEAD ZONE panel shows the dashed exclusion ZONE. Below, the TOOL TRAY: a FLUSH CUTTER, a UTILITY KNIFE and a cutter with a CRACKED HANDLE and a DEFECTIVE tag. The KEY names each one.',
     ],
     control: [

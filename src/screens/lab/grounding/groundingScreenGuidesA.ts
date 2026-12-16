@@ -26,7 +26,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       start: 'Tap EQUIPMENT and tap all six cards: they go on Circuit A. METER A reads 20.7 A against 15 A: EXCEEDS. Then share the load with Circuit B.',
     },
     seeing: [
-      'Two virtual 120 V branch circuits, A above and B below. Each runs from its BREAKER through a rated CORD to a STRIP, with the equipment cards on it. The KEY names every part.',
+      'Two virtual 120 V branch circuits, A above and B below. Each runs from its BREAKER through a rated FEED to a STRIP, with the equipment cards on it. The KEY names every part.',
       'Circuit A also carries an EXISTING 2 A load, plugged in somewhere else on the same circuit.',
       'METER A and METER B compare each total with the weakest rating in its path. The ratings that set the limit wear an amber ring.',
     ],
@@ -44,7 +44,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
     ],
     teaches: [
       'An outlet is not a circuit, and every load on a circuit counts, including ones you did not plug in.',
-      'The weakest rating in the path sets the limit: the breaker, the cord or the strip.',
+      'The weakest rating in the path sets the limit: the breaker, the feed or the strip.',
       'The meters compare numbers. They never certify a setup.',
     ],
     tryThis: [

@@ -78,7 +78,7 @@ const LINES: readonly [string, string, string, string][] = [
   // 020
   ['S-TXT1-020', L(1), 'Seen from the floor, a bolt on the clamp looks loose.', 'looks loose from the floor'],
   ['S-TXT1-020', L(8), 'The job goes on with an approved handling aid and enough crew.', 'carry on the job'],
-  ['S-TXT1-020', L(4), 'under a program that includes training and a fit check.', 'with training and fit.'],
+  ['S-TXT1-020', L(4), 'under a program that includes a medical check, a fit test and training.', 'with training and fit.'],
   ['S-TXT1-020', L(4), "title: 'Bench work is not part of this lab'", 'Bench work belongs elsewhere'],
   ['S-TXT1-020', L(7), 'and watch where the projection lands.', 'watch where it falls'],
   // 021 · 022

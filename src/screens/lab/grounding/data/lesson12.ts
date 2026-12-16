@@ -266,7 +266,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'b_object',
             text: 'Push them clear with a broom handle or another object',
-            why: 'Safety-critical failure. Improvising a rescue with objects is never part of your role. Keep clear and get the power cut by an authorized person.',
+            why: 'Safety-critical failure. This lab does not teach moving a person or a live source with an object. On a job you cannot be sure the object is dry and does not conduct. Keep clear and get the power cut by an authorized person.',
           },
           {
             id: 'c_call',

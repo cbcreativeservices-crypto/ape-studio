@@ -22,7 +22,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
   purpose:
     'A hazard is often caught because someone speaks up. This lesson practices saying “hold” clearly and respectfully, offering a better way, and bringing in the right person, even under pressure.',
   points: [
-    'Start with a pre-shift briefing: roles, the site induction (the venue’s safety briefing for new workers), the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
+    'Start with a pre-shift briefing: roles, the site orientation (the venue’s safety briefing for new workers), the hazards of the day, restricted zones, and how to report a concern. Include volunteers, freelancers and students, and check that everyone understood, whatever their language or access needs.',
     'Use clear commands and closed-loop communication: say it, have it repeated back, and confirm. Announce before energizing gear, sending a test signal or moving a load.',
     'A good safety reply names the concern, says stop or hold when needed, offers a safer alternative, and brings in the responsible person to confirm the plan.',
     'If someone in authority insists on an unsafe shortcut, keep the boundary and escalate through the site’s procedure. In immediate danger, stop and warn first; discuss later.',

@@ -76,7 +76,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-001', 'L1', 'The shared response has seven steps, in this order: Recognize; Stop or hold if needed;', 'Recognize →'],
   ['S-T-002', 'L1', 'A hazard is anything that could cause harm.', 'A hazard is a source of possible harm.'],
   ['S-T-003', 'L1', 'A warning sign is a weak control because it only works if people notice it, and in a crowd many will not.', 'the weakest kind of control'],
-  ['S-T-008', 'L1', 'a site induction (the safety briefing a venue or employer gives before you start work)', 'replace a site induction, a risk assessment'],
+  ['S-T-008', 'L1', 'a site orientation (the safety briefing a venue or employer gives before you start work)', 'replace a site induction, a risk assessment'],
   // Lesson 2
   ['S-T-010', 'L2', 'The A stands for A-weighting: the meter counts each part of the sound the way human ears hear it', 'are measured A-weighted (dBA), and'],
   ['S-T-011', 'L2', 'That needs a dosimeter, a meter worn through the day that adds up sound exposure.', 'is not a reliable dosimeter'],
@@ -134,7 +134,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-085', 'L13', 'a required emergency exit on the house-left side (the audience’s left)', null],
   ['S-T-085', 'L14', 'E2 house-left side exit on the audience’s left', null],
   ['S-T-085', 'ENV', 'At the house-right exit (the side exit door on the audience’s right)', 'In the house-right aisle, a stack'],
-  ['S-T-086', 'L13', 'the site induction (the venue’s safety briefing for new workers)', 'roles, the site induction, the hazards'],
+  ['S-T-086', 'L13', 'the site orientation (the venue’s safety briefing for new workers)', 'roles, the site induction, the hazards'],
   // Lesson 14
   ['S-T-093', 'L14', 'an AED is built to guide an untrained helper with its own spoken instructions', 'need separate qualified training'],
   ['S-T-093', 'L14', 'An AED is built to be used by a person without training, and it gives spoken instructions.', 'first aid need hands-on training'],

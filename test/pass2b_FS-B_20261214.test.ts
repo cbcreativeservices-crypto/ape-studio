@@ -225,7 +225,7 @@ describe('Screen guide B', () => {
     assert.ok(lesson(10).interaction.cards.some((c: AnyRec) => !c.critical && c.choices.some((x: AnyRec) => x.dangerous)));
   });
   it('S2-D-013: page 17 says ticks never count; it no longer says nothing counts', () => {
-    assert.deepEqual(G.ref_checklist.control, ['Tap an item to tick or untick it for practice. CLEAR MY TICKS empties every tick. Ticks are never saved and never count toward the lab.']);
+    assert.deepEqual(G.ref_checklist.control, ['Tap an item to check or uncheck it for practice. CLEAR MY CHECKS removes every check mark. Check marks are never saved and never count toward the lab.']);
     assert.ok(!read(`${SP}safetyScreenGuidesB.ts`).includes('Nothing is saved and nothing counts toward the lab.'));
   });
   it('X2-005: the quoted card title uses curly quotes', () => {

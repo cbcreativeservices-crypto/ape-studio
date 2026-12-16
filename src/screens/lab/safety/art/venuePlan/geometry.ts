@@ -71,7 +71,9 @@ export const STORED_CASE: Box = { x: 304, y: 138, w: 22, h: 14 };
 export const BAR: Box = { x: 292, y: 292, w: 54, h: 20 };
 export const WET = { cx: 262, cy: 290, rx: 14, ry: 8 } as const;
 export const WET_BARRIER: Box = { x: 243, y: 277, w: 38, h: 26 };
-export const CHECK_BOX: Box = { x: 226, y: 186, w: 122, h: 70 };
+// Three BEFORE lines since Comp B F-0019 (owner 2026-12-16): the box grew upward into the empty floor
+// under STORAGE (bottom edge unchanged at 256, clear of the corridor at 262).
+export const CHECK_BOX: Box = { x: 226, y: 164, w: 122, h: 92 };
 /** Conflict rings (BEFORE): the reroute at the exit doorway, the case on the
  *  accessible route. */
 export const CONFLICTS: readonly { x: number; y: number }[] = [
@@ -85,6 +87,7 @@ export const ZONES: readonly Zone[] = [{ anchor: 'sa.06.conflicts', ...CHECK_BOX
 export function routeCheck(view: View): { text: string; blocked: boolean }[] {
   return view === 'before'
     ? [
+        { text: 'Cases at the exit door: BLOCKS EXIT', blocked: true },
         { text: 'Reroute through the exit door: BLOCKS EXIT', blocked: true },
         { text: 'Case on the step-free route: BLOCKS ACCESS', blocked: true },
       ]

@@ -56,7 +56,7 @@ export const CAPSTONE_INTRO: {
         'An installed sound system in a hall used for worship services and meetings. Volunteers run it each week.',
       ratings: [
         'Supply: nominal 120 V / 60 Hz (US); the amp rack has its own 20 A branch circuit (an example rating).',
-        'Power amplifiers: Class I, IEC C14 inlet, three-prong NEMA 5-15 cords.',
+        'Power amplifiers: Class I, with fixed three-prong NEMA 5-15 power cords.',
         'Mixer to amp rack: balanced line level on 3-pin XLR.',
         'Stage lighting: a dimmer rack whose power feeder runs along the stage-left wall.',
         'Projector laptop: unbalanced audio out to the mixer.',
@@ -500,7 +500,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'c_same_conduit',
         text: 'Pull it through the same conduit as the dimmer feeder.',
-        why: 'That is the closest parallel run possible, and in a permanent installation shared pathways need an approved design. This route is not one to choose.',
+        why: 'That is the closest parallel run possible, and electrical rules generally keep signal cables out of a conduit that carries power wiring. This route is not one to choose.',
       },
       {
         id: 'd_separate',

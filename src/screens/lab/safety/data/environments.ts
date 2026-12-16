@@ -483,7 +483,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'correct',
         controls: [
           { id: 'move_drink', text: 'Move drinks off the desk to a shelf away from the power and gear.', level: 'elimination', valid: true, why: 'With no drink beside the power, there is nothing to spill on it.' },
-          { id: 'desk_rule', text: 'Agree a team rule: drinks stay off the desk and have lids.', level: 'administrative', valid: true, why: 'A simple rule keeps it from happening again.' },
+          { id: 'desk_rule', text: 'Agree on a team rule: drinks stay off the desk and have lids.', level: 'administrative', valid: true, why: 'A simple rule keeps it from happening again.' },
           { id: 'towel', text: 'Keep a towel nearby in case it spills.', level: 'administrative', valid: false, why: 'Wiping up liquid on powered gear means touching it. Keep the drink away instead.' },
         ],
         debrief: 'A drink spilled on powered gear is an electrical hazard. Keep drinks away from the desk and its power strip.',
@@ -790,11 +790,11 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         decision: 'emergency',
         controls: [
           { id: 'call_help', text: 'Call emergency services and the site medical team at once, and follow the dispatcher’s instructions.', level: 'administrative', valid: true, why: 'Confusion in the heat can be heat stroke, a medical emergency.' },
-          { id: 'rapid_cool', text: 'Start rapid cooling while help comes, as the dispatcher directs: shade and cool water on the skin. Give no drinks while they are confused.', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
+          { id: 'rapid_cool', text: 'Start rapid cooling at once while help comes, and follow the dispatcher: shade and cool water on the skin. Give no drinks while they are confused.', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
           { id: 'sports_drink', text: 'Sit them in the shade with a sports drink and check on them later.', level: 'administrative', valid: false, unsafe: true, why: 'Confusion means an emergency call now, and no drinks while confused.' },
           { id: 'back_to_work', text: 'Let them take ten minutes and then get back to work.', level: 'administrative', valid: false, unsafe: true, why: 'This is a possible medical emergency, not a break.' },
         ],
-        debrief: 'Confusion or slurred speech in the heat is an emergency. Call for help, start rapid cooling as directed, and give no drinks while they are confused.',
+        debrief: 'Confusion or slurred speech in the heat is an emergency. Call for help, start rapid cooling at once, and give no drinks while they are confused.',
         at: { x: 0.7, y: 0.72 },
       },
       {

@@ -23,12 +23,12 @@ export const LESSON_04: LessonDef = {
     'Line (L) and neutral (N) carry the normal load current. Neutral carries current too and can be hazardous. It is never touched, and it is never used in place of a ground.',
     'Protective earth (PE) is a protective path, not a load return. In normal use it carries at most a small leakage current: a tiny current that seeps through equipment filters and insulation. In a fault it carries the fault current back to the source (the supply that feeds the building) so a breaker or fuse can disconnect.',
     'Chassis, signal reference (the 0 V point the audio signal is measured from) and cable shield may be connected inside equipment by the maker’s design, but they are not automatically the same thing as PE, or as each other.',
-    'An earth electrode (a ground rod in the soil) is not, on its own, a path that lets a large fault current flow. Fault current returns to its source through the protective conductors; it does not simply vanish into the ground.',
+    'A grounding electrode (a ground rod in the soil) is not, on its own, a path that lets a large fault current flow. Fault current returns to its source through the protective conductors; it does not simply vanish into the ground.',
     'Where neutral and PE are joined depends on the supply system and local rules. That is set by qualified people at the source, never done at equipment or outlets.',
   ],
   figure: {
     caption:
-      'A conceptual drawing, not a wiring guide: a grounded source, with its neutral-to-earth bond shown only as an abstract box, feeds a Class I (grounded) device through L, N and PE. Arrows show the normal current path and the fault path. A separate small panel shows a signal cable’s shield and a device chassis.',
+      'A conceptual drawing, not a wiring guide: a grounded source, with its neutral-to-ground bond shown only as an abstract box, feeds a Class I (grounded) device through L, N and PE. Arrows show the normal current path and the fault path. A separate small panel shows a signal cable’s shield and a device chassis.',
     key: [
       'L — line',
       'N — neutral',
@@ -92,8 +92,8 @@ export const LESSON_04: LessonDef = {
       choices: [
         {
           id: 'a_neutral',
-          text: 'N, because neutral is connected to earth at the source anyway.',
-          why: 'Neutral carries normal load current and can be hazardous. Being joined to earth somewhere upstream does not make it a protective conductor at your equipment, and it is never a substitute for PE.',
+          text: 'N, because neutral is connected to ground at the source anyway.',
+          why: 'Neutral carries normal load current and can be hazardous. Being joined to ground somewhere upstream does not make it a protective conductor at your equipment, and it is never a substitute for PE.',
         },
         {
           id: 'b_shield',
@@ -163,12 +163,12 @@ export const LESSON_04: LessonDef = {
     {
       title: 'Why the soil is not the return path',
       body: [
-        'An earth electrode connects the electrical system to the earth, which helps with things such as lightning and keeping voltages stable.',
+        'A grounding electrode connects the electrical system to the soil, which helps with things such as lightning and keeping voltages stable.',
         'But soil has far too much resistance to carry a fault current large enough to operate a breaker quickly. The path that lets a large fault current flow quickly is the protective conductor network back to the source.',
       ],
     },
     {
-      title: 'Where neutral meets earth',
+      title: 'Where neutral meets ground',
       body: [
         'In many supply systems, neutral and protective earth are joined at one designated point near the source. Other systems are arranged differently.',
         'That point, and whether it exists, is set by the supply design and local rules. It is never something done at equipment, outlets or adapters.',

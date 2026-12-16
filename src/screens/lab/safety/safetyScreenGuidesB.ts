@@ -231,22 +231,22 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
   ref_checklist: {
     intro: {
       learning: 'What to confirm before, during and after a job, as one reminder list.',
-      start: 'Read the note at the top, then go through BEFORE WORK. Tap an item to tick it for practice; nothing is saved.',
+      start: 'Read the note at the top, then go through BEFORE WORK. Tap an item to check it off for practice; nothing is saved.',
     },
     seeing: [
       'Three lists: BEFORE WORK, DURING WORK and AFTER WORK, one reminder per line.',
       'The note at the top says this is an educational reminder, not a real-site sign-off.',
     ],
     control: [
-      'Tap an item to tick or untick it for practice. CLEAR MY TICKS empties every tick. Ticks are never saved and never count toward the lab.',
+      'Tap an item to check or uncheck it for practice. CLEAR MY CHECKS removes every check mark. Check marks are never saved and never count toward the lab.',
     ],
-    changes: ['A ticked item shows a check mark; tap it again to untick it. Ticks are never saved.'],
+    changes: ['A checked item shows a check mark; tap it again to uncheck it. Check marks are never saved.'],
     teaches: [
       'An item that seems not to apply, or that no one can confirm, does not mean there is no hazard.',
       'If a high-consequence item is unknown, hold and confirm before work goes ahead.',
     ],
     tryThis: [
-      'Think of your last job and tick the BEFORE WORK items you really confirmed. Which one would you add next time?',
+      'Think of your last job and check off the BEFORE WORK items you really confirmed. Which one would you add next time?',
       'Read DURING WORK and pick the item you would most likely forget late in a long day.',
     ],
   },

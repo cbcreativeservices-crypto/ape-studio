@@ -146,7 +146,7 @@ describe('G2-A-007 (a) (b) (c): no long dash as sentence punctuation', () => {
   const rows: readonly [string, unknown, string, string][] = [
     ['(a) Lesson 2, the cards’ intro', LESSON_02, 'Read every line of both labels (voltage, frequency, AC or DC, polarity, current and connector) before you choose.', 'Read every line of both labels —'],
     ['(b) Lesson 2, the takeaway', LESSON_02, 'Read the whole label on both ends: voltage, frequency, AC or DC, polarity, current and connector.', 'Read the whole label on both ends —'],
-    ['(c) Lesson 3, the takeaway', LESSON_03, 'Plan power from real nameplate currents and verified distribution (circuit, cord and strip), never from free outlets or assumptions.', 'verified distribution —'],
+    ['(c) Lesson 3, the takeaway', LESSON_03, 'Plan power from real nameplate currents and verified distribution (circuit, feed and strip), never from free outlets or assumptions.', 'verified distribution —'],
   ];
   for (const [name, L, now, old] of rows) {
     it(name, () => {

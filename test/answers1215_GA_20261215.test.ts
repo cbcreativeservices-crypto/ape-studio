@@ -73,7 +73,7 @@ describe('C9 · Lesson 9: the four route titles use a colon (owner 2026-12-15)',
   it('the three route card sentences of open question R2 are untouched', () => {
     const src = code(`${GP}data/lesson09.ts`);
     assert.ok(src.includes('The mic line runs right next to a busy lighting power feeder for most of the stage width.'));
-    assert.ok(/shortest path runs right alongside a dimmer rack/.test(src));
+    assert.ok(/short path runs right alongside a dimmer rack/.test(src));
     assert.ok(/moves away from it/.test(src));
   });
 });

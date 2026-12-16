@@ -62,7 +62,7 @@ export function SafetyChecklistPage(_: { ctx: PageCtx }) {
         <Text style={local.noteHead}>READ THIS FIRST</Text>
         <Text style={local.noteText}>{CHECKLIST_NOTE}</Text>
       </View>
-      <Text style={styles.p}>Tap an item to tick it for practice. Ticks are not saved and do not count toward the lab.</Text>
+      <Text style={styles.p}>Tap an item to check it off for practice. Check marks are not saved and do not count toward the lab.</Text>
       {PREPRODUCTION_CHECKLIST.map((sec) => (
         <Section key={sec.id} title={sec.section.toUpperCase()}>
           {sec.items.map((it) => {
@@ -74,7 +74,7 @@ export function SafetyChecklistPage(_: { ctx: PageCtx }) {
                 accessibilityRole="checkbox"
                 accessibilityState={{ checked: on }}
                 accessibilityLabel={it.text}
-                accessibilityHint="Practice tick only. Not saved."
+                accessibilityHint="Practice check mark only. Not saved."
                 style={({ pressed }) => [local.item, on && local.itemOn, pressed && styles.choicePressed]}
               >
                 <View style={[local.box, on && local.boxOn]}>
@@ -91,10 +91,10 @@ export function SafetyChecklistPage(_: { ctx: PageCtx }) {
         disabled={ticked.size === 0}
         accessibilityRole="button"
         accessibilityState={{ disabled: ticked.size === 0 }}
-        accessibilityLabel="Clear my practice ticks"
+        accessibilityLabel="Clear my practice check marks"
         style={({ pressed }) => [local.clear, ticked.size === 0 && local.clearOff, pressed && styles.choicePressed]}
       >
-        <Text style={[local.clearText, ticked.size === 0 && { color: colors.textMuted }]}>CLEAR MY TICKS</Text>
+        <Text style={[local.clearText, ticked.size === 0 && { color: colors.textMuted }]}>CLEAR MY CHECKS</Text>
       </Pressable>
     </View>
   );

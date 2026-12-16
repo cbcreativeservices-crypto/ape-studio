@@ -68,7 +68,7 @@ const LINES: readonly [string, number, string, string][] = [
   // 005: one wording for a person in contact with live gear
   ['S-TXT2-005', 10, 'Call for help and have the power cut at once; nobody touches the person until the power is confirmed off.', 'help follows once responders confirm it'],
   // 006: the smoke answer's reason names the call
-  ['S-TXT2-006', 14, "why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire service says it is clear.'", "why: 'Right. Alarm, evacuate, and stay out"],
+  ['S-TXT2-006', 14, "why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.'", "why: 'Right. Alarm, evacuate, and stay out"],
   // 007: the wrong answers on the new stop-work card name the harm
   ['S-TXT2-007', 12, 'Going back out early puts people in the open while lightning can still strike them.', "why: 'The new thunder resets the wait. The 30 minutes start again"],
   ['S-TXT2-007', 12, 'Thunder you can hear, even far away, means lightning can still strike people in the open.', 'Distant thunder still means lightning can reach you.'],
