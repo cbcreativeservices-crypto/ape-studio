@@ -78,7 +78,7 @@ const FINISH_05: GuideFinish = {
     cable_2_to_2: { doneLine: 'You read pin 2 of cable A end to end.', keep: [K.off, K.vJack, K.ohm, K.cableA] },
     cable_2_to_3: { doneLine: 'You found the bridge in cable A.', keep: [K.off, K.vJack, K.ohm, K.cableA] },
     cable_c: { doneLine: 'You put cable C on the bench.', keep: [K.vJack, K.ohm, K.p23] },
-    cable_3_to_3: { doneLine: 'You read pin 3 of cable C at rest.', keep: [K.vJack, K.ohm, K.cableC, K.flexOff] },
+    cable_3_to_3: { doneLine: 'You read pin 3 of cable C at rest.', keep: [K.off, K.vJack, K.ohm, K.cableC, K.flexOff] },
     flex_on: { doneLine: 'You bent cable C and found the pin that drops out.', keep: [K.vJack, K.ohm, K.cableC, K.p33] },
     meter_into_loop: { doneLine: 'You put the meter in series with the loop.', keep: [K.off, K.vJack, K.ohm] },
     pick_a_dc: { doneLine: 'You set the meter to read current.', keep: [K.off, K.vJack, K.inSeries] },

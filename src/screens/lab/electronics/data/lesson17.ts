@@ -57,10 +57,10 @@
  * KEEP for freq_5k: view=sampling, filter=in, level=normal
  * KEEP for filter_out: view=sampling, freq=5_khz, level=normal
  * KEEP for view_blocks: (none)
- * KEEP for pick_filter: view=blocks, symptom card at symptom 1
- * KEEP for pick_converter: view=blocks, symptom card at symptom 2
- * KEEP for pick_clock: view=blocks, symptom card at symptom 3
- * KEEP for pick_output: view=blocks, symptom card at symptom 4
+ * KEEP for pick_filter: (none) the symptom card at symptom 1; REQUIRES view=blocks (asked first, so not a KEEP), card <= 3, with words that bring the card there (bug hunt 2, 2026-12-16)
+ * KEEP for pick_converter: (none) the symptom card at symptom 2; REQUIRES view=blocks (asked first, so not a KEEP), 3 <= card <= 5, with words that bring the card there (bug hunt 2, 2026-12-16)
+ * KEEP for pick_clock: (none) the symptom card at symptom 3; REQUIRES view=blocks (asked first, so not a KEEP), 5 <= card <= 7, with words that bring the card there (bug hunt 2, 2026-12-16)
+ * KEEP for pick_output: (none) the symptom card at symptom 4; REQUIRES view=blocks (asked first, so not a KEEP), 7 <= card <= 9, with words that bring the card there (bug hunt 2, 2026-12-16)
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 

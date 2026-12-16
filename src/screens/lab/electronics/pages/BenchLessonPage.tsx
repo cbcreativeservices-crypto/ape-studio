@@ -84,6 +84,19 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
     },
     [bench],
   );
+  /** The guide's "Show me" changes a control only where the dock would: a control its lock holds (POWER is ON, a
+   *  view it does not work in) is left as it is, checked against the values at the moment of the change, and the
+   *  card's "First, …" lines say what to do (bug hunt 2, 2026-12-16: Show me fitted a part with POWER ON). */
+  const guidedChange = useCallback(
+    (c: DockControl, value: string | number) => {
+      setV((cur) => {
+        if (lockReason(c, cur)) return cur;
+        const next = { ...cur, [c.id]: value };
+        return bench.settle ? bench.settle(next, c.id) : next;
+      });
+    },
+    [bench],
+  );
 
   // ── the dock ───────────────────────────────────────────────────────────
   const params: DockParam[] = bench.controls.map((c): DockParam => {
@@ -141,12 +154,12 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
   const walkSetters = useMemo<WalkSetters>(() => {
     const out: Record<string, { set: (x: WalkValue) => void; slider?: boolean }> = {};
     for (const c of bench.controls) {
-      if (c.kind === 'keys') out[c.id] = { set: (x) => change(c.id, String(x)) };
-      else if (c.kind === 'steps') out[c.id] = { set: (x) => change(c.id, String(x)), slider: true };
-      else if (c.kind === 'slider') out[c.id] = { set: (x) => change(c.id, Number(x)), slider: true };
+      if (c.kind === 'keys') out[c.id] = { set: (x) => guidedChange(c, String(x)) };
+      else if (c.kind === 'steps') out[c.id] = { set: (x) => guidedChange(c, String(x)), slider: true };
+      else if (c.kind === 'slider') out[c.id] = { set: (x) => guidedChange(c, Number(x)), slider: true };
     }
     return out;
-  }, [bench, change]);
+  }, [bench, guidedChange]);
   // NO `blocked` LIST FOR THE GUIDE. The guide's `blocked` is for a control that cannot be used at all (▶ on the
   // web): the card prints the reason on EVERY step whose rule names that control, and offers NEXT past the step.
   // This lab's locks are ones the student lifts (POWER OFF), and a step's rule also names the settings it keeps.

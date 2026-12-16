@@ -52,9 +52,9 @@
  *   wiring=no_return has been on screen with view=breadboard, AND afterwards
  *   wiring=correct_loop, switch=closed, power=on has been reached (5 mA).
  * KEEP for view_board: wiring=wrong_row
- * KEEP for pick_broken_rail: view=breadboard
- * KEEP for pick_no_return: view=breadboard
- * KEEP for pick_correct: view=breadboard
+ * KEEP for pick_broken_rail: power=off, view=breadboard
+ * KEEP for pick_no_return: power=off, view=breadboard
+ * KEEP for pick_correct: power=off, view=breadboard
  * KEEP for power_on_open: wiring=correct_loop, switch=open
  * KEEP for close_switch: wiring=correct_loop, power=on
  * KEEP for view_schematic: wiring=correct_loop, switch=closed, power=on

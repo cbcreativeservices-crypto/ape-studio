@@ -19,6 +19,9 @@
  * are not dock controls, moved only by `settle17`:
  *   symptom: 1 | 2 | 3 | 4 | 5   (1 alias, 2 overload, 3 clicks, 4 output; 5 = all four traced)
  *   last:    'none' | 'right' | 'wrong'   (the result of the last BLOCK pick)
+ *   card:    symptom × 2, less 1 after a right pick (`cardStep`): the guide's
+ *            BLOCK step for symptom N counts only with card 2N − 1 to 2N + 1,
+ *            and says how to bring the card there otherwise (bug hunt 2, 2026-12-16)
  * A right BLOCK pick moves the card on (symptom + 1, last 'right'); a wrong
  * pick sets last 'wrong' and the card stays; picking NONE clears last. The
  * block the answer names is highlighted only AFTER a right pick (no hint).
@@ -58,7 +61,7 @@ import {
 // ── settings ─────────────────────────────────────────────────────────────
 
 /** `symptom` and `last` are the symptom card, not dock controls (see the header). */
-export const START_17: BenchValues = { view: 'sampling', freq: '1_khz', filter: 'in', level: 'normal', block: 'none', symptom: 1, last: 'none' };
+export const START_17: BenchValues = { view: 'sampling', freq: '1_khz', filter: 'in', level: 'normal', block: 'none', symptom: 1, last: 'none', card: 2 };
 
 /** Bezel cell widths (width ruling 2026-12-15, the 338 dp panel of a 360 dp phone, about 319 dp of cells): the ADC
  *  cell is wider so BELOW FS fits whole beside three short readouts; with LEVEL TOO HOT it reads OVER and gives its
@@ -145,12 +148,16 @@ export function settle17(next: BenchValues, changed: string): BenchValues {
   if (changed !== 'block' || !inBlocks(next)) return next;
   const b = pick(next, 'block');
   const s = symptomOf(next);
-  if (b === 'none') return s >= ALL_TRACED ? { ...next, symptom: 1, last: 'none' } : { ...next, last: 'none' };
-  if (s >= ALL_TRACED) return { ...next, last: 'none' };
+  if (b === 'none') return withCard(s >= ALL_TRACED ? { ...next, symptom: 1, last: 'none' } : { ...next, last: 'none' });
+  if (s >= ALL_TRACED) return withCard({ ...next, last: 'none' });
   const answer = blockFor(SYMPTOM_ENGINE[s - 1]!);
   const right = answer.ok && BLOCK_CHAIN[b] === answer.block;
-  return right ? { ...next, symptom: s + 1, last: 'right' } : { ...next, symptom: s, last: 'wrong' };
+  return withCard(right ? { ...next, symptom: s + 1, last: 'right' } : { ...next, symptom: s, last: 'wrong' });
 }
+
+/** The card's place for the guide: symptom × 2, less 1 when the last pick was right (see the header). */
+export const cardStep = (v: BenchValues): number => symptomOf(v) * 2 - (lastOf(v) === 'right' ? 1 : 0);
+const withCard = (v: BenchValues): BenchValues => ({ ...v, card: cardStep(v) });
 
 /** The local names of the panels the lesson's tour and walkthrough point at (`ew.17.<name>`). */
 export const ANCHORS_17: readonly string[] = ['drawing', 'cards'];

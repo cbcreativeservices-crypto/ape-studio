@@ -62,7 +62,7 @@ const FINISH_15: GuideFinish = {
     sources_different: { doneLine: 'You set SOURCES to DIFFERENT SIGNALS.', keep: [K.on, K.summing, K.flip] },
     view_differential: { doneLine: 'You set VIEW to BALANCED.', keep: [K.on, K.noiseOff] },
     noise_on: { doneLine: 'You set NOISE to +200 mV.', keep: [K.on, K.diff] },
-    view_loading: { doneLine: 'You set VIEW to LOADING.', keep: [K.on, K.bufOut] },
+    view_loading: { doneLine: 'You set VIEW to LOADING.', keep: [K.bufOut, K.on] },
     power_off: { doneLine: 'You set POWER to OFF.', keep: [K.loading] },
     buffer_in: { doneLine: 'You set BUFFER to IN.', keep: [K.off, K.loading] },
     power_on: { doneLine: 'You set POWER to ON with the buffer in.', keep: [K.loading, K.bufIn] },

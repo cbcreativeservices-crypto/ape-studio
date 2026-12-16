@@ -36,6 +36,7 @@ const POT_HALF: Requirement = {
 };
 
 const K = {
+  off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
   divider: { rule: { param: 'circuit', eq: 'divider' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick DIVIDER.' },
   parallel: { rule: { param: 'circuit', eq: 'parallel' }, hint: 'First, with POWER OFF, tap CIRCUIT and pick PARALLEL.' },
   none: { rule: { param: 'load', eq: 'none' }, hint: 'First, with POWER OFF, tap LOAD and pick NONE.' },
@@ -62,15 +63,15 @@ const FINISH_04: GuideFinish = {
   steps: {
     power_on_divider: { doneLine: 'You turned POWER ON with the divider.', keep: [K.divider, K.none] },
     power_off_1: { doneLine: 'You turned POWER OFF.' },
-    add_load: { doneLine: 'You connected the 1 kΩ load.', keep: [K.divider] },
+    add_load: { doneLine: 'You connected the 1 kΩ load.', keep: [K.off, K.divider] },
     power_on_loaded: { doneLine: 'You turned POWER ON with the load connected.', keep: [K.divider, K.r1k] },
     power_off_2: { doneLine: 'You turned POWER OFF.' },
-    pick_parallel: { doneLine: 'You picked the parallel circuit.' },
+    pick_parallel: { doneLine: 'You picked the parallel circuit.', keep: [K.off] },
     power_on_parallel: { doneLine: 'You turned POWER ON with the parallel pair.', keep: [K.parallel] },
     power_off_3: { doneLine: 'You turned POWER OFF.' },
     // The NOTICE says the wiper is at 50 %. POT is locked until CIRCUIT is POT, so 50 % is asked for after the DO
     // (a requirement, not a kept setting) (sweep test, R37, 2026-12-15).
-    pick_pot: { doneLine: 'You picked the potentiometer circuit.', requires: [POT_HALF] },
+    pick_pot: { doneLine: 'You picked the potentiometer circuit.', keep: [K.off], requires: [POT_HALF] },
     power_on_pot: { doneLine: 'You turned POWER ON with the potentiometer.', keep: [K.pot, K.none, K.half] },
     pot_25: { doneLine: 'You set POT to 25 %.', keep: [K.pot, K.none, K.on] },
   },

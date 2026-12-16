@@ -110,7 +110,7 @@
  * KEEP for cable_2_to_2:  power=off, red_lead=v_jack, meter=ohm, cable=a
  * KEEP for cable_2_to_3:  power=off, red_lead=v_jack, meter=ohm, cable=a
  * KEEP for cable_c:      red_lead=v_jack, meter=ohm, probes=cable_2_3
- * KEEP for cable_3_to_3:  red_lead=v_jack, meter=ohm, cable=c, flex=off
+ * KEEP for cable_3_to_3: power=off, red_lead=v_jack, meter=ohm, cable=c, flex=off
  * KEEP for flex_on:      red_lead=v_jack, meter=ohm, cable=c, probes=cable_3_3
  * KEEP for meter_into_loop: power=off, red_lead=v_jack, meter=ohm
  * KEEP for pick_a_dc:     power=off, red_lead=v_jack, probes=in_series

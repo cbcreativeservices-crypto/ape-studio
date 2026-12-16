@@ -54,11 +54,11 @@
  *
  * KEEP for part_reversed: power=off
  * KEEP for power_on: mode=charge, time=0, part=v16_right
- * KEEP for time_one_tau: power=on, mode=charge
- * KEEP for time_five_tau: power=on, mode=charge
+ * KEEP for time_one_tau: part=v16_right, mode=charge, power=on
+ * KEEP for time_five_tau: part=v16_right, mode=charge, power=on
  * KEEP for mode_discharge: time=500, part=v16_right
  * KEEP for discharge_one_tau: mode=discharge, part=v16_right
- * KEEP for coupling_short: power=on
+ * KEEP for coupling_short: part=v16_right, power=on
  * KEEP for power_off_discharge: part=v16_right, mode=discharge, time=100
  */
 import type { ElectronicsLessonDef } from '../labTypes';

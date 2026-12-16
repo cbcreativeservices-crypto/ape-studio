@@ -72,8 +72,8 @@ const FINISH_12: GuideFinish = {
   steps: {
     resistor_none: { doneLine: 'You picked NONE, and the bench refused it.', done: { param: 'resistor', eq: 'none' }, keep: [K.off] },
     power_on_led: { doneLine: 'You set POWER to ON.', keep: [K.viewLed, K.right, K.r330] },
-    view_rectifier: { doneLine: 'You set VIEW to RECTIFIER.', keep: [K.on, K.half, K.capOut, K.hz60] },
-    line_50: { doneLine: 'You set LINE to 50 Hz.', keep: [K.on, K.viewRect, K.half, K.capOut] },
+    view_rectifier: { doneLine: 'You set VIEW to RECTIFIER.', keep: [K.half, K.capOut, K.hz60, K.on] },
+    line_50: { doneLine: 'You set LINE to 50 Hz.', keep: [K.viewRect, K.half, K.capOut, K.on] },
     rectifier_full: { doneLine: 'You set RECTIFIER to FULL-WAVE.', keep: [K.off, K.viewRect] },
     capacitor_in: { doneLine: 'You set CAPACITOR to IN.', keep: [K.off, K.viewRect, K.full] },
     power_on_smoothed: { doneLine: 'You set POWER to ON.', keep: [K.viewRect, K.full, K.capIn, K.hz50] },

@@ -44,10 +44,11 @@
  *       (CG-1-023, ruled 2026-12-15; the lesson's done rule is unchanged:
  *       the hands-on task plus the three quick checks).
  * KEEP for power_on_divider: circuit=divider, load=none
- * KEEP for add_load: circuit=divider
+ * KEEP for add_load: power=off, circuit=divider
  * KEEP for power_on_loaded: circuit=divider, load=r_1k
  * KEEP for power_on_parallel: circuit=parallel
- * KEEP for pick_pot: (none: CIRCUIT is the target; settle04 leaves LOAD NONE after PARALLEL); REQUIRES pot=50 after the DO (R37)
+ * KEEP for pick_parallel: power=off
+ * KEEP for pick_pot: power=off (CIRCUIT is the target; settle04 leaves LOAD NONE after PARALLEL); REQUIRES pot=50 after the DO (R37)
  * KEEP for power_on_pot: circuit=pot, load=none, pot=50
  * KEEP for pot_25: circuit=pot, load=none, power=on
  */

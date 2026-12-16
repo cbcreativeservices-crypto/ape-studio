@@ -23,6 +23,7 @@
  */
 import type { ScreenGuide } from '../../../../../features/lab/screenGuide/types';
 import type { GuideFinish } from '../../../kit/guideFinish';
+import type { Requirement } from '../../../../../features/lab/walkthrough/types';
 import type { EwGuide, EwWalkMap } from '../ewWalk';
 
 const MAP: EwWalkMap = {
@@ -55,6 +56,26 @@ const K = {
   normal: { rule: { param: 'level', eq: 'normal' }, hint: 'First, tap LEVEL and pick NORMAL.' },
 } as const;
 
+/** A BLOCK step counts only at its own symptom (settle17), so after ‹ BACK or a later "Start at" the card can be on
+ *  another symptom. These say how to bring the card to it (second bug-hunt pass, 2026-12-16). They read `card`
+ *  (lesson17Model cardStep: symptom × 2, less 1 after a right pick): step N counts with card 2N − 1 (just moved on
+ *  to N), 2N (on N) or 2N + 1 (N answered right); BEHIND below that, AHEAD above it, including a wrong pick on the
+ *  next symptom followed by ‹ BACK. The card starts again at the first symptom only on NONE after all four. */
+/** BLOCK works only in the BLOCKS view, and the card puts requirements before kept settings, so on a BLOCK step the
+ *  view is the first requirement, not a kept setting (a kept setting joins the step's own rule, and the card never
+ *  leads with a requirement on a setting that rule already names: features/lab/walkthrough/requires.ts). */
+const VIEW_BLOCKS: Requirement = { rule: { param: 'view', eq: 'blocks' }, restore: 'Tap VIEW and pick BLOCKS.', tap: ['key:view'] };
+const behind = (n: number, name: string): Requirement => ({
+  rule: { param: 'card', min: 2 * n - 1 },
+  restore: `Bring the symptom card to ${name}: tap BLOCK and pick the block to test first for each symptom the card shows before that.`,
+  tap: ['key:block'],
+});
+const ahead = (n: number, name: string): Requirement => ({
+  rule: { param: 'card', max: 2 * n + 1 },
+  restore: `Bring the symptom card back to ${name}: tap BLOCK and pick the block to test first for each symptom the card shows. Once all four are traced, pick NONE to start the card again.`,
+  tap: ['key:block'],
+});
+
 /** A BLOCK step: BLOCK on the block, and the card showing that symptom's right answer. */
 const picked = (block: string, right: string) => ({ all: [{ param: 'block', eq: block }, { param: 'state', eq: right }] });
 
@@ -70,10 +91,10 @@ const FINISH: GuideFinish = {
     freq_5k: { doneLine: 'You set FREQ to 5 kHz.', keep: [K.sampling, K.filterIn, K.normal] },
     filter_out: { doneLine: 'You set FILTER to OUT.', keep: [K.sampling, K.freq5, K.normal] },
     view_blocks: { doneLine: 'You set VIEW to BLOCKS.' },
-    pick_filter: { doneLine: 'You picked the anti-alias filter for the false pitch.', done: picked('filter', 'e17_sym_alias_right'), keep: [K.blocks] },
-    pick_converter: { doneLine: 'You picked the converter for the flat tops.', done: picked('converter', 'e17_sym_overload_right'), keep: [K.blocks] },
-    pick_clock: { doneLine: 'You picked the clock for clicks on every channel.', done: picked('clock', 'e17_sym_clicks_right'), keep: [K.blocks] },
-    pick_output: { doneLine: 'You picked the output stage: all four are traced.', done: picked('output', 'e17_sym_output_right'), keep: [K.blocks] },
+    pick_filter: { doneLine: 'You picked the anti-alias filter for the false pitch.', done: picked('filter', 'e17_sym_alias_right'), requires: [VIEW_BLOCKS, ahead(1, 'a false pitch')] },
+    pick_converter: { doneLine: 'You picked the converter for the flat tops.', done: picked('converter', 'e17_sym_overload_right'), requires: [VIEW_BLOCKS, behind(2, 'flat-topped recordings'), ahead(2, 'flat-topped recordings')] },
+    pick_clock: { doneLine: 'You picked the clock for clicks on every channel.', done: picked('clock', 'e17_sym_clicks_right'), requires: [VIEW_BLOCKS, behind(3, 'clicks on every channel'), ahead(3, 'clicks on every channel')] },
+    pick_output: { doneLine: 'You picked the output stage: all four are traced.', done: picked('output', 'e17_sym_output_right'), requires: [VIEW_BLOCKS, behind(4, 'distortion on playback only'), ahead(4, 'distortion on playback only')] },
   },
 };
 

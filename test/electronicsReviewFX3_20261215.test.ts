@@ -340,9 +340,9 @@ describe('ROUND 3 (FX3): the second review (EX2-A, CG2-A) and the on-screen walk
   it('CG2-A-05: the POWER OFF step is last, so the coupling step starts from POWER ON with no "First" tap', () => {
     const ids = LESSON_09.walkthrough.map((s: AnyRec) => s.id);
     assert.deepEqual(ids.slice(-3), ['discharge_one_tau', 'coupling_short', 'power_off_discharge']);
-    assert.deepEqual(keptRules(GUIDE_09, 'coupling_short'), [{ param: 'power', eq: 'on' }]);
+    assert.deepEqual(keptRules(GUIDE_09, 'coupling_short'), [{ param: 'part', eq: 'v16_right' }, { param: 'power', eq: 'on' }]); // part first: bug hunt 2, 2026-12-16
     const src9 = src(`${EW}data/lesson09.ts`);
-    assert.match(src9, /KEEP for coupling_short: power=on\n \* KEEP for power_off_discharge: part=v16_right, mode=discharge, time=100\n/);
+    assert.match(src9, /KEEP for coupling_short: part=v16_right, power=on\n \* KEEP for power_off_discharge: part=v16_right, mode=discharge, time=100\n/);
     // the bench as the guide leaves it: SHORT after discharge_one_tau, then POWER OFF; the scope stays (POWER keeps
     // the view) and goes flat; VC is unchanged
     const shortOn = at9({ power: 'on', mode: 'discharge', time: 100, coupling: 'short', last: 'coupling' });

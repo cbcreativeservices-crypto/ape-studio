@@ -38,6 +38,9 @@ const { ELECTRONICS_LESSONS } = await import(`${E}data/index.ts`);
 const { CASE_20 } = await import(`${E}data/case20.ts`);
 const { guideProblems, quotedNames, capsNames } = await import('./support/guideChecks.ts');
 const { ruleLeaves } = await import('../src/features/lab/walkthrough/evaluate.ts');
+/** Lesson 17 carries its symptom card in the bench values beside the controls (symptom, last, card); BenchLessonPage
+ *  reports every bench value to the guide, so those are reported too (bug hunt 2, 2026-12-16). */
+const { START_17 } = await import('../src/screens/lab/electronics/benches/lesson17Model.ts');
 
 type AnyRec = Record<string, any>;
 const nn = (n: number) => String(n).padStart(2, '0');
@@ -125,7 +128,7 @@ describe('4. every setting a step counts, keeps or needs is one its page reports
       const names = new Set<string>(
         L.interaction.kind === 'cards'
           ? [...L.interaction.cards.map((c: AnyRec) => String(c.id)), 'picks']
-          : [...controlsOf(n).map((c) => String(c.id)), 'state', 'picks', ...(n === 20 ? ['stage', 'track'] : ['refused'])],
+          : [...controlsOf(n).map((c) => String(c.id)), 'state', 'picks', ...(n === 20 ? ['stage', 'track'] : ['refused']), ...(n === 17 ? Object.keys(START_17) : [])],
       );
       const w = ELECTRONICS_WALKS[n];
       const rules = [

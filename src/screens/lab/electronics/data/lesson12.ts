@@ -48,8 +48,8 @@
  *
  * KEEP for resistor_none: power=off
  * KEEP for power_on_led: view=led, led=right, resistor=r330
- * KEEP for view_rectifier: power=on, rectifier=half, capacitor=out, line=hz60
- * KEEP for line_50: power=on, view=rectifier, rectifier=half, capacitor=out
+ * KEEP for view_rectifier: rectifier=half, capacitor=out, line=hz60, power=on
+ * KEEP for line_50: view=rectifier, rectifier=half, capacitor=out, power=on
  * KEEP for rectifier_full: power=off, view=rectifier
  * KEEP for capacitor_in: power=off, view=rectifier, rectifier=full
  * KEEP for power_on_smoothed: view=rectifier, rectifier=full, capacitor=in, line=hz50

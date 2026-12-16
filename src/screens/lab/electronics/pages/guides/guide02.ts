@@ -26,6 +26,7 @@ const END_NEXT = 'Next: the QUICK CHECKS have three questions on what you learne
 const FREE_PLAY = 'You’ve done every guided step. Try anything on this page freely.';
 
 const K = {
+  off: { rule: { param: 'power', eq: 'off' }, hint: 'First, tap POWER and pick OFF.' },
   wrongRow: { rule: { param: 'wiring', eq: 'wrong_row' }, hint: 'First, with POWER OFF, tap WIRING and pick WRONG ROW.' },
   correct: { rule: { param: 'wiring', eq: 'correct_loop' }, hint: 'First, with POWER OFF, tap WIRING and pick CORRECT LOOP.' },
   board: { rule: { param: 'view', eq: 'breadboard' }, hint: 'First, tap VIEW and pick BREADBOARD.' },
@@ -52,9 +53,9 @@ const FINISH_02: GuideFinish = {
   freePlay: FREE_PLAY,
   steps: {
     view_board: { doneLine: 'You switched the drawing to the breadboard.', keep: [K.wrongRow] },
-    pick_broken_rail: { doneLine: 'You picked the BROKEN RAIL fault.', keep: [K.board] },
-    pick_no_return: { doneLine: 'You picked the NO RETURN fault.', keep: [K.board] },
-    pick_correct: { doneLine: 'You picked the CORRECT LOOP wiring.', keep: [K.board] },
+    pick_broken_rail: { doneLine: 'You picked the BROKEN RAIL fault.', keep: [K.off, K.board] },
+    pick_no_return: { doneLine: 'You picked the NO RETURN fault.', keep: [K.off, K.board] },
+    pick_correct: { doneLine: 'You picked the CORRECT LOOP wiring.', keep: [K.off, K.board] },
     power_on_open: { doneLine: 'You turned POWER ON with the switch open.', keep: [K.correct, K.open] },
     close_switch: { doneLine: 'You closed the switch.', keep: [K.correct, K.on] },
     view_schematic: { doneLine: 'You switched the drawing back to the schematic.', keep: [K.correct, K.closed, K.on] },

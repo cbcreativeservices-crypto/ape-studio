@@ -341,3 +341,63 @@ describe('Comp B accuracy audit (2026-12-16): F-0013 to F-0016', () => {
     assert.match(t, /check that the solder has flowed onto each wire and its cup/);
   });
 });
+
+describe('Bug hunt 2 (2026-12-16): the "First, …" lines come in an order the learner can follow', () => {
+  it('no guide step keeps POWER ON ahead of a setting that only changes with POWER OFF', async () => {
+    const dir = fileURLToPath(new URL(`${EW}pages/guides/`, import.meta.url));
+    let checked = 0;
+    for (const f of readdirSync(dir).filter((x) => /^guide\d\d\.ts$/.test(x))) {
+      const mod = await import(`${EW}pages/guides/${f}`);
+      for (const g of Object.values(mod) as Record<string, unknown>[]) {
+        const steps = (g as { finish?: { steps?: Record<string, { keep?: unknown[]; requires?: unknown[] }> } })?.finish?.steps;
+        if (!steps) continue;
+        for (const [id, s] of Object.entries(steps)) {
+          const list = [...(s.keep ?? []), ...(s.requires ?? [])] as { rule?: { param?: string; eq?: unknown }; hint?: string; restore?: string }[];
+          const on = list.findIndex((k) => k.rule?.param === 'power' && k.rule?.eq === 'on');
+          if (on < 0) continue;
+          checked++;
+          const after = list.slice(on + 1).filter((k) => /POWER OFF/.test(k.hint ?? k.restore ?? ''));
+          assert.deepEqual(after.map((k) => k.hint ?? k.restore), [], `${f} ${id}: POWER ON is asked before these`);
+        }
+      }
+    }
+    assert.ok(checked >= 20, `${checked} steps keep POWER ON`);
+  });
+});
+
+describe('Bug hunt 2 (2026-12-16): the guide changes a control only where the dock would', () => {
+  it('BenchLessonPage gives the guide setters that check the lock against the current values', () => {
+    const page = read(`${EW}pages/BenchLessonPage.tsx`);
+    const guided = /const guidedChange = useCallback\(\s*\(c: DockControl, value: string \| number\) => \{\s*setV\(\(cur\) => \{\s*if \(lockReason\(c, cur\)\) return cur;/.exec(page);
+    assert.ok(guided, 'guidedChange refuses a locked control, reading the values at the moment of the change');
+    const setters = page.slice(page.indexOf('const walkSetters'), page.indexOf('}, [bench, guidedChange]);'));
+    assert.ok(setters.length > 0, 'walkSetters depends on guidedChange');
+    assert.equal((setters.match(/guidedChange\(c, /g) ?? []).length, 3, 'keys, steps and slider setters all go through guidedChange');
+    assert.doesNotMatch(setters, /\bchange\(c\.id/, 'no guide setter calls the dock’s change directly');
+  });
+});
+
+describe('Bug hunt 2 (2026-12-16): a step that changes the circuit asks for POWER OFF', () => {
+  it('every guide step whose own control is a circuit control keeps POWER OFF, so the card leads with it and Show me sets it', async () => {
+    const nn = (n: number) => String(n).padStart(2, '0');
+    let checked = 0;
+    for (let n = 1; n <= 19; n++) {
+      const modelFile = fileURLToPath(new URL(`${EW}benches/lesson${nn(n)}Model.ts`, import.meta.url));
+      if (!existsSync(modelFile)) continue;
+      const M = await import(`${EW}benches/lesson${nn(n)}Model.ts`);
+      const controls = (Object.entries(M).find(([k]) => /^CONTROLS_/.test(k))?.[1] ?? []) as { id: string; circuit?: boolean }[];
+      if (!controls.some((c) => c.id === 'power')) continue;
+      const G = Object.values(await import(`${EW}pages/guides/guide${nn(n)}.ts`)).find((g: any) => g?.finish?.steps) as any;
+      const L = Object.values(await import(`${EW}data/lesson${nn(n)}.ts`)).find((l: any) => l?.walkthrough) as any;
+      for (const ls of L.walkthrough) {
+        const c = controls.find((x) => x.id === ls.target?.control);
+        if (!c?.circuit) continue;
+        checked++;
+        const s = G.finish.steps[ls.id] ?? {};
+        const asks = [...(s.keep ?? []), ...(s.requires ?? [])].map((k: any) => k.rule);
+        assert.ok(asks.some((r: any) => r?.param === 'power' && r?.eq === 'off'), `Lesson ${n} ${ls.id}: changes ${c.id}, a circuit control, with no POWER OFF kept`);
+      }
+    }
+    assert.ok(checked >= 20, `${checked} circuit steps checked`);
+  });
+});

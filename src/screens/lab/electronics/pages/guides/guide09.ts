@@ -63,11 +63,11 @@ const FINISH_09: GuideFinish = {
   steps: {
     part_reversed: { doneLine: 'You picked 16 V REVERSED on PART.', keep: [K.off] },
     power_on: { doneLine: 'You set POWER to ON.', keep: [K.right, K.charge, K.t0] },
-    time_one_tau: { doneLine: 'You set TIME to 100 ms.', keep: [K.charge, K.on] },
-    time_five_tau: { doneLine: 'You set TIME to 500 ms.', keep: [K.charge, K.on] },
+    time_one_tau: { doneLine: 'You set TIME to 100 ms.', keep: [K.rightPowerOff, K.charge, K.on] },
+    time_five_tau: { doneLine: 'You set TIME to 500 ms.', keep: [K.rightPowerOff, K.charge, K.on] },
     mode_discharge: { doneLine: 'You picked DISCHARGE on MODE.', keep: [K.right, K.t500] },
     discharge_one_tau: { doneLine: 'You set TIME back to 100 ms.', keep: [K.right, K.discharge] },
-    coupling_short: { doneLine: 'You picked SHORT on COUPLING CAP.', keep: [K.on] },
+    coupling_short: { doneLine: 'You picked SHORT on COUPLING CAP.', keep: [K.rightPowerOff, K.on] },
     // FX3 (CG-2-024): the lesson's point, power-off does not empty the capacitor, shown on the bench; the last step
     // (CG2-A-05), so no later step has to turn POWER back on
     // The NOTICE quotes VC 1.839 V, the 16 V RIGHT WAY part's figure (sweep test, R37, 2026-12-15). PART is locked with

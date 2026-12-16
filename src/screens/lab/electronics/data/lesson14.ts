@@ -55,8 +55,8 @@
  * KEEP for circuit_inverting: power=off
  * KEEP for rf_20k: power=off, circuit=inverting
  * KEEP for power_on_inverting: circuit=inverting, rf=20k, input=500_mv, feedback=connected
- * KEEP for input_3v: power=on, circuit=inverting, rf=20k, feedback=connected
- * KEEP for feedback_open: power=on, circuit=inverting
+ * KEEP for input_3v: circuit=inverting, rf=20k, feedback=connected, power=on
+ * KEEP for feedback_open: circuit=inverting, power=on
  */
 import type { ElectronicsLessonDef } from '../labTypes';
 

@@ -48,7 +48,7 @@
  * KEEP for phase_180: power=on, view=summing, sources=same
  * KEEP for view_differential: power=on, noise=off
  * KEEP for noise_on: power=on, view=differential
- * KEEP for view_loading: power=on, buffer=out
+ * KEEP for view_loading: buffer=out, power=on
  * KEEP for power_off: view=loading
  * KEEP for buffer_in: power=off, view=loading
  * KEEP for power_on: view=loading, buffer=in

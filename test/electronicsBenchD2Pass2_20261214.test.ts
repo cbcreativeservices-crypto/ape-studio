@@ -228,18 +228,22 @@ for (const B of LABS) {
         const v = change(B, before, ls.target.control, ls.target.value) ?? before;
         const ws = walkState(B, v);
         const broken = (s.keep ?? []).filter((k: AnyRec) => !holds(k.rule, ws));
-        const done = holds(s.done, ws);
-        if (broken.length) {
+        // A requirement leads the card the same way (Lesson 17's BLOCK steps ask for the BLOCKS view as one,
+        // bug hunt 2, 2026-12-16), and the step counts only with its requirements met (flow.ts stepRule).
+        const unmet = (s.requires ?? []).filter((r: AnyRec) => !holds(r.rule, ws));
+        const done = holds(s.requires?.length ? { all: [s.done, ...s.requires.map((r: AnyRec) => r.rule)] } : s.done, ws);
+        if (broken.length || unmet.length) {
           hinted++;
-          assert.equal(done, false, `${s.id}: counted with a kept setting wrong`);
+          assert.equal(done, false, `${s.id}: counted with a kept setting or a requirement unmet`);
           for (const k of broken) assert.match(k.hint, /^First, /);
+          for (const r of unmet) assert.ok(r.restore.length > 0, `${s.id}: a requirement with no words`);
         } else if (done) {
           const right = shown(B.model(after(i + 1)));
           const here = shown(B.model(v));
           for (const t of tokens(ls.notice)) if (right.has(t)) assert.ok(here.has(t), `${s.id}: counted after a skip, but its NOTICE's ${t} is not on the display`);
         }
       }
-      assert.ok(hinted >= 2, `${hinted} steps showed a kept-setting hint`);
+      assert.ok(hinted >= 2, `${hinted} steps showed a kept-setting or requirement line`);
     });
   });
 }
@@ -558,5 +562,71 @@ describe('the drawing half decides nothing', () => {
   it('every file this pass wrote is LF only', () => {
     for (const f of ['benches/lesson16.tsx', 'benches/lesson17.tsx', 'benches/lesson16Layout.ts', 'benches/lesson17Layout.ts', 'benches/lesson16Model.ts', 'benches/lesson17Model.ts', 'data/lesson16.ts', 'data/lesson17.ts', 'pages/guides/guide16.ts', 'pages/guides/guide17.ts'])
       assert.ok(!readFileSync(join(ROOT, DIR, f), 'utf8').includes('\r'), `${f} has CR line endings`);
+  });
+});
+
+describe('Lesson 17: a BLOCK step reached on another symptom says how to bring the card to it (bug hunt 2, 2026-12-16)', () => {
+  const B = LABS[1];
+  const steps = finished(B).steps;
+  const RIGHT: Record<number, string> = { 1: 'filter', 2: 'converter', 3: 'clock', 4: 'output' };
+  const OWN: Record<string, string> = { pick_filter: 'filter', pick_converter: 'converter', pick_clock: 'clock', pick_output: 'output' };
+  it('from every card position, following the card (the DO, or the failing requirement’s words) finishes each BLOCK step', async () => {
+    const { stepRule } = await import('../src/features/lab/walkthrough/flow.ts');
+    let runs = 0;
+    for (const [id, own] of Object.entries(OWN)) {
+      const step = steps.find((s: AnyRec) => s.id === `ew.17.${id}`);
+      assert.ok(step?.requires?.length, `${id} has requirements`);
+      for (const symptom of [1, 2, 3, 4, 5]) {
+        for (const last of ['none', 'right', 'wrong']) {
+          // Only positions the card can reach: a right pick leaves BLOCK on that block and moves past symptom 1; a
+          // wrong pick leaves BLOCK on a wrong block and is not possible once all four are traced.
+          if (symptom === 1 && last === 'right') continue;
+          if (symptom === 5 && last === 'wrong') continue;
+          const block = last === 'right' ? RIGHT[symptom - 1]! : last === 'wrong' ? RIGHT[symptom === 1 ? 2 : 1]! : 'none';
+          let v: Values = { ...M17.START_17, view: 'blocks', symptom, last, block };
+          v = { ...v, card: M17.cardStep(v) };
+          let done = false;
+          for (let pick = 0; pick < 14 && !done; pick++) {
+            const ws = walkState(B, v);
+            if (holds(stepRule(step), ws)) { done = true; break; }
+            const failing = step.requires.find((r: AnyRec) => !holds(r.rule, ws));
+            const s = M17.symptomOf(v);
+            // The card shows the failing requirement's words: pick the right block for the symptom shown, or NONE
+            // once all four are traced. With none failing it shows the step's DO: pick the step's own block.
+            const choice = failing ? (s >= M17.ALL_TRACED ? 'none' : RIGHT[s]!) : own;
+            if (!failing && v.block === own) {
+              // The DO is already done and the step still does not count: a dead end with no words.
+              assert.fail(`${id} from symptom ${symptom} / ${last}: the DO is met, no requirement fails, step not done`);
+            }
+            v = change(B, v, 'block', choice)!;
+            if (!failing) {
+              assert.ok(holds(stepRule(step), walkState(B, v)), `${id} from symptom ${symptom} / ${last}: following the DO did not finish the step`);
+              done = true;
+            }
+          }
+          assert.ok(done, `${id} from symptom ${symptom} / ${last}: not finished in 14 picks`);
+          runs++;
+        }
+      }
+    }
+    assert.equal(runs, 4 * 13);
+  });
+  it('the requirement words fit the card and name BLOCK; card is symptom × 2, less 1 after a right pick', () => {
+    for (const id of Object.keys(OWN)) {
+      const req = steps.find((s: AnyRec) => s.id === `ew.17.${id}`).requires;
+      // BLOCK works only in the BLOCKS view and requirement lines lead the card, so the view is asked first.
+      assert.deepEqual(req[0].rule, { param: 'view', eq: 'blocks' }, `${id}: the BLOCKS view is the first requirement`);
+      for (const r of req.slice(1)) {
+        assert.ok(r.restore.length <= 200, `${id}: ${r.restore.length} chars`);
+        assert.match(r.restore, /^Bring the symptom card (back )?to .+: tap BLOCK and pick/);
+        assert.deepEqual(r.tap, ['key:block']);
+      }
+    }
+    assert.equal(M17.START_17.card, 2);
+    let v: Values = { ...M17.START_17, view: 'blocks' };
+    v = change(B, v, 'block', 'filter')!;
+    assert.deepEqual([v.symptom, v.last, v.card], [2, 'right', 3]);
+    v = change(B, v, 'block', 'clock')!;
+    assert.deepEqual([v.symptom, v.last, v.card], [2, 'wrong', 4]);
   });
 });

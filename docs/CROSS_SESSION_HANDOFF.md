@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 23:51 · ccode · c0b06430
+changed: Electronics Workbench: Comp B's accuracy audit applied (earth ground + PE, balanced-line wording, solder flow, 2016 tolerance bands) [MD:D89]
+affects other side: nothing for the backend (lab text and one engine table; no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): Electronics Lesson 15 now says the signal shows up as a difference between the two wires, in step with Grounding Lesson 6.
+needs: nothing from the backend; the owner's answers to the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-16 01:04 · ccode · 107cbd51
 changed: Text review D98 steps 3-8: Comp B's second opinion applied across 17 labs, with the owner's 47 answers [MD:D98]
 affects other side: nothing for the backend (learner text, lab drawings and the mixing labs' synthesized sound only; no server rows, nothing published, no OTA). In-app only: Beginning/Advanced Mixing sound changed (lead brighter, look-ahead insert comp on Beg p9 / Adv p6, Beg p4 levels −3/0 dB); the preprod storage check now asks for one copy per drive (13-53). Gate 31,445 tests, 1 fail = serverContract on another session's untracked supabase/functions/lab-audio/index.ts (lab_audio_assets has no SELECT grant). Report: Downloads/2026-12-16_TEXT_REVIEW_STEPS_3_8_APPLIED.md/.html (4 HOLDs for the owner).
