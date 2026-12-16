@@ -207,7 +207,7 @@ describe('ROUND 3 (second review)', () => {
     for (const s of LESSON_18.walkthrough) {
       // Its own card WITH the drawing just above it (`_block`, lead after WK5-18): still never the reference drawing at the top.
       assert.equal(s.anchor, `ew.18.${s.target.control}_block`, `${s.id}: anchors its card and that card's own drawing only`);
-      assert.match(s.do, /, look at the drawing just above the card, then pick /, `${s.id}: the DO says which drawing`);
+      assert.match(s.do, /, look at the drawing just above the card, then scroll down to its answers and pick /, `${s.id}: the DO says which drawing`);
     }
   });
 });

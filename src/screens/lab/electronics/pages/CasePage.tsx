@@ -138,6 +138,8 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
       options: def.jobs.map((j) => ({ id: j.id, label: j.label })),
       selectedId: job.id,
       onSelect: (id) => {
+        // Picking the unit already on the bench changes nothing (the tray calls this for the selected chip too).
+        if (id === job.id) return;
         // A different unit goes on the bench: the bench returns to its starting settings.
         setJobId(id);
         setV(bench.start);
@@ -337,9 +339,8 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
               {def.evidence.map((e) => {
                 const needed = job.required.includes(e.id);
                 const again = p.repaired && job.verify.includes(e.id);
-                const has = e.id in record;
                 return (
-                  <View key={e.id} style={styles.recRow} accessible accessibilityLabel={`${e.label}. ${has ? `Logged: ${p.before[e.id] ?? 'not taken'}${p.repaired && e.id in p.after ? `. After the action: ${p.after[e.id]}` : ''}` : 'Not taken yet'}. ${e.how}`}>
+                  <View key={e.id} style={styles.recRow} accessible accessibilityLabel={`${e.label}. ${e.id in p.before ? `Logged: ${p.before[e.id]}` : 'Not taken yet'}${p.repaired && e.id in p.after ? `. After the action: ${p.after[e.id]}` : ''}. ${e.how}`}>
                     <Text style={styles.recLabel}>
                       {e.label}
                       {needed && !(e.id in p.before) ? <Text style={styles.recTag}>{'  NEEDED'}</Text> : null}

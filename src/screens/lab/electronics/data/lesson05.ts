@@ -558,7 +558,7 @@ export const LESSON_05: ElectronicsLessonDef = {
       id: 'pick_a_dc',
       anchor: ['ew.05.meter', 'ew.05.readouts'],
       do: 'Tap METER and pick A DC.',
-      notice: 'The meter shows no number. Under the display, THE BENCH DOES NOT ALLOW THIS says “A DC reads current only through the A JACK”, and RED LEAD on the dock shows VΩ JACK.',
+      notice: 'The meter shows no number. Scroll the page to THE BENCH DOES NOT ALLOW THIS, under the display: it says “A DC reads current only through the A JACK”, and RED LEAD on the dock shows VΩ JACK.',
       why: 'The mode and the jack must match. On A DC the current goes in through the A JACK; through the VΩ JACK the meter cannot read current.',
       target: { control: 'meter', value: 'a_dc' },
     },

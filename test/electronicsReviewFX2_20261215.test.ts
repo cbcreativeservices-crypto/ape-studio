@@ -394,7 +394,8 @@ describe('FX2 ROUND 4 (second on-screen walk, 2026-12-15)', () => {
   });
   it('WK2-A-5-01: pick_a_dc names where the message is and quotes it', () => {
     const n = step(LESSON_05, 'pick_a_dc').notice;
-    assert.equal(n, 'The meter shows no number. Under the display, THE BENCH DOES NOT ALLOW THIS says “A DC reads current only through the A JACK”, and RED LEAD on the dock shows VΩ JACK.');
+    // R38 (2026-12-15, WK6-A-5-01): the block is below the screen and the guide never scrolls, so the NOTICE says where to scroll.
+    assert.equal(n, 'The meter shows no number. Scroll the page to THE BENCH DOES NOT ALLOW THIS, under the display: it says “A DC reads current only through the A JACK”, and RED LEAD on the dock shows VΩ JACK.');
     const alert = LESSON_05.interaction.states.find((s: AnyRec) => s.id === 'e05_jack_mismatch').alert;
     assert.ok(alert.includes('A DC reads current only through the A JACK'), 'the quote is the panel’s own words');
   });

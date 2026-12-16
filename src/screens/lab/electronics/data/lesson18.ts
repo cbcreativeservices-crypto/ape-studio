@@ -421,7 +421,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'judge_good',
       anchor: 'ew.18.e18_card_good_block',
-      do: 'On the card “Joint on a resistor lead”, look at the drawing just above the card, then pick the answer that fits.',
+      do: 'On the card “Joint on a resistor lead”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The solder has flowed across the whole pad and up the lead in a low slope that follows the shape of the lead. The surface is dull, as lead-free solder often is.',
       why: 'Shape and flow are what a good joint shows. The look is a clue; the meter check confirms the connection.',
       target: { control: 'e18_card_good', value: 'a_good' },
@@ -430,7 +430,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'find_bridge',
       anchor: 'ew.18.e18_card_bridge_block',
-      do: 'On the card “Two pads side by side”, look at the drawing just above the card, then pick the answer that fits.',
+      do: 'On the card “Two pads side by side”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'One blob of solder joins two pads that the schematic keeps apart: a solder bridge.',
       why: 'A bridge is an unwanted connection, a short circuit. Once the extra solder is removed, the meter confirms that the two pins are apart.',
       target: { control: 'e18_card_bridge', value: 'b_bridge' },
@@ -439,7 +439,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'find_little',
       anchor: 'ew.18.e18_card_little_block',
-      do: 'On the card “Joint with a gap”, look at the drawing just above the card, then pick the answer that fits.',
+      do: 'On the card “Joint with a gap”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The solder covers the pad on one side of the lead only. On the other side the pad is bare, with a gap between the lead and the pad.',
       why: 'Too little solder makes a weak joint that can crack or lose contact later, even if the meter beeps today. The rework comes first; the meter check confirms it.',
       target: { control: 'e18_card_little', value: 'c_rework' },
@@ -448,7 +448,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'find_ball',
       anchor: 'ew.18.e18_card_ball_block',
-      do: 'On the card “Solder ball on a lead”, look at the drawing just above the card, then pick the answer that fits.',
+      do: 'On the card “Solder ball on a lead”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The solder sits in a round ball on the lead, with a gap under it. The pad around the lead is bare copper.',
       why: 'Solder joins only the metal it flows onto. With the pad bare, the lead and the pad may not be joined, so the joint is reworked and then tested with the meter.',
       target: { control: 'e18_card_ball', value: 'a_rework' },
@@ -457,7 +457,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'find_lifted',
       anchor: 'ew.18.e18_card_lifted_block',
-      do: 'On the card “Pad standing off the board”, look at the drawing just above the card, then pick the answer that fits.',
+      do: 'On the card “Pad standing off the board”, look at the drawing just above the card, then scroll down to its answers and pick the one that fits.',
       notice: 'The pad stands up off the board with a thin gap under it, and the track that runs to the pad is cracked where the copper bends up.',
       why: 'More heat and pressure can tear a lifted pad off completely. Work on that spot stops and is reported, and someone qualified for that board decides the repair.',
       target: { control: 'e18_card_lifted', value: 'c_stop' },
@@ -466,7 +466,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'set_up_bench',
       anchor: 'ew.18.e18_card_setup_block',
-      do: 'On the card “Before the first joint”, look at the drawing just above the card, then pick what you would do.',
+      do: 'On the card “Before the first joint”, look at the drawing just above the card, then scroll down to its answers and pick what you would do.',
       notice: 'The iron lies loose on the bench, the fume extractor is off, the eye protection is in its case and a drink sits by the board.',
       why: 'Fumes start with the first joint, with lead-free solder too. The setup comes first: iron in its stand, extraction at the joint, eye protection, no food or drink. Wash your hands when you finish.',
       target: { control: 'e18_card_setup', value: 'c_stop' },
@@ -475,7 +475,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'map_xlr',
       anchor: 'ew.18.e18_card_connectors_block',
-      do: 'On the card “Wiring an XLR and a TS plug”, look at the drawing just above the card, then pick the wiring that fits.',
+      do: 'On the card “Wiring an XLR and a TS plug”, look at the drawing just above the card, then scroll down to its answers and pick the wiring that fits.',
       notice: 'The pin numbers are molded beside each cup. Pin 1 takes the shield, pin 2 signal + and pin 3 signal −.',
       why: 'From the back, the layout is mirrored compared with a front-view chart, so the numbers molded on the connector are the ones to trust.',
       target: { control: 'e18_card_connectors', value: 'b_right' },
@@ -484,7 +484,7 @@ export const LESSON_18: ElectronicsLessonDef = {
     {
       id: 'test_cable',
       anchor: 'ew.18.e18_card_test_block',
-      do: 'On the card “Testing the finished cable”, look at the drawing just above the card, then pick what you would do.',
+      do: 'On the card “Testing the finished cable”, look at the drawing just above the card, then scroll down to its answers and pick what you would do.',
       notice: 'At the REAR of the female XLR, one stray STRAND from the pin 2 wire touches the cup of pin 3, so the METER beeps from pin 2 to pin 3.',
       why: 'End-to-end beeps are only half of the test. The joint with the stray strand is redone, then every pin is tested end to end and every pair of pins again, with no beep on any pair.',
       target: { control: 'e18_card_test', value: 'b_redo' },

@@ -261,3 +261,36 @@ describe('LEAD (guide pass WK6-A on the committed engine, 2026-12-15): a step wh
     assert.deepEqual((GUIDE_08.finish.steps.fault_dirty.keep ?? []).map(key).sort(), ['load=open', 'source=low', 'taper=log', 'view=pot', 'wiper=50']);
   });
 });
+
+describe('LEAD (guide pass WK6-B, 2026-12-15): the guide never scrolls for the student, so the words say where to look', () => {
+  const L18 = LESSONS.find((l: { num: number }) => l.num === 18);
+  const L20 = LESSONS.find((l: { num: number }) => l.num === 20);
+  it('Lesson 18: every step that names the drawing above the card says to scroll down to its answers (WK6-B-18-01)', () => {
+    const named = L18.walkthrough.filter((s: { do: string }) => /the drawing just above the card/.test(s.do));
+    assert.equal(named.length, 8);
+    for (const s of named) assert.match(s.do, /then scroll down to its answers and pick /, s.id);
+  });
+  it('Lesson 20: a step done in the dock whose NOTICE speaks of the SERVICE RECORD or the job box says where to scroll (WK6-B-20-01)', () => {
+    const dock = L20.walkthrough.filter((s: { do: string; notice: string }) => /^Tap (LOG READING|POWER)/.test(s.do) && /SERVICE RECORD|the record|job box|JOB 1: passed/.test(s.notice));
+    assert.deepEqual(dock.map((s: { id: string }) => s.id), ['log_tp4', 'log_tp2', 'log_tp1', 'log_wiper', 'retest_on', 'relog_tp2', 'relog_tp4']);
+    for (const s of dock) assert.match(s.notice, /Scroll the page to the (SERVICE RECORD|box under the display)/, s.id);
+    for (const s of L20.walkthrough) assert.ok(s.notice.length <= 200, `${s.id} NOTICE ${s.notice.length}`);
+  });
+});
+
+describe('LEAD (code bug hunt, 2026-12-15): three small faults fixed', () => {
+  const src = (p: string) => read(`${EW}${p}`);
+  it('BenchStage: a short glass shows ▼ MORE again whenever the drawing\'s content changes size (remount or a taller VIEW)', () => {
+    const s = src('bench/BenchStage.tsx');
+    assert.match(s, /onContentSizeChange=\{\(\) => onEnd\(false\)\}/);
+  });
+  it('CasePage: picking the job already on the bench leaves the bench as it is', () => {
+    const s = src('pages/CasePage.tsx');
+    assert.match(s, /onSelect: \(id\) => \{\n(?:\s*\/\/[^\n]*\n)*\s*if \(id === job\.id\) return;/);
+  });
+  it('CasePage: the record row\'s spoken label says "Not taken yet" for a reading taken only after the action, never "Logged: not taken"', () => {
+    const s = src('pages/CasePage.tsx');
+    assert.doesNotMatch(s, /Logged: \$\{p\.before\[e\.id\] \?\? 'not taken'\}/);
+    assert.match(s, /\$\{e\.id in p\.before \? `Logged: \$\{p\.before\[e\.id\]\}` : 'Not taken yet'\}/);
+  });
+});

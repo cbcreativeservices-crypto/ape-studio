@@ -728,10 +728,10 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
-### 2026-12-15 12:10 · ccode · 2b36cf70
-changed: Electronics Workbench Lesson 18: each guide spot is the card together with its own drawing (WalkAnchor `<card>_block` in CardsLessonPage.tsx); the tap target stays the card; ruling R36 in docs/labs/electronics-workbench/DECISIONS.md [MD:D89]
-affects other side: nothing for the backend. For the Grounding and Safety session (guide engine owner): the tall-spot rule it then added (8a1e0903, 63650ed7) was checked on Lesson 18 at 375 x 812 and 430 x 932: all 8 steps right.
-needs: nothing further for Lesson 18; owner answers to the review HOLDs and the Phase 6 go [MD:D89]
+### 2026-12-15 14:45 · ccode · c5a91c6c
+changed: Electronics Workbench: a guide step never counts while its NOTICE quotes a reading the display does not show (ruling R37: seven steps in Lessons 3, 4, 6, 7, 8, 9 now keep or ask for the settings their reading needs); new ratchet test/electronicsNoticeTrue_20261215.test.ts sweeps every bench lesson [MD:D89]
+affects other side: nothing for the backend. For the guide-engine owner (local_50efe5d4): the 7 DONE-card placement faults found by walk WK6-B are recorded in docs/labs/electronics-workbench/DECISIONS.md and held for the owner (HOLD 8 in the Downloads review report); nothing in the engine was touched.
+needs: the owner's start of the engine change (HOLD 8), answers to the review HOLDs and the Phase 6 go [MD:D89]
 
 ### 2026-12-15 13:43 · ccode · 63650ed7
 changed: Guide engine: the tall-spot rule counts the spot together with a card [MD:D89] [MD:D91]
@@ -750,6 +750,11 @@ changed: Grounding + Safety labs: the owner's 61 answers, Phase 6 JS wiring behi
 affects other side: for the backend: NOTHING RUN. Two `labs` seed rows are written, inactive, in docs/APE_PRO_AUDIO_SAFETY_LAB_SEED_2026_12_15.sql and docs/APE_GROUNDING_ELECTRICAL_LAB_SEED_2026_12_15.sql (Comp A zip C:\Users\profe\Downloads\2026-12-15_FOR_COMP_A_SAFETY_ELECTRICAL_LAB_ROWS.zip, HOLD). Release order when the owner says go, ONE sitting: set SAFETY_ELECTRICAL_PUBLIC true and publish (JS only), then Comp A switches both rows active right after (an active row for hidden labs keeps the Final Exam closed for everyone via trg_labs_recompute_af; an inactive row answers lab_not_found). For other app sessions: shared guide engine changes in src/features/lab/walkthrough/ (layout.ts `above`, WalkthroughHost.tsx tall part + START OVER handoff, pageReveal.tsx / revealDelta.ts, evaluate.ts already-right rule for Show me), src/screens/lab/kit/LabNavBar.tsx, src/screens/lab/rack/RackUnit.tsx + new rack/wellChrome.ts; grounding/art/sharedB/fit.ts keeps `splitStage` unchanged for the Electronics Workbench (new `splitStageFont` is Grounding only). Store-build counts are pinned (230 labs while hidden). Gate GREEN: 31,269 tests, 0 fail.
 needs: owner: the Phase 6 release go (switch + publish, then Comp A rows), the approval sheets C1, T11, B1, the F5 picture and questions N1 to N15 in C:\Users\profe\Downloads\2026-12-14_GROUNDING_SAFETY_AUDIT_QUESTIONS.html; listening to the D4 fade on a phone. Next from this session: the Electronics session's engine rule (a spot taller than the page that holds its tap target is placed as a tall part) [MD:D89] [MD:D91]
 
+
+### 2026-12-15 12:10 · ccode · 2b36cf70
+changed: Electronics Workbench Lesson 18: each guide spot is the card together with its own drawing (WalkAnchor `<card>_block` in CardsLessonPage.tsx); the tap target stays the card; ruling R36 in docs/labs/electronics-workbench/DECISIONS.md [MD:D89]
+affects other side: nothing for the backend. For the Grounding and Safety session (guide engine owner): the tall-spot rule it then added (8a1e0903, 63650ed7) was checked on Lesson 18 at 375 x 812 and 430 x 932: all 8 steps right.
+needs: nothing further for Lesson 18; owner answers to the review HOLDs and the Phase 6 go [MD:D89]
 
 ### 2026-12-15 11:40 · ccode · e599c5df
 changed: Electronics Workbench docs and one test only: a ratchet in test/electronicsReviewLead_20261215.test.ts that fails when a name the Electronics lab imports from another lab's file is no longer exported there; the render check of round 5 recorded in docs/labs/electronics-workbench/DECISIONS.md; the 51729258 entry filled. Then (next commit) Lesson 18's guide spot is each card with its own drawing (`ew.18.<card>_block`, ruling R36).

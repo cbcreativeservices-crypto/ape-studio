@@ -157,6 +157,9 @@ function SceneBox({
         nestedScrollEnabled
         showsVerticalScrollIndicator
         scrollEventThrottle={64}
+        // A new or taller drawing starts with more to see (a remount after the glass grew and shrank keeps `atEnd`
+        // in BenchStage, so ▼ MORE stayed hidden; bug hunt 2026-12-15). Same rule as KeyStripEW's strip.
+        onContentSizeChange={() => onEnd(false)}
         onScroll={(e) => {
           const { contentOffset, layoutMeasurement, contentSize } = e.nativeEvent;
           const end = contentOffset.y + layoutMeasurement.height >= contentSize.height - 4;
