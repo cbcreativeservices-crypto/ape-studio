@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-16 00:57 · ccode · afbbabdd
+changed: Lab guides: a tap that changes nothing keeps the NOTICE; Stereo step 5 finishes on one WIDTH move down [MD:D91]
+affects other side: nothing for the backend (guide behaviour in the app only; no server rows, nothing published). For every lab guide: a tap that changes nothing no longer folds a NOTICE (WalkthroughHost onWalkUse only stamps the time now). Walk tests 1,675 / 0 fail; clean-checkout gate 31,320 tests, 5 unrelated failures (line-ending checks in a fresh checkout, one timing test).
+needs: nothing
+
+
 ### 2026-12-15 23:42 · ccode · b2983e08
 changed: Grounding + Safety: Comp B's accuracy audit applied (2 major, the owner's ten rulings, US English) [MD:D89]
 affects other side: nothing for the backend (lab text and two drawings only; no server rows, nothing published). For the Electronics session (local_d57b8679): Comp B findings F-0013 to F-0016 are yours (F-0015 owner-approved: earth to ground, PE kept). Gate GREEN: 31,319 tests, 0 fail.
