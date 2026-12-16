@@ -32,6 +32,7 @@ import type { Walk, WalkBinding, WalkSetters, WalkValue } from '../../../../feat
 import type { Interaction, SimState } from '../labTypes';
 import { BenchStage } from '../bench/BenchStage';
 import { POWER_LOCK_REASON, fromLane, isPowered, stepFromLane, stepToLane, toLane, type BenchValues, type DockControl, type LessonBench } from '../bench/benchTypes';
+import { lessonScope, useEwMemory } from './pageMemory';
 import { End, MODEL_NOTE, NowBox, Reading, TaskBox, ewAnchor, partStyles, taskDone, useChecks } from './lessonParts';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
@@ -54,10 +55,13 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
   const STATE = useMemo<Readonly<Record<string, SimState>>>(() => Object.fromEntries(SIM.states.map((s) => [s.id, s])), [SIM]);
   const LABEL = useMemo<Readonly<Record<string, string>>>(() => Object.fromEntries(SIM.controls.map((c) => [c.id, c.label])), [SIM]);
 
-  const [v, setV] = useState<BenchValues>(bench.start);
+  // The bench, the YOUR TASK lines and the quick checks are as the learner left them (HOLD 9, owner 2026-12-16:
+  // "Remember the bench"; pageMemory.ts says for how long and for whom).
+  const scope = lessonScope(L.num);
+  const [v, setV] = useEwMemory<BenchValues>(scope, 'bench', bench.start);
   // Every pick is a change the guide sees, also a pick of the option that is already selected.
   const [picks, setPicks] = useState(0);
-  const [seen, setSeen] = useState<ReadonlySet<string>>(() => new Set());
+  const [seen, setSeen] = useEwMemory<ReadonlySet<string>>(scope, 'seen', () => new Set());
   const { height: winH } = useWindowDimensions();
 
   const view = useMemo(() => bench.view(v), [bench, v]);
@@ -169,7 +173,7 @@ export function BenchLessonPage({ bench, ctx, walk, walkHost = false }: { bench:
 
   const done = taskDone(L.task, seen);
   const workDone = done.every(Boolean);
-  const { answers, allRight, pick } = useChecks(L.checks, ctx, workDone);
+  const { answers, allRight, pick } = useChecks(L.checks, ctx, workDone, scope);
   const binding: WalkBinding | null = walk ? { walk, state: walkState, setters: walkSetters } : null;
 
   return (

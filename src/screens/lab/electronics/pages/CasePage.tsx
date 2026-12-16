@@ -43,6 +43,7 @@ import type { CaseJob, DecisionCard, Interaction, SimState } from '../labTypes';
 import { BenchStage } from '../bench/BenchStage';
 import { POWER_LOCK_REASON, fromLane, isPowered, stepFromLane, stepToLane, toLane, type BenchValues, type CaseBench, type DockControl } from '../bench/benchTypes';
 import { EMPTY_JOB, hazardAnswer, jobPassed, jobStage, logReading, missing, pickAction, pickDiagnosis, pickHazard, type CaseStage, type JobProgress } from './caseFlow';
+import { lessonScope, useEwMemory } from './pageMemory';
 import { glassHeight } from './BenchLessonPage';
 import { End, MODEL_NOTE, ModelLine, NowBox, Reading, Section, ewAnchor, partStyles } from './lessonParts';
 
@@ -86,13 +87,16 @@ export function CasePage({ bench, ctx, walk, walkHost = false }: { bench: CaseBe
   const at = (name: string) => (L ? ewAnchor(L.num, name) : undefined);
   const stopId = bench.stopChoiceId;
   const LABEL = useMemo<Readonly<Record<string, string>>>(() => Object.fromEntries(def.controls.map((c) => [c.id, c.label])), [def]);
-  const [jobId, setJobId] = useState(def.jobs[0]!.id);
-  const [v, setV] = useState<BenchValues>(bench.start);
-  const [all, setAll] = useState<Readonly<Record<string, JobProgress>>>({});
+  // The unit on the bench, its settings, every job's log and the quick checks are as the learner left them (HOLD 9,
+  // owner 2026-12-16: "Remember the bench"; pageMemory.ts says for how long and for whom).
+  const scope = L ? lessonScope(L.num) : def.id;
+  const [jobId, setJobId] = useEwMemory(scope, 'job', def.jobs[0]!.id);
+  const [v, setV] = useEwMemory<BenchValues>(scope, 'bench', bench.start);
+  const [all, setAll] = useEwMemory<Readonly<Record<string, JobProgress>>>(scope, 'jobs', {});
   const [actionRefusal, setActionRefusal] = useState<string | null>(null);
   const [picks, setPicks] = useState(0);
-  const [lastLog, setLastLog] = useState('');
-  const [checkAnswers, setCheckAnswers] = useState<Record<string, string[]>>({});
+  const [lastLog, setLastLog] = useEwMemory(scope, 'lastLog', '');
+  const [checkAnswers, setCheckAnswers] = useEwMemory<Record<string, string[]>>(scope, 'checks', {});
   const { height: winH } = useWindowDimensions();
 
   const job = def.jobs.find((j) => j.id === jobId) ?? def.jobs[0]!;

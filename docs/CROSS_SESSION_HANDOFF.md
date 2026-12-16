@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-16 09:40 · ccode · b91a404a
+changed: Electronics Workbench: second bug-hunt pass, four fixes (hint order POWER ON last in L12/14/15, Lesson 17 BLOCK steps bring the symptom card to their symptom, L9 part before POWER, the guide's Show me obeys the bench's power lock and seven circuit steps keep POWER OFF first) [MD:D89]
+affects other side: nothing for the backend (lab code and guide data; no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): BenchLessonPage's Show me now checks the dock lock before a change; the shared guide engine was not touched
+needs: nothing from the backend; the owner's answers to the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-15 23:51 · ccode · c0b06430
 changed: Electronics Workbench: Comp B's accuracy audit applied (earth ground + PE, balanced-line wording, solder flow, 2016 tolerance bands) [MD:D89]
 affects other side: nothing for the backend (lab text and one engine table; no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): Electronics Lesson 15 now says the signal shows up as a difference between the two wires, in step with Grounding Lesson 6.

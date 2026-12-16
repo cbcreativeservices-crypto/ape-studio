@@ -401,3 +401,51 @@ describe('Bug hunt 2 (2026-12-16): a step that changes the circuit asks for POWE
     assert.ok(checked >= 20, `${checked} circuit steps checked`);
   });
 });
+
+// ── HOLD 9, owner 2026-12-16: "Remember the bench" ───────────────────────────
+// Leaving a lesson and coming back showed a fresh bench and every YOUR TASK line "not done" while CONTENTS
+// still showed the lesson done. A page now comes back as it was left, for this session and this person only.
+describe('HOLD 9: a lesson you come back to is as you left it', () => {
+  it('the memory keeps a page value, drops it on START OVER, and drops it when the person changes', async () => {
+    const mem = await import(`${EW}pages/pageMemory.ts`);
+    const carry = await import('../src/features/lab/sessionCarry.ts');
+    mem.setEwMemory('L4', 'bench', { power: 'off', load: '1k' });
+    assert.deepEqual(mem.peekEwMemory('L4', 'bench'), { power: 'off', load: '1k' });
+    mem.setEwMemory('', 'bench', { power: 'on' });
+    assert.equal(mem.peekEwMemory('', 'bench'), undefined, 'an empty scope remembers nothing');
+    mem.clearEwMemory();
+    assert.equal(mem.peekEwMemory('L4', 'bench'), undefined, 'START OVER starts every page fresh');
+    mem.setEwMemory('L4', 'bench', { power: 'off' });
+    carry.restartGuestSession();
+    assert.equal(mem.peekEwMemory('L4', 'bench'), undefined, 'a fresh Guest Mode (or a sign-out, an account change) drops the last person\'s bench');
+  });
+
+  it('the bench, the YOUR TASK lines, the cards, the case jobs and the quick checks all use the memory', () => {
+    const bench = read(`${EW}pages/BenchLessonPage.tsx`);
+    assert.match(bench, /useEwMemory<BenchValues>\(scope, 'bench', bench\.start\)/);
+    assert.match(bench, /useEwMemory<ReadonlySet<string>>\(scope, 'seen'/);
+    assert.match(bench, /useChecks\(L\.checks, ctx, workDone, scope\)/);
+    const cards = read(`${EW}pages/CardsLessonPage.tsx`);
+    assert.match(cards, /useEwMemory<Record<string, string\[\]>>\(scope, 'cards', \{\}\)/);
+    assert.match(cards, /useChecks\(L\.checks, ctx, cardsRight, scope\)/);
+    assert.doesNotMatch(cards, /useAnswers\(\)/, 'the shared useAnswers forgets on leaving');
+    const kase = read(`${EW}pages/CasePage.tsx`);
+    for (const name of ['job', 'bench', 'jobs', 'lastLog', 'checks']) assert.match(kase, new RegExp(`useEwMemory[^(]*\\(scope, '${name}'`), name);
+    const parts = read(`${EW}pages/lessonParts.tsx`);
+    assert.match(parts, /useEwMemory<Record<string, string\[\]>>\(scope, 'checks', \{\}\)/);
+    for (const f of ['BenchLessonPage.tsx', 'CardsLessonPage.tsx', 'CasePage.tsx', 'lessonParts.tsx']) {
+      assert.doesNotMatch(read(`${EW}pages/${f}`), /useState<(BenchValues|Record<string, string\[\]>|Readonly<Record<string, JobProgress>>)>/, `${f}: page work in plain useState is lost on leaving`);
+    }
+  });
+
+  it('START OVER clears the memory (or a finished page would credit itself again on its next visit)', () => {
+    const screen = read(`${EW}ElectronicsWorkbenchLabScreen.tsx`);
+    assert.match(screen, /onStartOver=\{clearEwMemory\}/);
+  });
+
+  it('nothing is written to the device: the memory is a module map tied to the session ledger', () => {
+    const src = read(`${EW}pages/pageMemory.ts`);
+    assert.match(src, /sessionCarryEpoch/);
+    assert.doesNotMatch(src, /createLocalStore|AsyncStorage|SecureStore|sqlite/i);
+  });
+});

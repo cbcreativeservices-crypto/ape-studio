@@ -13,13 +13,14 @@
  * A lesson counts once its task is done AND every quick check is answered
  * correctly (default E10, PAUSED for the owner's review [MD:D89]).
  */
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, fonts } from '../../../../theme/tokens';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import type { PageCtx } from '../../kit/PagedLab';
 import { CheckCard, DetailToggle, GlossaryChips, Section, partStyles } from '../../grounding/pages/lessonPartsA';
 import type { ElectronicsLessonDef, QuickCheck, TaskItem } from '../labTypes';
+import { useEwMemory } from './pageMemory';
 
 export { NowBox, Section, partStyles } from '../../grounding/pages/lessonPartsA';
 
@@ -104,8 +105,10 @@ export function Reading({ L, intro, controls }: { L: ElectronicsLessonDef; intro
 
 /** The quick-check answers, and whether every one is right. Marks the page done (once) when they all are AND the
  *  lesson's hands-on work (`workDone`) is done. */
-export function useChecks(checks: readonly QuickCheck[], ctx: PageCtx, workDone: boolean) {
-  const [answers, setAnswers] = useState<Record<string, string[]>>({});
+/** The quick checks' answers, remembered under the page's memory scope (HOLD 9, 2026-12-16: a page you come back to is as
+ *  you left it). */
+export function useChecks(checks: readonly QuickCheck[], ctx: PageCtx, workDone: boolean, scope = '') {
+  const [answers, setAnswers] = useEwMemory<Record<string, string[]>>(scope, 'checks', {});
   const allRight = checks.every((q) => (answers[q.id] ?? []).includes(q.correctId));
   const finished = allRight && workDone;
   useEffect(() => {

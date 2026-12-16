@@ -31,7 +31,8 @@ import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { WalkthroughHost } from '../../../../features/lab/walkthrough/WalkthroughHost';
 import { useWalkState } from '../../../../features/lab/walkthrough/useWalkState';
 import type { Walk, WalkBinding, WalkSetters } from '../../../../features/lab/walkthrough/types';
-import { DecisionCardView, isRight, useAnswers } from '../../grounding/pages/DecisionCards';
+import { DecisionCardView, isRight } from '../../grounding/pages/DecisionCards';
+import { lessonScope, useEwMemory } from './pageMemory';
 import type { DecisionCard, ElectronicsLessonDef } from '../labTypes';
 import { End, Section, ewAnchor, partStyles, useChecks } from './lessonParts';
 
@@ -77,7 +78,10 @@ export function CardsLessonPage({
   walkHost?: boolean;
 }) {
   const cards = useMemo(() => (L.interaction.kind === 'cards' ? L.interaction.cards : []), [L]);
-  const [answers, pickAnswer] = useAnswers();
+  // The cards' answers are as the learner left them (HOLD 9, owner 2026-12-16); the same picks as the shared useAnswers.
+  const scope = lessonScope(L.num);
+  const [answers, setAnswers] = useEwMemory<Record<string, string[]>>(scope, 'cards', {});
+  const pickAnswer = (qid: string, cid: string) => setAnswers((a) => ({ ...a, [qid]: [...(a[qid] ?? []).filter((x) => x !== cid), cid] }));
   // Every pick is a change the guide sees, also a pick of the answer that is already chosen.
   const [picks, setPicks] = useState(0);
   const pickCard = (cardId: string, choiceId: string) => {
@@ -85,7 +89,7 @@ export function CardsLessonPage({
     setPicks((n) => n + 1);
   };
   const cardsRight = cards.length > 0 && cards.every((c) => isRight(answers, c.id, c.correctId));
-  const checks = useChecks(L.checks, ctx, cardsRight);
+  const checks = useChecks(L.checks, ctx, cardsRight, scope);
 
   const walkState = useWalkState({ ...Object.fromEntries(cards.map((c) => [c.id, cardWalkValue(c, answers[c.id])])), picks });
   const binding: WalkBinding | null = walk ? { walk, state: walkState, setters: NO_SETTERS } : null;

@@ -24,6 +24,7 @@ import { ELECTRONICS_LESSONS } from './data';
 import { BenchLessonPage } from './pages/BenchLessonPage';
 import { CardsLessonPage } from './pages/CardsLessonPage';
 import { CasePage } from './pages/CasePage';
+import { clearEwMemory } from './pages/pageMemory';
 import { CARD_FIGURES, CASE_BENCHES, LESSON_BENCHES, LESSON_SCREEN_GUIDES, LESSON_WALKS } from './pages/registry';
 
 /** The lab's PagedLab id (its saved place on this device). Not a credit key. */
@@ -94,6 +95,7 @@ export function ElectronicsWorkbenchLabScreen({ guidePreview = false }: { guideP
         unitNoun="lesson"
         handsOnDetail={HANDS_ON}
         accuracy={false}
+        onStartOver={clearEwMemory}
       />
     </GlossaryLinkProvider>
   );

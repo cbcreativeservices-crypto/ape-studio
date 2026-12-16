@@ -100,7 +100,7 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     assert.deepEqual([...s.units()], ['inspect_touring'], 'and it records again afterwards');
   });
 
-  it('PagedLab: the START OVER hook is optional, fires only from the reset, and only the Safety and Grounding labs use it', () => {
+  it('PagedLab: the START OVER hook is optional, fires only from the reset, and only the Safety, Grounding and Electronics Workbench labs use it', () => {
     const shell = code('src/screens/lab/kit/PagedLab.tsx');
     assert.match(shell, /onStartOver\?: \(\) => void;/, 'optional: every other paged lab is unchanged');
     assert.equal((shell.match(/onStartOver\?\.\(\)/g) ?? []).length, 1);
@@ -111,8 +111,9 @@ describe('S-C-001 / S-C-002: a pass outlives its page for the visit', () => {
     assert.match(code(SCREEN), /<PagedLab\s+key=\{run\}/);
     // The Grounding lab joined on 2026-12-15 (owner answers F3 + B6, fixer LF): START OVER drops the capstone's
     // answers kept for the visit and starts a new run, the same way (test/answers1215_LF_20261215.test.ts).
+    // The Electronics Workbench lab joined on 2026-12-16 (owner's answer to HOLD 9): START OVER drops each page's kept bench, cards and case state; test/electronicsReviewLead_20261215.test.ts
     const users = walkSrc('src').filter((f) => /\bonStartOver=/.test(read(f)));
-    assert.deepEqual(users.sort(), ['src/screens/lab/grounding/GroundingElectricalLabScreen.tsx', SCREEN].sort());
+    assert.deepEqual(users.sort(), ['src/screens/lab/electronics/ElectronicsWorkbenchLabScreen.tsx', 'src/screens/lab/grounding/GroundingElectricalLabScreen.tsx', SCREEN].sort());
   });
 
   it('page 18: pass Part 1, leave the page, come back: Part 1 is still passed', () => {
