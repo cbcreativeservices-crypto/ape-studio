@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-15 16:31 · ccode · c807064b
+changed: Guide engine: a page part inside a rack's reading well is lit only where the well shows it [MD:D89] [MD:D91]
+affects other side: nothing for the backend. For app sessions: a page part (a WalkAnchor with a dotted id) inside a Rack Unit's reading well is now lit, and its tap target counted, only where the well's window shows it, like a `well:` part (wellAnchors.ts; RackUnit wraps its well in InRackWell). Reaches Electronics Lesson 20 / cases and Grounding Lessons 6, 7, 10. Nothing scrolls. Gate GREEN: 31,302 tests, 0 fail.
+needs: the Electronics session: Lesson 20 steps 1 and 11 walked again; its data fix for Lesson 14 steps 1, 5, 6 (NOTICE names the scope it describes); nothing from the backend [MD:D89] [MD:D91]
+
+
 ### 2026-12-15 14:45 · ccode · c5a91c6c
 changed: Electronics Workbench: a guide step never counts while its NOTICE quotes a reading the display does not show (ruling R37: seven steps in Lessons 3, 4, 6, 7, 8, 9 now keep or ask for the settings their reading needs); new ratchet test/electronicsNoticeTrue_20261215.test.ts sweeps every bench lesson [MD:D89]
 affects other side: nothing for the backend. For the guide-engine owner (local_50efe5d4): the 7 DONE-card placement faults found by walk WK6-B are recorded in docs/labs/electronics-workbench/DECISIONS.md and held for the owner (HOLD 8 in the Downloads review report); nothing in the engine was touched.
