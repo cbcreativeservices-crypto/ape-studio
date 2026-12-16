@@ -263,7 +263,7 @@ export const LESSON_14: ElectronicsLessonDef = {
         {
           id: 'a_earth',
           text: 'Protective earth, the safety connection through the power cord.',
-          why: 'Protective earth is a safety connection to the building’s grounding. The 2.5 V point is made inside the circuit and is never tied to earth.',
+          why: 'Protective earth is a safety connection to the building’s grounding. The 2.5 V point is made inside the circuit and is never tied to earth ground.',
         },
         {
           id: 'b_ground',

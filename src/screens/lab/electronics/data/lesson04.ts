@@ -64,7 +64,7 @@ export const LESSON_04: ElectronicsLessonDef = {
     'In series, parts sit one after another on a single path, so the same current flows through each. Two 1 kΩ resistors in series on 10 V: 5 mA through both, and 5 V across each.',
     'In parallel, each part connects across the same two nodes, so each has the same voltage across it. Two 1 kΩ resistors in parallel act as 500 Ω: 20 mA from the 10 V source, 10 mA in each branch.',
     'Current into a junction equals the current out of it (Kirchhoff’s current law). The voltages across the parts around any loop through the source (their voltage drops) add up to the source voltage (Kirchhoff’s voltage law).',
-    'A voltage divider is two resistors in series with an output, OUT, taken from the point between them. Two equal resistors give half the source: 5 V from 10 V, measured from the 0 V REF reference point, which is not necessarily earth.',
+    'A voltage divider is two resistors in series with an output, OUT, taken from the point between them. Two equal resistors give half the source: 5 V from 10 V, measured from the 0 V REF reference point, which is not necessarily earth ground.',
     'A load across the lower resistor joins it in parallel. A 1 kΩ load turns the lower 1 kΩ into 500 Ω: OUT falls from 5 V to 3.333 V, and the source current rises from 5 mA to 6.667 mA. Any current the load takes must also pass through the upper resistor, so OUT holds near 5 V only for a load that draws far less current than the 5 mA flowing through the two resistors.',
     'A potentiometer is a resistor with a sliding contact called the wiper. The wiper splits one resistive track into an upper part and a lower part, so a potentiometer is a divider you can adjust.',
   ],

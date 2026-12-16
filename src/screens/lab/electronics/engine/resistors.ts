@@ -52,16 +52,18 @@ export type BandColorDef = {
   tolerancePct: number | null;
 };
 
+// Tolerance bands follow the 2016 edition of the color code standard (IEC 60062): orange 0.05 %, yellow 0.02 %,
+// gray 0.01 %. Gray 0.05 % was an older maker convention (Comp B F-0013, 2026-12-16; SOURCES.md U12).
 export const BAND_COLORS: readonly BandColorDef[] = [
   { id: 'black', label: 'Black', digit: 0, multiplier: 1, tolerancePct: null },
   { id: 'brown', label: 'Brown', digit: 1, multiplier: 10, tolerancePct: 1 },
   { id: 'red', label: 'Red', digit: 2, multiplier: 100, tolerancePct: 2 },
-  { id: 'orange', label: 'Orange', digit: 3, multiplier: 1e3, tolerancePct: null },
-  { id: 'yellow', label: 'Yellow', digit: 4, multiplier: 1e4, tolerancePct: null },
+  { id: 'orange', label: 'Orange', digit: 3, multiplier: 1e3, tolerancePct: 0.05 },
+  { id: 'yellow', label: 'Yellow', digit: 4, multiplier: 1e4, tolerancePct: 0.02 },
   { id: 'green', label: 'Green', digit: 5, multiplier: 1e5, tolerancePct: 0.5 },
   { id: 'blue', label: 'Blue', digit: 6, multiplier: 1e6, tolerancePct: 0.25 },
   { id: 'violet', label: 'Violet', digit: 7, multiplier: 1e7, tolerancePct: 0.1 },
-  { id: 'gray', label: 'Gray', digit: 8, multiplier: 1e8, tolerancePct: 0.05 },
+  { id: 'gray', label: 'Gray', digit: 8, multiplier: 1e8, tolerancePct: 0.01 },
   { id: 'white', label: 'White', digit: 9, multiplier: 1e9, tolerancePct: null },
   { id: 'gold', label: 'Gold', digit: null, multiplier: 0.1, tolerancePct: 5 },
   { id: 'silver', label: 'Silver', digit: null, multiplier: 0.01, tolerancePct: 10 },

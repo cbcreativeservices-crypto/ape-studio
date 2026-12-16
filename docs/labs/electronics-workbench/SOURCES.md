@@ -104,10 +104,11 @@ could not confirm. Never drawn or stated as known.
 - U11: Real op-amp output limits, regulator dropout, LED forward voltage, transistor
   saturation voltage and MOSFET gate voltage for full conduction: all per part. The
   lab's values are THIS MODEL's.
-- U12: The resistor color code's gray tolerance band: `resistors.ts` gives gray
-  0.05 %. Some editions of the color code standard list a different gray value and
-  also give orange and yellow a tolerance meaning, which the engine refuses as "no
-  tolerance meaning". NOT individually checked against the current edition.
+- U12: The resistor color code's tolerance bands. CHANGED 2026-12-16 (Comp B F-0013):
+  `resistors.ts` now gives orange 0.05 %, yellow 0.02 %, gray 0.01 %, the 2016 edition
+  (IEC 60062) as summarized in a public reference; gray 0.05 % was an older maker
+  convention and some charts still show it. Read from a summary, not the paid standard
+  itself. No lesson shows these bands today (Lesson 3 uses gold).
 - U13: Lesson 19 board E's supply spikes: a drawn illustration with no scale (its
   MODEL line says so). No number exists.
 - U14: The width of the transformer's switch-on pulse on steady DC (Lesson 10): an

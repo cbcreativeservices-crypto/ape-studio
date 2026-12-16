@@ -5,7 +5,7 @@
  * Circuit: a 5 V DC source, a switch and a 1 kΩ resistor in one loop.
  * Nodes: A = source + terminal and the switch's upper lead; B = the switch's
  * lower lead and the resistor's upper lead; 0 V REF = the resistor's lower lead
- * and the source − terminal (the marked reference point, NOT connected to earth).
+ * and the source − terminal (the marked reference point, NOT connected to earth ground).
  * The schematic's 0 V REF mark joins the bottom wire at a junction dot.
  * The SCHEMATIC view always draws the circuit as designed (one complete loop): a
  * schematic is the fixed reference a build is checked against (CG-1-009, ruled
@@ -70,7 +70,7 @@ export const LESSON_02: ElectronicsLessonDef = {
     'A schematic is the map every technician works from: it shows the circuit as designed, and a build is checked against it. You’ll see how its nodes, wires and reference point match the holes and rails of a breadboard, and why current flows only around a complete loop.',
   points: [
     'A node is every point joined by wire. A long wire, a rail and a breadboard row can each be one node: electrically, every point on one node is at the same voltage.',
-    'The reference point, marked 0 V REF, is the node every voltage on the page is measured from. Whoever draws the circuit chooses it, and it is not necessarily connected to earth.',
+    'The reference point, marked 0 V REF, is the node every voltage on the page is measured from. Whoever draws the circuit chooses it, and it is not necessarily connected to earth ground.',
     'On a schematic, a dot where wires meet is a junction: the wires are joined. Two wires that cross with no dot are not joined.',
     'On a breadboard, the five holes of one row on one side of the center gap are joined inside the board: one node. The rails are long strips along the edge for the supply, and on some boards each rail is split in the middle.',
     'Voltage is read across two points; current flows through a part. Arrows on a drawing show conventional current: out of the source’s + terminal, around the loop and back into its − terminal.',
@@ -237,13 +237,13 @@ export const LESSON_02: ElectronicsLessonDef = {
       choices: [
         {
           id: 'a_reference',
-          text: 'Voltages are measured from 0 V REF, which need not be connected to earth.',
-          why: 'Right. A reference point is a choice made for measuring. In this circuit 0 V REF is the source’s − terminal, and nothing joins it to earth.',
+          text: 'Voltages are measured from 0 V REF, which need not be connected to earth ground.',
+          why: 'Right. A reference point is a choice made for measuring. In this circuit 0 V REF is the source’s − terminal, and nothing joins it to earth ground.',
         },
         {
           id: 'b_outlet_ground',
           text: '0 V REF is always the ground pin of the wall outlet, which every circuit connects to.',
-          why: 'A reference point is chosen for measuring and is not always earth. The 5 V circuit in this lesson has no connection to wall power at all.',
+          why: 'A reference point is chosen for measuring and is not always earth ground. The 5 V circuit in this lesson has no connection to wall power at all.',
         },
         {
           id: 'c_no_current',

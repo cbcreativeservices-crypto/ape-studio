@@ -107,7 +107,7 @@ export const LESSON_19: ElectronicsLessonDef = {
     'A reference designator is the label printed beside each part. It usually starts with a letter for the kind of part: R resistor, C capacitor, L inductor, D diode, Q transistor, U integrated circuit (a chip). Makers vary, so the parts list has the final word.',
     'Through-hole parts have leads that pass through holes in the board; surface-mount parts sit on pads on the surface. Tracks are the copper paths between parts. A via is a plated hole that joins a track on one layer to the other layer. A plane is a wide sheet of copper, often the 0 V return. A test point is a pad placed for measuring.',
     'Current always comes back to where it started. A bypass capacitor (a small capacitor from a chip’s supply pin to 0 V) sits close to a chip’s supply pin so the chip’s quick bursts of current flow around a small loop. Far from the chip, the loop is long, and a long loop lets noise onto the supply and can make the circuit misbehave.',
-    'The circuit’s own 0 V reference, often marked GND, is the circuit ground. The safety earth is the ground pin of a wall plug. They are different things: whether and where they meet is the designer’s choice, shown in the service documents. Good layout depends on the circuit, so no single grounding rule fits every board.',
+    'The circuit’s own 0 V reference, often marked GND, is the circuit ground. The protective earth is the ground pin of a wall plug. They are different things: whether and where they meet is the designer’s choice, shown in the service documents. Good layout depends on the circuit, so no single grounding rule fits every board.',
     'A maker’s data sheet gives a part’s pin layout, the limits it must never exceed, and the conditions it is meant to run at. A replacement part is chosen from the data sheet and the parts list, never by how it looks.',
   ],
   figure: {
@@ -307,22 +307,22 @@ export const LESSON_19: ElectronicsLessonDef = {
     },
     {
       id: 'e19_q3',
-      prompt: 'The board’s 0 V line is marked GND. Is GND the safety earth (the ground pin of a wall plug)?',
+      prompt: 'The board’s 0 V line is marked GND. Is GND the protective earth (the ground pin of a wall plug)?',
       choices: [
         {
           id: 'a_yes',
           text: 'Yes: GND on any board is wired to the plug’s ground pin.',
-          why: 'GND on a board is the circuit’s own reference point. The safety earth is a separate protective path. They are never assumed to be the same thing.',
+          why: 'GND on a board is the circuit’s own reference point. The protective earth is a separate protective path. They are never assumed to be the same thing.',
         },
         {
           id: 'b_not_by_itself',
           text: 'Not by itself: the service documents show how the two join.',
-          why: 'Right. GND is the circuit’s own reference. Whether and where it joins the chassis and the safety earth is the designer’s choice, and the service documents show it.',
+          why: 'Right. GND is the circuit’s own reference. Whether and where it joins the chassis and the protective earth is the designer’s choice, and the service documents show it.',
         },
         {
           id: 'c_never',
           text: 'No, and the two must never be connected anywhere in a product.',
-          why: 'Many designs join circuit ground to the chassis and the safety earth at a place the designer chose. Neither “always joined” nor “never joined” is a rule; the documents for that product decide.',
+          why: 'Many designs join circuit ground to the chassis and the protective earth at a place the designer chose. Neither “always joined” nor “never joined” is a rule; the documents for that product decide.',
         },
       ],
       correctId: 'b_not_by_itself',

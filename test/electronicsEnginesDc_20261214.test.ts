@@ -277,7 +277,7 @@ describe('Lesson 3: Ohm’s law, power and ratings (spec §6)', () => {
       [['black', 'brown', 'red', 'gold'], 'leading_zero'],
       [['gold', 'black', 'red', 'gold'], 'not_a_digit'],
       [['brown', 'silver', 'red', 'gold'], 'not_a_digit'],
-      [['brown', 'black', 'red', 'orange'], 'not_a_tolerance'],
+      [['brown', 'black', 'red', 'white'], 'not_a_tolerance'], // orange has a tolerance (0.05 %) since F-0013, 2026-12-16
       [['brown', 'black', 'pink', 'gold'], 'unknown_color'],
     ] as const) {
       const r = keep(decodeFourBand(...(bands as unknown as [string, string, string, string])));

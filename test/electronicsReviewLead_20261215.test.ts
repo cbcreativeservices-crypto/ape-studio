@@ -306,3 +306,38 @@ describe('LEAD (engine owner note, 2026-12-15): a NOTICE about the traces has th
     assert.match(step(13, 'set_bias_middle').notice, /IB, the base current, reads 25 µA/);
   });
 });
+
+describe('Comp B accuracy audit (2026-12-16): F-0013 to F-0016', () => {
+  it('F-0013: the tolerance bands follow the 2016 color code (orange 0.05 %, yellow 0.02 %, gray 0.01 %) and decode cleanly', async () => {
+    const R = await import(`${EW}engine/resistors.ts`);
+    const tol = (id: string) => R.BAND_COLORS.find((c: { id: string }) => c.id === id).tolerancePct;
+    assert.deepEqual([tol('orange'), tol('yellow'), tol('gray')], [0.05, 0.02, 0.01]);
+    for (const [band, pct] of [['orange', 0.05], ['yellow', 0.02], ['gray', 0.01]] as const) {
+      const r = R.decodeFourBand('brown', 'black', 'red', band);
+      assert.equal(r.ok, true, band);
+      assert.equal(r.tolerancePct, pct, band);
+      assert.doesNotMatch(JSON.stringify(r), /NaN|Infinity|undefined/, band);
+    }
+  });
+  it('F-0015: no bare "earth" and no "safety earth" in learner text; "earth ground" or "protective earth" only', () => {
+    for (const L of LESSONS) {
+      const t = JSON.stringify(L);
+      assert.doesNotMatch(t, /safety earth/i, `Lesson ${L.num}`);
+      assert.doesNotMatch(t.replace(/protective earth/gi, '').replace(/earth ground/gi, '').replace(/a_earth/g, ''), /\bearth\b/i, `Lesson ${L.num}`);
+    }
+    for (const c of ['caseA', 'caseB', 'caseC']) {
+      const t = read(`${EW}data/${c}.ts`);
+      assert.doesNotMatch(t.replace(/protective earth/gi, '').replace(/earth ground/gi, ''), /\bearth\b/i, c);
+    }
+  });
+  it('F-0016: Lesson 15 says the signal shows up as a difference between the two wires, never that being opposite is what makes it survive', () => {
+    const t = JSON.stringify(LESSONS.find((l: { num: number }) => l.num === 15));
+    assert.doesNotMatch(t, /The signal is opposite on the two wires|A signal that is opposite on the two wires/);
+    assert.equal((t.match(/shows up as a difference between the two wires \(here it is opposite on the two\)/g) ?? []).length, 3);
+  });
+  it('F-0014: Case A never judges a joint by brightness (Lesson 18: dull lead-free joints can be sound)', () => {
+    const t = read(`${EW}data/caseA.ts`);
+    assert.doesNotMatch(t, /bright and solid/);
+    assert.match(t, /check that the solder has flowed onto each wire and its cup/);
+  });
+});

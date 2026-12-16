@@ -144,7 +144,7 @@ export const CASE_C: CaseDef = {
       {
         id: 'cc_hz_clip_anywhere',
         text: 'Clip the scope’s reference lead to whatever metal is closest to the test point, to keep the leads short.',
-        why: 'The scope’s reference clip is connected to protective earth through the scope’s cord. On any point other than the marked reference point, the clip can join that point to earth and short it. The bench refuses any clip position but REF.',
+        why: 'The scope’s reference clip is connected to protective earth through the scope’s cord. On any point other than the marked reference point, the clip can join that point to earth ground and short it. The bench refuses any clip position but REF.',
         dangerous: true,
       },
     ],

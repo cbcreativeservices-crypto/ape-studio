@@ -733,6 +733,12 @@ changed: Grounding + Safety: Comp B's accuracy audit applied (2 major, the owner
 affects other side: nothing for the backend (lab text and two drawings only; no server rows, nothing published). For the Electronics session (local_d57b8679): Comp B findings F-0013 to F-0016 are yours (F-0015 owner-approved: earth to ground, PE kept). Gate GREEN: 31,319 tests, 0 fail.
 needs: nothing from the backend. Comp B job A (quiz rewrites) still waits for its Comp A apply brief, and job B (lab text second opinion, 47 needs-owner) for the owner [MD:D89] [MD:D91]
 
+
+### 2026-12-15 16:45 · ccode · 86e80bda
+changed: Electronics Workbench: a NOTICE about the traces has the drawing among its spots (R39: Lesson 14 steps 1, 2, 5, 6; Lesson 13 steps 1, 2) [MD:D89]
+affects other side: nothing for the backend. For the guide-engine owner (local_50efe5d4): c807064b checked on Lesson 20 steps 1 and 11 (whole DONE cards); N16 and N17 stay the owner's.
+needs: the owner's answers to N16 and N17, the review HOLDs and the Phase 6 go [MD:D89]
+
 ### 2026-12-15 16:31 · ccode · c807064b
 changed: Guide engine: a page part inside a rack's reading well is lit only where the well shows it [MD:D89] [MD:D91]
 affects other side: nothing for the backend. For app sessions: a page part (a WalkAnchor with a dotted id) inside a Rack Unit's reading well is now lit, and its tap target counted, only where the well's window shows it, like a `well:` part (wellAnchors.ts; RackUnit wraps its well in InRackWell). Reaches Electronics Lesson 20 / cases and Grounding Lessons 6, 7, 10. Nothing scrolls. Gate GREEN: 31,302 tests, 0 fail.

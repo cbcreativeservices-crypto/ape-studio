@@ -253,7 +253,7 @@ export const CASE_A: CaseDef = {
     },
     {
       id: 'ca_act_fix1',
-      text: 'Open both connectors, solder pin 1, the shield, again at both ends, check that each joint is bright and solid, then retest.',
+      text: 'Open both connectors, solder pin 1, the shield, again at both ends, check that the solder has flowed onto each wire and its cup, then retest.',
       why: 'This fits a record where pin 1 reads OL from end to end, but only if the break is at a joint: a break inside the cable needs a new cable. Work on pin 1 does nothing for a fault on pin 2 or pin 3.',
     },
     {

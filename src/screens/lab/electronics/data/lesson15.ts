@@ -67,7 +67,7 @@ export const LESSON_15: ElectronicsLessonDef = {
     'A summing stage feeds each input through its own resistor, here 10 kΩ, into the − input of an inverting op-amp stage with a 10 kΩ feedback resistor. The output is the sum of the inputs, upside down: two 100 mV peak signals in step give −200 mV peak. Flip one input upside down (for a sine, the same as shifting it half a cycle, 180°) and two equal signals cancel to 0 V in this ideal model.',
     'Two unrelated signals, such as two different instruments, do not add that way. Their peaks line up only now and then, so their powers add instead of their voltages. Two 100 mV peak signals in step reach 141.4 mV RMS; two unrelated ones reach 100 mV RMS.',
     'Wiring two outputs straight together is not a mixer. Each output tries to set the voltage of the same wire, so they fight each other: the levels drop and the outputs can be overloaded. A summing stage keeps the sources apart, each with its own resistor into a point the op-amp holds near 0 V.',
-    'A differential (balanced) receiver takes the difference between two wires. The signal is opposite on the two wires, so it survives; interference that lands equally on both drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power (the DC that powers some microphones over the same two signal wires).',
+    'A differential (balanced) receiver takes the difference between two wires. The signal shows up as a difference between the two wires (here it is opposite on the two), so it survives; interference that lands equally on both drops out. A real receiver removes most of that interference, not all. Grounding & Electrical Fundamentals covers balanced lines and phantom power (the DC that powers some microphones over the same two signal wires).',
     'A buffer is a stage with a gain of 1 and a high input impedance: it takes very little current from the source in front of it and drives the next input from its own output. The one drawn here is an op-amp with its output wired straight back to its − input. Power amplifiers, which drive speakers, sort their output stages into classes (A, B, AB and D) by how they use their transistors; the Amplifier Principles Lab covers them.',
   ],
   figure: {
@@ -246,7 +246,7 @@ export const LESSON_15: ElectronicsLessonDef = {
         {
           id: 'c_zero',
           text: '0 V, because the interference cancels the signal.',
-          why: 'Only what is equal on both wires drops out. The signal is opposite on the two wires, so the difference keeps it: 200 mV.',
+          why: 'Only what is equal on both wires drops out. The signal shows up as a difference between the two wires (here it is opposite on the two), so the difference keeps it: 200 mV.',
         },
       ],
       correctId: 'b_200',
@@ -304,7 +304,7 @@ export const LESSON_15: ElectronicsLessonDef = {
       do: 'Tap VIEW and pick BALANCED.',
       notice:
         'At the signal’s peak, hot reads 100 mV and cold −100 mV: the same signal, upside down on the cold wire. The receiver puts out the difference, 200 mV.',
-      why: 'A differential receiver subtracts the cold wire from the hot wire: 100 mV − (−100 mV) = 200 mV. A signal that is opposite on the two wires survives the subtraction.',
+      why: 'A differential receiver subtracts the cold wire from the hot wire: 100 mV − (−100 mV) = 200 mV. A signal that shows up as a difference between the two wires (here it is opposite on the two) survives the subtraction.',
       target: { control: 'view', value: 'differential' },
     },
     {

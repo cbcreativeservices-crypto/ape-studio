@@ -115,12 +115,12 @@ export const CASE_B: CaseDef = {
       {
         id: 'cb_hz_go',
         text: 'The report shows no hazard. Keep the scope’s reference clip on REF, take Ω readings only with POWER off, and go on.',
-        why: 'Right. With the reference clip on the marked reference point, the scope reads each test point against 0 V without joining any other point to earth. Ω readings with POWER off keep the meter’s test current the only current in the part. Nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
+        why: 'Right. With the reference clip on the marked reference point, the scope reads each test point against 0 V without joining any other point to earth ground. Ω readings with POWER off keep the meter’s test current the only current in the part. Nothing in the report, such as smoke, a burning smell or a shock, says to stop.',
       },
       {
         id: 'cb_hz_clip_output',
         text: 'Clip the scope’s reference lead to TP3, the output, so the probe tip and the clip sit side by side.',
-        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to earth, and this bench’s 0 V is already joined to earth through the generator’s ground, so that is a short circuit at the output that can damage parts. The bench refuses any clip position but REF.',
+        why: 'The reference clip is connected to protective earth through the scope’s cord. Clipped to TP3, the clip would join the output to earth ground, and this bench’s 0 V is already joined to earth ground through the generator’s ground, so that is a short circuit at the output that can damage parts. The bench refuses any clip position but REF.',
         dangerous: true,
       },
       {

@@ -157,7 +157,7 @@ describe('Case A', () => {
 
 describe('Case B', () => {
   it('EX-F-009: the clip-on-output why says the 0 V is already earthed', () => {
-    assert.match(choice(CASE_B.hazard, 'cb_hz_clip_output').why, /this bench’s 0 V is already joined to earth through the generator’s ground/);
+    assert.match(choice(CASE_B.hazard, 'cb_hz_clip_output').why, /this bench’s 0 V is already joined to earth ground through the generator’s ground/); // "earth ground": F-0015, 2026-12-16
   });
 
   it('EX-F-010: the level action tells the customer', () => {
