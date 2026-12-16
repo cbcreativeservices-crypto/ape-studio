@@ -10,10 +10,11 @@
  * student taps it. Watching only: it never takes the touch, so the control
  * inside works exactly as before.
  */
-import { useRef, type ReactNode } from 'react';
+import { useContext, useEffect, useRef, type ReactNode } from 'react';
 import { Platform, View, type GestureResponderEvent, type StyleProp, type ViewStyle } from 'react-native';
 import { useGuideRegion, type GuideRegionKey } from '../screenGuide/guideRegions';
 import { anchorTapListening, noteAnchorTap } from './walkFocus';
+import { InRackWell, noteWellAnchor } from './wellAnchors';
 
 /** A touch that moved further than this, or lasted longer, is not a tap. */
 const TAP_SLOP = 10;
@@ -30,6 +31,9 @@ export function WalkAnchor({
 }) {
   const ref = useRef<View>(null);
   useGuideRegion(id as GuideRegionKey, ref);
+  // Inside a Rack Unit's reading well: lit only where the well's window shows it (wellAnchors.ts).
+  const wellPart = useContext(InRackWell);
+  useEffect(() => (wellPart ? noteWellAnchor(id) : undefined), [id, wellPart]);
   const down = useRef<{ x: number; y: number; at: number } | null>(null);
   const start = (x: number, y: number) => {
     down.current = anchorTapListening() ? { x, y, at: Date.now() } : null;

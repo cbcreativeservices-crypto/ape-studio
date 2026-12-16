@@ -63,6 +63,7 @@ import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageRev
 import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
+import { inRackWell } from './wellAnchors';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
@@ -204,7 +205,7 @@ async function measureTaps(
     if (!w) continue;
     let m: Rect | null = { x: w.x - root.x, y: w.y - root.y, w: w.w, h: w.h };
     if (r.box) m = glassRect(m, r.box);
-    if ((r.region === 'guideMe' || r.region.startsWith('well:')) && wellR) {
+    if ((r.region === 'guideMe' || inRackWell(r.region)) && wellR) {
       const y0 = Math.max(m.y, wellR.y);
       const y1 = Math.min(m.y + m.h, wellR.y + wellR.h);
       m = y1 - y0 >= 4 ? { x: m.x, y: y0, w: m.w, h: y1 - y0 } : null;
@@ -843,9 +844,12 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
         rect = y1 - y0 >= 4 ? { x: rect.x, y: y0, w: rect.w, h: y1 - y0 } : null;
         if (!rect) continue;
       }
-      if (r.region.startsWith('well:') && wellR) {
+      if (inRackWell(r.region) && wellR) {
         // A part of the reading area is lit only where it shows in the well's
-        // window, as the student left it (an extra, never the main spot).
+        // window, as the student left it (an extra, never the main spot). A page
+        // part mounted inside the well too (wellAnchors.ts: Electronics Lesson 20's
+        // SERVICE RECORD and DIAGNOSIS, measured behind the display once the well
+        // was scrolled, squeezed the DONE card to a 67 pt window, 2026-12-15).
         rect = clipRect({ x: m.x, y: Math.max(m.y, wellR.y), w: m.w, h: Math.min(m.y + m.h, wellR.y + wellR.h) - Math.max(m.y, wellR.y) }, root.w, root.h);
         if (!rect) continue;
       }

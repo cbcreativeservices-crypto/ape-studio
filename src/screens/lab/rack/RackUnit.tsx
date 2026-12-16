@@ -62,6 +62,7 @@ import { laneStepA11y, laneStepTries } from './laneStep';
 import { TRAY_READ_MIN, peekHeight, shouldPeek, shouldTrayFold } from './peekRules';
 import { DrawingPlaceholder, ModelNote } from './ModelNote';
 import { onLaneRequest } from '../../../features/lab/walkthrough/laneRequest';
+import { InRackWell } from '../../../features/lab/walkthrough/wellAnchors';
 
 /** Tablet glass height as a share of the window height, per declared size
  *  (owner 2026-09-29, tablet pass). 1366-tall portrait iPad: M 464 · L 546;
@@ -1103,6 +1104,8 @@ export function RackUnit({
               if (shouldPeek({ y, contentH: contentSize.height, viewH: layoutMeasurement.height, glassH, busy: interacting, allowed: peekAllowed && !walkUp && !full && !peekOptOut.current })) setPeek(true);
             }}
           >
+            {/* The well's own parts are lit only where its window shows them (wellAnchors.ts, 2026-12-15). */}
+            <InRackWell.Provider value>
             {/* The silent learner's line (row 3): only while sound is off,
                 only where the stage asks for it. */}
             {soundOffText ? <SoundOffLine text={soundOffText} /> : null}
@@ -1114,6 +1117,7 @@ export function RackUnit({
             {/* While a tray is open the well's foot gets the card's height
                 (row 8), so any line, NEXT included, scrolls above the card. */}
             {trayParam && inlineTrayH > 0 ? <View style={{ height: inlineTrayH + 12 }} pointerEvents="none" /> : null}
+            </InRackWell.Provider>
           </ScrollView>
         </ScrollLockProvider>
       </View>
