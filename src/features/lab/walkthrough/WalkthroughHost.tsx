@@ -85,6 +85,13 @@ const REMEASURE_MS = 350;
  */
 const NOTICE_KEEP_USE_MS = 900;
 const NOTICE_KEEP_CHANGE_MS = 3000;
+/**
+ * A key or lane use only counts toward folding the NOTICE when a value really
+ * changes within this time of it. A tap that changes nothing ("+" at the end of
+ * a slider, a key that only opens its row) never folds it (Pixel 2026-12-15:
+ * one tap too many at CENTER 5.0 ms hid Flanger's step 2 NOTICE unread).
+ */
+const NOTICE_USE_LINK_MS = 1500;
 /** "Show me": the pause between two moves, and a glide's length. */
 const SHOW_GAP_MS = 750;
 const SHOW_GLIDE_MS = 480;
@@ -456,11 +463,14 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           lightTouch([name]);
           noteUsed([name]);
         }
-        if (!noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS && runnerRef.current?.dropNotice()) bump();
+        // Never folds the NOTICE by itself: the change it makes does (the effect below).
+        lastUseAtRef.current = Date.now();
       }),
     [poke, bump, lightTouch, noteUsed],
   );
   const prevStateRef = useRef(state);
+  /** When a key or the lane was last used (onWalkUse): a change soon after it is the student's own move. */
+  const lastUseAtRef = useRef(0);
   /** The NOTICE on the card is replaced by its restore line (requires.ts). */
   const noticeHeldRef = useRef(false);
   const [doneFlash, setDoneFlash] = useState(0);
@@ -500,8 +510,10 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
     // A value changed (a tray pick, a toggle, a drag, Show me): light its control.
     const before = prevStateRef.current;
     prevStateRef.current = state;
+    let valueMoved = false;
     if (before !== state && runnerRef.current) {
       const changed = Object.keys({ ...before, ...state }).filter((k) => !Object.is(before[k], state[k]));
+      valueMoved = changed.length > 0;
       if (changed.length) {
         const names = changed.map((k) => paramControl(walk, k));
         lightTouch(names);
@@ -529,6 +541,15 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
       if (beatTimer.current) clearTimeout(beatTimer.current);
       beatTimer.current = setTimeout(endBeat, Math.max(0, (g.due() ?? Date.now()) - Date.now()));
     } else if (res === 'none' && !noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_CHANGE_MS && r.dropNotice()) {
+      bump();
+    } else if (
+      res === 'none' &&
+      valueMoved &&
+      Date.now() - lastUseAtRef.current < NOTICE_USE_LINK_MS &&
+      !noticeHeldRef.current && Date.now() - flipAtRef.current >= NOTICE_KEEP_USE_MS &&
+      r.dropNotice()
+    ) {
+      // The student's own key or lane changed a value: the next DO has begun.
       bump();
     }
     // NOTICE PRECONDITIONS (requires.ts): while the NOTICE waits for its

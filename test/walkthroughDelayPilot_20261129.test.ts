@@ -1099,7 +1099,12 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
     assert.match(host, /const asks = view \? cardAsks\(view, state, blocked\) : null;\s*const restore = asks\?\.restore \?\? null;/, 'checked on every render: a change while the NOTICE is up swaps it');
     assert.match(code('src/features/lab/walkthrough/requires.ts'), /const restore = viewRestore\(v, state, blocked\);/);
     assert.match(host, /\{noticeOf && restore\?\.where === 'notice' \? \(/);
-    assert.match(host, /if \(!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);
+    assert.match(host, /!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);
+    // A tap that changes nothing never folds the NOTICE (Pixel 2026-12-15, Flanger step 2): the use only
+    // stamps the time, and the fold needs a value that really moved within NOTICE_USE_LINK_MS of it.
+    assert.match(host, /onWalkUse\(\(name\) => \{[\s\S]*?lastUseAtRef\.current = Date\.now\(\);\s*\}\),/);
+    assert.doesNotMatch(host.slice(host.indexOf('onWalkUse((name) => {'), host.indexOf('onWalkUse((name) => {') + 600), /dropNotice/);
+    assert.match(host, /res === 'none' &&\s*valueMoved &&\s*Date\.now\(\) - lastUseAtRef\.current < NOTICE_USE_LINK_MS &&/);
     // The restore's controls first, then a precondition's (section 21), then the card's own.
     // (engine gap A, 2026-11-29: one shared list, tapTargets.ts cardTapTargets, for the host and the placement ratchet)
     assert.match(host, /const tapKey = view \? cardTapTargets\(walk, view, state, blocked\)\.join\('\|'\) : '';/);

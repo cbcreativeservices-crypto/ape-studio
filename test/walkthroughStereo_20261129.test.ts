@@ -813,7 +813,7 @@ describe('3. content', () => {
       return (r as Record<string, unknown>).show === v;
     }
   });
-  it('WIDTH: "0%", "100%" and "200%" each accept exactly the one value the readout shows; step 5 takes two moves down from 200%; step 6 keeps 100% or more', () => {
+  it('WIDTH: "0%", "100%" and "200%" each accept exactly the one value the readout shows; step 5 takes one move down from 200%; step 6 keeps 100% or more', () => {
     const accepts = (r: Rule) => WIDTH_GRID.filter((v) => E.leafHolds(r, { width: v }));
     const widthLeaves = (id: string) => E.ruleLeaves(step(id).done as Rule).filter((r: Rule) => 'param' in r && r.param === 'width');
     assert.deepEqual(widthLeaves('stereo.mono').map(accepts), [[0]]);
@@ -821,10 +821,18 @@ describe('3. content', () => {
     assert.deepEqual(accepts(hundred), [100]);
     assert.deepEqual(accepts(twoHundred), [200]);
     assert.deepEqual(widthLeaves('stereo.fold').map(accepts), [[200]]);
-    const [first, second] = widthLeaves('stereo.monosource');
-    assert.deepEqual(accepts(first), WIDTH_GRID.filter((v) => v <= 195));
-    assert.deepEqual(accepts(second), WIDTH_GRID.filter((v) => v <= 190));
+    // ONE move down counts (Pixel 2026-12-15: holding − jumped 200% to 0% in one change and the old
+    // two-move seq could never finish there).
+    assert.deepEqual(widthLeaves('stereo.monosource').map(accepts), [WIDTH_GRID.filter((v) => v <= 200), WIDTH_GRID.filter((v) => v <= 195)]);
     assert.deepEqual(widthLeaves('stereo.bassmono').map(accepts), [WIDTH_GRID.filter((v) => v >= 100)]);
+  });
+  it('step 5 finishes on ONE move down, a held − that jumps 200% to 0% in one change included (Pixel 2026-12-15)', () => {
+    for (const to of [0, 195, 100]) {
+      const c = E.createDoneCheck(step('stereo.monosource').done!);
+      c.prime({ ...START, ...ST_PINK, width: 200 });
+      assert.equal(c.update({ ...START, ...MONO, width: 200 }), false, 'picking the source alone does not finish it');
+      assert.equal(c.update({ ...START, ...MONO, width: to }), true, `200% to ${to}% in one move`);
+    }
   });
   it('no step waits on sound or NEXT: every NOTICE is seen on the display (version 1’s NOTICEs sent the learner to LAB NOTES)', () => {
     for (const s of walk.steps) assert.equal(s.needsSound, undefined, s.id);
@@ -1320,9 +1328,7 @@ describe('8. the whole walk, done as a student does it', () => {
     go(MONO);
     assert.equal(n(), 5, 'not before WIDTH moves');
     go({ width: 195 });
-    assert.equal(n(), 5, 'one 5% snap down from 200% is half of it');
-    go({ width: 185 });
-    assert.equal(n(), 6, 'a WIDTH move made on PINK NOISE · MONO');
+    assert.equal(n(), 6, 'ONE WIDTH move down made on PINK NOISE · MONO, a 5% snap (Pixel 2026-12-15: two moves could never finish after a held − jump to 0%)');
     assert.equal(seen(), 5);
     go(ST_SINE);
     assert.equal(n(), 6, 'the sine is not PINK NOISE · STEREO');
@@ -1337,7 +1343,7 @@ describe('8. the whole walk, done as a student does it', () => {
   };
   it('from the start settings (PINK NOISE · STEREO): each step completes from where the one before leaves it, in order, to the end card with step 6’s NOTICE', () => {
     const end = wholeWalk(START);
-    assert.deepEqual({ width: end.width, pan: end.pan, bass: end.bass, monocheck: end.monocheck, src: srcOf(end) }, { width: 185, pan: 0, bass: 120, monocheck: 0, src: 'pink' });
+    assert.deepEqual({ width: end.width, pan: end.pan, bass: end.bass, monocheck: end.monocheck, src: srcOf(end) }, { width: 195, pan: 0, bass: 120, monocheck: 0, src: 'pink' });
   });
   it('from where the tour leaves the page (SINE 440 Hz · STEREO): the same moves, the same end', () => {
     wholeWalk(TOUR_END);
@@ -1502,7 +1508,8 @@ describe('8. the whole walk, done as a student does it', () => {
     assert.deepEqual(E.showMePlan(step('stereo.monosource').done as Rule, { ...START, width: 200, pan: -1 }), [
       { param: 'pan', value: 0 },
       { param: 'monoSource', value: true },
-      { param: 'width', value: 195 },
+      // The seq's "any WIDTH" first (already 200%: no visible move), then ONE move down (2026-12-16).
+      { param: 'width', value: 200 },
       { param: 'width', value: 100 },
     ]);
     assert.deepEqual(E.showMePlan(step('stereo.widen').done as Rule, { ...START, width: 0 }), [

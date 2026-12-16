@@ -319,13 +319,17 @@ export const STEREO_WALK: Walk | undefined = {
     },
     // 5 · PAN CENTER, PINK NOISE · MONO, WIDTH down. WIDTH comes from step 3's
     // 200%; the seq advances one rule per change and only once PAN and SOURCE
-    // are right, so it takes a move made AFTER them (two 5% snaps down; a drag
-    // passes both). The source's own words come first on the graph, so MONO
-    // CHECK does not matter here.
+    // are right. Its first rule (any WIDTH) passes on the change that makes
+    // them right; the second takes ONE move down after it (a 5% snap, a drag,
+    // or holding − to 0% in one jump). It was ≤ 195 then ≤ 190: holding −
+    // jumped 200% to 0% in one change, passed only the first, and at 0% − then
+    // changes nothing, so the step could never finish (Pixel 2026-12-15, owner
+    // "Yes, fix both"). The source's own words come first on the graph, so
+    // MONO CHECK does not matter here.
     {
       id: 'stereo.monosource',
       doneLine: 'You picked PINK NOISE · MONO and moved WIDTH.',
-      done: { all: [PAN_CENTER, { param: 'monoSource', eq: true }, { seq: [{ param: 'width', max: 195, show: 195 }, { param: 'width', max: 190, show: 100 }] }] },
+      done: { all: [PAN_CENTER, { param: 'monoSource', eq: true }, { seq: [{ param: 'width', max: 200, show: 200 }, { param: 'width', max: 195, show: 100 }] }] },
       requires: [],
       tapTargets: ['key:pan', 'chip:pan', 'key:src', 'chip:src', 'lane:width'],
       anchor: ['key:pan', 'key:src', 'lane:width', 'bezel:width', 'stereo.in', 'stereo.out', 'stereo.graph'],
