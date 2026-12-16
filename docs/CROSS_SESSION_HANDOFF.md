@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-16 01:04 · ccode · 107cbd51
+changed: Text review D98 steps 3-8: Comp B's second opinion applied across 17 labs, with the owner's 47 answers [MD:D98]
+affects other side: nothing for the backend (learner text, lab drawings and the mixing labs' synthesized sound only; no server rows, nothing published, no OTA). In-app only: Beginning/Advanced Mixing sound changed (lead brighter, look-ahead insert comp on Beg p9 / Adv p6, Beg p4 levels −3/0 dB); the preprod storage check now asks for one copy per drive (13-53). Gate 31,445 tests, 1 fail = serverContract on another session's untracked supabase/functions/lab-audio/index.ts (lab_audio_assets has no SELECT grant). Report: Downloads/2026-12-16_TEXT_REVIEW_STEPS_3_8_APPLIED.md/.html (4 HOLDs for the owner).
+needs: nothing
+
+
 ### 2026-12-16 00:57 · ccode · afbbabdd
 changed: Lab guides: a tap that changes nothing keeps the NOTICE; Stereo step 5 finishes on one WIDTH move down [MD:D91]
 affects other side: nothing for the backend (guide behaviour in the app only; no server rows, nothing published). For every lab guide: a tap that changes nothing no longer folds a NOTICE (WalkthroughHost onWalkUse only stamps the time now). Walk tests 1,675 / 0 fail; clean-checkout gate 31,320 tests, 5 unrelated failures (line-ending checks in a fresh checkout, one timing test).
