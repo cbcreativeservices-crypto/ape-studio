@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 12:50 · ccode · f8596a60
+changed: Lab guides: the Pixel walk's first group fixed (owner: "Fix the first group") [MD:D91]
+affects other side: nothing for the backend (app JS only, no server rows, nothing published; rides OTA 23). For the Electronics Workbench and Grounding and Safety sessions: the shared guide engine changed. On a squeezed card with a NOTICE the NOTICE stays whole and the next task's words scroll; NEXT TASK › is in the card's foot; placement's floor for a NOTICE card is the room that keeps the NOTICE whole, so a done card sits beside the readouts it names (this is option B of question N16 / Electronics HOLD 8b, taken for the FX labs; the owner's N16 answer should match). CLOSE on "Audio output is off" now counts as KEEP SOUND OFF for the session (AudioOutputGate keepOff).
+needs: nothing (owner to see it on a phone; report Downloads/2026-12-20_LAB_GUIDES_GROUP_ONE_FIXED.md)
+
+
 ### 2026-12-16 10:30 · ccode · 69022e2e
 changed: Electronics Workbench: a lesson you come back to is as you left it for the session (bench, task lines, quick checks, card answers, case jobs); cleared on sign-out, account change, fresh Guest Mode and START OVER (owner's answer "Remember the bench") [MD:D89]
 affects other side: nothing for the backend (in-memory only, nothing written to the device, no server rows, nothing published). For the Grounding and Safety session (local_50efe5d4): at its request test/safetyAuditFixes_20261214 now lists the Electronics screen among the onStartOver users
