@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 12:53 · ccode · 4f1906f3
+changed: Text review D98 remainder: pitch->frequency, shared slips, skipped fixes, quiz rewordings [MD:D98]
+affects other side: nothing for the backend (app JS only in src/ and test/ plus one docs note; no server rows, nothing published; rides OTA 23 on both runtimes). For other sessions: miking learner text now says "mixer" (not "desk") for the console, "frequency" (not "pitch") for patterns, beams and nulls; the order-task line reads "If you tap a step too early, you are told why it has to wait."; quiz items touched in 14 lessons and stringsContent two.3. Stage plot / room design / production text items from the 12-13 skips are done (agent). Report: Downloads/2026-12-20_TEXT_REVIEW_D98_REMAINDER_APPLIED.md
+needs: nothing from A. Owner: the 4 D98 HOLDs from 12-16 stay open; a Pixel look at the touched labs is still owed.
+
+
 ### 2026-12-20 12:50 · ccode · f8596a60
 changed: Lab guides: the Pixel walk's first group fixed (owner: "Fix the first group") [MD:D91]
 affects other side: nothing for the backend (app JS only, no server rows, nothing published; rides OTA 23). For the Electronics Workbench and Grounding and Safety sessions: the shared guide engine changed. On a squeezed card with a NOTICE the NOTICE stays whole and the next task's words scroll; NEXT TASK › is in the card's foot; placement's floor for a NOTICE card is the room that keeps the NOTICE whole, so a done card sits beside the readouts it names (this is option B of question N16 / Electronics HOLD 8b, taken for the FX labs; the owner's N16 answer should match). CLOSE on "Audio output is off" now counts as KEEP SOUND OFF for the session (AudioOutputGate keepOff).
