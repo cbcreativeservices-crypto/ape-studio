@@ -27,6 +27,12 @@ import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+/** True when a file uses one kind of line ending throughout (all CRLF or all LF) and has no lone CR. */
+const oneLineEnding = (t: string): boolean => {
+  const crlf = (t.match(/\r\n/g) ?? []).length;
+  const lf = (t.match(/\n/g) ?? []).length;
+  return !/\r(?!\n)/.test(t) && (crlf === 0 || crlf === lf);
+};
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -432,9 +438,11 @@ describe('6. source ratchet', () => {
     assert.ok((code.match(/\bid: '/g) ?? []).length <= 3 + 1, 'the drawing, the scope or the meter (rule E3: at most three panels)');
     assert.match(code, /export const CASE_BENCH_B: CaseBench = \{/);
   });
-  it('the new files are LF', () => {
+  // One kind of line ending per file, never mixed. A Windows checkout (core.autocrlf=true) writes CRLF, so the
+  // working copy is not required to be LF; git stores LF either way (found on a clean worktree, 2026-12-20).
+  it('the new files have one kind of line ending', () => {
     for (const f of ['benches/caseB.tsx', 'benches/caseBLayout.ts', 'benches/caseBModel.ts', 'engine/caseB.ts', 'data/caseB.ts']) {
-      assert.ok(!readFileSync(fileURLToPath(new URL(`${EW}${f}`, import.meta.url)), 'utf8').includes('\r\n'), f);
+      assert.ok(oneLineEnding(readFileSync(fileURLToPath(new URL(`${EW}${f}`, import.meta.url)), 'utf8')), f);
     }
   });
 });

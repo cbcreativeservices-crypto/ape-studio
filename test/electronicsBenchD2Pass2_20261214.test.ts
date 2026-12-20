@@ -22,6 +22,12 @@ import { registerHooks } from 'node:module';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+/** True when a file uses one kind of line ending throughout (all CRLF or all LF) and has no lone CR. */
+const oneLineEnding = (t: string): boolean => {
+  const crlf = (t.match(/\r\n/g) ?? []).length;
+  const lf = (t.match(/\n/g) ?? []).length;
+  return !/\r(?!\n)/.test(t) && (crlf === 0 || crlf === lf);
+};
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -559,9 +565,11 @@ describe('the drawing half decides nothing', () => {
       for (const c of cells) assert.match(c, /keySwatch|panelSwatch|blockCell|swatch: <|^ {2}\{$/, `a KEY cell is a drawn mark: ${c}`);
     });
   }
-  it('every file this pass wrote is LF only', () => {
+  // One kind of line ending per file, never mixed. A Windows checkout (core.autocrlf=true) writes CRLF, so the
+  // working copy is not required to be LF; git stores LF either way (found on a clean worktree, 2026-12-20).
+  it('every file this pass wrote has one kind of line ending', () => {
     for (const f of ['benches/lesson16.tsx', 'benches/lesson17.tsx', 'benches/lesson16Layout.ts', 'benches/lesson17Layout.ts', 'benches/lesson16Model.ts', 'benches/lesson17Model.ts', 'data/lesson16.ts', 'data/lesson17.ts', 'pages/guides/guide16.ts', 'pages/guides/guide17.ts'])
-      assert.ok(!readFileSync(join(ROOT, DIR, f), 'utf8').includes('\r'), `${f} has CR line endings`);
+      assert.ok(oneLineEnding(readFileSync(join(ROOT, DIR, f), 'utf8')), `${f} mixes CRLF and LF line endings`);
   });
 });
 

@@ -30,6 +30,12 @@ import { registerHooks, stripTypeScriptTypes } from 'node:module';
 import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import { fileURLToPath } from 'node:url';
+/** True when a file uses one kind of line ending throughout (all CRLF or all LF) and has no lone CR. */
+const oneLineEnding = (t: string): boolean => {
+  const crlf = (t.match(/\r\n/g) ?? []).length;
+  const lf = (t.match(/\n/g) ?? []).length;
+  return !/\r(?!\n)/.test(t) && (crlf === 0 || crlf === lf);
+};
 
 registerHooks({
   resolve(specifier, context, nextResolve) {
@@ -612,8 +618,10 @@ describe('benches/caseA.tsx (source ratchet)', () => {
       /<MeterPanel w=\{w\} h=\{h\} ts=\{ts\} mode=\{scene\.meter\.mode\} display=\{scene\.meter\.display\} redJack=\{scene\.meter\.redJack\} refused=\{scene\.meter\.refused\} beep=\{scene\.meter\.beep\} leadsUp=\{leadExitsPx\(scene\.probes, w, ts\)\} \/>/,
     );
   });
-  it('the new files are LF only', () => {
+  // One kind of line ending per file, never mixed. A Windows checkout (core.autocrlf=true) writes CRLF, so the
+  // working copy is not required to be LF; git stores LF either way (found on a clean worktree, 2026-12-20).
+  it('the new files have one kind of line ending', () => {
     for (const p of ['benches/caseA.tsx', 'art/micCable/geometry.ts', 'art/micCable/scene.tsx', 'benches/caseAModel.ts', 'data/caseA.ts'])
-      assert.equal(readFileSync(join(ROOT, DIR, p), 'utf8').includes('\r'), false, p);
+      assert.ok(oneLineEnding(readFileSync(join(ROOT, DIR, p), 'utf8')), p);
   });
 });
