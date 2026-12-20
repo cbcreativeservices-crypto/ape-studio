@@ -100,7 +100,7 @@ export const MAR_COPY: LessonCopy = spCopy({
     variant: 'pair',
     zone: 'mar.centre.pair',
     shield: ['mar.head0.pair', 'mar.head1.pair'],
-    facing: 'the heads',
+    facing: 'each head',
     studioPrompt: 'A studio session has no wedge to reject. The decision changes: one centered mic, a pair of spots — or none?',
     studioNote: 'Mono is often enough for a supportive groove; a stereo picture should serve a deliberate idea, not simply the fact that there are two maracas. Switch back to LIVE for the monitor exercise.',
     points: [

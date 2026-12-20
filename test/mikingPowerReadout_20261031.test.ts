@@ -4,7 +4,7 @@
  * from each mic type's own `power` field, never from the transducer alone.
  *
  * 2026-10-31, confirmed by two verifiers: every condenser read POWER PHANTOM
- * and "needs phantom power from the desk", so F12's battery sound level meter,
+ * and "needs phantom power from the mixer", so F12's battery sound level meter,
  * the F11/F13–F16 measurement capsules on their own approved supply and the
  * F09/B04 camera mics were all told to take desk phantom power.
  */
@@ -40,7 +40,7 @@ describe('Miking POWER readout follows each type’s own power field', () => {
   it('plain phantom condensers and dynamics read as before', () => {
     for (const id of ['sdc', 'ohLdc', 'locBoomSg', 'strMini']) {
       assert.equal(powerOf(has(id)).word, 'PHANTOM', id);
-      assert.equal(plainLines(has(id)).power, 'Power: needs phantom power from the desk', id);
+      assert.equal(plainLines(has(id)).power, 'Power: needs phantom power from the mixer', id);
     }
     for (const m of all.filter((x) => /^none\b/i.test(x.power))) {
       assert.equal(powerOf(m).word, 'NONE', m.id);

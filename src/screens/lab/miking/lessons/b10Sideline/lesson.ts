@@ -374,7 +374,7 @@ const scenarios: MikingScenario[] = [
     correct: 'It will not isolate a distant voice in a stadium',
     explain: 'A shotgun’s narrow pickup does not turn a distant sideline into an isolated voice: distance still decides.',
     why: {
-      'It will, since a shotgun reaches much farther than a handheld': 'A shotgun does not reach; its pickup narrows only at higher pitches.',
+      'It will, since a shotgun reaches much farther than a handheld': 'A shotgun does not reach; its pickup narrows only at higher frequencies.',
       'It will, if the crowd stays quiet enough': 'The crowd is the event; plan for it.',
     },
   },

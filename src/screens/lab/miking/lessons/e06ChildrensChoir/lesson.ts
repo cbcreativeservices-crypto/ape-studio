@@ -136,12 +136,12 @@ const scenarios: MikingScenario[] = [
     id: 'cc.hear',
     page: 'setups',
     prompt: 'How do you protect the children’s hearing at the soundcheck?',
-    options: ['Lower it at the source; measure where they are', 'Hand out earplugs to the children and keep the level up', 'Check the level at the mixing desk only'],
+    options: ['Lower it at the source; measure where they are', 'Hand out earplugs to the children and keep the level up', 'Check the level at the mixer only'],
     correct: 'Lower it at the source; measure where they are',
     explain: EXPOSURE,
     why: {
       'Hand out earplugs to the children and keep the level up': 'Reduce the sound at the source first; protectors are a fitted extra, not a license for level.',
-      'Check the level at the mixing desk only': 'The desk is not where the children stand: measure at their positions.',
+      'Check the level at the mixer only': 'The desk is not where the children stand: measure at their positions.',
     },
   },
   {
@@ -248,11 +248,11 @@ const scenarios: MikingScenario[] = [
     id: 'cc.rec.3',
     page: 'context',
     prompt: 'FROM EARLIER · Where is the children’s sound level checked?',
-    options: ['At the children’s own positions', 'At the mixing desk, by the meters', 'At the back of the audience'],
+    options: ['At the children’s own positions', 'At the mixer, by the meters', 'At the back of the audience'],
     correct: 'At the children’s own positions',
     explain: 'Exposure is measured where the children stand — an A-weighted 15-minute average and a C-weighted peak — and lowered at the source first.',
     why: {
-      'At the mixing desk, by the meters': 'Desk meters show signal level, not what reaches the children’s ears.',
+      'At the mixer, by the meters': 'Desk meters show signal level, not what reaches the children’s ears.',
       'At the back of the audience': 'The audience is not where the children are exposed.',
     },
   },

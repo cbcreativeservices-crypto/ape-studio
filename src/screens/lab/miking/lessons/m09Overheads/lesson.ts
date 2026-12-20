@@ -330,7 +330,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Polarity inversion reverses the signal’s sign. The notches and peaks swap places; it does not remove a delay caused by different distances. Compare both states at matched levels.',
     why: {
       'Yes: inverting polarity lines the mics up': 'Polarity is not a time alignment: the later arrival is still later.',
-      'Yes, but only for the kick’s lowest notes': 'The delay is the same at every pitch; polarity only moves where the notches fall.',
+      'Yes, but only for the kick’s lowest notes': 'The delay is the same at every frequency; polarity only moves where the notches fall.',
     },
   },
   {

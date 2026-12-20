@@ -185,7 +185,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Less street, but still some of it',
     explain: 'A directional mic leans toward a region; its rear rejection depends on pitch and on the reflections around it. No pattern erases the city.',
     why: {
-      'The street disappears from the take': 'Rejection is partial and changes with pitch; reflections bring the street around to the front too.',
+      'The street disappears from the take': 'Rejection is partial and changes with frequency; reflections bring the street around to the front too.',
       'More street than an omni would hear': 'Facing away, a cardioid hears less of the street than an omni at the same spot.',
     },
   },
@@ -472,8 +472,8 @@ const symptoms: Symptom[] = [
     id: 'amb.sym.speech',
     observation: 'Conversations at the café can be understood',
     firstChecks: 'The position and the permission: move farther, aim away, or check privacy rules before using it.',
-    options: ['Where it is, and permission', 'A louder recording level', 'A wider stereo pair set up'],
-    correct: 'Where it is, and permission',
+    options: ['The mic’s place, and permission', 'A louder recording level', 'A wider stereo pair set up'],
+    correct: 'The mic’s place, and permission',
     explain: 'Identifiable speech may need permission, under local law or the place’s rules. Move or aim away, or check permissions before keeping or publishing it.',
     why: {
       'A louder recording level': 'Louder makes the speech clearer, not less of a problem.',

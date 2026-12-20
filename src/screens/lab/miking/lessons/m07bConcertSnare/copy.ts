@@ -115,7 +115,7 @@ export const CSN_COPY: LessonCopy = {
     activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). The wedge sits behind the mic but below it too — and a mic angled down at the drum cannot also point its back at a floor wedge. Try the other patterns.',
-    shieldNote: 'Real patterns change with pitch, and the stage reflects sound — this is the reasoning, not a prediction. Work out the real mic and monitor positions with the system operator.',
+    shieldNote: 'Real patterns change with frequency, and the stage reflects sound — this is the reasoning, not a prediction. Work out the real mic and monitor positions with the system operator.',
     studioId: 'cs.ctx.studio',
     studioPrompt: 'A recording in a hall has no wedge to reject. The decision changes: does the snare need a spot at all?',
     studioNote: 'In a recording, the main pair and section mics often carry the concert snare already; a spot is blended under them only if detail is missing. Switch back to LIVE for the monitor exercise.',

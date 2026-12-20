@@ -1510,7 +1510,9 @@ describe('the key in the Export preview is always in view (review 2, visuals C)'
     assert.ok(scroller[0].includes('<Scene scene={parts.stage}'));
     assert.ok(!scroller[0].includes('parts.key'));
     assert.ok(view.indexOf('<Scene scene={parts.key}') > view.indexOf('</ScrollView>'));
-    assert.match(view, /seen from above, with the audience at the bottom/);
+    // (2026-12-20, D98 17-6: a round stage names its side at the bottom instead)
+    assert.match(view, /seen from above, \$\{bottom\}/);
+    assert.ok(view.includes(": 'with the audience at the bottom'"));
     const area = srcOf('screens/lab/stageplot/ExportArea.tsx');
     assert.match(area, /\{ value: 'pages', label: 'Formatted' \}/);
     assert.ok(!/label: 'Pages'/.test(area));

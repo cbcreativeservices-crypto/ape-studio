@@ -168,12 +168,12 @@ const scenarios: MikingScenario[] = [
     id: 'jz.place.1',
     page: 'placement',
     prompt: 'The pair is close and the sax dominates. First change?',
-    options: ['Move the pair back, or the sax with the player', 'Add spots for everyone else in the band to balance', 'Turn the sax down on the mixing desk'],
+    options: ['Move the pair back, or the sax with the player', 'Add spots for everyone else in the band to balance', 'Turn the sax down on the mixer'],
     correct: 'Move the pair back, or the sax with the player',
     explain: 'Close in, the front player is much nearer than the rest. Move the pair farther back, or agree on a step back with the player — one change at a time.',
     why: {
       'Add spots for everyone else in the band to balance': 'Spots first hide a placement problem with overlap.',
-      'Turn the sax down on the mixing desk': 'The sax is in the pair itself: no fader separates it.',
+      'Turn the sax down on the mixer': 'The sax is in the pair itself: no fader separates it.',
     },
   },
   {

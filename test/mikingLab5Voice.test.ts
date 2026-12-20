@@ -254,7 +254,7 @@ describe('E07 singer with guitar or piano', () => {
     assert.ok(Math.abs(E07_PAIR.rVoice - 150) < 1, 'the vocal mic 15 cm from the lips');
     assert.ok(E07_PAIR.rGuitar >= 152.4 && E07_PAIR.rGuitar <= 304.8, 'the guitar mic inside 6–12 in');
     const s = E07_LESSON.scenarios.find((q) => q.id === 'sw.place.2')!;
-    assert.match(s.correct, new RegExp(`${Math.round((3 * Math.max(E07_PAIR.rVoice, E07_PAIR.rGuitar)) / 10)} cm`));
+    assert.match(s.correct, new RegExp(`${3 * Math.round(Math.max(E07_PAIR.rVoice, E07_PAIR.rGuitar) / 10)} cm`));
   });
   it('the vocal mic’s null can reach the guitar by aim alone (a supercardioid, within ±60°)', () => {
     const z = E07_LESSON.zones.find((q) => q.id === 'sg.voice')!;

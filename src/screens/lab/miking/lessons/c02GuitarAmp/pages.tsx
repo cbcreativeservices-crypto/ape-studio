@@ -37,7 +37,7 @@ export const C02_SPEC: AmpPagesSpec = {
     mountLine: (m) => (m.address === 'side' ? 'Mount: a stand in front of the speaker, its marked front side facing the cone' : 'Mount: a stable stand in front of the speaker, kept off the grille cloth'),
   },
   practice: {
-    orderNote: 'A one-mic guitar-amp setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic guitar-amp setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'eg.prac.gain',
     secondId: 'eg.prac.3',
     mixIds: ['eg.mix.1', 'eg.mix.2', 'eg.mix.3'],
@@ -45,7 +45,7 @@ export const C02_SPEC: AmpPagesSpec = {
     sheetNote: 'For a real amp, with the player’s agreement and the amp off or muted while anything moves. Write tendencies in words — what you heard, not a promised result.',
   },
   notes: {
-    beam: 'Most guitar amps use 10 in or 12 in speakers: a 12 in cone, as drawn here, beams a little sooner than a 10 in as the pitch rises. Off the axis, the highs fall away first.',
+    beam: 'Most guitar amps use 10 in or 12 in speakers: a 12 in cone, as drawn here, beams a little sooner than a 10 in as the frequency rises. Off the axis, the highs fall away first.',
     spots: 'On a guitar amp, the dust cap’s edge is a common first aim. Toward the center tends to add brightness and pick attack — and fizz on a driven tone; toward the edge tends to be smoother and darker. Speakers vary: check by ear.',
     place: 'This combo’s speaker sits off-center under the controls — the zones sit on the speaker, not on the middle of the grille. The open back’s zone (behind the amp) starts outside the clear air space the amp needs behind it.',
     context: 'A close mic on a stable stand gives isolation and repeatability on stage; the PA then adds what the stage sound lacks, rather than doubling it.',

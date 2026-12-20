@@ -467,7 +467,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'Fixed perimeter mics into the near and goal sectors, plus ambience', ok: true, power: 'phantom', feedback: 'A suggested start: overlapping fixed sectors and a bed — accept less isolated goal detail.' },
       { id: 'b', label: 'A dish from an approved place, plus a fixed ambience pair', ok: true, power: 'phantom', feedback: 'A suggested start, where the operator stays clear of officials, players and cameras.' },
       { id: 'c', label: 'A mic clipped to the goal net for the goalmouth', ok: false, power: 'phantom', feedback: 'The goal area was refused here. Nothing goes on a goal, net or flagpost without the competition’s approval.' },
-      { id: 'd', label: 'The operator follows play along the touchline', ok: false, power: 'phantom', feedback: 'That is the officials’ and players’ space: stay on the approved place.' },
+      { id: 'd', label: 'The operator follows play along the sideline', ok: false, power: 'phantom', feedback: 'That is the officials’ and players’ space: stay on the approved place.' },
       { id: 'e', label: 'One shotgun aimed broadly at the whole pitch', ok: false, power: 'phantom', feedback: 'Aim into a named sector; a view of the field is not coverage of it.' },
     ],
     reasons: [

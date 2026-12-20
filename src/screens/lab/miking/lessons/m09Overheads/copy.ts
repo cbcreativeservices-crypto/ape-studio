@@ -84,7 +84,7 @@ export const M09_COPY: Partial<LessonCopy> = {
     activityDone: 'done — the drum fill sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). The drum fill sits below the side mic, not behind it, so a cardioid’s null does not face it.',
-    shieldNote: 'A side mic low beside the kit is one more open mic on stage: it hears the kit, the monitors and the room. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'A side mic low beside the kit is one more open mic on stage: it hears the kit, the monitors and the room. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'oh.ctx.studio',
     studioPrompt: 'A studio session has no wedge to reject. The decision changes: what is the room worth?',
     studioNote: 'In the studio, repeated trials are practical when the drummer stops. Switch back to LIVE for the monitor exercise.',

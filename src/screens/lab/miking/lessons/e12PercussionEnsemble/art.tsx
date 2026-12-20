@@ -66,7 +66,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A percussion setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A percussion setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'pe.prac.gain',
     secondId: 'pe.prac.3',
     mixIds: ['pe.need', 'pe.hole', 'pe.mix.1'],

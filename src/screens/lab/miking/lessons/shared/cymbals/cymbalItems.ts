@@ -53,7 +53,7 @@ export function powerCheck(w: CymWords, dynamicWord: string): MikingScenario {
     correct: `Only ${dynamicWord}: it needs no power`,
     explain: 'A dynamic mic needs no power. Every condenser here needs phantom power, whatever its size or cable length — check the input before you choose.',
     why: {
-      'The small condensers, if the cable run is short': 'Cable length does not power a condenser. It needs phantom power from the desk.',
+      'The small condensers, if the cable run is short': 'Cable length does not power a condenser. It needs phantom power from the mixer.',
       'The clip-on condenser, because it is so small': 'Its size does not change what it needs: this condenser needs phantom power.',
     },
   };

@@ -96,6 +96,10 @@ const stageViews: Record<string, StageView> = {};
 
 /** A name short enough for the second line of a dock button. */
 const dockName = (name: string): string => (name.length > 12 ? `${name.slice(0, 11).trimEnd()}…` : name);
+/** The dock's round-stage turn key (text review): FACE THE FOH SIDE fits, as
+ *  FACE THE AUDIENCE does; a longer typed side name reads FACE <NAME> (at most
+ *  5 + SP_ROUND_REF_MAX 12 = 17 characters, the width of FACE THE AUDIENCE). */
+export const faceRoundLabel = (ref: string): string => (ref.length <= 4 ? `FACE THE ${ref.toUpperCase()} SIDE` : `FACE ${ref.toUpperCase()}`);
 
 export function StageArea() {
   const ed = useSpEditor();
@@ -356,7 +360,9 @@ export function StageArea() {
             { label: '↻ 15°', onPress: () => commitTurn((sel.rot + 15) % 360), a11y: `Turn ${selName} 15 degrees clockwise` },
             // in the round every direction faces the audience: name the side, as the OBJECT pad does (D98 17-28)
             spShapeOf(p.stage) === 'round'
-              ? { label: `FACE THE ${spRoundRef(p.stage).toUpperCase()} SIDE`, onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the ${spRoundRef(p.stage)} side` }
+              // a long typed side name (up to SP_ROUND_REF_MAX) drops THE … SIDE so the key fits
+              // the dock as FACE THE AUDIENCE does; the screen reader still hears it all
+              ? { label: faceRoundLabel(spRoundRef(p.stage)), onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the ${spRoundRef(p.stage)} side` }
               : { label: 'FACE THE AUDIENCE', onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the audience` },
           ]
         : undefined,

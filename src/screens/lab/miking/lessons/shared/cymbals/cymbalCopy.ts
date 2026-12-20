@@ -42,7 +42,7 @@ export const CYM_CONTEXT_WORDS: Pick<LessonCopy['context'], 'deepNull' | 'cardio
   activityDone: 'done — the monitor sat in a null by your aim or pattern',
   deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence — and some of the kit in a cymbal mic belongs to the kit sound.',
   cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Pointing UP at a cymbal, its rear faces the floor — toward the monitors and the drums below.',
-  shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+  shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
   learn: {
     intro: 'These are conditional choices, not genre rules: a mic above a cymbal can suit a loud stage, and a mic underneath can suit a quiet studio.',
     points: [

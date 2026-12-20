@@ -115,7 +115,7 @@ const HAND: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A one-mic gong setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic gong setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'gg.prac.gain',
     secondId: 'gg.prac.3',
     mixIds: ['gg.mix.1', 'gg.mix.2', 'gg.mix.3'],

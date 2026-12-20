@@ -109,7 +109,7 @@ export const KICK_COPY: LessonCopy = {
     activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — where kick feedback lives. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). The downstage wedge sits below the mic too, so with a cardioid only a tilt brings it near the null.',
-    shieldNote: 'A mic INSIDE the drum is also shielded by the shell and both heads, which a pattern measured in open air (free field) ignores. Check placement before the performance; real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'A mic INSIDE the drum is also shielded by the shell and both heads, which a pattern measured in open air (free field) ignores. Check placement before the performance; real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'k.ctx.studio',
     studioPrompt: 'A studio session has no wedge to reject. The decision changes: what is the room worth?',
     studioNote: 'In the studio, repeated trials are practical when the performer stops; a second mic can offer a complementary perspective if it improves the combined sound. Switch back to LIVE for the monitor exercise.',

@@ -99,7 +99,7 @@ export const HARP_COPY: LessonCopy = {
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Up at the harp, looking down at the soundboard, its rear points up and out — the wedge on the floor in front arrives from below, about 105° off the axis, nowhere near that rear. A supercardioid or hypercardioid rejects most toward the rear but off the axis, nearer where this wedge sits: aim by the actual pattern, or move the wedge.',
-    shieldNote: 'Reduce the level before moving a mic, then retest the gain before feedback. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Reduce the level before moving a mic, then retest the gain before feedback. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'hp.ctx.studio',
     studioPrompt: 'A solo harp in a good room: what is the room worth?',
     studioNote: 'In a quiet room, step back: a spaced pair about 2 m or more away, toward the room’s center, not too low. Switch back to LIVE for the wedge exercise.',

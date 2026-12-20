@@ -527,6 +527,6 @@ describe('round 3b: "An input split and return lines", the via form, the socket 
     p = M.spSetBoxReturnFeed(p, sb2, {});
     const one = listItems(p, 'inputs').find((x) => x.startsWith('SB1')) ?? '';
     assert.ok(one.includes('sockets 9–16 from SB2 sockets 1–8 (sub-snake)'), one);
-    assert.ok(read('src/screens/lab/stageplot/inputs/BoxPanel.tsx').includes('` · sockets ${f.first}–${f.last} from ${spBoxName(f.box)}`'));
+    assert.ok(read('src/screens/lab/stageplot/inputs/BoxPanel.tsx').includes('` · ${f.first === f.last ? `socket ${f.first}` : `sockets ${f.first}–${f.last}`} from ${spBoxName(f.box)}`'));
   });
 });

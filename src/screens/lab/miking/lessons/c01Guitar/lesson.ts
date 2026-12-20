@@ -324,8 +324,8 @@ const scenarios: MikingScenario[] = [
     id: 'ag.two.3',
     page: 'twoMic',
     prompt: 'With mic B inverted, the pair sounds fuller and reads 2 dB louder. What do you conclude?',
-    options: ['Inverted is the correct setting for guitar pairs, so keep it', 'Normal polarity was wrong, because it was the quieter one', 'Not yet: match the levels, then compare both states in mono'],
-    correct: 'Not yet: match the levels, then compare both states in mono',
+    options: ['Inverted is the correct setting for guitar pairs, so keep it', 'Normal polarity was wrong, because it was the quieter one', 'Nothing yet: match the levels, then compare both states in mono'],
+    correct: 'Nothing yet: match the levels, then compare both states in mono',
     explain: 'A louder state sounds “better” at first. Match the levels, compare both states in mono with the song, and keep what keeps the guitar’s body — the answer depends on where the mics are.',
     why: {
       'Inverted is the correct setting for guitar pairs, so keep it': 'No setting is right for every pair: it depends on the mic positions. Check it by ear.',

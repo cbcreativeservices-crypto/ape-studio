@@ -109,7 +109,7 @@ export const PIANO_COPY: LessonCopy = {
     activityDone: 'done — the side-fill sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence — and inside the case the lid and rim change the picture too.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Looking down into the piano, its rear points up at the lid — a side-fill out in the stage wing sits well off that, so only a pattern with its null off to the side reaches it.',
-    shieldNote: 'Lowering the lid changes both the tone and the spill; reduce the level before moving a mic or the lid, then retest the gain before feedback. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Lowering the lid changes both the tone and the spill; reduce the level before moving a mic or the lid, then retest the gain before feedback. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'pn.ctx.studio',
     studioPrompt: 'A studio session in a good room: what is the room worth to this piano?',
     studioNote: 'In a quiet room you can step back: a pair outside the curve, the lid on the full stick, listening for the whole instrument. Switch back to LIVE for the wedge exercise.',

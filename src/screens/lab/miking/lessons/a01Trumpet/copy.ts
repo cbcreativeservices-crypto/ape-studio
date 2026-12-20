@@ -79,7 +79,7 @@ export const A01_COPY: Partial<LessonCopy> = {
         { title: 'PERSPECTIVE', text: 'Studio: a balanced main mic, and perhaps a farther view in a good room. Live: a closer directional mic or a bell clip for control against the band.' },
         { title: 'SPILL AND FEEDBACK', text: 'Studio: the room and the neighbors. Live: monitors, the PA, the drums and the other horns. Aim the pattern’s rejection — and remember the bell beams forward, so the mic need not sit on top of it.' },
         { title: 'MOVEMENT', text: 'Players move and turn. A stand mic has a working zone — agree on it; a bell clip keeps one distance as the bell moves.' },
-        { title: 'THE LOUDEST NOTE', text: 'A trumpet’s peaks can overload a mic’s own capsule and electronics before the desk shows it. Check the mic’s rating and pad, then set gain on the strongest real accent.' },
+        { title: 'THE LOUDEST NOTE', text: 'A trumpet’s peaks can overload a mic’s own capsule and electronics before the mixer shows it. Check the mic’s rating and pad, then set gain on the strongest real accent.' },
       ],
       body: 'With a wedge in front of the player, a pattern’s rejection is a tool to aim — tilting as well as turning. Some stage sound in a trumpet mic is normal; the question is how much the music can take.',
       warn: 'No mic position alone prevents feedback: the pattern, the other open mics, the monitors, the system level and the room all matter. Feedback is made on purpose only to ring out a system — by its operator, at a controlled level.',
@@ -91,7 +91,7 @@ export const A01_COPY: Partial<LessonCopy> = {
     B: { typeId: 'sdcCard', pattern: 'cardioid', zone: 'tp.far' },
     learn: [
       'A second mic — a farther view in a good room, or the section’s mic — is a choice for a reason, not a requirement: get one reliable main mic first.',
-      'When it goes in: hear each mic alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every pitch.',
+      'When it goes in: hear each mic alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every frequency.',
     ],
     warn: 'This simplified graph treats the bell as one point and both mics as hearing the same sound. Real mics at different distances hear different mixes of horn and room, so read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative. Judge by ear, in mono, at matched levels.',
   },

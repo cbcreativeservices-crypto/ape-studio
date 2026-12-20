@@ -414,7 +414,7 @@ const HAND: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A main pair for an organ recording, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A main pair for an organ recording, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'org.prac.gain',
     secondId: 'org.prac.3',
     mixIds: ['org.mix.1', 'org.mix.2', 'org.mix.3'],

@@ -20,7 +20,7 @@ const LOWGAIN = 'Yes, as long as the preamp gain is set low';
 export const overloadCheck = (id: string, noun: string): MikingScenario => ({
   id,
   page: 'microphone',
-  prompt: `The ${noun}’s loudest accent sounds smeared, yet the desk’s input meter never clips. Can you be sure the mic is fine?`,
+  prompt: `The ${noun}’s loudest accent sounds smeared, yet the mixer’s input meter never clips. Can you be sure the mic is fine?`,
   options: [OK, METER, LOWGAIN],
   correct: OK,
   explain: `Close to a ${noun}’s bell the peaks are very high, and a mic’s own capsule and electronics can overload before anything reaches the desk. Check the mic’s rating and any pad its maker allows, then set gain on the strongest real passage.`,

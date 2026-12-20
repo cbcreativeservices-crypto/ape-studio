@@ -69,7 +69,7 @@ export const HORN_COPY: Partial<LessonCopy> = {
     activityDone: 'done — the side-fill sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). A mic behind the horn faces forward, toward the bell, so its rear points at the back of the stage — where a side-fill or a drum kit may be. The player’s own wedge, in FRONT of the mic, sits where no null can reach.',
-    shieldNote: 'Real patterns change with pitch, and the wall behind the player reflects the stage back into the mic — the pattern drawn here, as if in open air, cannot show that. Test with the full band playing.',
+    shieldNote: 'Real patterns change with frequency, and the wall behind the player reflects the stage back into the mic — the pattern drawn here, as if in open air, cannot show that. Test with the full band playing.',
     studioId: 'hn.ctx.studio',
     studioPrompt: 'A studio session, a horn and piano, a good hall: is a mic behind the bell needed at all?',
     studioNote: 'In a good room, a main pair and front spots may carry the horn with its reflection — the sound most listeners know. Repeated trials are practical when the player stops. Switch back to LIVE for the monitor exercise.',
@@ -90,7 +90,7 @@ export const HORN_COPY: Partial<LessonCopy> = {
     B: { typeId: 'sdcCard', pattern: 'cardioid', zone: 'hn.above' },
     learn: [
       'A common pair: a spot behind the bell for control, and a front mic (or the main pair) for the horn with its room. Each hears the horn at a different time — and the front one hears it after the wall.',
-      'When both go in: hear each alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every pitch, and the reflection adds its own delay.',
+      'When both go in: hear each alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every frequency, and the reflection adds its own delay.',
     ],
     warn: 'This simplified graph treats the horn as one point and both paths as straight. A real horn reaches a front mic mostly by way of the room, so the delay between the two is not one number. The notch POSITIONS show the straight, direct-path case; their depths are only a rough picture. Judge the pair by ear, in mono, at matched levels.',
   },

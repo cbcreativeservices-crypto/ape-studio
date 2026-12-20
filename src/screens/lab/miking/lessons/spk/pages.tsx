@@ -451,14 +451,14 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
         <>
           <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide FREQUENCY from low to high and watch the spread narrow. Then move the MIC off the axis." />
           <Card>
-            <Point title={half == null ? 'LOW PITCH: IT SPREADS WIDE' : 'HIGHER PITCH: IT BEAMS'}>
+            <Point title={half == null ? 'LOW FREQUENCIES: IT SPREADS WIDE' : 'HIGHER FREQUENCIES: IT BEAMS'}>
               {half == null
-                ? 'At low pitches the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.'
+                ? 'At low frequencies the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.'
                 : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}
             </Point>
           </Card>
           <Note>{`This beam is how the speaker spreads far away (its far field). At ${fmtHz(fHz)} it only holds from ${fmtLen(farFrom)} out. A mic a few centimeters from the grille sits in the near field, where the spot it faces on the cone matters more — the next step.`}</Note>
-          {inNearField(50, fHz) ? null : <Note>At this low pitch the wide pattern already holds a few centimeters from the cone, so even a close mic hears it spread wide.</Note>}
+          {inNearField(50, fHz) ? null : <Note>At this low frequency the wide pattern already holds a few centimeters from the cone, so even a close mic hears it spread wide.</Note>}
         </>
       ),
     },
@@ -497,7 +497,7 @@ export function SpkSound({ lesson, answers, onAnswered, onInteractive, interacti
           <Card>
             <Point title={SPOT_WORDS[spot].title}>{SPOT_WORDS[spot].text}</Point>
           </Card>
-          <Note>Why: at low pitches the whole cone moves as one. Higher up the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot a mic faces tilts the balance — the center most often brighter, the edge mellower. A tendency, and speakers vary: check by ear.</Note>
+          <Note>Why: at low frequencies the whole cone moves as one. Higher up the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot a mic faces tilts the balance — the center most often brighter, the edge mellower. A tendency, and speakers vary: check by ear.</Note>
         </>
       ),
     },

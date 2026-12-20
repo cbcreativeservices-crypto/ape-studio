@@ -82,12 +82,12 @@ const scenarios: MikingScenario[] = [
     id: 'cc.meet.1',
     page: 'meet',
     prompt: 'Planning a whole sports picture, what do you settle first?',
-    options: ['A stable viewpoint for the audience', 'The closest possible action detail', 'How many spare inputs the mixing desk has'],
+    options: ['A stable viewpoint for the audience', 'The closest possible action detail', 'How many spare inputs the mixer has'],
     correct: 'A stable viewpoint for the audience',
     explain: 'Choose a stable main viewpoint first, then decide which action deserves closer detail. The close effect and the distant ambience need not match in distance — but together they should stay believable.',
     why: {
       'The closest possible action detail': 'Detail sits on top of a picture; it is not the picture.',
-      'How many spare inputs the mixing desk has': 'Spare inputs are not a plan; roles are.',
+      'How many spare inputs the mixer has': 'Spare inputs are not a plan; roles are.',
     },
   },
   {

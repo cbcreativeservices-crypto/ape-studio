@@ -56,7 +56,7 @@ const AMP: AmpPagesSpec = {
     mountLine: (m) => (m.address === 'side' ? 'Mount: a low-profile stand of its own, its marked front side facing the grille' : 'Mount: a low-profile stand of its own, independent of the instrument — never clamped to the lid'),
   },
   practice: {
-    orderNote: 'A one-mic setup on the reed piano’s speaker, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic setup on the reed piano’s speaker, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'wu.prac.gain',
     secondId: 'wu.prac.3',
     mixIds: ['wu.mix.1', 'wu.mix.2', 'wu.mix.3'],

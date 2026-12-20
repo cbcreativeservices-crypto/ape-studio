@@ -35,7 +35,7 @@ const pages: LessonPages = {
     title: 'Where it sits',
     goal: 'Know the path from the reeds to the desk — which feeds hear the air and which are wires — what sits around the instrument, and what to do before any mic.',
     credit: { scenarios: ['wu.set.1', 'wu.set.2', 'wu.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'A mic at a grille hears air; the auxiliary output is a separate electrical source. A speaker output never goes to a desk input. Keep the case closed, the player’s hands, knees and pedal clear, and protect your hearing.',
+    takeaway: 'A mic at a grille hears air; the auxiliary output is a separate electrical source. A speaker output never goes to a mixer input. Keep the case closed, the player’s hands, knees and pedal clear, and protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -487,7 +487,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Which stage distorts, and is it musical? Ask the player; restore the mic and preamp headroom without erasing the tone they chose.',
     options: ['Ask the player; find the stage and restore its headroom', 'Turn the instrument’s volume all the way down', 'Lower the channel fader until the hard chords sound clean'],
     correct: 'Ask the player; find the stage and restore its headroom',
-    explain: 'Breakup in the instrument’s amplifier may be the sound the player wants; overload at the mic or the desk input is not. Find which stage it is, then fix that one.',
+    explain: 'Breakup in the instrument’s amplifier may be the sound the player wants; overload at the mic or the mixer input is not. Find which stage it is, then fix that one.',
     why: {
       'Turn the instrument’s volume all the way down': 'The breakup may be the player’s sound. Ask, then find the unwanted stage.',
       'Lower the channel fader until the hard chords sound clean': 'Input clipping happens before the fader.',
@@ -612,9 +612,9 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.5',
     covers: 'setting',
     critical: true,
-    prompt: 'Can the instrument’s speaker output go into a desk input, through a pad?',
-    options: ['No — a speaker output never goes to a desk input', 'Yes, as long as the channel’s pad is switched in first', 'Yes, if the volume is turned down low'],
-    correct: 'No — a speaker output never goes to a desk input',
+    prompt: 'Can the instrument’s speaker output go into a mixer input, through a pad?',
+    options: ['No — a speaker output never goes to a mixer input', 'Yes, as long as the channel’s pad is switched in first', 'Yes, if the volume is turned down low'],
+    correct: 'No — a speaker output never goes to a mixer input',
     explain: 'A speaker output carries high power. It never goes into a mic, line or ordinary DI input; a rated load device is technician work. Use a mic, or a confirmed auxiliary output.',
     why: {
       'Yes, as long as the channel’s pad is switched in first': 'A pad is not made for speaker-level power.',
@@ -660,7 +660,7 @@ export const I11B_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The instrument’s amplifier sends the reed’s signal — sensed by the pickup and made much stronger — through the voice coil, in the magnet’s gap behind the cone.' },
-      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low pitches the whole cone moves together — drawn here many times larger than it really moves.' },
+      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low frequencies the whole cone moves together — drawn here many times larger than it really moves.' },
       { title: 'Push in front, pull behind', text: 'As the cone moves forward it pushes the air in front of it and pulls the air behind it — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front, through the grille, toward the player. The back of the cone sounds into the instrument’s case — on the later model the lid itself is the baffle.' },
     ],
@@ -674,7 +674,7 @@ export const I11B_LESSON: Lesson = {
       { id: 'amp', label: 'the reed piano, its amplifier inside', short: 'AMP INSIDE', note: 'The preamp, the vibrato and the amplifier are built into the instrument, with AC power and a high-voltage pickup. It stays closed. Its level and vibrato are the player’s sound.', prov: { kind: 'illustrative', reason: 'a generic signal path and stage position' }, tag: 'THE SOURCE', scene: 'all' },
       { id: 'cab', label: 'the two oval speakers in the lid', short: 'SPEAKERS', note: 'Two small 4 × 8 in speakers behind the grilles, facing the player. This is what the mic hears. Two grilles do not prove stereo.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'WHAT A MIC HEARS', scene: 'all' },
       { id: 'mic', label: 'the microphone', short: 'MIC', note: 'It picks up one speaker, the lid and the room through the air — and, because the speakers face the player, what is near the player too.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'AIR PATH', scene: 'all' },
-      { id: 'desk', label: 'the desk (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic and the auxiliary output each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
+      { id: 'desk', label: 'the mixer (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic and the auxiliary output each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
       { id: 'ampdi', label: 'the auxiliary output (through a DI box)', short: 'AUX OUT', note: 'A usable auxiliary output on many of these instruments; on the later model a small trim sets its level. Confirm the labeled jack with the owner: headphone, auxiliary and speaker jacks are not interchangeable. Still electrical — not the air.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'NOT THE AIR', scene: 'all' },
       { id: 'musician', label: 'the player, seated, facing the audience', short: 'PLAYER', note: 'Seated behind the instrument, facing the audience over it — and facing the speakers. Hands, forearms, knees and the pedal foot are their working space: the close mic fits in the narrow gap that leaves.', prov: { kind: 'illustrative', reason: 'a typical seated position' }, tag: 'KEEP CLEAR', scene: 'all' },
       { id: 'pedal', label: 'the sustain pedal', short: 'PEDAL', note: 'Under the player’s foot, in use all through the song. No stand leg or cable near it.', prov: { kind: 'illustrative', reason: 'a typical position' }, tag: 'KEEP CLEAR', scene: 'all' },

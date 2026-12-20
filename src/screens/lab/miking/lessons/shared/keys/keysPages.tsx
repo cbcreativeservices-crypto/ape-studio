@@ -512,7 +512,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
                 <>
                   <Landing looking={`A speaker’s spread · ${fmtHz(fHz)}`} prompt="Slide PITCH from low to high and watch the spread narrow. Then move the MIC off the axis." />
                   <Card>
-                    <Point title={half == null ? 'LOW PITCH: IT SPREADS WIDE' : 'HIGHER PITCH: IT BEAMS'}>{half == null ? 'At low pitches the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.' : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}</Point>
+                    <Point title={half == null ? 'LOW FREQUENCIES: IT SPREADS WIDE' : 'HIGHER FREQUENCIES: IT BEAMS'}>{half == null ? 'At low frequencies the cone is small next to the wavelength, so the sound spreads to the sides almost as strongly as straight ahead.' : `Here the cone is large next to the wavelength, so the sound narrows into a beam: half the level (−6 dB) by about ±${Math.round(half)}° off the axis. A mic off to the side hears less of these highs.`}</Point>
                   </Card>
                   {spec.notes.beam ? <Note>{spec.notes.beam}</Note> : null}
                   <Note>{`This beam is a far-field picture: at ${fmtHz(fHz)} it applies from about ${fmtLen(farFrom)} out. A close mic sits in the speaker’s near field, where the spot it faces on the cone matters more — the next step.`}</Note>
@@ -623,7 +623,7 @@ export function makeKeysPages(spec: KeysPagesSpec): Partial<Record<SourcePageId,
               onTap={setCSel}
               shortOf={shortOf}
               badPatch={patch === 'desk'}
-              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? 'a DI box between the keyboard and the amp, its output to the desk' : spec.chain.ampDirectDi ? 'the instrument’s own auxiliary output, through a DI box to the desk' : 'the instrument’s own auxiliary output to the desk'} — a separate electrical source.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the desk, which is never done.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
+              accessibilityLabel={`The signal path. Top, the air path: ${chainItems.filter((i) => !['dibox', 'ampdi'].includes(i.id)).map((i) => i.label).join(', then ')}. Below, drawn apart: ${spec.chain.diBox ? 'a DI box between the keyboard and the amp, its output to the desk' : spec.chain.ampDirectDi ? 'the instrument’s own auxiliary output, through a DI box to the desk' : 'the instrument’s own auxiliary output to the desk'} — a separate electrical source.${patch === 'desk' ? ' Shown struck out in red: a speaker output patched into the mixer, which is never done.' : ''}${cs ? ` Highlighted: ${cs.label}.` : ''}`}
             />
           ),
           badge: 'Blue = the air a mic hears · amber dashes = a separate electrical path · brown = speaker cable',

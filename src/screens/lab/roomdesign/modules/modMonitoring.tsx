@@ -93,7 +93,7 @@ export function MonitoringModule({ ctx }: { ctx: RoomLabCtx }) {
   const st = analysis.stereo;
   const conflicts = placementConflicts(design, analysis);
   const multi = design.monitoring.config === 'multichannel';
-  const channels = multi ? channelGeometry(lay).filter((c) => c.role !== 'L' && c.role !== 'R') : [];
+  const channels = multi ? channelGeometry(lay, units).filter((c) => c.role !== 'L' && c.role !== 'R') : [];
 
   // Every write — plan drag, FRONT / LISTENER lanes included — ends under the
   // LOCAL ceiling where the speaker or the ears now stand (toddler pass 2:

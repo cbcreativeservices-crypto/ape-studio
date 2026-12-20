@@ -47,7 +47,7 @@ export const C04_SPEC: AmpPagesSpec = {
     mountLine: () => 'Mount: a low, stable stand in front of the speaker, clear of the player’s pedals',
   },
   practice: {
-    orderNote: 'A one-mic setup for a steel player’s amp, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic setup for a steel player’s amp, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'ps.prac.gain',
     secondId: 'ps.prac.3',
     mixIds: ['ps.mix.1', 'ps.mix.2', 'ps.mix.3'],

@@ -97,11 +97,11 @@ const scenarios: MikingScenario[] = [
     id: `${P}.snd.3`,
     page: 'sound',
     prompt: 'Is every f-hole mandolin brighter than every oval-hole one?',
-    options: ['Yes: f-holes add treble to the sound in each case', 'No: it is a design tendency, not a guarantee', 'Yes, as long as both mandolins are F-style'],
+    options: ['Yes: the f-holes are what make a mandolin bright', 'No: it is a design tendency, not a guarantee', 'Yes, as long as both mandolins are F-style'],
     correct: 'No: it is a design tendency, not a guarantee',
     explain: 'F-hole mandolins often lean toward treble attack and chop, oval-hole ones toward a rounder, more vocal sound — tendencies, not rules. Listen to the actual instrument.',
     why: {
-      'Yes: f-holes add treble to the sound in each case': 'It is a tendency, and instruments vary. Listen before deciding.',
+      'Yes: the f-holes are what make a mandolin bright': 'It is a tendency, and instruments vary. Listen before deciding.',
       'Yes, as long as both mandolins are F-style': 'F-style names the outline; the opening is a separate thing. Neither guarantees a sound.',
     },
   },

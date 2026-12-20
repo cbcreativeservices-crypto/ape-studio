@@ -1479,7 +1479,7 @@ export type ChannelGeometry = { role: SpeakerRole; angleDeg: number; side: 'L' |
  *  forward direction (−y, toward the front wall) and its distance to the
  *  ears, with a flag for a surround outside 100–120°, a centre off 0° or a
  *  distance that differs from L by more than SYM_TOL (audio review 8). */
-export function channelGeometry(lay: Layout): ChannelGeometry[] {
+export function channelGeometry(lay: Layout, units: Units = 'metric'): ChannelGeometry[] {
   const lis = lay.listener;
   const L = lay.speakers.find((s) => s.role === 'L');
   const refDist = L ? Math.hypot(L.x - lis.x, L.y - lis.y, L.z - lis.earZ) : NaN;
@@ -1497,7 +1497,7 @@ export function channelGeometry(lay: Layout): ChannelGeometry[] {
       if ((s.role === 'LS' || s.role === 'RS') && (angleDeg < 100 || angleDeg > 120)) flags.push('outside 100–120°');
       if (s.role === 'C' && angleDeg > 5) flags.push('off the center');
       if ((s.role === 'L' || s.role === 'R') && (angleDeg < 25 || angleDeg > 35)) flags.push('outside 25–35°');
-      if (Number.isFinite(refDist) && s.role !== 'L' && Math.abs(distance - refDist) > SYM_TOL) flags.push(`${fmtLen(Math.abs(distance - refDist), 'metric', { small: true })} ${distance > refDist ? 'further' : 'nearer'} than L`);
+      if (Number.isFinite(refDist) && s.role !== 'L' && Math.abs(distance - refDist) > SYM_TOL) flags.push(`${fmtLen(Math.abs(distance - refDist), units, { small: true })} ${distance > refDist ? 'farther' : 'nearer'} than L`);
       return { role: s.role, angleDeg, side, distance, flags };
     });
 }

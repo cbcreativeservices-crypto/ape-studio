@@ -162,7 +162,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
     why: {
       'The condenser, if it sits higher above the bars': 'Height does not change what this condenser needs: it still needs phantom power.',
-      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the desk.',
+      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the mixer.',
     },
   },
   {
@@ -578,7 +578,7 @@ const copy: Partial<LessonCopy> = {
     activityDone: 'done — the side fill sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). The side fill sits almost level with a mic above the bars: try the other patterns.',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. Work out the real positions with the system operator.',
+    shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. Work out the real positions with the system operator.',
     studioId: 'gl.ctx.studio',
     studioPrompt: 'A studio session has no monitor to reject. The decision changes: one view, or a modest stereo picture?',
     studioNote: 'In the studio, hear the instrument where a listener would stand, record the full phrase and its natural decay, and test both pedal states if there is a pedal. Switch back to LIVE for the monitor exercise.',

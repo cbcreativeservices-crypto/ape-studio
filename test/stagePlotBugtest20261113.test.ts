@@ -397,10 +397,10 @@ describe('SP1 S2-09 and S3-03: typed sizes and positions', () => {
     const p = spEdit(tpl('four-piece'), (d) => Object.assign(d.stage, { width: null, depth: null }));
     assert.equal(STAGE_SIZE_MAX, 1);
     assert.equal(stageSizeFraction(p, 'x', 500), 1);
-    assert.match(stageTypedWords(p, 'x', 'size', 500, stageSizeFraction(p, 'x', 500)), /cannot be larger than the stage, so it was set to 100 % of the stage width/);
+    assert.match(stageTypedWords(p, 'x', 'size', 500, stageSizeFraction(p, 'x', 500)), /cannot be larger than the stage, so it was set to 100% of the stage width/);
     assert.match(stageTypedWords(p, 'x', 'size', 0, stageSizeFraction(p, 'x', 0)), /must be above 0/);
     assert.match(stageTypedWords(p, 'x', 'position', null, null), /Not read as a number/);
-    assert.match(stageTypedWords(p, 'x', 'position', 150, stagePosFraction(p, 'x', 150)), /set to 125 % of the stage width/);
+    assert.match(stageTypedWords(p, 'x', 'position', 150, stagePosFraction(p, 'x', 150)), /set to 125% of the stage width/);
     assert.equal(stageTypedWords(p, 'x', 'position', 45.5, stagePosFraction(p, 'x', 45.5)), '', 'taken as typed');
     assert.equal(stagePosValue(p, 'x', 0.455), 45.5, 'reads back as typed');
   });

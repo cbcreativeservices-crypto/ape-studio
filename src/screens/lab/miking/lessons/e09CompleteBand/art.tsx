@@ -70,7 +70,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A band’s mic plan, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A band’s mic plan, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'bd.prac.gain',
     secondId: 'bd.prac.3',
     mixIds: ['bd.prac.4', 'bd.prac.5'],

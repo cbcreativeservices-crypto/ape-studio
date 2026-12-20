@@ -171,7 +171,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Most shotguns are condensers, and this one needs phantom power (or its own supply) to work. Mute the outputs and lower the monitors before switching phantom on, and follow the mic’s manual.',
     why: {
       'It works, a little quieter than with phantom on': 'A condenser without its power does not just get quieter — it does not work.',
-      'It works if the gain is turned up to make up': 'Gain cannot power a condenser. It needs phantom power from the desk or its own supply.',
+      'It works if the gain is turned up to make up': 'Gain cannot power a condenser. It needs phantom power from the mixer or its own supply.',
     },
   },
   {
@@ -180,7 +180,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'You turn a shotgun a little away from the steps. What tends to change first?',
     options: ['The tone of the steps, not only their level', 'Only the level, by an even amount at each pitch', 'Nothing until it is turned fully away from them'],
     correct: 'The tone of the steps, not only their level',
-    explain: 'Off its axis a shotgun’s pickup changes unevenly with pitch, so the steps change color as well as level. Aim the front at the action and compare small turns by ear.',
+    explain: 'Off its axis a shotgun’s pickup changes unevenly with frequency, so the steps change color as well as level. Aim the front at the action and compare small turns by ear.',
     why: {
       'Only the level, by an even amount at each pitch': 'Off a shotgun’s axis the change is uneven across pitches: the tone changes too.',
       'Nothing until it is turned fully away from them': 'A small turn already changes what a shotgun hears — especially in the highs.',

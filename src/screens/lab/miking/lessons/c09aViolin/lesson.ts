@@ -28,7 +28,7 @@ const pages: LessonPages = {
     title: 'How it makes its sound',
     goal: 'See how a bowed string becomes sound — the bow’s grip and slip, the rocking bridge, the top and back — and where the sound leaves the violin.',
     credit: { scenarios: ['vn.snd.1', 'vn.snd.2', 'vn.snd.3'], interactive: 'soundPath', note: 'Step the sequence through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'The bow’s grip and slip keep the string going; the bridge rocks; the top and back radiate, in a pattern that changes with pitch. A mic very close hears one slice; a little distance blends the whole violin — tendencies, and violins vary.',
+    takeaway: 'The bow’s grip and slip keep the string going; the bridge rocks; the top and back radiate, in a pattern that changes with frequency. A mic very close hears one slice; a little distance blends the whole violin — tendencies, and violins vary.',
   },
   setting: {
     title: 'Where it sits',
@@ -99,7 +99,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Why can a mic very close to one f-hole give a lopsided picture of the violin?',
     options: ['The f-hole is the one part of the violin that radiates sound at all', 'The f-hole blocks the high frequencies coming out of the body', 'The violin radiates differently from each part, and at each pitch'],
     correct: 'The violin radiates differently from each part, and at each pitch',
-    explain: 'The top, the back and the f-holes each radiate their own mix, and the pattern changes with pitch. Very close to one spot, the mic hears that spot; a little distance blends them.',
+    explain: 'The top, the back and the f-holes each radiate their own mix, and the pattern changes with frequency. Very close to one spot, the mic hears that spot; a little distance blends them.',
     why: {
       'The f-hole is the one part of the violin that radiates sound at all': 'The top and back radiate most of the sound; the f-holes add the air’s breathing.',
       'The f-hole blocks the high frequencies coming out of the body': 'An opening blocks nothing; the issue is that one spot is not the whole violin.',
@@ -569,10 +569,10 @@ export const C09A_LESSON: Lesson = {
       { title: 'The string slips back', text: 'When the string’s pull gets stronger than the grip, it slips back past its resting place, and the hair catches it again. Grip and slip repeat once every vibration: that is how a bow keeps a note going.' },
       { title: 'The string rocks the bridge', text: 'The vibrating strings pull the top of the bridge from side to side, and the bridge rocks on its two feet.' },
       { title: 'The bridge drives the top', text: 'Under one foot the top moves in and out; under the other, a small wooden post inside — the soundpost — holds the top nearly still and passes the motion to the back. The top, the back and the air inside all vibrate.' },
-      { title: 'Sound leaves the body', text: 'Sound leaves from the whole top and back and the f-holes, in a pattern that changes with pitch — so a mic very close to one spot hears that spot’s own mix, and a little distance blends the violin.' },
+      { title: 'Sound leaves the body', text: 'Sound leaves from the whole top and back and the f-holes, in a pattern that changes with frequency — so a mic very close to one spot hears that spot’s own mix, and a little distance blends the violin.' },
     ],
     attack: 'The start of a note: the bow catching the string — a little rosin and hair, the bite — strongest where the bow meets the strings. A mic close to the bow tends to hear more of it, and can overstate the friction.',
-    body: 'The sustained tone: the strings, the bridge, the top and back and the air inside ringing together, leaving from the whole body in a pattern that changes with pitch. A little distance tends to blend it with the room. Both are tendencies, and violins vary.',
+    body: 'The sustained tone: the strings, the bridge, the top and back and the air inside ringing together, leaving from the whole body in a pattern that changes with frequency. A little distance tends to blend it with the room. Both are tendencies, and violins vary.',
     head: { diameterMm: 0, rods: 0, label: 'the G string', strikeSrc: 'PHYS-ET' },
   },
   setting: {

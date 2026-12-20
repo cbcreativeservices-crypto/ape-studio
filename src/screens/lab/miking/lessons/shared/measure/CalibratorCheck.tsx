@@ -131,7 +131,7 @@ export function useCalibratorStep({ words, onDone }: { words: CalWords; onDone: 
         <Card>
           <Point title="THE BRIEF">{sc.brief}</Point>
           <Point title="WHAT IT MAKES">{`${sc.stated} dB at 1 kHz is a pressure of about ${pascalsOf(sc.stated).toFixed(sc.stated === 94 ? 2 : 1)} Pa at the diaphragm${sc.stated === 94 ? ' — the familiar “94 dB is about 1 pascal”' : ''}.`}</Point>
-          {pre !== undefined ? <Point title="BEFORE THE RUN">{`${fmtDb(pre)} against ${sc.stated} dB stated. ${preOk ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : out.action}`}</Point> : <Point title="FIRST">Choose how it sits in SEAT, then READ BEFORE.</Point>}
+          {pre !== undefined ? <Point title="BEFORE THE RUN">{`${fmtDb(pre)} against ${sc.stated} dB stated. ${preOk ? (post === undefined ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'Inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}`}</Point> : <Point title="FIRST">Choose how it sits in SEAT, then READ BEFORE.</Point>}
           {post !== undefined && out.drift !== null ? <Point title="AFTER THE RUN">{`${post.toFixed(1)} dB, read before anything is adjusted: a drift of ${sign(out.drift)} dB against the brief’s ±${sc.tolerance} dB. ${out.action}`}</Point> : null}
           <Point title="THE LABEL">{`${label.word}${label.why.length ? ` — ${label.why.join('; ')}` : ''}.`}</Point>
         </Card>

@@ -32,7 +32,7 @@ export const MALLET_MIC_TYPES: Record<string, MicType> = {
       length: { mm: 104, prov: src('AX-SCX1', '104 mm / 4.1 in (overheads/GEOMETRY_PROPOSAL.md)') },
       radius: { mm: 10.5, prov: unk('a pencil condenser’s body diameter (drawing default Ø 21 mm, overheads/GEOMETRY_PROPOSAL.md)'), placeholder: true },
     },
-    power: 'phantom power from the desk',
+    power: 'phantom power from the mixer',
     mount: 'stand',
     examples: [{ model: 'Audix SCX1 (length only)', fact: '"104 mm / 4.1 in"; the diameter is a drawing default (Ø 21 mm).', src: 'AX-SCX1' }],
     art: 'sdc',

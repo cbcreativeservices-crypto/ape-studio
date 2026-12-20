@@ -159,7 +159,7 @@ export function GMicrophone({ lesson, answers, onAnswered }: PageProps, spec: Mi
       layout: 'rack',
       rack: {
         render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}, ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
-        badge: 'A simplified pattern, the same at every pitch · a real mic’s pattern changes with pitch',
+        badge: 'A simplified pattern, the same at every frequency · a real mic’s pattern changes with frequency',
         bezel: [
           { k: 'PATTERN', v: isModelled(pat) ? pat.toUpperCase() : 'NOT DRAWN', flex: 1.3 },
           { k: 'AT ANGLE', v: `${angle}°` },

@@ -102,7 +102,7 @@ export function BoxPanel({ selectedId, onOpen, fold }: { selectedId: SpId | null
           <RowCard
             key={u.box.id}
             title={spBoxName(u.box)}
-            subtitle={`${spBoxSizeWords(u.box)} · ${spBoxUseWords(u)}${u.fedBy.map((f) => ` · sockets ${f.first}–${f.last} from ${spBoxName(f.box)}`).join('')}${u.retFedBy.map((f) => ` · returns ${f.first === f.last ? f.first : `${f.first}–${f.last}`} to ${spBoxName(f.box)}`).join('')}${u.box.feed ? ` · ${spBoxFeedWords(p, u.box)}` : ''} · ${where}`}
+            subtitle={`${spBoxSizeWords(u.box)} · ${spBoxUseWords(u)}${u.fedBy.map((f) => ` · ${f.first === f.last ? `socket ${f.first}` : `sockets ${f.first}–${f.last}`} from ${spBoxName(f.box)}`).join('')}${u.retFedBy.map((f) => ` · returns ${f.first === f.last ? f.first : `${f.first}–${f.last}`} to ${spBoxName(f.box)}`).join('')}${u.box.feed ? ` · ${spBoxFeedWords(p, u.box)}` : ''} · ${where}`}
             badges={spBoxNeedsFix(u) ? ['NEEDS A CORRECTION'] : undefined}
             selected={selectedId === u.box.id}
             onPress={() => onOpen(u.box.id)}

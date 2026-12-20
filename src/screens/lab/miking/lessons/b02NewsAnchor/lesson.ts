@@ -364,11 +364,11 @@ const scenarios: MikingScenario[] = [
     id: 'b2.prac.gain',
     page: 'practice',
     prompt: 'The anchor’s emphatic line clips the lav’s transmitter. What do you do?',
-    options: ['Lower the transmitter’s gain and check again', 'Pull the channel fader down at the mixing desk', 'Ask the anchor to read more quietly'],
+    options: ['Lower the transmitter’s gain and check again', 'Pull the channel fader down at the mixer', 'Ask the anchor to read more quietly'],
     correct: 'Lower the transmitter’s gain and check again',
     explain: 'Set gain on normal and emphatic speech, with headroom at the transmitter and every stage after. A lower fader does not undo clipping before it.',
     why: {
-      'Pull the channel fader down at the mixing desk': 'The clip is at the transmitter: the fader only makes it quieter.',
+      'Pull the channel fader down at the mixer': 'The clip is at the transmitter: the fader only makes it quieter.',
       'Ask the anchor to read more quietly': 'Set gain for how they really read.',
     },
   },

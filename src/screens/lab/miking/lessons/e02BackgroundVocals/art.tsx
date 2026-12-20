@@ -54,7 +54,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'Live backing vocals as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'Live backing vocals as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'bv.prac.gain',
     secondId: 'bv.prac.3',
     mixIds: ['bv.nom', 'bv.31why', 'bv.ring'],

@@ -33,7 +33,7 @@ const pages: LessonPages = {
     title: 'Where it sits',
     goal: 'Know the path from the strings to the desk — the DI, the head, the speaker cable and the mic — what sits around the rig, and what to do before any mic.',
     credit: { scenarios: ['ba.set.1', 'ba.set.2', 'ba.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'A DI box before the head and the head’s own DI output are electrical sources, each on its own channel. A speaker output goes to a speaker by a speaker cable, never into a desk input. Protect your hearing: the lows carry a lot of energy.',
+    takeaway: 'A DI box before the head and the head’s own DI output are electrical sources, each on its own channel. A speaker output goes to a speaker by a speaker cable, never into a mixer input. Protect your hearing: the lows carry a lot of energy.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -107,9 +107,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'Close in, a mic aimed at the middle of a woofer tends to hear…',
     options: ['only the lowest notes, since the middle moves most', 'nothing of the cone, only the dust cap’s air', 'more upper-mid bite than toward the edge'],
     correct: 'more upper-mid bite than toward the edge',
-    explain: 'At higher pitches, the middle of the cone does more of the work, so a close mic aimed there tends to hear more attack — slap, pick, fretless articulation. Toward the edge tends to be warmer. Tendencies to check.',
+    explain: 'At higher frequencies, the middle of the cone does more of the work, so a close mic aimed there tends to hear more attack — slap, pick, fretless articulation. Toward the edge tends to be warmer. Tendencies to check.',
     why: {
-      'only the lowest notes, since the middle moves most': 'At low pitches the whole cone moves as one; the middle adds the UPPER content.',
+      'only the lowest notes, since the middle moves most': 'At low frequencies the whole cone moves as one; the middle adds the UPPER content.',
       'nothing of the cone, only the dust cap’s air': 'The dust cap is part of the moving cone: the mic hears the cone’s front.',
     },
   },
@@ -128,7 +128,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'ba.set.2',
     page: 'setting',
-    prompt: 'The desk is short of inputs. Can the head’s speaker output go into a desk input or an ordinary DI?',
+    prompt: 'The desk is short of inputs. Can the head’s speaker output go into a mixer input or an ordinary DI?',
     options: ['Yes, through the DI box’s pad switch', 'Yes, as long as the head is turned all the way down first', 'No — a speaker output never feeds either'],
     correct: 'No — a speaker output never feeds either',
     explain: 'A speaker output carries high power. It goes to the cabinet by a speaker cable — never to a mic, line or ordinary DI input. Some heads must never run without their speaker load: read the manual; when unsure, stop and ask a technician.',
@@ -141,12 +141,12 @@ const scenarios: MikingScenario[] = [
     id: 'ba.set.3',
     page: 'setting',
     prompt: 'You need to connect the DI box to the bass. When do you plug in?',
-    options: ['Whenever the bassist is not playing a note', 'With the amp off or every level at zero', 'Only once the desk has phantom power switched on'],
+    options: ['Whenever the bassist is not playing a note', 'With the amp off or every level at zero', 'Only once the mixer has phantom power switched on'],
     correct: 'With the amp off or every level at zero',
     explain: 'Making or breaking connections with levels up can send a loud pop through the system. Power off, or all levels at zero, then connect — and switch phantom with the outputs muted.',
     why: {
       'Whenever the bassist is not playing a note': 'A connection can pop even in silence; it is the LEVELS that must be down.',
-      'Only once the desk has phantom power switched on': 'Phantom is switched with the outputs muted, after connecting — not as the cue to plug in.',
+      'Only once the mixer has phantom power switched on': 'Phantom is switched with the outputs muted, after connecting — not as the cue to plug in.',
     },
   },
   {
@@ -179,7 +179,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'No phantom power on the bass channel. Which of this page’s mic types can you still use?',
     options: ['The small condenser, kept a little farther back', 'The two dynamics: neither needs power', 'The small condenser, while the head is switched on'],
     correct: 'The two dynamics: neither needs power',
-    explain: 'Dynamics need no power. The condenser here needs phantom power from the desk wherever it is placed.',
+    explain: 'Dynamics need no power. The condenser here needs phantom power from the mixer wherever it is placed.',
     why: {
       'The small condenser, kept a little farther back': 'Distance does not change what this condenser needs: it still needs phantom.',
       'The small condenser, while the head is switched on': 'The head powers the speakers, not the mic.',
@@ -393,11 +393,11 @@ const scenarios: MikingScenario[] = [
     id: 'ba.mix.2',
     page: 'practice',
     prompt: 'You are not sure whether a jack on the head is a speaker output or a line output. What now?',
-    options: ['Try it into a spare desk input at a low level and just listen', 'Use an instrument cable, which works for either', 'Stop patching, and check the manual or ask a technician'],
+    options: ['Try it into a spare mixer input at a low level and just listen', 'Use an instrument cable, which works for either', 'Stop patching, and check the manual or ask a technician'],
     correct: 'Stop patching, and check the manual or ask a technician',
     explain: 'An uncertain connector is a stop condition. Speaker outputs carry high power and need a speaker; read the model’s manual, or ask a qualified technician.',
     why: {
-      'Try it into a spare desk input at a low level and just listen': 'If it is a speaker output, the connection itself is the danger, at any level.',
+      'Try it into a spare mixer input at a low level and just listen': 'If it is a speaker output, the connection itself is the danger, at any level.',
       'Use an instrument cable, which works for either': 'An instrument cable is not a speaker cable; the question is what the jack is.',
     },
   },
@@ -482,7 +482,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Is an active bass or a pedal overloading the DI or the input? Check the DI’s pad, the bass’s output and the meter, by the DI’s manual.',
     options: ['Check the DI’s pad, the bass’s output and the input meter', 'Blame the speaker and move the cabinet mic instead', 'Turn the bass amp down on stage until the distortion has gone away'],
     correct: 'Check the DI’s pad, the bass’s output and the input meter',
-    explain: 'An active, high-output bass can overload a DI or the desk input. Use the DI’s pad as its manual describes, and set the gain with headroom.',
+    explain: 'An active, high-output bass can overload a DI or the mixer input. Use the DI’s pad as its manual describes, and set the gain with headroom.',
     why: {
       'Blame the speaker and move the cabinet mic instead': 'The DI hears no speaker: its distortion is electrical.',
       'Turn the bass amp down on stage until the distortion has gone away': 'The amp is after the DI box; its level does not reach the DI’s input.',
@@ -504,11 +504,11 @@ const symptoms: Symptom[] = [
     id: 's.load',
     observation: 'You are unsure whether a jack is speaker level, or what load the head needs',
     firstChecks: 'Stop patching; consult the exact model’s manual or a qualified technician.',
-    options: ['Stop patching, then the manual or a technician', 'Plug it into the desk at low gain and listen', 'Run the head without its cabinet connected, to find out'],
+    options: ['Stop patching, then the manual or a technician', 'Plug it into the mixer at low gain and listen', 'Run the head without its cabinet connected, to find out'],
     correct: 'Stop patching, then the manual or a technician',
     explain: 'An uncertain speaker connection or load is a stop condition. Some heads need their speaker connected whenever they are on.',
     why: {
-      'Plug it into the desk at low gain and listen': 'If it is a speaker output the connection itself is the danger.',
+      'Plug it into the mixer at low gain and listen': 'If it is a speaker output the connection itself is the danger.',
       'Run the head without its cabinet connected, to find out': 'Some heads can be damaged running without their load.',
     },
   },
@@ -547,7 +547,7 @@ const setupTasks: SetupTask[] = [
       { id: 'a', label: 'A DI box before the head, plus a low-frequency dynamic close on one woofer', ok: true, power: 'phantom', feedback: 'The DI carries the dependable lows; the close mic adds the cabinet. The DI box gets its phantom.' },
       { id: 'b', label: 'The head’s own DI output, plus a dynamic close on one woofer', ok: true, power: 'none', feedback: 'Also fair — once the manual says what PRE or POST includes; label it so.' },
       { id: 'c', label: 'Two mics, one 60–100 cm back for the room', ok: false, power: 'phantom', feedback: 'On a loud stage a far mic hears the drums and the PA; no DI to lean on.' },
-      { id: 'd', label: 'The head’s speaker output into a desk input', ok: false, power: 'none', feedback: 'Never: a speaker output goes to a speaker, not a desk input.' },
+      { id: 'd', label: 'The head’s speaker output into a mixer input', ok: false, power: 'none', feedback: 'Never: a speaker output goes to a speaker, not a desk input.' },
       { id: 'e', label: 'One mic in the middle of the grille, between the four woofers', ok: false, power: 'none', feedback: 'Between woofers the arrivals can cancel; and there is no DI for the low end.' },
     ],
     reasons: [DOC_REASON, LABEL_REASON, POWER_REASON, { id: 'r.spill', label: 'The DI carries no stage spill; the close mic rejects some', role: 'optional', feedback: 'A fair live reason.' }, BRAND_REASON, BASS_REASON],
@@ -630,7 +630,7 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.5',
     covers: 'setting',
     critical: true,
-    prompt: 'Can the head’s speaker output go into a desk input or an ordinary DI?',
+    prompt: 'Can the head’s speaker output go into a mixer input or an ordinary DI?',
     options: ['No — a speaker output never feeds either', 'Yes, through the DI’s pad', 'Yes, if the head is turned all the way down first'],
     correct: 'No — a speaker output never feeds either',
     explain: 'Speaker outputs carry high power: to a speaker, by a speaker cable, only.',
@@ -682,7 +682,7 @@ export const C08_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The head’s signal — the strings’ motion, shaped and made much stronger — flows through each woofer’s voice coil, in its magnet’s gap.' },
-      { title: 'The cone moves as one', text: 'At bass pitches the whole cone moves together, like a piston — drawn here many times larger than it really moves. Low notes need the cone to move a lot of air.' },
+      { title: 'The cone moves as one', text: 'At bass frequencies the whole cone moves together, like a piston — drawn here many times larger than it really moves. Low notes need the cone to move a lot of air.' },
       { title: 'Push in front, pull behind', text: 'Moving forward, the cone pushes the air in front and pulls the air behind — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front through the grille; in a closed cabinet the back of the cone sounds into the box. A port or an open back, where a cabinet has one, lets some of it out.', ported: 'Sound leaves the front through the grille — and, with an open back, the back too, opposite in polarity. Identify the cabinet before treating the front grille as the whole sound.' },
     ],
@@ -698,7 +698,7 @@ export const C08_LESSON: Lesson = {
       { id: 'amp', label: 'the bass head (the amplifier)', short: 'HEAD', note: 'Shapes and amplifies the signal; its settings are the player’s sound. It reaches the cabinet by a speaker cable — keep that connection as it is.', prov: { kind: 'illustrative', reason: 'a generic signal path and stage position' }, tag: 'THE SOURCE', scene: 'all' },
       { id: 'cab', label: 'the bass cabinet', short: 'CABINET', note: 'Four 10 in woofers and a small horn. The woofers carry the notes; the horn adds the top end. Choose one woofer to mic.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'WHAT A MIC HEARS', scene: 'all' },
       { id: 'mic', label: 'the microphone', short: 'MIC', note: 'An airborne pickup of one woofer, the cabinet and the room. It reaches the desk after the sound crosses the air — later than a DI.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'AIR PATH', scene: 'all' },
-      { id: 'desk', label: 'the desk (mixing console)', short: 'DESK', note: 'Each source on its own, labeled channel: “bass DI”, “bass amp DI”, “bass mic”. Gain is set for each.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
+      { id: 'desk', label: 'the mixer (mixing console)', short: 'DESK', note: 'Each source on its own, labeled channel: “bass DI”, “bass amp DI”, “bass mic”. Gain is set for each.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
       { id: 'ampdi', label: 'the head’s own DI output', short: 'HEAD DI', note: 'A balanced output on the head, often with a PRE / POST switch and a pad. Which circuits PRE and POST include is in that head’s manual. Still electrical — not the cabinet’s air.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'NOT THE AIR', scene: 'all' },
       { id: 'wedge', label: 'the bassist’s wedge', short: 'WEDGE', note: 'A floor monitor downstage, facing back toward the player — behind a cabinet mic aimed at a woofer.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'drums', label: 'the drum kit', short: 'DRUMS', note: 'The kick shares the bass’s range. A close, directional mic and the DI keep the two apart in the mix.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'stage' },
@@ -735,5 +735,5 @@ export const C08_LESSON: Lesson = {
     ],
   },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every bass, rig, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one 4 × 10 cabinet with a horn (its outer size is real; the layout, the woofer sizes and the head are illustrative only), an ideal string, textbook mic patterns, motion drawn larger. Distances are rounded to about 5 mm and measured from the grille to the mic’s front. Make connections with levels at zero, never open an amp, and send a speaker output to a speaker, never into a desk input.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every bass, rig, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one 4 × 10 cabinet with a horn (its outer size is real; the layout, the woofer sizes and the head are illustrative only), an ideal string, textbook mic patterns, motion drawn larger. Distances are rounded to about 5 mm and measured from the grille to the mic’s front. Make connections with levels at zero, never open an amp, and send a speaker output to a speaker, never into a mixer input.',
 };

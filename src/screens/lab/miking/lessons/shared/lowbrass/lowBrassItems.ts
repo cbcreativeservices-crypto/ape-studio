@@ -68,12 +68,12 @@ export const matchedLevels = (id: string, noun: string): MikingScenario => ({
   id,
   page: 'twoMic',
   prompt: 'With one mic inverted, the pair sounds fuller — and reads 2 dB louder. Is that enough to keep it?',
-  options: ['Not yet: match the levels, then compare in mono', `Yes: inverted is the right setting for a ${noun}`, 'Yes: the quieter, normal state was the wrong one'],
-  correct: 'Not yet: match the levels, then compare in mono',
+  options: ['Nothing yet: match the levels, then compare in mono', `Yes: inverted is the right setting for a ${noun}`, 'Yes: the quieter, normal state was the wrong one all along'],
+  correct: 'Nothing yet: match the levels, then compare in mono',
   explain: 'A louder state sounds “better” at first. Compare at matched level, in mono, across the instrument’s range — and move a mic before trusting a switch.',
   why: {
     [`Yes: inverted is the right setting for a ${noun}`]: 'No setting is right for an instrument: the result depends on where the mics are.',
-    'Yes: the quieter, normal state was the wrong one': 'Quieter is not wrong. Match levels, then judge which state keeps the body.',
+    'Yes: the quieter, normal state was the wrong one all along': 'Quieter is not wrong. Match levels, then judge which state keeps the body.',
   },
 });
 
@@ -135,7 +135,7 @@ export const distortSymptom = (id: string): Symptom => ({
   firstChecks: 'Solo the stages: the mic’s own electronics, a wireless pack, the preamp. Lower the input gain or use a pad the manual allows, and check the mic’s maximum level at that distance.',
   options: ['Check each stage — mic, pack, preamp — then gain or pad', 'Turn the channel fader down until the smear and crackle go away', 'Add a compressor so the loudest notes come down'],
   correct: 'Check each stage — mic, pack, preamp — then gain or pad',
-  explain: 'Brass accents can overload the mic’s electronics or a wireless pack even while the desk meter looks safe. Find the stage that clips; a fader or a compressor after it cannot undo it.',
+  explain: 'Brass accents can overload the mic’s electronics or a wireless pack even while the mixer’s meter looks safe. Find the stage that clips; a fader or a compressor after it cannot undo it.',
   why: {
     'Turn the channel fader down until the smear and crackle go away': 'The fader comes after the overload: the clipped sound only gets quieter.',
     'Add a compressor so the loudest notes come down': 'A compressor works on a signal that has already clipped. Fix the stage that overloads.',

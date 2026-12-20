@@ -132,7 +132,7 @@ export const C01_COPY: LessonCopy = {
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence — and the guitar’s top can still reflect the wedge back into the mic.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Aimed at the guitar, its rear faces out toward the floor in front — near the wedge.',
-    shieldNote: 'Moving a mic for isolation changes the guitar’s tone, too: check both. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Moving a mic for isolation changes the guitar’s tone, too: check both. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'ag.ctx.studio',
     studioPrompt: 'A studio session in a good room: what is the room worth to this guitar?',
     studioNote: 'In a quiet studio a farther mic can blend the guitar with the room, and an omni can be worth a try. The player can stop and play again, so you can try a position more than once. Switch back to LIVE for the wedge exercise.',

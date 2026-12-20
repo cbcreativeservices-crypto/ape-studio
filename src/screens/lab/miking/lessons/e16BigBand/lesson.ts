@@ -181,12 +181,12 @@ const scenarios: MikingScenario[] = [
     id: 'bb.place.1',
     page: 'placement',
     prompt: 'In the pair, the reeds are loud and the trumpets far away. First change?',
-    options: ['Raise the pair and move it back a little', 'Add a mic on each trumpet right away', 'Turn the whole band down at the desk'],
+    options: ['Raise the pair and move it back a little', 'Add a mic on each trumpet right away', 'Turn the whole band down at the mixer'],
     correct: 'Raise the pair and move it back a little',
     explain: 'A higher view, a little farther out in front, evens the distances to the rows. Change one thing at a time, compared at matched level — supports only for what is still missing.',
     why: {
       'Add a mic on each trumpet right away': 'Adding spot mics first hides a placement problem under more channels.',
-      'Turn the whole band down at the desk': 'Level changes every row equally; the distances still differ.',
+      'Turn the whole band down at the mixer': 'Level changes every row equally; the distances still differ.',
     },
   },
   {
@@ -472,10 +472,10 @@ const diagnostic: DiagnosticItem[] = [
     id: 'bb.q.5',
     covers: 'setups',
     prompt: 'Before any mic, who sets the balance?',
-    options: ['The bandleader and the players', 'The engineer, at the mixing desk', 'Whichever section plays loudest'],
+    options: ['The bandleader and the players', 'The engineer, at the mixer', 'Whichever section plays loudest'],
     correct: 'The bandleader and the players',
     explain: 'The band establishes the balance; the mics preserve it for the listener.',
-    why: { 'The engineer, at the mixing desk': 'The desk preserves a balance the band makes.', 'Whichever section plays loudest': 'An unrehearsed balance is the problem, not the plan.' },
+    why: { 'The engineer, at the mixer': 'The desk preserves a balance the band makes.', 'Whichever section plays loudest': 'An unrehearsed balance is the problem, not the plan.' },
   },
   riggingDiag('bb'),
 ];

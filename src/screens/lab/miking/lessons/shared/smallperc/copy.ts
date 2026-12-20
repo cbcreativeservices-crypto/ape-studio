@@ -102,7 +102,7 @@ export function spCopy(o: SpCopyOpts): LessonCopy {
       activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
       deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there. Use the null to aim, not to promise silence.',
       cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Supercardioid and hypercardioid patterns have a rear lobe and their deepest rejection off to the sides of the rear — so a wedge is placed by the real pattern, not simply behind.',
-      shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. A wider pattern covers a moving player but hears more of the stage.',
+      shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. A wider pattern covers a moving player but hears more of the stage.',
       studioId: `${o.p}.ctx.studio`,
       studioPrompt: o.context.studioPrompt,
       studioNote: o.context.studioNote,

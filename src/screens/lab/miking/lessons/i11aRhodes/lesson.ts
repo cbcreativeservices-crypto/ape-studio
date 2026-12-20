@@ -111,12 +111,12 @@ const scenarios: MikingScenario[] = [
     id: 'rh.snd.3',
     page: 'sound',
     prompt: 'Why does a close mic aimed at the middle of the amp’s speaker tend to sound brighter than one aimed toward its edge?',
-    options: ['At higher pitches, the middle of the cone does more of the work', 'The outer part of the cone moves too slowly to make the high notes', 'The dust cap adds high notes of its own'],
-    correct: 'At higher pitches, the middle of the cone does more of the work',
-    explain: 'At low pitches the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
+    options: ['At higher frequencies, the middle of the cone does more of the work', 'The outer part of the cone moves too slowly to make the high notes', 'The dust cap adds high notes of its own to the sound'],
+    correct: 'At higher frequencies, the middle of the cone does more of the work',
+    explain: 'At low frequencies the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
     why: {
-      'The outer part of the cone moves too slowly to make the high notes': 'Speed is not the reason: at higher pitches the middle of the cone simply does more of the work.',
-      'The dust cap adds high notes of its own': 'The dust cap moves with the middle of the cone; its material can color the highs, but the main reason is that more of the highs come from the middle.',
+      'The outer part of the cone moves too slowly to make the high notes': 'Speed is not the reason: at higher frequencies the middle of the cone simply does more of the work.',
+      'The dust cap adds high notes of its own to the sound': 'The dust cap moves with the middle of the cone; its material can color the highs, but the main reason is that more of the highs come from the middle.',
     },
   },
   {
@@ -197,10 +197,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'The channel has no phantom power. Which of this page’s mic types can you use?',
     options: ['The instrument dynamic: it needs no power', 'The small condenser, set a little farther back', 'The small condenser, if the amp is switched on'],
     correct: 'The instrument dynamic: it needs no power',
-    explain: 'A dynamic needs no power. The condenser here needs phantom power from the desk wherever it is placed — the amp powers its speaker, not the mic.',
+    explain: 'A dynamic needs no power. The condenser here needs phantom power from the mixer wherever it is placed — the amp powers its speaker, not the mic.',
     why: {
       'The small condenser, set a little farther back': 'Distance does not change what this condenser needs: phantom power.',
-      'The small condenser, if the amp is switched on': 'The amp does not power the mic. The condenser needs phantom from the desk.',
+      'The small condenser, if the amp is switched on': 'The amp does not power the mic. The condenser needs phantom from the mixer.',
     },
   },
   {
@@ -485,10 +485,10 @@ const symptoms: Symptom[] = [
   {
     id: 's.clip',
     observation: 'Clipping on hard notes',
-    firstChecks: 'Which stage distorts — the instrument, the amp, the mic or the desk input? Restore headroom without changing the drive the player wants.',
+    firstChecks: 'Which stage distorts — the instrument, the amp, the mic or the mixer input? Restore headroom without changing the drive the player wants.',
     options: ['Find which stage distorts, then restore its headroom', 'Ask the player to turn the amp all the way down', 'Lower the channel fader until the hard notes sound clean again'],
     correct: 'Find which stage distorts, then restore its headroom',
-    explain: 'Drive the player chose in the amp is part of the sound; overload at the mic or the desk input is not. Check each stage, and fix the one that is overloading.',
+    explain: 'Drive the player chose in the amp is part of the sound; overload at the mic or the mixer input is not. Check each stage, and fix the one that is overloading.',
     why: {
       'Ask the player to turn the amp all the way down': 'The amp’s drive may be the player’s sound. Find where the unwanted clipping is.',
       'Lower the channel fader until the hard notes sound clean again': 'Input clipping happens before the fader; a lower fader only makes it quieter.',
@@ -593,7 +593,7 @@ const diagnostic: DiagnosticItem[] = [
     prompt: 'Close to the amp’s speaker, a mic aimed at the center of the cone tends to sound…',
     options: ['brighter than one aimed toward the edge', 'darker and warmer than one aimed toward the edge', 'the same, at the same distance'],
     correct: 'brighter than one aimed toward the edge',
-    explain: 'At higher pitches more of the sound comes from the middle of the cone, so close in the center tends to sound brighter and the edge warmer — a tendency to check on each speaker.',
+    explain: 'At higher frequencies more of the sound comes from the middle of the cone, so close in the center tends to sound brighter and the edge warmer — a tendency to check on each speaker.',
     why: {
       'darker and warmer than one aimed toward the edge': 'It is the other way around, most often: the center brighter, the edge warmer.',
       'the same, at the same distance': 'Close in, the spot on the cone matters as well as the distance.',
@@ -615,9 +615,9 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.5',
     covers: 'setting',
     critical: true,
-    prompt: 'The desk is short of inputs. Can the amp’s speaker output go into a desk input or a DI?',
-    options: ['No — a speaker output never goes into a desk input', 'Yes, through the channel’s input pad, switched in first', 'Yes, if the amp is turned down first'],
-    correct: 'No — a speaker output never goes into a desk input',
+    prompt: 'The desk is short of inputs. Can the amp’s speaker output go into a mixer input or a DI?',
+    options: ['No — a speaker output never goes into a mixer input', 'Yes, through the channel’s input pad, switched in first', 'Yes, if the amp is turned down first'],
+    correct: 'No — a speaker output never goes into a mixer input',
     explain: 'A speaker output carries high power. It goes to a speaker, by a speaker cable — never to a mic, line or ordinary DI input. Only a device rated for it, fitted as its maker says, takes that level.',
     why: {
       'Yes, through the channel’s input pad, switched in first': 'An input pad is not made for speaker-level power. The connection itself is the danger.',
@@ -664,7 +664,7 @@ export const I11A_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The amp’s signal — the tine’s motion, sensed by the pickup and made much stronger — flows through the voice coil, in the magnet’s gap behind the cone.' },
-      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low pitches the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
+      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low frequencies the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
       { title: 'Push in front, pull behind', text: 'As the cone moves forward it pushes the air in front of it and pulls the air behind it — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front, through the grille. With a closed back, the sound from the back of the cone stays in the box.', ported: 'Sound leaves the front, through the grille — and the back, through the open back, opposite in polarity: thicker and duller, with the chassis in the way.' },
     ],
@@ -682,7 +682,7 @@ export const I11A_LESSON: Lesson = {
       { id: 'amp', label: 'the combo amp', short: 'COMBO', note: 'The amplifier and its speaker in one box. Its settings and level are part of the player’s sound. Keep its vents clear, and never change its speaker wiring.', prov: { kind: 'illustrative', reason: 'a generic signal path and stage position' }, tag: 'THE SOURCE', scene: 'all' },
       { id: 'cab', label: 'the speaker in the combo', short: 'SPEAKER', note: 'The cone moves the air: this is what the mic hears. On many amps a speaker must always be connected while the amp is on.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'WHAT A MIC HEARS', scene: 'all' },
       { id: 'mic', label: 'the microphone', short: 'MIC', note: 'It picks up the speaker, the box and the room through the air. Close in, mostly the speaker; farther back, more of the room and the stage.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'AIR PATH', scene: 'all' },
-      { id: 'desk', label: 'the desk (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic and the direct signal each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
+      { id: 'desk', label: 'the mixer (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic and the direct signal each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
       { id: 'wedge', label: 'the keyboard player’s wedge', short: 'WEDGE', note: 'A floor monitor downstage of the player, facing back toward them.', prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'drums', label: 'the drum kit', short: 'DRUMS', note: 'A loud neighbor. A close, directional amp mic hears more of the keyboard and less of the kit.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'stage' },
       { id: 'otherAmp', label: 'the guitar amp', short: 'GUITAR AMP', note: 'Another loud speaker on the backline. Aim the keyboard’s mic so its rejection faces the loudest neighbor where you can.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'all' },

@@ -412,7 +412,9 @@ function plotHtml(plot: SpDocPlot, d: SpDoc): string {
   const page = SP_PAGES[d.paper];
   // a plot that needs room may take what the page has left under the header
   const scene = spPlotScene(plot, page.w - SP_PAGE_MARGIN.left - SP_PAGE_MARGIN.right, plot.roomy ? { maxH: SP_ROOMY_H[d.paper] } : {});
-  const label = `Stage plot drawing, seen from above, with the audience at the bottom. ${plot.items.length} ${plot.items.length === 1 ? 'object' : 'objects'}. ${plot.sizeNote}.`;
+  // a round stage has audience on every side: say which side is at the bottom (text review 17-6)
+  const bottom = plot.deck?.shape === 'round' ? `with the ${plot.deck.stage.roundRef} side at the bottom` : 'with the audience at the bottom';
+  const label = `Stage plot drawing, seen from above, ${bottom}. ${plot.items.length} ${plot.items.length === 1 ? 'object' : 'objects'}. ${plot.sizeNote}.`;
   const view = plot.viewNote ? `<p class="viewnote"><strong>Viewpoint:</strong> ${esc(plot.viewNote)}</p>` : '';
   const legend = plot.legend.length ? `<ul class="legend">${plot.legend.map((l) => `<li>${esc(l)}</li>`).join('')}</ul>` : '';
   return `<figure class="plot">${spPlotSvg(scene, label)}</figure>${view}${legend}`;

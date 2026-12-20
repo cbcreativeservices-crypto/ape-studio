@@ -34,7 +34,7 @@ const AMP: AmpPagesSpec = {
     mountLine: (m) => (m.address === 'side' ? 'Mount: a stand in front of the speaker, its marked front side facing the cone' : 'Mount: a stable stand in front of the speaker, kept off the grille cloth and clear of the player’s pedal'),
   },
   practice: {
-    orderNote: 'A one-mic setup on the keyboard’s amp, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic setup on the keyboard’s amp, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'rh.prac.gain',
     secondId: 'rh.prac.3',
     mixIds: ['rh.mix.1', 'rh.mix.2', 'rh.mix.3'],

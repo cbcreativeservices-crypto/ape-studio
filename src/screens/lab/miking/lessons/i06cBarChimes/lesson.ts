@@ -343,11 +343,11 @@ const symptoms: Symptom[] = [
     id: 'bc.s.ends',
     observation: 'The start or end of the sweep disappears',
     firstChecks: 'Is the mic too near one end — or is the player’s sweep inconsistent?',
-    options: ['Whether the mic is near one end, or the sweep varies', 'Turn up the high frequencies on the desk', 'Ask the player to start each sweep a lot louder'],
+    options: ['Whether the mic is near one end, or the sweep varies', 'Turn up the high frequencies on the mixer', 'Ask the player to start each sweep a lot louder'],
     correct: 'Whether the mic is near one end, or the sweep varies',
     explain: 'Compare the full gesture; re-center the mic on the row or step back safely.',
     why: {
-      'Turn up the high frequencies on the desk': 'EQ does not move the mic toward the missing end.',
+      'Turn up the high frequencies on the mixer': 'EQ does not move the mic toward the missing end.',
       'Ask the player to start each sweep a lot louder': 'The sweep is the music; center the mic instead.',
     },
   },

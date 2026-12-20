@@ -70,7 +70,7 @@ export function PPractice({ lesson, answers, onAnswered, canSave, preview }: Pag
       layout: 'read',
       body: (
         <>
-          <Body>A one-mic setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.</Body>
+          <Body>A one-mic setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.</Body>
           {order.map((t) => (
             <OrderTaskCard key={t.id} t={t} answered={t.id in answers} onAnswered={(ok) => onAnswered(t.id, ok)} />
           ))}

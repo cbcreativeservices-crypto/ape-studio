@@ -115,7 +115,7 @@ export const CBD_COPY: LessonCopy = {
     activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — where a bass drum lives. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). This wedge sits off to the side of a mic looking down at the drum, so a cardioid cannot turn its back to it — try the other patterns.',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. Low-frequency feedback is the bass drum’s risk: check it with the system operator at the intended level.',
+    shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. Low-frequency feedback is the bass drum’s risk: check it with the system operator at the intended level.',
     studioId: 'cbd.ctx.studio',
     studioPrompt: 'A recording in a hall has no wedge to reject. The decision changes: what does the main pickup already carry?',
     studioNote: 'In a recording, the main pickup usually carries the drum’s low end; a spot adds the transient and stays low in the mix. Switch back to LIVE for the monitor exercise.',

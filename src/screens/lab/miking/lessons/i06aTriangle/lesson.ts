@@ -356,12 +356,12 @@ const symptoms: Symptom[] = [
     id: 'tri.s.tick',
     observation: 'A sharp tick, little body',
     firstChecks: 'Is the beater or the playing spot making it — or is the mic too direct?',
-    options: ['The beater and spot, then a safer mic angle', 'Push the mic closer to catch more of the body', 'Cut the treble on the desk right away'],
+    options: ['The beater and spot, then a safer mic angle', 'Push the mic closer to catch more of the body', 'Cut the treble on the mixer right away'],
     correct: 'The beater and spot, then a safer mic angle',
     explain: 'Compare suitable beaters and playing spots with the player, then a safe angle or distance — one change at a time.',
     why: {
       'Push the mic closer to catch more of the body': 'Closer tends to give more attack, not more body.',
-      'Cut the treble on the desk right away': 'Find whether it starts at the source or the mic before EQ.',
+      'Cut the treble on the mixer right away': 'Find whether it starts at the source or the mic before EQ.',
     },
   },
   {

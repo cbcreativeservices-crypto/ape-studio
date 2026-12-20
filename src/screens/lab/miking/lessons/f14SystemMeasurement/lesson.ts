@@ -499,7 +499,7 @@ const setupTasks: SetupTask[] = [
     setups: [
       { id: 'seats', label: 'Front, middle and rear seats at a seated ear height, the main alone', ok: true, power: 'phantom', feedback: 'Its coverage sampled where people sit, one source at a time.' },
       { id: 'seats2', label: 'Front, middle, rear and an edge seat, the main alone, each trace kept', ok: true, power: 'phantom', feedback: 'An edge seat as well: a fuller picture, still one source.' },
-      { id: 'desk', label: 'One mic at the mixing desk, all sources on', ok: false, power: 'phantom', feedback: 'One point with every source on cannot show one main’s coverage.' },
+      { id: 'desk', label: 'One mic at the mixer, all sources on', ok: false, power: 'phantom', feedback: 'One point with every source on cannot show one main’s coverage.' },
     ],
     reasons: [
       R('alone', 'Only the main under test plays', 'required', 'Other sources would mix into every trace.'),

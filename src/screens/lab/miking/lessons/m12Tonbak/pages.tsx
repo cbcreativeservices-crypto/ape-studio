@@ -298,7 +298,7 @@ const SPEC: HandSpec = {
     warn: 'The two mics hear DIFFERENT places on the drum, but this simplified graph treats the drum as one point and both mics as hearing the same sound — not what the pair will sound like. Judge the pair by ear, in mono, at matched levels, with deep, edge and roll strokes and the player’s normal movement. 3:1 is a spill guideline for mics on different sources; it says nothing about this pair.',
     learn: [
       'A common idea: one mic for the head, and a quieter support mic outside the open lower end for some of the body’s resonance. Two mics are not automatically better — start with the head mic working on its own.',
-      'At the lowest pitches, the air pushed out of the opening moves opposite to the outside of the head — like the back of an open speaker cabinet — and higher up that relation changes with pitch. That is one reason no polarity setting is right by rule.',
+      'At the lowest frequencies, the air pushed out of the opening moves opposite to the outside of the head — like the back of an open speaker cabinet — and higher up that relation changes with pitch. That is one reason no polarity setting is right by rule.',
       'Bring the opening mic in quietly, in mono, while the player alternates deep, edge and roll strokes. Compare both polarity states — neither is correct by rule — and keep the second mic only if it adds something useful and survives ordinary movement. Delay changes only for a measured, understood timing problem.',
     ],
   },

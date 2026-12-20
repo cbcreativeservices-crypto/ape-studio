@@ -327,8 +327,8 @@ const scenarios: MikingScenario[] = [
     id: 'sn.two.3',
     page: 'twoMic',
     prompt: 'With the bottom mic inverted, the snare sounds fuller and reads 2 dB louder. What do you conclude?',
-    options: ['Not yet: match the levels, then compare both states in mono', 'Inverted is the correct setting for snare drums, so keep it', 'Normal polarity was wrong, because it was quieter'],
-    correct: 'Not yet: match the levels, then compare both states in mono',
+    options: ['Nothing yet: match the levels, then compare both states in mono', 'Inverted is the correct setting for snare drums, so keep it', 'Normal polarity was wrong, because it was quieter'],
+    correct: 'Nothing yet: match the levels, then compare both states in mono',
     explain: `${OPPOSITE_SIDES_POLARITY} A louder state sounds “better” at first: compare at matched level, with the kit.`,
     why: {
       'Inverted is the correct setting for snare drums, so keep it': 'Flipping is a common first thing to try, not a law: the heads’ opposite start and the delay between the mics together decide which state is better.',

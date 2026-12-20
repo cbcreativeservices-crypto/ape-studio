@@ -107,7 +107,7 @@ export const SNARE_COPY: LessonCopy = {
     activityDone: 'done — the hi-hat sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence — and some hi-hat in a snare mic is not automatically a defect.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Pointing down at the snare, its rear faces up and away — the hi-hat sits beside it, so only a large turn brings it near the null.',
-    shieldNote: 'Moving a mic for isolation can change the snare’s tone, too: check both. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Moving a mic for isolation can change the snare’s tone, too: check both. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'sn.ctx.studio',
     studioPrompt: 'A studio session: what do the overheads already give the snare?',
     studioNote: 'In the studio, overheads or a room mic may already carry the snare; a close mic adds control when it helps. Repeated trials are practical when the drummer stops. Switch back to LIVE for the hi-hat exercise.',

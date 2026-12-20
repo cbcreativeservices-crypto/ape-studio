@@ -288,7 +288,7 @@ export function useInterviewStep(spec: InterviewSpec): MikingStep {
           <Point title="THE LOUD SOURCE">{pattern === 'omni' ? 'An omni hears it about as well from any side: turning the pair changes little for the mic — closeness to the speaking mouth does the work. Turn the pair only for the camera’s shot or for shelter, and never toward the traffic.' : R.noiseDb <= -6 ? `It sits ${Math.round(R.offNoise / 5) * 5}° off the mic’s front: about ${Math.abs(Math.round(R.noiseDb))} dB less than the speaker by the pattern. Turning the pair so the loud source is behind the mic helps a directional mic.` : `It sits ${Math.round(R.offNoise / 5) * 5}° off the mic’s front — the pattern takes little off it here. Turn the pair so the loud source falls behind the mic, not in front.`}</Point>
         </Card>
         {done ? <Note tone="ok">{spec.words.done}</Note> : <Note>{'Try the shared place (MIC AT in the middle), then all the way to the guest; then a CARDIOID pointed BETWEEN them.'}</Note>}
-        <Body>Distances are calculated from the drawing; levels by distance and an ideal, first-order pattern only. Real patterns change with pitch, and the street’s walls, the wind and the crowd change the real picture — listen at the program.</Body>
+        <Body>Distances are calculated from the drawing; levels by distance and an ideal, first-order pattern only. Real patterns change with frequency, and the street’s walls, the wind and the crowd change the real picture — listen at the program.</Body>
       </>
     ),
   };

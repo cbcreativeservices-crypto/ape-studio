@@ -111,7 +111,7 @@ function F07Microphone({ lesson, answers, onAnswered, onInteractive, interactive
   const aim = useDishAimStep({
     words: {
       title: 'Aiming the dish',
-      badge: 'The beam per pitch band, drawn narrower as the pitch rises · not to scale · an illustration, not a measured width',
+      badge: 'The beam per frequency band, drawn narrower as the frequency rises · not to scale · an illustration, not a measured width',
       looking: 'A 57 cm dish aimed at one bird',
       prompt: 'Bring AIM onto the bird, then swing it off. Which band goes first?',
       after: 'The high band is narrowest: a small aim error loses it first. The low band gets little help whatever the aim. Sweep slowly on headphones to find the best aim, and hold it through a phrase.',
@@ -122,8 +122,8 @@ function F07Microphone({ lesson, answers, onAnswered, onInteractive, interactive
     dish,
     aim,
     readStep('systems', 'What each one can and cannot do', [
-      { title: 'A SHOTGUN', text: 'Its axis on the target, in a windscreen and suspension: compact and easier to follow a moving bird or group. It reduces some off-axis sound, especially in the upper pitches — it does not amplify the target or remove what lies on its axis, and off its axis the tone changes.' },
-      { title: 'A PARABOLIC DISH', text: 'The capsule at the focus, facing the dish, as its maker specifies — never set at a different dish’s focus. It concentrates the mid and high pitches of a localized call at a fixed direction; it is harder to follow fast movement or several callers. That gain is acoustic concentration at the focus, not electrical gain.' },
+      { title: 'A SHOTGUN', text: 'Its axis on the target, in a windscreen and suspension: compact and easier to follow a moving bird or group. It reduces some off-axis sound, especially in the higher frequencies — it does not amplify the target or remove what lies on its axis, and off its axis the tone changes.' },
+      { title: 'A PARABOLIC DISH', text: 'The capsule at the focus, facing the dish, as its maker specifies — never set at a different dish’s focus. It concentrates the mid and high frequencies of a localized call at a fixed direction; it is harder to follow fast movement or several callers. That gain is acoustic concentration at the focus, not electrical gain.' },
       { title: 'AN OMNI OR A CARDIOID', text: 'When the target and its surroundings both matter, or a group spans more than a narrow beam: less isolation, a broader context, steadier coverage of moving animals.' },
       { title: 'A FIXED AUTONOMOUS RECORDER', text: 'Left in place — with permission, site approval and a plan — it documents activity over time rather than chasing one target. What it detects depends on its mic, the weather and the background, not only on its hours.' },
     ]),

@@ -257,7 +257,7 @@ describe('FINISH: every material pick changes the picture (standards pass, corre
   });
   it('a CEILING material pick on the plan opens the side view, where the ceiling is drawn in that material', () => {
     const create = strip(read(`${LAB}modules/modCreate.tsx`));
-    assert.match(create, /<SurfaceTray room=\{room\} setRoom=\{setRoom\} onCeilingMat=\{\(\) => view === 'plan' && setView\('side'\)\} \/>/);
+    assert.match(create, /<SurfaceTray room=\{room\} units=\{units\} setRoom=\{setRoom\} onCeilingMat=\{\(\) => view === 'plan' && setView\('side'\)\} \/>/);
     const tray = create.slice(create.indexOf('function SurfaceTray'));
     assert.match(tray, /ceilingMat: id \}\)\);\s*onCeilingMat\(\);/);
   });

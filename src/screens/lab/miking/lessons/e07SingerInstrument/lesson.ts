@@ -37,7 +37,8 @@ export const E07_PAIR = {
 };
 export const E07_RATIO = threeToOneRatio(E07_PAIR.apart, E07_PAIR.rVoice, E07_PAIR.rGuitar);
 const cm = (mm: number) => Math.round(mm / 10);
-const NEED = 3 * Math.max(E07_PAIR.rVoice, E07_PAIR.rGuitar);
+// D98 10-8: three times the ROUNDED farther distance, so the learner's own sum (3 × 23 cm) matches the answer.
+const NEED = 30 * cm(Math.max(E07_PAIR.rVoice, E07_PAIR.rGuitar));
 const THREE_TO_ONE = `3:1 asks for the two mics to be at least three times as far apart as the farther mic is from its own source. Here the vocal mic is about ${cm(E07_PAIR.rVoice)} cm from the lips and the guitar mic about ${cm(E07_PAIR.rGuitar)} cm from the guitar, so 3:1 would want them about ${cm(NEED)} cm apart — they are about ${cm(E07_PAIR.apart)} cm (${E07_RATIO.toFixed(1)} : 1). A seated singer-guitarist usually cannot give that much space: accept some bleed, aim each mic’s rejection at the other source, or choose one mic.`;
 
 const pages: LessonPages = {
@@ -209,7 +210,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Some rejection at the side — check it, not a guarantee',
     explain: 'A figure-8 rejects its sides, but the null is narrow and angle-dependent, and it hears front and back. The guitar is a large source near the mic: check the real pattern by ear.',
     why: {
-      'Silence from the guitar: a figure-8’s side is deaf': 'A real null is shallower than on paper and changes with pitch: less guitar, not silence.',
+      'Silence from the guitar: a figure-8’s side is deaf': 'A real null is shallower than on paper and changes with frequency: less guitar, not silence.',
       'More of the guitar, since a figure-8 hears on both its sides': 'It hears front and back; its sides are where it rejects.',
     },
   },
@@ -466,7 +467,7 @@ const setupTasks: SetupTask[] = [
     brief: 'BRIEF 1 · Studio: a singer-guitarist, a quiet good room, a delicate song. Phantom power available.',
     setups: [
       { id: 'a', label: 'One condenser out in front, moved until voice and guitar balance', ok: true, power: 'phantom', feedback: 'A suggested idea for a coherent take in a good room — the balance is set by the mic’s place and the posture.' },
-      { id: 'b', label: 'A vocal mic ~15 cm from the lips and a guitar mic ~22 cm from the 12th fret, rejection toward each other', ok: true, power: 'phantom', feedback: 'A suggested pair for control — check each alone and the pair in mono.' },
+      { id: 'b', label: 'A vocal mic ~15 cm from the lips and a guitar mic ~23 cm from the 12th fret, rejection toward each other', ok: true, power: 'phantom', feedback: 'A suggested pair for control — check each alone and the pair in mono.' },
       { id: 'c', label: 'A mic inside the sound hole and a second at the singer’s chest', ok: false, power: 'phantom', feedback: 'Inside the hole is the boomiest place, and neither sound leaves the chest.' },
       { id: 'd', label: 'Four mics on the guitar, chosen later', ok: false, power: 'phantom', feedback: 'Every mic adds bleed and phase; choose a relationship first.' },
       { id: 'e', label: 'An omni vocal mic 5 cm from the lips to block the guitar', ok: false, power: 'phantom', feedback: 'An omni blocks nothing: at 5 cm only the closeness keeps the voice ahead of the guitar — and the capsule sits in the breath.' },
@@ -507,7 +508,7 @@ const setupTasks: SetupTask[] = [
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you step through: where is the raw sound of a voice made?', options: ['In the chest', 'At the vocal folds in the throat', 'At the lips'], after: 'Now go EVENT by EVENT (or PLAY ONCE) and watch the breath, the folds, the throat and the mouth.' },
   microphone: { prompt: 'Before you move anything: where will a supercardioid pick up LEAST?', options: ['Straight behind it (180°)', 'Toward the rear, off to one side', 'At its sides (90°)'], after: 'Now sweep SOURCE ANGLE around the back and watch PICKUP.' },
-  placement: { prompt: 'Predict: the vocal mic is 15 cm from the lips, the guitar mic 22 cm from the guitar. Do they meet 3:1?', options: ['Yes, easily', 'No — they are too close together', 'It depends on the patterns'], after: 'Rest a mic in two zones; the STARTING SETUPS card shows how far apart the pair is.' },
+  placement: { prompt: 'Predict: the vocal mic is 15 cm from the lips, the guitar mic 23 cm from the guitar. Do they meet 3:1?', options: ['Yes, easily', 'No — they are too close together', 'It depends on the patterns'], after: 'Rest a mic in two zones; the STARTING SETUPS card shows how far apart the pair is.' },
   context: { prompt: 'The guitar is just below the vocal mic. Where will a supercardioid aimed at the mouth reject it best?', options: ['With its front tilted up, the guitar off its rear', 'Level, the guitar at its side', 'Tilted down toward the guitar'], after: 'Now tilt or turn the mic with AIM (or change PATTERN) and watch REJECTION.' },
   twoMic: { prompt: 'If you flip mic B’s polarity, what happens to the delay Δt?', options: ['It gets longer', 'It stays the same', 'It goes to zero'], after: 'Flip MIC B POLARITY both ways, then move a mic. Watch which readout each action changes.' },
 };

@@ -604,12 +604,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'Placing a mic near the bayan, what comes before every distance?',
-    options: ['The hand’s full path as it presses and slides across the head', 'The exact distance that the suggested starting point gives you', 'The shortest cable run from the stand to the desk'],
+    options: ['The hand’s full path as it presses and slides across the head', 'The exact distance that the suggested starting point gives you', 'The shortest cable run from the stand to the mixer'],
     correct: 'The hand’s full path as it presses and slides across the head',
     explain: 'Hand clearance takes priority over every number. The bayan hand moves across the head all the time; a mic must never force the player to stop.',
     why: {
       'The exact distance that the suggested starting point gives you': 'The numbers are starting points; the hands’ clearance comes first.',
-      'The shortest cable run from the stand to the desk': 'A tidy cable matters, but never before the player’s space.',
+      'The shortest cable run from the stand to the mixer': 'A tidy cable matters, but never before the player’s space.',
     },
   },
   {

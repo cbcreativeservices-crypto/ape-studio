@@ -355,12 +355,12 @@ const symptoms: Symptom[] = [
     id: 'fc.s.harsh',
     observation: 'Harsh attack',
     firstChecks: 'Is the pair or the contact making it — or is the mic too direct?',
-    options: ['The contact and pair, then a safe angle', 'Push the mic closer to soften the attack', 'Cut the treble on the desk right away'],
+    options: ['The contact and pair, then a safe angle', 'Push the mic closer to soften the attack', 'Cut the treble on the mixer right away'],
     correct: 'The contact and pair, then a safe angle',
     explain: 'Compare the technique and the pair, then a safe angle or distance at matched level.',
     why: {
       'Push the mic closer to soften the attack': 'Closer tends to give more attack, not less.',
-      'Cut the treble on the desk right away': 'Find whether the source or the mic makes it before EQ.',
+      'Cut the treble on the mixer right away': 'Find whether the source or the mic makes it before EQ.',
     },
   },
   {

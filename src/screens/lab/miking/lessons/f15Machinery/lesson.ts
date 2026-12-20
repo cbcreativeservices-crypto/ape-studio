@@ -538,12 +538,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'Who fits a sensor to an industrial machine?',
-    options: ['Authorized people, isolated', 'You, carefully, while it runs', 'Whoever is closest to it'],
-    correct: 'Authorized people, isolated',
+    options: ['Authorized people, power locked off', 'You, carefully, while it keeps running', 'Whoever happens to be closest to it'],
+    correct: 'Authorized people, power locked off',
     explain: 'Do not place a sensor on, open, service or modify an operating machine yourself; lockout and installation are for authorized people.',
     why: {
-      'You, carefully, while it runs': 'Not you, carefully or not: that is for authorized people.',
-      'Whoever is closest to it': 'Being close is not authorization.',
+      'You, carefully, while it keeps running': 'Not you, carefully or not: that is for authorized people.',
+      'Whoever happens to be closest to it': 'Being close is not authorization.',
     },
   },
   {

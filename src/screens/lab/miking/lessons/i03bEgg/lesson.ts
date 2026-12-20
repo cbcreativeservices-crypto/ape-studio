@@ -103,12 +103,12 @@ const scenarios: MikingScenario[] = [
     id: 'egg.snd.3',
     page: 'sound',
     prompt: 'An egg sounds thin and quiet against the band. What is worth trying first?',
-    options: ['A louder egg suited to the part, before more gain', 'A brighter mic, pushed in as close as the hand allows', 'A treble boost on the desk, with the same quiet egg'],
+    options: ['A louder egg suited to the part, before more gain', 'A brighter mic, pushed in as close as the hand allows', 'A treble boost on the mixer, with the same quiet egg'],
     correct: 'A louder egg suited to the part, before more gain',
     explain: 'Eggs come in softer and louder versions for different settings. Gain and EQ raise the spill and the noise with the egg.',
     why: {
       'A brighter mic, pushed in as close as the hand allows': 'Very close makes level jumps and handling noise worse — and the hand may reach the mic.',
-      'A treble boost on the desk, with the same quiet egg': 'A boost lifts the spill and noise with the egg; the source is the limit.',
+      'A treble boost on the mixer, with the same quiet egg': 'A boost lifts the spill and noise with the egg; the source is the limit.',
     },
   },
   {

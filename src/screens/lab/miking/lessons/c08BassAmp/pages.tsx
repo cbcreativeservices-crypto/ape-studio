@@ -39,7 +39,7 @@ export const C08_SPEC: AmpPagesSpec = {
     mountLine: () => 'Mount: a stable stand in front of one woofer, kept off the grille cloth',
   },
   practice: {
-    orderNote: 'A mic-and-DI bass setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A mic-and-DI bass setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'ba.prac.gain',
     secondId: 'ba.prac.3',
     mixIds: ['ba.mix.1', 'ba.mix.2', 'ba.mix.3'],
@@ -47,7 +47,7 @@ export const C08_SPEC: AmpPagesSpec = {
     sheetNote: 'For a real rig, with the player’s agreement, levels at zero while anything is connected, and the speaker connection left as it is. Write tendencies in words.',
   },
   notes: {
-    beam: 'At bass pitches a cabinet spreads its sound wide — the beam you see here belongs to the higher harmonics. A 10 in woofer starts to beam at a slightly higher pitch than the 12 in cone drawn here; the horn takes over the very top.',
+    beam: 'At bass frequencies a cabinet spreads its sound wide — the beam you see here belongs to the higher harmonics. A 10 in woofer starts to beam at a slightly higher pitch than the 12 in cone drawn here; the horn takes over the very top.',
     spots: 'On a bass woofer, toward the center tends to add bite — slap, pick, fretless articulation — and toward the edge tends to be warmer. (A 10 in woofer has the same parts as this 12 in one, a little smaller.)',
     place: 'The zones sit on ONE woofer — the lower right, ringed on page 1. Close (2.5–15 cm) for focus; 10–45 cm for room to breathe; the two overlap between 10 and 15 cm, a natural first try. The horn sits above, off this cut.',
     context: 'Live, a DI usually carries the dependable low end; the mic adds the cabinet’s character, blended underneath and checked in mono.',

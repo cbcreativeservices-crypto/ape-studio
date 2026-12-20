@@ -70,7 +70,7 @@ export const EUPH_COPY: Partial<LessonCopy> = {
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Facing back at a front bell, its rear points at the audience side — a wedge down on the floor in front sits below that line, so tilting the mic matters as much as turning it.',
-    shieldNote: 'Real patterns change with pitch, and a mic that sounds good solo may be full of drums once the band plays. Test at performance level, with the full band.',
+    shieldNote: 'Real patterns change with frequency, and a mic that sounds good solo may be full of drums once the band plays. Test at performance level, with the full band.',
     studioId: 'eu.ctx.studio',
     studioPrompt: 'A studio session, a lyrical euphonium solo, a good room: is a close mic needed at all?',
     studioNote: 'In a good room, a more distant view can carry the phrase and the size naturally; a controlled spot supplies articulation if the arrangement needs it. Switch back to LIVE for the monitor exercise.',

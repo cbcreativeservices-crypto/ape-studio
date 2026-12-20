@@ -27,7 +27,7 @@ const pages: LessonPages = {
     title: 'How it makes its sound',
     goal: 'See how a pluck becomes sound — the string against the broad bridge, the top plate, the resonator’s air — and where the sound leaves the veena.',
     credit: { scenarios: [`${P}.snd.1`, `${P}.snd.2`, `${P}.snd.3`], interactive: 'soundPath', note: 'Step the pluck through to the end (or play it once), and answer the three checks.' },
-    takeaway: 'The top plate, driven through the bridge, does most of the work, and its sound changes with pitch, direction and distance. The gourd under the neck is a support, not a second soundboard.',
+    takeaway: 'The top plate, driven through the bridge, does most of the work, and its sound changes with frequency, direction and distance. The gourd under the neck is a support, not a second soundboard.',
   },
   setting: {
     title: 'Where it sits',
@@ -202,7 +202,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'Someone measured a veena’s sound with mics 25 cm from the top plate. Does that make 25 cm the place to put your mic?',
     options: ['It does: they found 25 cm is the best musical distance', 'It does, but only for a mic of exactly the same model as the one they used', 'No: it was where they measured, not a suggestion'],
     correct: 'No: it was where they measured, not a suggestion',
-    explain: 'Those measurements, taken at 25, 50, 75 and 100 cm, found the plate’s sound changes with pitch, direction and distance. They support comparing positions around the face — not one best distance.',
+    explain: 'Those measurements, taken at 25, 50, 75 and 100 cm, found the plate’s sound changes with frequency, direction and distance. They support comparing positions around the face — not one best distance.',
     why: {
       'It does: they found 25 cm is the best musical distance': 'Those measurements name no best musical distance; they were taken at several radii.',
       'It does, but only for a mic of exactly the same model as the one they used': 'Measurement radius is not a musical suggestion, whatever the mic.',
@@ -259,10 +259,10 @@ const scenarios: MikingScenario[] = [
   {
     id: `${P}.rec.3`,
     page: 'context',
-    prompt: 'FROM EARLIER · Measurements show the plate’s sound changes with pitch, direction and distance. What does that suggest for a live mic?',
+    prompt: 'FROM EARLIER · Measurements show the plate’s sound changes with frequency, direction and distance. What does that suggest for a live mic?',
     options: ['Each spot on the plate gives a similar sound, so just pick one of them', 'Compare a few positions around the face; one spot may favor some notes', 'The mic must sit exactly where the study measured, 25 cm out'],
     correct: 'Compare a few positions around the face; one spot may favor some notes',
-    explain: 'Because the plate’s sound changes with pitch and direction, a single close spot can favor some notes or a local resonance. Compare positions around the main face at matched levels.',
+    explain: 'Because the plate’s sound changes with frequency and direction, a single close spot can favor some notes or a local resonance. Compare positions around the main face at matched levels.',
     why: {
       'Each spot on the plate gives a similar sound, so just pick one of them': 'The measurements show the opposite: the radiation varies with direction.',
       'The mic must sit exactly where the study measured, 25 cm out': 'That was a measurement radius, not a placement rule.',
@@ -396,10 +396,10 @@ const diagnostic: DiagnosticItem[] = [
   {
     id: 'q.3',
     covers: 'sound',
-    prompt: 'Measurements show the veena’s sound changes with pitch, direction and distance. What does that suggest?',
+    prompt: 'Measurements show the veena’s sound changes with frequency, direction and distance. What does that suggest?',
     options: ['The positions all sound alike, so the first one will do fine', 'Only the 25 cm study radius gives a true sound', 'Compare a few positions around the face before settling'],
     correct: 'Compare a few positions around the face before settling',
-    explain: 'Sound that changes with pitch and direction means one spot can favor some notes. Compare positions around the main face at matched levels.',
+    explain: 'Sound that changes with frequency and direction means one spot can favor some notes. Compare positions around the main face at matched levels.',
     why: {
       'The positions all sound alike, so the first one will do fine': 'The measurements show the opposite: the sound varies around the face.',
       'Only the 25 cm study radius gives a true sound': 'That was where the study measured, not a placement rule.',
@@ -458,7 +458,7 @@ export const C15_LESSON: Lesson = {
       { title: 'A finger plucks', text: 'A finger pulls a melody string aside near where the plate meets the neck, and lets it go — the ATTACK. The little finger can strike the tala strings beside it.' },
       { title: 'The string swings — against the bridge', text: 'Released, the string swings between its still ends — the broad flat bridge and the nut, or the fret it is pressed to — and vibrates against the bridge’s flat top: the buzz the player intends. Motion drawn many times larger.' },
       { title: 'The bridge drives the top plate', text: 'Each swing works the bridge, and the bridge drives the top plate over the big resonator. The plate moves the air — the air inside the resonator too.' },
-      { title: 'Sound leaves', text: 'Sound leaves mostly from the top plate, and that sound changes with pitch, direction and distance — so it pays to compare positions around the face. The gourd under the neck is a support.' },
+      { title: 'Sound leaves', text: 'Sound leaves mostly from the top plate, and that sound changes with frequency, direction and distance — so it pays to compare positions around the face. The gourd under the neck is a support.' },
     ],
     attack: 'The start of the note: the finger releasing the string against the broad, flat bridge — a buzzing, bright onset. It is heard most directly toward the bridge; aimed there, a mic hears more click and buzz.',
     body: 'The note’s ring: the strings, the plate and the resonator’s air together, with the drone of the tala strings. A broad view of the plate carries it; farther back adds the room. Tendencies; veenas vary.',

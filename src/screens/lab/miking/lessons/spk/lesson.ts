@@ -102,11 +102,11 @@ const scenarios: MikingScenario[] = [
     id: 'spk.snd.2',
     page: 'sound',
     prompt: 'Why does a mic aimed at the middle of a guitar speaker tend to sound brighter than one aimed toward its edge?',
-    options: ['At higher pitches, the middle of the cone does more of the work', 'The edge of the cone moves too fast for the mic to follow', 'The dust cap filters the bass out before the sound can leave it'],
-    correct: 'At higher pitches, the middle of the cone does more of the work',
-    explain: 'At low pitches the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
+    options: ['At higher frequencies, the middle of the cone does more of the work', 'The edge of the cone moves too fast for the mic to follow', 'The dust cap filters the bass out before the sound can leave it'],
+    correct: 'At higher frequencies, the middle of the cone does more of the work',
+    explain: 'At low frequencies the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
     why: {
-      'The edge of the cone moves too fast for the mic to follow': 'The edge does not outrun the mic. At higher pitches the middle of the cone, near the voice coil, does more of the work.',
+      'The edge of the cone moves too fast for the mic to follow': 'The edge does not outrun the mic. At higher frequencies the middle of the cone, near the voice coil, does more of the work.',
       'The dust cap filters the bass out before the sound can leave it': 'The dust cap moves with the cone; it filters nothing. More of the highs simply come from the middle.',
     },
   },
@@ -153,9 +153,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Close to the speaker and aimed at the middle of the cone, a mic tends to hear…',
     options: ['a brighter, more present sound than toward the edge', 'only the bass, because the middle of the cone moves the most', 'the back of the cone, through the dust cap'],
     correct: 'a brighter, more present sound than toward the edge',
-    explain: 'At higher pitches the middle of the cone does more of the work, so a close mic aimed there tends to sound brighter — a tendency, and speakers vary.',
+    explain: 'At higher frequencies the middle of the cone does more of the work, so a close mic aimed there tends to sound brighter — a tendency, and speakers vary.',
     why: {
-      'only the bass, because the middle of the cone moves the most': 'At low pitches the whole cone moves as one; it is the HIGHS that come more from the middle.',
+      'only the bass, because the middle of the cone moves the most': 'At low frequencies the whole cone moves as one; it is the HIGHS that come more from the middle.',
       'the back of the cone, through the dust cap': 'The dust cap is part of the moving cone: in front of it, the mic hears the front of the cone.',
     },
   },
@@ -165,10 +165,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'The guitar channel has no phantom power. Which of this page’s mic types can you still use?',
     options: ['The two dynamics: neither needs power to work', 'The small condenser, kept a little back from the grille', 'The small condenser, as long as the amp is switched on'],
     correct: 'The two dynamics: neither needs power to work',
-    explain: 'Dynamic mics need no power. This condenser needs phantom power from the desk, wherever it is placed.',
+    explain: 'Dynamic mics need no power. This condenser needs phantom power from the mixer, wherever it is placed.',
     why: {
       'The small condenser, kept a little back from the grille': 'Distance does not change what this condenser needs: it still needs phantom power.',
-      'The small condenser, as long as the amp is switched on': 'The amp powers the speaker, not the mic. The condenser needs phantom from the desk.',
+      'The small condenser, as long as the amp is switched on': 'The amp powers the speaker, not the mic. The condenser needs phantom from the mixer.',
     },
   },
   {
@@ -203,7 +203,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Not by itself — compare mics at the same useful level',
     explain: 'Sensitivity alone does not decide feedback: at the same reproduced level, the pattern, the placement, the mic’s tone and the monitors decide it. The gain is simply set lower for a more sensitive mic.',
     why: {
-      'Yes, since its higher output reaches the PA first': 'The gain is set for the same useful level, so the higher output is simply turned down at the desk.',
+      'Yes, since its higher output reaches the PA first': 'The gain is set for the same useful level, so the higher output is simply turned down at the mixer.',
       'Only when it sits closer to the grille than a dynamic': 'Closer to the source usually HELPS gain before feedback. Pattern and monitors matter more.',
     },
   },
@@ -671,7 +671,7 @@ export const SPK_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The amplifier’s signal flows through the voice coil, which sits in the magnet’s gap behind the cone.' },
-      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low pitches the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
+      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low frequencies the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
       { title: 'Push in front, pull behind', text: 'As the cone moves forward it pushes the air in front of it and pulls the air behind it — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front, through the grille. With a closed back, the sound from the back of the cone stays in the box.', ported: 'Sound leaves the front, through the grille — and the back, through the open back, opposite in polarity. A mic behind the cabinet hears it inverted.' },
     ],

@@ -114,7 +114,7 @@ export const TOMS_COPY: LessonCopy = {
     activityDone: 'done — the crash sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence — and some cymbal in a tom mic belongs to the kit sound.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Pointing down at the tom, its rear faces up — toward the cymbals above.',
-    shieldNote: 'A mic inside a tom (bottom head off) is shielded by the shell, which a free-field pattern (measured in open air) ignores. Real patterns change with pitch, and cymbals are loud: this is the reasoning, not a prediction.',
+    shieldNote: 'A mic inside a tom (bottom head off) is shielded by the shell, which a free-field pattern (measured in open air) ignores. Real patterns change with frequency, and cymbals are loud: this is the reasoning, not a prediction.',
     studioId: 'tm.ctx.studio',
     studioPrompt: 'A studio session: do the toms need their own mics at all?',
     studioNote: 'In the studio, a good overhead or room perspective can be the main kit sound; tom mics add focus when they help. Repeated trials are practical when the drummer stops. Switch back to LIVE for the cymbal exercise.',

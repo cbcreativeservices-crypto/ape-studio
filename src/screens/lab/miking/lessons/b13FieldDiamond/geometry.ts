@@ -2,7 +2,7 @@
  * B13 FIELD AND DIAMOND SPORTS — where things are (charter §2 layer 2): the
  * shared practice field as the engine's model (lessons/shared/sports/
  * practiceModels.ts; frame P → engine mm by venuePlan.toEngine: engine x =
- * along the touchline, engine z = −(into the field), engine y = −height).
+ * along the sideline, engine z = −(into the field), engine y = −height).
  * The engine's top view (u = x, v = z) is the plan the usual way up — the
  * field above, the crew strip below.
  *

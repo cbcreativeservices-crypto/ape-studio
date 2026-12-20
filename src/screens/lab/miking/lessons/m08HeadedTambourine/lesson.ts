@@ -170,7 +170,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',
     why: {
       'The small condenser, if it sits farther back': 'Distance does not change what this condenser needs: it still needs phantom power.',
-      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the desk.',
+      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the mixer.',
     },
   },
   {
@@ -225,12 +225,12 @@ const scenarios: MikingScenario[] = [
     id: 'tb.place.3',
     page: 'placement',
     prompt: 'You want more of the head and less jingle. What do you change?',
-    options: ['The mic’s aim and distance, toward the head — not the grip', 'Ask the player to hold the tambourine at a flatter angle', 'Turn the mic away from it and add some low-mid boost on the desk'],
+    options: ['The mic’s aim and distance, toward the head — not the grip', 'Ask the player to hold the tambourine at a flatter angle', 'Turn the mic away from it and add some low-mid boost on the mixer'],
     correct: 'The mic’s aim and distance, toward the head — not the grip',
     explain: 'Aim toward the head as it is presented during strikes, keeping clear of the hand. The 45° hold is the player’s technique, not a mic angle.',
     why: {
       'Ask the player to hold the tambourine at a flatter angle': 'Never change the player’s technique for a mic; move the mic.',
-      'Turn the mic away from it and add some low-mid boost on the desk': 'EQ cannot add a head the mic does not hear; aim at it first.',
+      'Turn the mic away from it and add some low-mid boost on the mixer': 'EQ cannot add a head the mic does not hear; aim at it first.',
     },
   },
   {

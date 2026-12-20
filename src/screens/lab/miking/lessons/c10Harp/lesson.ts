@@ -245,12 +245,12 @@ const scenarios: MikingScenario[] = [
     id: 'hp.rec.2',
     page: 'placement',
     prompt: 'FROM EARLIER · What must a harp mic, its stand and its cable stay out of?',
-    options: ['The front of the harp, so that the audience can see the strings and the hands', 'The harpist’s hands and view, the pedals, and the space over their head', 'The soundbox’s back, which must not be looked at by a mic'],
+    options: ['The front of the harp, so that the audience can see the strings and the hands', 'The harpist’s hands and view, the pedals, and the space over their head', 'The soundbox’s back, which a mic should not face'],
     correct: 'The harpist’s hands and view, the pedals, and the space over their head',
     explain: 'Clearance comes first: the hands around the strings, the feet on the pedals, the view to the music, and nothing swinging over the harp or the harpist.',
     why: {
       'The front of the harp, so that the audience can see the strings and the hands': 'The front is often where a mic starts. The space to protect is the harpist’s.',
-      'The soundbox’s back, which must not be looked at by a mic': 'A mic may look at the back (the sound holes) — clear of the harpist.',
+      'The soundbox’s back, which a mic should not face': 'A mic may look at the back (the sound holes) — clear of the harpist.',
     },
   },
   {

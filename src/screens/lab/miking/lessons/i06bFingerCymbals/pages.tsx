@@ -117,7 +117,7 @@ const HELD: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A one-mic finger-cymbal setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic finger-cymbal setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'fc.prac.gain',
     secondId: 'fc.prac.3',
     mixIds: ['fc.mix.1', 'fc.mix.2', 'fc.mix.3'],

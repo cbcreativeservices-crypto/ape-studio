@@ -79,7 +79,7 @@ export function noPhantom(w: SpWords, page: SourcePageId = 'microphone', id = `$
     explain: 'Dynamic mics need no power. The small condenser needs phantom power wherever it is placed.',
     why: {
       'The small condenser, if it sits a little farther back': 'Distance does not change what this condenser needs: it still needs phantom power.',
-      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the desk.',
+      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the mixer.',
     },
   };
 }

@@ -197,11 +197,11 @@ const scenarios: MikingScenario[] = [
     id: 'kt.mic.4',
     page: 'microphone',
     prompt: 'A rim clamp holds a small mic on the snare. What do you check besides the mic?',
-    options: ['The clamp’s fit and the stress on the drum’s hardware', 'Nothing — a clamp is safer than a stand in each and all cases', 'That the clamp touches the head, to steady it'],
+    options: ['The clamp’s fit and the stress on the drum’s hardware', 'Nothing — a clamp is safer than a floor stand', 'That the clamp touches the head, to steady it'],
     correct: 'The clamp’s fit and the stress on the drum’s hardware',
     explain: 'Check any rim-mounted clip for fit and for stress on the drum’s hardware, not just the mic’s stability — and keep it out of the sticks’ path.',
     why: {
-      'Nothing — a clamp is safer than a stand in each and all cases': 'A clamp brings its own risks: fit, hardware stress and the sticks’ path.',
+      'Nothing — a clamp is safer than a floor stand': 'A clamp brings its own risks: fit, hardware stress and the sticks’ path.',
       'That the clamp touches the head, to steady it': 'Nothing touches a played head: it would deaden it and be struck.',
     },
   },

@@ -204,7 +204,7 @@ const BASE: Omit<HandSpec, 'axes' | 'worked' | 'place' | 'learnZones'> = {
     ],
   },
   practice: {
-    orderNote: 'A one-mic harmonica setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic harmonica setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'hm.prac.gain',
     secondId: 'hm.prac.3',
     mixIds: ['hm.mix.1', 'hm.mix.2', 'hm.mix.3'],

@@ -54,7 +54,7 @@ const PARTS: Part[] = [
 ];
 
 const REGIONS: RadiatingRegion[] = [
-  { id: 'call', partId: 'bird', label: 'the call', anchor: BIRD_P, prov: SITE, variants: ['bird'], note: 'A clear call from one bird in the canopy: one direction, mostly mid and high pitches.' },
+  { id: 'call', partId: 'bird', label: 'the call', anchor: BIRD_P, prov: SITE, variants: ['bird'], note: 'A clear call from one bird in the canopy: one direction, mostly mid and high frequencies.' },
   { id: 'brookSound', partId: 'brook', label: 'the brook', anchor: { x: -7900, y: 0, z: 0 }, prov: SITE, variants: ['bird'], note: 'The brook behind: a steady background the mic also hears.' },
   { id: 'flockCalls', partId: 'flock', label: 'the flock’s calls', anchor: FLOCK_P, prov: SITE, variants: ['flock'], note: 'Many calls and wingbeats moving across the field.' },
   { id: 'low', partId: 'animal', label: 'the low call', anchor: ANIMAL_P, prov: SITE, variants: ['distant'], note: 'A deep call from far away: long wavelengths, carried far over the open ground.' },

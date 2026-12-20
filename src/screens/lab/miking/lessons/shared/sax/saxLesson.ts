@@ -336,8 +336,8 @@ export function buildSaxLesson(c: SaxLessonCfg): Lesson {
     }),
     sc('two.4', 'twoMic', {
       prompt: 'With mic B inverted the pair sounds fuller, and reads 2 dB louder. What do you conclude?',
-      options: ['Not yet: match the levels, then compare both states in mono', 'Inverted is the right setting for a saxophone, so keep it on', 'Normal polarity was wrong, because it was the quieter one'],
-      correct: 'Not yet: match the levels, then compare both states in mono',
+      options: ['Nothing yet: match the levels, then compare both states in mono', 'Inverted is the right setting for a saxophone, so keep it on', 'Normal polarity was wrong, because it was the quieter one'],
+      correct: 'Nothing yet: match the levels, then compare both states in mono',
       explain: 'A louder state sounds “better” at first. Compare at matched level, in mono, across the whole part — and move a mic before trusting a switch.',
       why: {
         'Inverted is the right setting for a saxophone, so keep it on': 'No setting is right for an instrument: the result depends on where the mics are.',

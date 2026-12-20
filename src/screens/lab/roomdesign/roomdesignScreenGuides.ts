@@ -246,13 +246,13 @@ export const ROOM_SCREEN_GUIDES: Record<RoomModuleId, ScreenGuide> = {
       start: 'Read the TRY FIRST row in SUGGESTED NEXT STEPS. Then type a value you measured in RESONANCE FOUND or MEASURED RT60 (MID) and see how the model compares.',
     },
     seeing: [
-      'A report on your design, with no score, on purpose.',
-      'ROOM AND LAYOUT (CALCULATED): plan, ceiling, area, volume, surfaces, speaker positions, distances, angle, wall distances.',
-      'LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; mode frequencies CALCULATED for a rectangle): THE PLAN AS REVIEWED, modes, seat pressure, reflections, RT60.',
-      'Then SUGGESTED NEXT STEPS, MEASURE VERSUS ESTIMATE and SAVED DESIGNS — BEFORE AND AFTER.',
+      'A report on your design. No score, on purpose.',
+      'SUGGESTED NEXT STEPS comes first. GO DEEPER opens ROOM AND LAYOUT (CALCULATED): sizes, surfaces, speaker positions, distances, angle.',
+      'And LIKELY ACOUSTIC BEHAVIOR (ESTIMATED; mode frequencies CALCULATED for a rectangle): THE PLAN AS REVIEWED, modes, seat pressure, reflections, RT60.',
+      'Below GO DEEPER: MEASURE VERSUS ESTIMATE and SAVED DESIGNS — BEFORE AND AFTER.',
     ],
     control: [
-      'Scroll to read. Tap FULL SCREEN under the plan to see it large.',
+      'Scroll to read. In GO DEEPER, tap FULL SCREEN under the plan to see it large.',
       'MEASURED RT60 (MID) and RESONANCE FOUND: type a value you measured in the real room. CLEAR MEASURED VALUES empties them.',
       'Tap SAVE THIS DESIGN. Each saved design has COMPARE AS “BEFORE”, LOAD and DELETE.',
       'To change the room, go back to the earlier modules. NEXT at the bottom finishes the lab.',

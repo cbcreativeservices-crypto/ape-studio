@@ -540,7 +540,7 @@ const copy: Partial<LessonCopy> = {
     B: { typeId: 'sdcCard', pattern: 'omni', zone: 'cl.front' },
     learn: [
       'A second mic — a room mic, or the main pair the clarinet plays into — is a choice for a reason, not a requirement for stereo: one clarinet is a small source, and two close mics can move the image as the player moves.',
-      'When it goes in: hear each mic alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every pitch.',
+      'When it goes in: hear each mic alone, then the pair in MONO at the intended levels. Move or rebalance a mic first; check both polarity states at matched levels only after that — a polarity switch cannot line up every frequency.',
     ],
     warn: 'This simplified graph treats the clarinet as one point and both mics as hearing the same sound. Real mics at different distances hear different mixes of holes, bell and room, so read the notch POSITIONS (they follow from the arrival-time difference) and treat their depths as illustrative. Judge by ear, in mono, at matched levels.',
   },

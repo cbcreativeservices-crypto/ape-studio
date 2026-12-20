@@ -52,7 +52,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A main array for a mixed ensemble, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A main array for a mixed ensemble, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'mix.prac.gain',
     secondId: 'mix.prac.3',
     mixIds: ['mix.hole', 'mix.tree', 'mix.need'],

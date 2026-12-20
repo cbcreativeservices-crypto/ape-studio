@@ -197,7 +197,7 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     },
     seeing: 'The chosen mic type drawn where this lesson starts it: its mount, its pickup shape (dashed lobe) and its distance (white).',
     control: 'Choose a TYPE: the drawing moves the mic to where this lesson starts it. PATTERN lists only that type’s patterns.',
-    changes: 'POWER shows what each type needs: PHANTOM (sent from the desk), NONE (a dynamic or passive ribbon), BATTERY or OWN SUPPLY (a meter or measurement mic), or VARIES (more than one way: the card says which).',
+    changes: 'POWER shows what each type needs: PHANTOM (sent from the mixer), NONE (a dynamic or passive ribbon), BATTERY or OWN SUPPLY (a meter or measurement mic), or VARIES (more than one way: the card says which).',
     tryThis: [
       (s) =>
         optsOf(s, 'TYPE').length >= 2
@@ -214,7 +214,7 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
       learning: 'How a pickup pattern hears less from some directions than others, and where its null sits: the direction it rejects most.',
       start: 'Make your prediction, then sweep SOURCE ANGLE slowly from the front (0°) to directly behind (180°). Watch PICKUP and the NULL readout.',
     },
-    seeing: 'A pickup pattern seen from above, with a test source you move around it. Real mics change shape with pitch; this drawing keeps one shape at every pitch.',
+    seeing: 'A pickup pattern seen from above, with a test source you move around it. Real mics change shape with frequency; this drawing keeps one shape at every frequency.',
     control: 'SOURCE ANGLE swings the test source from the mic’s front (0°) around to directly behind (180°). TYPE and PATTERN change the mic.',
     changes: 'PICKUP is the pattern’s level at that angle against straight ahead. Where the pattern hears nothing, a null appears (DEEP NULL): sound from there cancels at the capsule, the part that turns sound into signal. Real mics still hear a little there.',
     tryThis: [
@@ -293,9 +293,9 @@ export const STEP_NOTES: Readonly<Record<string, StepNote>> = {
     changes: 'The longer path arrives later (Δt). Added together, that delay cancels some frequencies: the comb’s notches. Flipping polarity swaps notches and peaks, but Δt stays.',
     tryThis: [
       'Flip MIC B POLARITY to − and back: DELAY Δt B−A does not change.',
-      // POLARITY's lower line reads 'switch', or 'heads: −' / 'rear lobe: −' when the
+      // POLARITY's lower line reads 'switch', or 'sides: −' / 'rear lobe: −' when the
       // mic's own lobe flips the sum (PTwoMic bezel), so the words are quoted.
-      'Make the paths differ more: Δt grows and 1ST NOTCH drops; nearly equal, it reads OVER 20 kHz. If POLARITY’s lower line reads heads: − or rear lobe: −, the sum has flipped: notches and peaks swap.',
+      'Make the paths differ more: Δt grows and 1ST NOTCH drops; nearly equal, it reads OVER 20 kHz. If POLARITY’s lower line reads sides: − or rear lobe: −, the sum has flipped: notches and peaks swap.',
     ],
   },
   'READ|Symptoms': {

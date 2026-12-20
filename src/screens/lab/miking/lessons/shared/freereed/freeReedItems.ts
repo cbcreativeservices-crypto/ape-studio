@@ -66,8 +66,8 @@ export function louderIsNotBetter(w: ReedWords): MikingScenario {
     id: `${w.p}.two.4`,
     page: 'twoMic',
     prompt: `You flip mic B’s polarity and ${w.the} suddenly sounds bigger; the sum reads 3 dB louder. What do you conclude?`,
-    options: ['Not yet: match the levels, then compare both states in mono', 'Inverted is better, so keep it that way for the rest of the set', 'Normal polarity was wrong, because it was the quieter one'],
-    correct: 'Not yet: match the levels, then compare both states in mono',
+    options: ['Nothing yet: match the levels, then compare both states in mono', 'Inverted is better, so keep it that way for the rest of the set', 'Normal polarity was wrong, because it was the quieter one'],
+    correct: 'Nothing yet: match the levels, then compare both states in mono',
     explain: 'A louder version almost always sounds “better” at first. Compare at matched level, in mono, over whole phrases, before you decide.',
     why: {
       'Inverted is better, so keep it that way for the rest of the set': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',
@@ -96,8 +96,8 @@ export function gainCheck(w: ReedWords): MikingScenario {
     id: `${w.p}.prac.gain`,
     page: 'practice',
     prompt: `Normal playing sits well below the overload light, but ${w.loudest} lights it. What do you do?`,
-    options: ['Lower the input gain, or a pad its manual allows, and re-check', 'Pull the channel fader down until that phrase sounds clean again', `Ask the ${w.player} to play that phrase a little softer`],
-    correct: 'Lower the input gain, or a pad its manual allows, and re-check',
+    options: ['Lower the input gain or use a pad its manual allows; re-check', 'Pull the channel fader down until that phrase sounds clean again', `Ask the ${w.player} to play that phrase a little softer`],
+    correct: 'Lower the input gain or use a pad its manual allows; re-check',
     explain: 'Set input gain with headroom for the loudest passage the music asks for, and watch the overload indicator. A lowered fader does not undo clipping at the input; a pad goes where the manual allows it, at the stage that overloads.',
     why: {
       'Pull the channel fader down until that phrase sounds clean again': 'The overload happens at the input, before the fader. A lower fader only makes the clipped sound quieter.',

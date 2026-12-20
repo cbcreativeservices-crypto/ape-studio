@@ -374,11 +374,11 @@ const symptoms: Symptom[] = [
   },
   {
     id: 'tp.sym.distort',
-    observation: 'Strong notes distort, though the desk meter looks fine',
+    observation: 'Strong notes distort, though the mixer’s meter looks fine',
     firstChecks: 'Which stage clips — the mic itself, the preamp, the converter? Check the mic’s rating and pad; reset gain on the loud passage.',
     options: ['Check the mic’s rating and pad, then the gain', 'Pull the channel fader down until it sounds clean', 'Add a limiter set to a standard trumpet level'],
     correct: 'Check the mic’s rating and pad, then the gain',
-    explain: 'A trumpet’s peaks can overload the mic itself before the desk shows it. Use a mic and a pad that take the level, then set gain on the strongest real passage.',
+    explain: 'A trumpet’s peaks can overload the mic itself before the mixer shows it. Use a mic and a pad that take the level, then set gain on the strongest real passage.',
     why: {
       'Pull the channel fader down until it sounds clean': 'The fader comes after the overload — it only makes the distortion quieter.',
       'Add a limiter set to a standard trumpet level': 'There is no standard trumpet level, and a limiter cannot undo distortion before it.',

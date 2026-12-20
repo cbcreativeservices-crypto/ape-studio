@@ -340,8 +340,8 @@ const scenarios: MikingScenario[] = [
     id: 'cg.two.4',
     page: 'twoMic',
     prompt: 'With a bottom mic added, flipping its polarity makes the congas sound bigger — and 3 dB louder. What do you conclude?',
-    options: ['Not yet: match the levels, then compare both states in mono', 'Inverted is better, so keep it that way for the rest of the show', 'Normal polarity was wrong, because it was quieter'],
-    correct: 'Not yet: match the levels, then compare both states in mono',
+    options: ['Nothing yet: match the levels, then compare both states in mono', 'Inverted is better, so keep it that way for the rest of the show', 'Normal polarity was wrong, because it was quieter'],
+    correct: 'Nothing yet: match the levels, then compare both states in mono',
     explain: `A louder version almost always sounds “better” at first. ${OPPOSITE_SIDES_POLARITY} Compare across every stroke before you decide.`,
     why: {
       'Inverted is better, so keep it that way for the rest of the show': 'A louder version almost always sounds better at first. Compare at matched level before deciding.',

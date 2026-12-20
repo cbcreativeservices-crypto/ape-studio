@@ -362,11 +362,11 @@ const scenarios: MikingScenario[] = [
     id: 'b5.prac.gain',
     page: 'practice',
     prompt: 'The presenter’s laugh lights the transmitter’s overload light. What do you do?',
-    options: ['Lower the transmitter’s input gain, then check', 'Pull the channel fader down at the mixing desk', 'Ask the presenter not to laugh on air'],
+    options: ['Lower the transmitter’s input gain, then check', 'Pull the channel fader down at the mixer', 'Ask the presenter not to laugh on air'],
     correct: 'Lower the transmitter’s input gain, then check',
     explain: 'Set gain on the loudest real speech and laughter, with headroom at the transmitter, the receiver and every stage after. A lower fader does not undo clipping before it.',
     why: {
-      'Pull the channel fader down at the mixing desk': 'The overload is at the transmitter’s input: the fader only makes the clipped sound quieter.',
+      'Pull the channel fader down at the mixer': 'The overload is at the transmitter’s input: the fader only makes the clipped sound quieter.',
       'Ask the presenter not to laugh on air': 'The show is theirs; set gain for what they really do.',
     },
   },

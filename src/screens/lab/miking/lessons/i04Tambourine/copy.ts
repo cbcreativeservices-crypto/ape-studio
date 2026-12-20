@@ -106,7 +106,7 @@ export const TMB_COPY: LessonCopy = spCopy({
     variant: 'shaken',
     zone: 'tmb.front.shaken',
     shield: ['tmb.frame.shaken', 'tmb.jingles.shaken'],
-    facing: 'the jingles',
+    facing: 'the ring of jingles',
     studioPrompt: 'A studio overdub has no wedge to reject. The decision changes: one mono channel at 15–30 cm, or a farther, softer picture?',
     studioNote: 'Begin with one mono channel; compare the close spot with a farther position at the same playing force. A stereo pair is optional for this small moving source. Switch back to LIVE for the monitor exercise.',
     points: [

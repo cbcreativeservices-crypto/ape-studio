@@ -38,7 +38,7 @@ export function powerOf(m: MicType): { word: 'PHANTOM' | 'NONE' | 'BATTERY' | 'O
   const p = m.power.trim();
   if (/^none\b/i.test(p)) return { word: 'NONE', line: 'Power: none needed' };
   const alternative = /(,|—|\()\s*or\b|\bor (the maker|its own|power|a wireless)/i.test(p);
-  if (/^phantom power\b/i.test(p) && !alternative) return { word: 'PHANTOM', line: 'Power: needs phantom power from the desk' };
+  if (/^phantom power\b/i.test(p) && !alternative) return { word: 'PHANTOM', line: 'Power: needs phantom power from the mixer' };
   if (/^its own batter/i.test(p)) return { word: 'BATTERY', line: `Power: ${p}` };
   if (/^its own approved supply/i.test(p)) return { word: 'OWN SUPPLY', line: `Power: ${p}` };
   return { word: 'VARIES', line: `Power: ${p}` };
@@ -90,7 +90,7 @@ export function plainLines(m: MicType, words: Pick<FamilyWords, 'mountStand' | '
                 : p === 'omni'
                   ? 'Pattern: omni — hears every side about equally'
                   : isDishType(m)
-                    ? 'Pattern: none fixed — the dish narrows as the pitch rises'
+                    ? 'Pattern: none fixed — the dish narrows as the frequency rises'
                     : 'Pattern: open cardioid — not drawn here') + switchable,
   };
 }
@@ -119,7 +119,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
   const pat: MicPattern = t.patterns.some((p) => p.id === pattern) ? pattern : t.patterns[0].id;
   const patLabel = t.patterns.find((p) => p.id === pat)?.label ?? PATTERN_LABELS[pat];
   const db = isModelled(pat) ? gainDb(pat, angle) : null;
-  const pickup = db == null ? (isDishType(t) ? 'changes with pitch' : 'not drawn') : fmtIdealPickup(db);
+  const pickup = db == null ? (isDishType(t) ? 'changes with frequency' : 'not drawn') : fmtIdealPickup(db);
   const nulls = isModelled(pat) ? nullAngles(pat) : [];
   const nearNullNow = nulls.some((n) => Math.abs(angle - n) <= 15);
   // The NULL cell is the answer to the prediction: shown once the learner
@@ -179,7 +179,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
       layout: 'rack',
       rack: {
         render: (w, h) => <PolarCompare w={w} h={h} typeId={typeId} pattern={pat} angle={angle} label={`${t.label}, ${patLabel}. Test source ${angle} degrees off the front axis: ${pickup}.`} />,
-        badge: 'A simplified pattern, the same at every pitch · a real mic’s pattern changes with pitch',
+        badge: 'A simplified pattern, the same at every frequency · a real mic’s pattern changes with frequency',
         bezel: [
           { k: 'PATTERN', v: patternReadout(t, pat), flex: 1.3 },
           { k: 'AT ANGLE', v: `${angle}°` },
@@ -196,7 +196,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
           {deep || nearNullNow ? <Note>On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — use a null to aim, not to promise silence.</Note> : null}
           {tried ? (
             pat === 'supercardioid' ? (
-              <Note>{`What you just saw: a supercardioid rejects most at ≈ 125° — toward the rear but OFF the axis — with a small rear lobe, opposite in polarity, directly behind (${fmtDb(gainDb('supercardioid', 180))}). Real supercardioid ${lesson.noun.one} mics put their deepest rejection somewhere around 120°–126°, and a real pattern changes with pitch.`}</Note>
+              <Note>{`What you just saw: a supercardioid rejects most at ≈ 125° — toward the rear but OFF the axis — with a small rear lobe, opposite in polarity, directly behind (${fmtDb(gainDb('supercardioid', 180))}). Real supercardioid ${lesson.noun.one} mics put their deepest rejection somewhere around 120°–126°, and a real pattern changes with frequency.`}</Note>
             ) : pat === 'cardioid' ? (
               <Note>What you just saw: a cardioid rejects most directly behind (180°).</Note>
             ) : !isModelled(pat) ? null : (
@@ -204,7 +204,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
             )
           ) : null}
           {!isModelled(pat) ? (
-            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so keep the sound source within about 60° of straight up from the plate. That is not a free-field lobe, so none is drawn.' : isDishType(t) ? 'A dish narrows as the pitch rises, so it has no one shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
+            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so keep the sound source within about 60° of straight up from the plate. That is not a free-field lobe, so none is drawn.' : isDishType(t) ? 'A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
           ) : null}
         </>
       ),

@@ -379,7 +379,7 @@ export const NEUTRAL_COPY: LessonCopy = {
     activityDone: 'done — the source sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°).',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: '',
     studioPrompt: 'A studio session has no wedge to reject. The decision changes: what is the room worth?',
     studioNote: 'In the studio, repeated trials are practical when the performer stops.',

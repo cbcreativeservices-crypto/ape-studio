@@ -34,7 +34,7 @@ export const CONCERT_MIC_TYPES: Record<string, MicType> = {
       length: { mm: 104, prov: { kind: 'sourced', src: 'AX-DPE8', quote: 'SCX1 length "104 mm / 4.1 in" (overheads/GEOMETRY_PROPOSAL.md §5)' } },
       radius: { mm: 10.5, prov: { kind: 'unknown', needed: 'a pencil condenser body diameter (drawing default Ø 21 mm, overheads proposal §5)' }, placeholder: true },
     },
-    power: 'phantom power from the desk',
+    power: 'phantom power from the mixer',
     mount: 'stand',
     examples: [{ model: 'Audix SCX1 (length only)', fact: '"104 mm / 4.1 in"; the diameter is a drawing default (Ø 21 mm).', src: 'AX-DPE8' }],
     art: 'sdc',

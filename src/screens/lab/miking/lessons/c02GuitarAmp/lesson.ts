@@ -37,7 +37,7 @@ const pages: LessonPages = {
     title: 'Where it sits',
     goal: 'Know the path from the strings to the desk — which feeds hear the air and which are wires — what sits around the amp on a stage and in a studio, and what to do before any mic.',
     credit: { scenarios: ['eg.set.1', 'eg.set.2', 'eg.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'A mic on the amp hears air; a DI or the amp’s direct output is a separate electrical source. A speaker output goes to a speaker, never into a desk input. Keep the player’s pedals and the amp’s vents clear, and protect your hearing.',
+    takeaway: 'A mic on the amp hears air; a DI or the amp’s direct output is a separate electrical source. A speaker output goes to a speaker, never into a mixer input. Keep the player’s pedals and the amp’s vents clear, and protect your hearing.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -112,11 +112,11 @@ const scenarios: MikingScenario[] = [
     id: 'eg.snd.3',
     page: 'sound',
     prompt: 'Why does a close mic aimed at the middle of a guitar speaker tend to sound brighter than one aimed toward its edge?',
-    options: ['The edge of the cone moves too fast for a close mic to follow it', 'The dust cap filters the bass out before the sound leaves it', 'At higher pitches, the middle of the cone does more of the work'],
-    correct: 'At higher pitches, the middle of the cone does more of the work',
-    explain: 'At low pitches the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
+    options: ['The edge of the cone moves too fast for a close mic to follow it', 'The dust cap filters the bass out before the sound leaves it', 'At higher frequencies, the middle of the cone does more of the work'],
+    correct: 'At higher frequencies, the middle of the cone does more of the work',
+    explain: 'At low frequencies the whole cone moves as one. Higher up, the cone flexes, and more of the high-frequency sound comes from the middle, near the voice coil. Close in, the spot the mic faces tilts the balance — a tendency to check on each speaker.',
     why: {
-      'The edge of the cone moves too fast for a close mic to follow it': 'The edge does not outrun the mic. At higher pitches the middle of the cone does more of the work.',
+      'The edge of the cone moves too fast for a close mic to follow it': 'The edge does not outrun the mic. At higher frequencies the middle of the cone does more of the work.',
       'The dust cap filters the bass out before the sound leaves it': 'The dust cap moves with the cone; it filters nothing. More of the highs simply come from the middle.',
     },
   },
@@ -151,9 +151,9 @@ const scenarios: MikingScenario[] = [
     prompt: 'FROM EARLIER · Close to the speaker and aimed at the center of the cone, a mic tends to hear…',
     options: ['only the bass, because the middle of the cone moves most', 'the back of the cone, through the dust cap', 'a brighter, more forward sound than toward the edge'],
     correct: 'a brighter, more forward sound than toward the edge',
-    explain: 'At higher pitches the middle of the cone does more of the work, so a close mic aimed there tends to sound brighter — with distortion, sometimes fizzy. A tendency, and speakers vary.',
+    explain: 'At higher frequencies the middle of the cone does more of the work, so a close mic aimed there tends to sound brighter — with distortion, sometimes fizzy. A tendency, and speakers vary.',
     why: {
-      'only the bass, because the middle of the cone moves most': 'At low pitches the whole cone moves as one; it is the HIGHS that come more from the middle.',
+      'only the bass, because the middle of the cone moves most': 'At low frequencies the whole cone moves as one; it is the HIGHS that come more from the middle.',
       'the back of the cone, through the dust cap': 'The dust cap is part of the moving cone: in front of it, the mic hears the front of the cone.',
     },
   },
@@ -163,10 +163,10 @@ const scenarios: MikingScenario[] = [
     prompt: 'The guitar channel has no phantom power. Which of this page’s mic types can you still use?',
     options: ['The small condenser, kept a little back from the grille', 'The two dynamics: neither needs power to work', 'The small condenser, as long as the amp is switched on'],
     correct: 'The two dynamics: neither needs power to work',
-    explain: 'Dynamic mics need no power. The condenser here needs phantom power from the desk wherever it is placed. A ribbon mic needs its own maker’s rules about phantom — check them before connecting.',
+    explain: 'Dynamic mics need no power. The condenser here needs phantom power from the mixer wherever it is placed. A ribbon mic needs its own maker’s rules about phantom — check them before connecting.',
     why: {
       'The small condenser, kept a little back from the grille': 'Distance does not change what this condenser needs: it still needs phantom power.',
-      'The small condenser, as long as the amp is switched on': 'The amp powers the speaker, not the mic. The condenser needs phantom from the desk.',
+      'The small condenser, as long as the amp is switched on': 'The amp powers the speaker, not the mic. The condenser needs phantom from the mixer.',
     },
   },
   {
@@ -201,7 +201,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Not by itself — compare mics at the same useful level',
     explain: 'Sensitivity alone does not decide feedback: at the same reproduced level, the pattern, the placement, the mic’s tone and the monitors decide it. The gain is simply set lower for a more sensitive mic.',
     why: {
-      'Yes, since its higher output reaches the PA first': 'The gain is set for the same useful level, so the higher output is simply turned down at the desk.',
+      'Yes, since its higher output reaches the PA first': 'The gain is set for the same useful level, so the higher output is simply turned down at the mixer.',
       'Only when it sits closer to the grille than a dynamic': 'Closer to the source usually HELPS gain before feedback. Pattern and monitors matter more.',
     },
   },
@@ -628,12 +628,12 @@ const diagnostic: DiagnosticItem[] = [
     id: 'q.5',
     covers: 'setting',
     critical: true,
-    prompt: 'The desk is short of inputs. Can the amp’s speaker output go straight into a desk input?',
-    options: ['No — a speaker output never feeds a desk input', 'Yes, through the input pad on the desk’s channel', 'Yes, if the amp is turned down low first'],
-    correct: 'No — a speaker output never feeds a desk input',
+    prompt: 'The desk is short of inputs. Can the amp’s speaker output go straight into a mixer input?',
+    options: ['No — a speaker output never feeds a mixer input', 'Yes, through the input pad on the mixer’s channel', 'Yes, if the amp is turned down low first'],
+    correct: 'No — a speaker output never feeds a mixer input',
     explain: 'A speaker output carries high power. It goes to a speaker, by a speaker cable — never to a mic, line or ordinary DI input. Use the amp’s own direct output only as its manual describes.',
     why: {
-      'Yes, through the input pad on the desk’s channel': 'An input pad is not made for speaker-level power. The connection itself is the danger.',
+      'Yes, through the input pad on the mixer’s channel': 'An input pad is not made for speaker-level power. The connection itself is the danger.',
       'Yes, if the amp is turned down low first': 'Turning down does not make the connection safe — and some amps must never run without their speaker.',
     },
   },
@@ -677,7 +677,7 @@ export const C02_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The amp’s signal — the strings’ motion, shaped and made much stronger — flows through the voice coil, in the magnet’s gap behind the cone.' },
-      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low pitches the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
+      { title: 'The cone moves as one', text: 'The coil pushes against the magnet’s field and drives the cone forward and back. At low frequencies the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
       { title: 'Push in front, pull behind', text: 'As the cone moves forward it pushes the air in front of it and pulls the air behind it — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front, through the grille. With a closed back, the sound from the back of the cone stays in the box.', ported: 'Sound leaves the front, through the grille — and the back, through the open back, opposite in polarity: thicker and duller, with the chassis in the way.' },
     ],
@@ -693,7 +693,7 @@ export const C02_LESSON: Lesson = {
       { id: 'amp', label: 'the combo amp', short: 'COMBO', note: 'The amplifier and its speaker in one box. Its settings and its level are the player’s sound. Keep its vents clear, and never change its speaker wiring.', prov: { kind: 'illustrative', reason: 'a generic signal path and stage position' }, tag: 'THE SOURCE', scene: 'all' },
       { id: 'cab', label: 'the speaker in the combo', short: 'SPEAKER', note: 'Connected to the amp inside the box — on many combos the amp must never be on without it. The cone moves the air: this is what the mic hears.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'WHAT A MIC HEARS', scene: 'all' },
       { id: 'mic', label: 'the microphone', short: 'MIC', note: 'It hears sound through the air: the speaker, the box and the room. Close in, it hears mostly the speaker; farther back, more of the room and the stage.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'AIR PATH', scene: 'all' },
-      { id: 'desk', label: 'the desk (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic, the DI and any direct output each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
+      { id: 'desk', label: 'the mixer (mixing console)', short: 'DESK', note: 'Where every source arrives and the input gain is set — the mic, the DI and any direct output each on its own, labeled channel.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
       { id: 'ampdi', label: 'the amp’s own direct output', short: 'AMP OUT', note: 'Some amps have a line or simulated-speaker output. Where it is taken, and whether it imitates a speaker, is in that amp’s manual. Still electrical — not the air.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'NOT THE AIR', scene: 'all' },
       { id: 'wedge', label: 'the guitarist’s wedge', short: 'WEDGE', note: 'A floor monitor downstage, facing back toward the player — behind an amp mic aimed at the speaker.', prov: { kind: 'illustrative', reason: 'a typical stage layout; no source gives the position' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'drums', label: 'the drum kit', short: 'DRUMS', note: 'A loud neighbor. A close, directional amp mic hears more of the guitar and less of the kit.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'stage' },
@@ -750,5 +750,5 @@ export const C02_LESSON: Lesson = {
     ],
   },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every guitar, amp, speaker, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one combo with a 12 in speaker (its outer size is real; where the speaker sits, the open back and the controls are only how we drew them), an ideal string, textbook mic patterns, and cone and string motion drawn larger. Distances are rounded to about 5 mm and measured from the grille to the mic’s front. Place mics with the amp off or muted, never open an amp, and send a speaker output to a speaker, never into a desk input.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. Every guitar, amp, speaker, player and room is different: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: one combo with a 12 in speaker (its outer size is real; where the speaker sits, the open back and the controls are only how we drew them), an ideal string, textbook mic patterns, and cone and string motion drawn larger. Distances are rounded to about 5 mm and measured from the grille to the mic’s front. Place mics with the amp off or muted, never open an amp, and send a speaker output to a speaker, never into a mixer input.',
 };

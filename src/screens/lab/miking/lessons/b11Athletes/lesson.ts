@@ -346,11 +346,11 @@ const scenarios: MikingScenario[] = [
     id: 'b11.prac.gain',
     page: 'practice',
     prompt: 'The celebration lights the transmitter’s overload light; normal speech sits well below. What do you do?',
-    options: ['Lower the transmitter’s input gain; recheck', 'Pull the channel fader down at the desk until clean', 'Ask the coach not to celebrate so loudly'],
+    options: ['Lower the transmitter’s input gain; recheck', 'Pull the channel fader down at the mixer until clean', 'Ask the coach not to celebrate so loudly'],
     correct: 'Lower the transmitter’s input gain; recheck',
     explain: 'Set the transmitter’s gain for the loudest voice, a whistle nearby or a celebration, with headroom — and watch the transmitter, the receiver and the destination. A fader does not undo clipping at the pack.',
     why: {
-      'Pull the channel fader down at the desk until clean': 'The overload is in the pack, before the desk.',
+      'Pull the channel fader down at the mixer until clean': 'The overload is in the pack, before the mixer.',
       'Ask the coach not to celebrate so loudly': 'The celebration is the event; set gain for it.',
     },
   },

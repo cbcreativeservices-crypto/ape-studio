@@ -57,7 +57,7 @@ const pages: LessonPages = {
   },
   twoMic: {
     title: 'Two microphones',
-    goal: 'See how a mic over the ride and one under it start out of step, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
+    goal: 'See how a mic over the ride and one under it start in opposite polarity, how the arrival-time difference places comb notches, and what the polarity switch does and does not change.',
     credit: { scenarios: ['rd.two.1', 'rd.two.pol', 'rd.two.oh'], interactive: 'polarityVsDelay', note: 'Flip polarity both ways AND move a mic so the delay changes, then answer the three checks.' },
     takeaway: 'Over and under face opposite sides of the plate, so they start opposite; polarity flips a sign, it does not remove a delay. The overheads and the floor-tom mic hear the ride too: compare in mono.',
   },
@@ -262,7 +262,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'rd.two.1',
     page: 'twoMic',
-    prompt: 'A mic over the ride and one under it hear the same stroke. Why might they start out of step?',
+    prompt: 'A mic over the ride and one under it hear the same stroke. Why might they start in opposite polarity?',
     options: ['The plate moves toward one mic as it moves away from the other', 'The bottom mic hears the floor tom well before it hears the ride', 'Two condensers on one cymbal cancel out by themselves'],
     correct: 'The plate moves toward one mic as it moves away from the other',
     explain: 'Over and under face opposite sides of the plate: a push for one is a pull for the other — opposite polarity, before any time difference.',

@@ -61,8 +61,8 @@ export const A02_ART: LessonArt = {
         },
         bass: {
           low: 'At low frequencies a bass trombone spreads its sound nearly all around, like the tenor.',
-          mid: 'In the middle the front starts to win — its larger bell starts to beam a little lower in pitch than a tenor’s.',
-          high: 'At high frequencies the sound gathers strongly along the bell’s axis. The bass is expected to behave like the tenor, shifted a little lower in pitch by its larger bell.',
+          mid: 'In the middle frequencies, more of the sound goes forward. The larger bell starts to beam at slightly lower frequencies than a tenor’s.',
+          high: 'At high frequencies the sound gathers strongly along the bell’s axis. The bass is expected to behave like the tenor, shifted to slightly lower frequencies by its larger bell.',
         },
       },
       mutes: {

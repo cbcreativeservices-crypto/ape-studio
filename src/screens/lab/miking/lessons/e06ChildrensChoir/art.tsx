@@ -54,7 +54,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A children’s choir as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A children’s choir as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'cc.prac.gain',
     secondId: 'cc.prac.3',
     mixIds: ['cc.nom', 'cc.31why', 'cc.ring'],

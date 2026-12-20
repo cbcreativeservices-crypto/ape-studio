@@ -42,7 +42,7 @@ const pages: LessonPages = {
     title: 'Shotgun, dish or wide',
     goal: 'See why a dish helps only where the wavelength is shorter than the dish, why it needs to be aimed precisely, and what a shotgun and an omni do instead.',
     credit: { scenarios: ['wl.mic.1', 'wl.mic.2', 'wl.mic.3', 'wl.rec.1'], interactive: 'dishTried', note: 'Move the pitch below and above the dish’s line, and answer the four checks.' },
-    takeaway: 'A dish gathers mid and high pitches at its focus while the aim holds, and gives little help below about c / D (speed of sound ÷ dish width) for its size. A shotgun narrows in the highs and follows movement more easily; an omni keeps the place.',
+    takeaway: 'A dish gathers mid and high frequencies at its focus while the aim holds, and gives little help below about c / D (speed of sound ÷ dish width) for its size. A shotgun narrows in the highs and follows movement more easily; an omni keeps the place.',
   },
   placement: {
     title: 'Placement Studio',
@@ -220,7 +220,7 @@ const scenarios: MikingScenario[] = [
     explain: 'A narrow dish needs to be aimed precisely: sweep slowly, find where the call is clearest, and hold it steady through the phrase.',
     why: {
       'Raise the gain as far as it goes': 'Gain does not aim: find the clearest direction first.',
-      'Point it roughly toward the trees': 'Roughly loses the high pitches first — aim precisely.',
+      'Point it roughly toward the trees': 'Roughly loses the high frequencies first — aim precisely.',
     },
   },
   {
@@ -238,7 +238,7 @@ const scenarios: MikingScenario[] = [
   {
     id: 'wl.rec.2',
     page: 'placement',
-    prompt: 'FROM EARLIER · Below about what pitch does a 57 cm dish give little help?',
+    prompt: 'FROM EARLIER · Below about what frequency does a 57 cm dish give little help?',
     options: ['About 600 Hz', 'About 60 Hz', 'About 6 kHz'],
     correct: 'About 600 Hz',
     explain: 'Where the wavelength matches the dish: c / D (speed of sound ÷ dish width) ≈ 343 / 0.57 ≈ 600 Hz for this size. It belongs to this dish, not to every dish.',
@@ -412,7 +412,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'The aim — sweep on headphones for the clearest direction — and the capsule at the maker’s focus.',
     options: ['The aim and the capsule at its focus', 'More gain on the recorder’s input channel', 'A brighter EQ setting at once'],
     correct: 'The aim and the capsule at its focus',
-    explain: 'A small aim error loses the high pitches first; a capsule off its focus loses the dish’s help. Aim precisely, as the maker mounts it.',
+    explain: 'A small aim error loses the high frequencies first; a capsule off its focus loses the dish’s help. Aim precisely, as the maker mounts it.',
     why: { 'More gain on the recorder’s input channel': 'Gain raises everything, dull or not.', 'A brighter EQ setting at once': 'EQ cannot replace a precise aim.' },
   },
   {
@@ -523,7 +523,7 @@ const setupTasks: SetupTask[] = [
 const predictions: Lesson['predictions'] = {
   sound: { prompt: 'Before you move it: will a few meters toward the bird make it sound close?', options: ['No — still far', 'Yes — very close', 'Only with more gain'], after: 'Now move LISTEN AT toward the bird and back, and watch SINCE THE START.' },
   microphone: { prompt: 'Before you move anything: which pitch does a 57 cm dish help most?', options: ['A high call', 'A low rumble', 'All the same'], after: 'Now move PITCH and watch the rays reach the focus — or not.' },
-  placement: { prompt: 'Predict: you swing a dish 10° off the bird. What goes first?', options: ['The high pitches', 'The low pitches', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
+  placement: { prompt: 'Predict: you swing a dish 10° off the bird. What goes first?', options: ['The high frequencies', 'The low frequencies', 'Nothing'], after: 'Rest the mic in two zones and read what each one suggests you listen for.' },
   context: { prompt: 'Open grassland, a breeze: is foam enough?', options: ['Usually not', 'Yes, it is enough', 'Only at dawn'], after: 'Now add the layers with COVER and change SITE.' },
   twoMic: { prompt: 'A flock crosses a shotgun held still. What happens off its axis?', options: ['It fades', 'It grows', 'No change'], after: 'Now drag SOURCE and compare FIXED, FOLLOWED and OMNI.' },
 };
@@ -605,7 +605,7 @@ export const F07_LESSON: Lesson = {
   predictions,
   orient: [
     { title: 'WHAT IT IS', text: 'A wildlife call or another distant, localized sound, heard from a safe and permitted observation point: one bird in a canopy, a flock crossing a field, a low call far away.', src: 'LESSON-F07' },
-    { title: 'DISTANCE STAYS', text: 'A directional mic or a dish changes the balance between the target and its surroundings — at the pitches it can. It never makes the distance disappear.', src: 'CORNELL-MIC' },
+    { title: 'DISTANCE STAYS', text: 'A directional mic or a dish changes the balance between the target and its surroundings — at the frequencies it can. It never makes the distance disappear.', src: 'CORNELL-MIC' },
     { title: 'THE ANIMAL FIRST', text: 'Local rules decide the distance; as one example, US national parks ask for 25 yards from most wildlife and 100 yards from bears and wolves. If an animal reacts, you are too close.', src: 'NPS-WILD' },
     { title: 'WHAT THIS LAB DRAWS', text: 'Three illustrated sites with the setback rings drawn, a 57 cm dish at its own true shape, and birds and mics drawn larger than life on the plans so you can find them.', src: 'LESSON-F07' },
   ],
@@ -635,7 +635,7 @@ export const F07_LESSON: Lesson = {
   unknowns: [
     { text: 'The sites — the woodland edge, the brook, the meadow and its hedgerow, the far animal — and their ranges (26 m, about 30 m, 70 m) are drawings; the 25-yard rings are the sourced example.', dims: [] },
     { text: 'The 57 cm dish’s focus at 0.36·D (205 mm) is derived from one maker’s ratio; its handle (150 mm) and the capsule ahead of the focus (60 mm) are drawing defaults.', dims: [] },
-    { text: 'The beam per pitch band is drawn from an aperture’s spread (about λ / D) — an illustrative picture, never a number; no dish gain curve is drawn (O-9).', dims: [] },
+    { text: 'The beam per frequency band is drawn from an aperture’s spread (about λ / D) — an illustrative picture, never a number; no dish gain curve is drawn (O-9).', dims: [] },
     { text: 'The mic height (1.5 m), the observation box and the flock’s speed (about 8 m/s) — drawing defaults.', dims: [] },
   ],
   live: { wedges: [] },

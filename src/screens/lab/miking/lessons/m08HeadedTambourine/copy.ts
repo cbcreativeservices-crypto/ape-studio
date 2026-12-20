@@ -151,7 +151,7 @@ export const TAMB_COPY: LessonCopy = {
     activityDone: 'done — the downstage wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). The wedge sits behind the mic and off to one side: turn the mic and its back can face it.',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. A wider pattern covers a moving player better but hears more of the stage.',
+    shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. A wider pattern covers a moving player better but hears more of the stage.',
     studioId: 'tb.ctx.studio',
     studioPrompt: 'A recording in a hall has no wedge to reject. The decision changes: does the tambourine need its own mic?',
     studioNote: 'In a recording, the ensemble mics often carry the tambourine already; a spot is added only for missing rhythmic definition or head body. Switch back to LIVE for the monitor exercise.',

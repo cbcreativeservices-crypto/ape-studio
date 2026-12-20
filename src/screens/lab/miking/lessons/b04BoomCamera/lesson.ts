@@ -12,7 +12,7 @@
  * voice family's standing figure, the camera frame and the boom (shared/
  * broadcast/cameraFrame.ts, boomPole.ts). O-SG (owner item): the shotgun is
  * drawn as its base supercardioid with the narrower high-frequency lobe —
- * "a simplified picture"; the real pattern narrows and changes with pitch.
+ * "a simplified picture"; the real pattern narrows and changes with frequency.
  * Safety exact, in plain words: never swing gear over people, boom stands set
  * up and secured by trained crew, no conductive pole near overhead power lines, never
  * provoke feedback.
@@ -673,7 +673,7 @@ export const B04_LESSON: Lesson = {
     { text: 'The cameras (2.2 m out for the close shot, 3.6 m for the wide one, at eye level) and the two shots (head and shoulders; to the waist with room round them) — drawing defaults: no lens is specified.', dims: [] },
     { text: 'Each boom start is calculated from the drawing: the nearest place 15 cm outside the frame on its line, aimed at the mouth — the 15 cm margin, the 45° and 40° lines and the 25° and 70° turns are the lab’s drawing.', dims: [] },
     { text: 'The operator’s place and grip, the pole’s 2.5 m reach, the camera’s shoe, the PA’s place (2 m out, 1.9 m to the left, 1.7 m up) — drawing defaults. The frame’s keep-outs are as wide at the camera as at the talker (a simplified picture).', dims: [] },
-    { text: 'The short shotgun is drawn as its supercardioid base with a narrower lobe higher up — a simplified picture: the real pattern narrows and changes with pitch.', dims: [] },
+    { text: 'The short shotgun is drawn as its supercardioid base with a narrower lobe higher up — a simplified picture: the real pattern narrows and changes with frequency.', dims: [] },
   ],
   live: { wedges },
   accuracyDetail:

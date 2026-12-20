@@ -189,7 +189,7 @@ export function CreateModule({ ctx }: { ctx: RoomLabCtx }) {
       id: 'surface',
       label: 'FINISH',
       valueLabel: SURFACES[room.floor].short,
-      render: () => <SurfaceTray room={room} setRoom={setRoom} onCeilingMat={() => view === 'plan' && setView('side')} />,
+      render: () => <SurfaceTray room={room} units={units} setRoom={setRoom} onCeilingMat={() => view === 'plan' && setView('side')} />,
     },
   ];
 
@@ -365,10 +365,12 @@ function clampLen(m: number): number {
   return Math.max(LEN_MIN, Math.min(LEN_MAX, m));
 }
 
-function SurfaceTray({ room, setRoom, onCeilingMat }: { room: Room; setRoom: (fn: (r: Room) => Room) => void; onCeilingMat: () => void }) {
+function SurfaceTray({ room, units, setRoom, onCeilingMat }: { room: Room; units: Units; setRoom: (fn: (r: Room) => Room) => void; onCeilingMat: () => void }) {
   const opts = (keys: SurfaceKey[]) => keys.map((k) => ({ id: k, label: SURFACES[k].label.toUpperCase() }));
   const alphaLine = (k: SurfaceKey) => `α 125 Hz ${SURFACES[k].alpha[0].toFixed(2)} · 500 Hz ${SURFACES[k].alpha[2].toFixed(2)} · 2 kHz ${SURFACES[k].alpha[4].toFixed(2)}`;
   const area = polygonArea(room.vertices);
+  const ft2 = (m2: number) => (m2 / 0.09290304).toFixed(0);
+  const ft3 = (m3: number) => (m3 / 0.028316846592).toFixed(0);
   return (
     <View style={{ gap: 10 }}>
       <TrayHeading>FLOOR</TrayHeading>
@@ -390,7 +392,11 @@ function SurfaceTray({ room, setRoom, onCeilingMat }: { room: Room; setRoom: (fn
         }}
       />
       <Caption>{`${SURFACES[room.ceilingMat].blurb} ${alphaLine(room.ceilingMat)}`}</Caption>
-      <Caption>{`ESTIMATED: textbook absorption coefficients for teaching, not ISO 354 product data. ${room.ceiling === 'flat' ? `Floor and ceiling ${area.toFixed(1)} m² each` : `Floor ${area.toFixed(1)} m², ceiling ${ceilingArea(room).toFixed(1)} m² (measured along its shape, so larger than the floor)`}; volume ${roomVolume(room).toFixed(1)} m³.`}</Caption>
+      {/* The learner's units (text review 16-10): FEET · INCHES reads ft² and ft³
+          like the AREA and VOLUME readouts above. The metric line is unchanged. */}
+      <Caption>{units === 'metric'
+        ? `ESTIMATED: textbook absorption coefficients for teaching, not ISO 354 product data. ${room.ceiling === 'flat' ? `Floor and ceiling ${area.toFixed(1)} m² each` : `Floor ${area.toFixed(1)} m², ceiling ${ceilingArea(room).toFixed(1)} m² (measured along its shape, so larger than the floor)`}; volume ${roomVolume(room).toFixed(1)} m³.`
+        : `ESTIMATED: textbook absorption coefficients for teaching, not ISO 354 product data. ${room.ceiling === 'flat' ? `Floor and ceiling ${ft2(area)} ft² each` : `Floor ${ft2(area)} ft², ceiling ${ft2(ceilingArea(room))} ft² (measured along its shape, so larger than the floor)`}; volume ${ft3(roomVolume(room))} ft³.`}</Caption>
     </View>
   );
 }

@@ -22,7 +22,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import { SP_DEVICE_WORD } from '../../../../features/stageplot/spCatalog';
 import { spBoxLine, spBoxUse, spMixesOf } from '../../../../features/stageplot/spDerive';
 import { spAddBox, spBox, spBoxName, spBoxObject, spBoxes, spDevice, spDuplicateObject, spGroup, spInput, spLinkBoxObject, spLocationWord, spMix, spObject, spOnStage, spPerformer, spRemoveObjects, spSource, spUngroup, spUpdateBox, spUpdateDevice, spUpdateObject } from '../../../../features/stageplot/spModel';
-import { spIsShaped } from '../../../../features/stageplot/spShape';
+import { spIsShaped, spShapeOf } from '../../../../features/stageplot/spShape';
 import { spChoirClean, spChoirOf } from '../../../../features/stageplot/spChoir';
 import { spIsSized } from '../../../../features/stageplot/spSymbols';
 import type { SpId, SpObject, SpProject } from '../../../../features/stageplot/spTypes';
@@ -159,7 +159,7 @@ export function StageInspector({
             <TextField label={posLabel(p, 'y')} value={String(stagePosValue(p, 'y', o.y))} onCommit={typed('y')} keyboard="numeric" width="half" />
           </View>
           {typedSaid?.part === 'position' ? <Note tone="warning">{typedSaid.text}</Note> : null}
-          <Text style={styles.hint}>Type a position to place it exactly. Across is measured from the stage right edge (the left of the drawing). Depth is measured from the upstage edge (the top).{!spIsShaped(p.stage) ? '' : ' These are measured on the main stage: a place in the stage right wing is past its stage right edge, and a place on a thrust is past its front edge. In the round, the top edge is the far side.'}</Text>
+          <Text style={styles.hint}>{spShapeOf(p.stage) === 'round' ? 'Type a position to place it exactly. In the round, across is measured from the stage right side’s edge (the left of the drawing). Depth is measured from the far side’s edge (the top).' : <>Type a position to place it exactly. Across is measured from the stage right edge (the left of the drawing). Depth is measured from the upstage edge (the top).{!spIsShaped(p.stage) ? '' : ' These are measured on the main stage: a place in the stage right wing is past its stage right edge, and a place on a thrust is past its front edge.'}</>}</Text>
         </>
       ) : null}
       {!spOnStage(o, p.stage) ? (

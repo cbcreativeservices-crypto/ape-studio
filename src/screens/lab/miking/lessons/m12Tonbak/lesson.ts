@@ -193,7 +193,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Not by itself — compare mics at the same useful level',
     explain: 'At the same reproduced level, the pattern, the placement and the monitors decide feedback; the gain for a more sensitive mic is simply set lower.',
     why: {
-      'Yes, its higher output reaches the PA and the wedges first': 'The gain is set for the same useful level, so the extra output is turned down at the desk.',
+      'Yes, its higher output reaches the PA and the wedges first': 'The gain is set for the same useful level, so the extra output is turned down at the mixer.',
       'Only if you place it closer than you would a dynamic': 'Closer to the source usually helps gain before feedback. Pattern and monitors matter more.',
     },
   },
@@ -595,12 +595,12 @@ const diagnostic: DiagnosticItem[] = [
     covers: 'setting',
     critical: true,
     prompt: 'Placing a mic close to the tonbak, what comes before every distance?',
-    options: ['The hands’ full paths and the player’s movement', 'The exact distance that the starting point names', 'The shortest cable run from the stand to the desk'],
+    options: ['The hands’ full paths and the player’s movement', 'The exact distance that the starting point names', 'The shortest cable run from the stand to the mixer'],
     correct: 'The hands’ full paths and the player’s movement',
     explain: 'Hand clearance takes priority over every number: keep the capsule and stand outside the whole playing space, vigorous passages included.',
     why: {
       'The exact distance that the starting point names': 'The numbers are starting points; the hands’ clearance comes first.',
-      'The shortest cable run from the stand to the desk': 'A tidy cable matters, but never before the player’s space.',
+      'The shortest cable run from the stand to the mixer': 'A tidy cable matters, but never before the player’s space.',
     },
   },
   {

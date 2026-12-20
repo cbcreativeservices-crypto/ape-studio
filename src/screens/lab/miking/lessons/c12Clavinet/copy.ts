@@ -98,7 +98,7 @@ export const CLAV_COPY: LessonCopy = {
     activityDone: 'done — the wedge sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°). Facing the speaker, its rear points out toward the stage — turn it until the wedge sits on that rear axis. Aim the null TOWARD the loudest monitor, never away from it.',
-    shieldNote: 'Mute or lower the channel before moving a mic, then retest the gain before feedback. Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction.',
+    shieldNote: 'Mute or lower the channel before moving a mic, then retest the gain before feedback. Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction.',
     studioId: 'cv.ctx.studio',
     studioPrompt: 'In the studio, what does the direct track add?',
     studioNote: 'In a quiet room, keep a clean direct track beside the close mic, label where the DI sits, and align the two in mono. Switch back to LIVE for the wedge exercise.',

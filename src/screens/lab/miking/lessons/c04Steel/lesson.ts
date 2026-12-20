@@ -36,7 +36,7 @@ const pages: LessonPages = {
     title: 'Where it sits',
     goal: 'Know the path from the strings to the desk — the volume pedal, the amp, the direct taps — the player’s keep-clear space, and what to do before any mic.',
     credit: { scenarios: ['ps.set.1', 'ps.set.2', 'ps.set.3'], note: 'Answer the three checks.' },
-    takeaway: 'The player’s feet and knees work the pedals, knee levers and volume pedal while they play: no stand or cable there. A direct output is electrical, its own source. A speaker output goes to a speaker, never into a desk input.',
+    takeaway: 'The player’s feet and knees work the pedals, knee levers and volume pedal while they play: no stand or cable there. A direct output is electrical, its own source. A speaker output goes to a speaker, never into a mixer input.',
   },
   microphone: {
     title: 'Choose the microphone',
@@ -182,7 +182,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The channel has no phantom power. Which of this page’s mic types can you still use?',
     options: ['The small condenser, kept a little farther back', 'The two dynamics: neither needs power', 'The small condenser, while the amp is switched on'],
     correct: 'The two dynamics: neither needs power',
-    explain: 'Dynamics need no power; the condenser here needs phantom from the desk wherever it is placed.',
+    explain: 'Dynamics need no power; the condenser here needs phantom from the mixer wherever it is placed.',
     why: {
       'The small condenser, kept a little farther back': 'Distance does not change what a condenser needs.',
       'The small condenser, while the amp is switched on': 'The amp powers its speaker, not the mic.',
@@ -507,11 +507,11 @@ const symptoms: Symptom[] = [
     id: 's.load',
     observation: 'You are unsure about a speaker connection or the load the amp needs',
     firstChecks: 'Is the jack speaker level, and what load is required? Stop patching; consult the model’s manual or a qualified technician.',
-    options: ['Stop patching; the manual or a qualified technician', 'Plug it into the desk at low gain and listen', 'Run the amp without its speaker connected, just to check'],
+    options: ['Stop patching; the manual or a qualified technician', 'Plug it into the mixer at low gain and listen', 'Run the amp without its speaker connected, just to check'],
     correct: 'Stop patching; the manual or a qualified technician',
     explain: 'Some amps allow running without a speaker under stated conditions; others need their load. Only the model’s manual says which.',
     why: {
-      'Plug it into the desk at low gain and listen': 'If it is a speaker output the connection itself is the danger.',
+      'Plug it into the mixer at low gain and listen': 'If it is a speaker output the connection itself is the danger.',
       'Run the amp without its speaker connected, just to check': 'Some amps are damaged running without their load.',
     },
   },
@@ -682,7 +682,7 @@ export const C04_LESSON: Lesson = {
   sound: {
     stages: [
       { title: 'The signal reaches the voice coil', text: 'The amp’s signal — the strings’ motion through the pickup, the volume pedal and any effects — flows through the voice coil, in the magnet’s gap.' },
-      { title: 'The cone moves as one', text: 'At low pitches the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
+      { title: 'The cone moves as one', text: 'At low frequencies the whole cone moves together, like a piston — drawn here many times larger than it really moves.' },
       { title: 'Push in front, pull behind', text: 'Moving forward, the cone pushes the air in front and pulls the air behind — at the same moment, opposite ways.' },
       { title: 'Sound leaves', text: 'Sound leaves the front through the grille; with a closed back, the back of the cone sounds into the box.', ported: 'Sound leaves the front through the grille — and through the open back, opposite in polarity.' },
     ],
@@ -698,7 +698,7 @@ export const C04_LESSON: Lesson = {
       { id: 'amp', label: 'the steel amp', short: 'AMP', note: 'The player’s amp, often a combo, sometimes tilted back toward them. Its settings and reverb are their sound; it must stand firm.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'THE SOURCE', scene: 'all' },
       { id: 'cab', label: 'the speaker', short: 'SPEAKER', note: 'The cone moves the air: what the mic hears. Find it behind the grille before placing the mic.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'WHAT A MIC HEARS', scene: 'all' },
       { id: 'mic', label: 'the microphone', short: 'MIC', note: 'An airborne pickup of the speaker, the box and the room — on a low, stable stand at the amp, away from the player.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'AIR PATH', scene: 'all' },
-      { id: 'desk', label: 'the desk (mixing console)', short: 'DESK', note: 'Each source on its own labeled channel. Set the gain for the loudest swell and attack.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
+      { id: 'desk', label: 'the mixer (mixing console)', short: 'DESK', note: 'Each source on its own labeled channel. Set the gain for the loudest swell and attack.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'GAIN HERE', scene: 'all' },
       { id: 'ampdi', label: 'the amp’s direct output', short: 'AMP OUT', note: 'Some steel amps have an XLR that imitates a miked speaker, beside other line outputs. Where each is taken is in that amp’s manual. Still electrical — not the air.', prov: { kind: 'illustrative', reason: 'a generic signal path' }, tag: 'NOT THE AIR', scene: 'all' },
       { id: 'wedge', label: 'the steel player’s wedge', short: 'WEDGE', note: 'A floor monitor in front of the steel, facing back toward the player — off the amp mic’s rear, toward one side.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'MONITOR', scene: 'stage' },
       { id: 'drums', label: 'the drum kit', short: 'DRUMS', note: 'A loud neighbor; a close, directional amp mic hears more of the steel.', prov: { kind: 'illustrative', reason: 'a typical stage layout' }, tag: 'SPILL', scene: 'stage' },
@@ -734,5 +734,5 @@ export const C04_LESSON: Lesson = {
     ],
   },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. These are general amp-miking practices to experiment with on a steel player’s amp, not steel-specific coordinates: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: the instruments with typical proportions, one combo standing in for the steel amp, an ideal string, textbook mic patterns, motion drawn larger. Keep the player’s pedals and knee levers clear, never open an amp, and send a speaker output to a speaker, never into a desk input.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — ideas and concepts to consider, not rules. These are general amp-miking practices to experiment with on a steel player’s amp, not steel-specific coordinates: move the mic, experiment, and trust your ears and the room. The lab is silent and draws a simplified picture: the instruments with typical proportions, one combo standing in for the steel amp, an ideal string, textbook mic patterns, motion drawn larger. Keep the player’s pedals and knee levers clear, never open an amp, and send a speaker output to a speaker, never into a mixer input.',
 };

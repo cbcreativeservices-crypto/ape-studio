@@ -112,7 +112,7 @@ const HAND: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A one-mic bar-chime setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic bar-chime setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'bc.prac.gain',
     secondId: 'bc.prac.3',
     mixIds: ['bc.mix.1', 'bc.mix.2', 'bc.mix.3'],

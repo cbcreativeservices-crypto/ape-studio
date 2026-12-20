@@ -184,7 +184,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'The horn’s strongest accents swing the meter hard. Which property matters most in your choice?',
     options: ['Headroom for the strongest accent at that distance', 'The largest diaphragm, for the roundest horn sound', 'The pattern that hears the bell’s axis the brightest'],
     correct: 'Headroom for the strongest accent at that distance',
-    explain: 'Brass peaks can overload a mic’s own electronics or a wireless pack before the desk shows it. Check the mic’s maximum level at the distance you use, and set gain on the strongest real accent.',
+    explain: 'Brass peaks can overload a mic’s own electronics or a wireless pack before the mixer shows it. Check the mic’s maximum level at the distance you use, and set gain on the strongest real accent.',
     why: {
       'The largest diaphragm, for the roundest horn sound': 'A larger diaphragm is not a promise of a rounder sound — and it says nothing about overload.',
       'The pattern that hears the bell’s axis the brightest': 'Brightness is a placement choice. The accents’ level is a headroom question.',

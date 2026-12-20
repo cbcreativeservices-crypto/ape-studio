@@ -245,7 +245,7 @@ export function ProductionActivityScreen() {
             </Pressable>
             {!done ? (
               <Text style={styles.debriefWarn}>
-                This explains what the exercise is testing, including what is wrong with the plan. Read
+                This explains what the exercise is testing, including what is wrong in it. Read
                 it whenever you want — you learn either way.
               </Text>
             ) : null}

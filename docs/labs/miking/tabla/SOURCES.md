@@ -29,7 +29,7 @@ Lesson: `source_text/Tabla-Miking-Lesson.txt`. Rules: `snare/SOURCES.md`. Checke
 | Item | Drawn as | Status |
 |---|---|---|
 | Heights and widths | the Met pair's largest extents (MET-TABLA) | sourced |
-| Head diameters 145 / 230 mm; patch radii 0.45 / 0.36 of the head; bayan patch offset 0.28 of the radius toward the player | drawing defaults (placeholders) | OWNER check |
+| Head diameters 145 / 230 mm; patch radii 0.45 / 0.36 of the head; bayan patch offset 0.28 of the radius on the far side, about one o’clock as the player sees it (D98, matches TablaHeads.tsx) | drawing defaults (placeholders) | OWNER check |
 | Seating on the floor, right-handed layout, rings 60 mm, tilts 15° / 10°, drum places ±150 / −170 mm | drawing defaults (placeholders) | OWNER check on the phone |
 | The dayan's clear pitch from the patch's loading | general knowledge (the classic tabla-overtone result), not re-read; no ideal-membrane shapes are drawn | physics note |
 | Hands / body / legs keep-outs | illustrative boxes | OWNER check |

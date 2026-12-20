@@ -112,7 +112,7 @@ const HAND: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A one-mic triangle setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A one-mic triangle setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'tri.prac.gain',
     secondId: 'tri.prac.3',
     mixIds: ['tri.mix.1', 'tri.mix.2', 'tri.mix.3'],

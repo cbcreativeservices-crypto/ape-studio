@@ -52,7 +52,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A quartet recording setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A quartet recording setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'sq.prac.gain',
     secondId: 'sq.prac.3',
     mixIds: ['sq.hole', 'sq.need', 'sq.first2'],

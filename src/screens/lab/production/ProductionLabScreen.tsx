@@ -361,8 +361,8 @@ export function ProductionLabScreen() {
           <View style={styles.startBlock}>
             <Text style={styles.sectionTitle}>START A PROJECT</Text>
             <Text style={styles.sectionIntro}>
-              What you are making changes the questions, the documents and the problems you will hit. The planning
-              process underneath stays the same.
+              What you are making changes the questions, the documents and the problems you will hit. The process
+              underneath stays the same.
             </Text>
             {pathwayRows}
           </View>

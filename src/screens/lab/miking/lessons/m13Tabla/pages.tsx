@@ -288,7 +288,7 @@ const SPEC: HandSpec = {
     ],
   },
   practice: {
-    orderNote: 'A tabla setup, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A tabla setup, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'ta.prac.gain',
     secondId: 'ta.prac.3',
     mixIds: ['ta.mix.1', 'ta.mix.2', 'ta.mix.3'],

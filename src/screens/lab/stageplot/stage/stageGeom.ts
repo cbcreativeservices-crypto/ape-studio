@@ -1375,7 +1375,7 @@ export function stagePosValue(p: SpProject, axis: 'x' | 'y', frac: number): numb
  *  taken as typed ('' when it was). `taken` is the fraction the edit uses. */
 export function stageTypedWords(p: SpProject, axis: 'x' | 'y', what: 'position' | 'size', typed: number | null, taken: number | null): string {
   const unit = stagePosUnit(p);
-  const unitWord = unit === '%' ? ` % of the stage ${axis === 'x' ? 'width' : 'depth'}` : ` ${unit}`;
+  const unitWord = unit === '%' ? `% of the stage ${axis === 'x' ? 'width' : 'depth'}` : ` ${unit}`;
   if (typed == null || !Number.isFinite(typed)) return what === 'size' ? 'Not read as a size, so nothing changed. Type a number above 0, like 20.' : 'Not read as a number, so nothing changed. Type a number, like 40.';
   if (taken == null) return what === 'size' ? 'A size must be above 0, so nothing changed.' : 'Not read as a number, so nothing changed.';
   const back = stagePosValue(p, axis, taken);
@@ -1416,6 +1416,13 @@ export function stageAxisWords(p: SpProject, axis: 'x' | 'y', frac: number): str
   const d = stageEdgeDistance(p, axis, frac);
   const n = unit === '%' ? `${d.value}% of the stage ${axis === 'x' ? 'width' : 'depth'}` : `${d.value} ${unit}`;
   if (axis === 'x') {
+    // in the round the move pad still says STAGE RIGHT / STAGE LEFT, but the
+    // edge is a side of the audience, as the depth words below (text review)
+    if (spShapeOf(p.stage) === 'round') {
+      if (d.side === 'before') return `${n} past the stage right side’s edge`;
+      if (d.side === 'after') return `${n} past the stage left side’s edge`;
+      return unit === '%' ? `${d.value}% of the way across from stage right` : `${n} from the stage right side’s edge`;
+    }
     if (d.side === 'before') return `${n} past the stage right edge`;
     if (d.side === 'after') return `${n} past the stage left edge`;
     return unit === '%' ? `${d.value}% of the way across from stage right` : `${n} from the stage right edge`;

@@ -161,7 +161,7 @@ const scenarios: MikingScenario[] = [
     explain: 'Dynamic mics need no power. The condensers here need phantom power wherever they are placed.',
     why: {
       'The condenser, if it sits higher above the bars': 'Height does not change what this condenser needs: it still needs phantom power.',
-      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the desk.',
+      'Either one, as long as the channel gain is turned up': 'Gain cannot power a condenser. It needs phantom power from the mixer.',
     },
   },
   {
@@ -276,11 +276,11 @@ const scenarios: MikingScenario[] = [
     id: 'mr.ctx.studio',
     page: 'context',
     prompt: 'A solo overdub that runs from bass to treble. One central mic is uneven. What next?',
-    options: ['Compare the suggested pairs and a wider room view', 'Boost the weak end on the desk until it is even', 'Ask the player to keep the solo in the middle octaves'],
+    options: ['Compare the suggested pairs and a wider room view', 'Boost the weak end on the mixer until it is even', 'Ask the player to keep the solo in the middle octaves'],
     correct: 'Compare the suggested pairs and a wider room view',
     explain: 'For a wide solo, compare the spaced and the coincident pair — and in a good room a moderately distant stereo pair — at matched level, in mono too.',
     why: {
-      'Boost the weak end on the desk until it is even': 'EQ can lift the weak end, but it lifts the spill and room there too.',
+      'Boost the weak end on the mixer until it is even': 'EQ can lift the weak end, but it lifts the spill and room there too.',
       'Ask the player to keep the solo in the middle octaves': 'The music sets the range; the mics cover it.',
     },
   },
@@ -582,7 +582,7 @@ const copy: Partial<LessonCopy> = {
     activityDone: 'done — the side fill sat in a null by your aim or pattern',
     deepNull: 'On this simplified pattern a null looks infinitely deep. Real microphones reject far less there, and often least at low frequencies — where a marimba’s bass lives. Use the null to aim, not to promise silence.',
     cardioidReveal: 'What you just saw: a cardioid rejects most directly behind (180°) — straight up, for a mic looking down. The side fill sits almost level with it: try the other patterns.',
-    shieldNote: 'Real patterns change with pitch and the stage reflects sound — this is the reasoning, not a prediction. Work out the real positions with the system operator.',
+    shieldNote: 'Real patterns change with frequency and the stage reflects sound — this is the reasoning, not a prediction. Work out the real positions with the system operator.',
     studioId: 'mr.ctx.studio',
     studioPrompt: 'A studio session has no monitor to reject. The decision changes: one mic, a pair, or a wider room view?',
     studioNote: 'In the studio, record the whole phrase and its decay — not just a note near the mic — and compare one mic, the pairs and a room view at matched level. Switch back to LIVE for the monitor exercise.',

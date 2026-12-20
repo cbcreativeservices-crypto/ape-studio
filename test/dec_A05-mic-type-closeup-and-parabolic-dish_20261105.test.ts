@@ -52,10 +52,10 @@ describe('decision 11: the dish is drawn and named honestly', () => {
     }
   });
 
-  it('the words under the dish say the pickup changes with pitch, not a pattern', () => {
-    assert.match(mic, /isDishType\(m\)\s*\? 'Pattern: none fixed — the dish narrows as the pitch rises'/);
-    assert.match(mic, /isDishType\(t\) \? 'changes with pitch' : 'not drawn'/);
-    assert.match(mic, /A dish narrows as the pitch rises, so it has no one shape and no lobe is drawn\./);
+  it('the words under the dish say the pickup changes with frequency, not a pattern', () => {
+    assert.match(mic, /isDishType\(m\)\s*\? 'Pattern: none fixed — the dish narrows as the frequency rises'/);
+    assert.match(mic, /isDishType\(t\) \? 'changes with frequency' : 'not drawn'/);
+    assert.match(mic, /A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn\./);
   });
 
   it('the stage draws the sports dish at its pose through the art, so it frames and pinches with the scene', () => {

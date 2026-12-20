@@ -31,7 +31,7 @@ export const FREE_REED_MIC_TYPES = {
     mount: 'stand',
     examples: [{ model: 'Shure 520DX', fact: 'omnidirectional dynamic, high impedance, attached 1/4-in cable; 63 mm × 82.6 mm, 737 g', src: 'S-520DX' }],
     art: 'kickDynamic',
-    blurb: 'A rounded bullet body made to be cupped with the harmonica: the hands and the mic make one chamber. It is omni, so there is no rear null to aim at a wedge, and it is made for a high-impedance amp input — not a standard desk mic input.',
+    blurb: 'A rounded bullet body made to be cupped with the harmonica: the hands and the mic make one chamber. It is omni, so there is no rear null to aim at a wedge, and it is made for a high-impedance amp input — not a standard mixer mic input.',
   },
   accMini: {
     id: 'accMini',

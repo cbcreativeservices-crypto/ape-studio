@@ -25,7 +25,7 @@ export const FIELD2_MIC_TYPES: Record<string, MicType> = {
     short: 'DISH',
     transducer: 'condenser',
     address: 'end',
-    patterns: [{ id: 'unstated', label: 'a beam that narrows as the pitch rises — shown on the dish’s own page', prov: src('CORNELL-MIC', 'Higher frequency sounds, with shorter wavelengths, are amplified more than lower frequency sounds') }],
+    patterns: [{ id: 'unstated', label: 'a beam that narrows as the frequency rises — shown on the dish’s own page', prov: src('CORNELL-MIC', 'Higher frequency sounds, with shorter wavelengths, are amplified more than lower frequency sounds') }],
     body: {
       length: { mm: D.f + 150, prov: { kind: 'unknown', needed: 'the dish from its focus to the end of its handle: the focus 205 mm (0.36·D, a drawing default) plus a 150 mm handle (drawing default)' }, placeholder: true },
       radius: { mm: D.D / 2, prov: src('CORNELL-MIC', 'Telinga and Wildtronics reflectors "57 cm (22 inches) in diameter"') },
@@ -37,6 +37,6 @@ export const FIELD2_MIC_TYPES: Record<string, MicType> = {
       { model: 'a 57 cm bird-recording reflector', fact: 'CORNELL-MIC: typical reflectors 57 cm; SCH-DISH: 585 mm, focal 210 mm, capsule 0° toward the dish, 100 Hz–20 kHz with EQ, 874 g; INNERCORE: 500 mm, focal 140 mm, capsule pointing back at the dish.', src: 'SCH-DISH' },
     ],
     art: 'dish',
-    blurb: 'A curved reflector that gathers sound from where it points to a capsule at its focus — the capsule faces the dish. It concentrates the mid and high pitches whose wavelength is shorter than the dish; below that it gives little help. It must be aimed precisely. Needs power for its capsule.',
+    blurb: 'A curved reflector that gathers sound from where it points to a capsule at its focus — the capsule faces the dish. It concentrates the mid and high frequencies whose wavelength is shorter than the dish; below that it gives little help. It must be aimed precisely. Needs power for its capsule.',
   },
 };

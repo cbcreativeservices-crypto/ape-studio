@@ -114,7 +114,7 @@ describe('D98 Miking (06-41 … 12-36)', async () => {
   });
   it('11-62: a good first calibrator reading says to log it and run, not the after-run verdict', () => {
     const s = read(`${MK}/shared/measure/CalibratorCheck.tsx`);
-    assert.ok(s.includes("{`${fmtDb(pre)} against ${sc.stated} dB stated. ${preOk ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : out.action}`}"));
+    assert.ok(s.includes("{`${fmtDb(pre)} against ${sc.stated} dB stated. ${preOk ? (post === undefined ? 'Inside the method’s tolerance: log this reading, then press RUN, READ AFTER.' : 'Inside the method’s tolerance: it was logged, and the run went ahead.') : out.action}`}"));
     assert.match(s, /const preOk = out\.pre\.stable && out\.pre\.within;/);
   });
   it('11-67: the decay text names the fitted range: 10, 20 or 30 dB', async () => {
@@ -267,7 +267,9 @@ describe('D98 Stage Plot (17-22 … 17-36)', async () => {
   });
   it('17-28: in the round the dock’s turn button names the side, as the OBJECT pad does', () => {
     const s = read('src/screens/lab/stageplot/StageArea.tsx');
-    assert.ok(s.includes("spShapeOf(p.stage) === 'round'\n              ? { label: `FACE THE ${spRoundRef(p.stage).toUpperCase()} SIDE`, onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the ${spRoundRef(p.stage)} side` }\n              : { label: 'FACE THE AUDIENCE'"));
+    // (2026-12-20: a long typed side name shortens the key to FACE <NAME>; faceRoundLabel, pinned in textReviewSkippedFixes_D98_20261220)
+    assert.ok(s.includes("? { label: faceRoundLabel(spRoundRef(p.stage)), onPress: () => commitTurn(0), a11y: `Turn ${selName} to face the ${spRoundRef(p.stage)} side` }\n              : { label: 'FACE THE AUDIENCE'"));
+    assert.ok(s.includes('`FACE THE ${ref.toUpperCase()} SIDE`'));
   });
   it('17-29: in the round the depth is measured from the far side, never from "upstage"', async () => {
     const G = await import('../src/screens/lab/stageplot/stage/stageGeom.ts');

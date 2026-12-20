@@ -66,7 +66,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A section capture, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A section capture, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'hs.prac.gain',
     secondId: 'hs.prac.3',
     mixIds: ['hs.mix.1', 'hs.mix.2', 'hs.mix.3'],

@@ -91,7 +91,9 @@ export function PlotView({ plot, width }: { plot: SpDocPlot; width: number }) {
   const [zoomed, setZoomed] = useState(false);
   const parts = spPlotPreview(plot, width, SP_PLOT_MIN_W);
   const count = plot.items.length;
-  const about = `Stage plot drawing, seen from above, with the audience at the bottom: ${count} ${count === 1 ? 'object' : 'objects'}. ${plot.sizeNote}.`;
+  // a round stage has audience on every side: say which side is at the bottom (text review 17-6)
+  const bottom = plot.deck?.shape === 'round' ? `with the ${plot.deck.stage.roundRef} side at the bottom` : 'with the audience at the bottom';
+  const about = `Stage plot drawing, seen from above, ${bottom}: ${count} ${count === 1 ? 'object' : 'objects'}. ${plot.sizeNote}.`;
   const also = 'Every object is also listed in the text view of the packet.';
   if (!parts.scrolls) return <Scene scene={parts.stage} label={`${about} ${plot.key.length ? 'A key under the stage names each kind of symbol. ' : ''}${also}`} />;
   // the frame is the window's width: the page never scrolls sideways

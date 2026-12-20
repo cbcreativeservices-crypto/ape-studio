@@ -105,12 +105,12 @@ const scenarios: MikingScenario[] = [
     id: 'shk.snd.3',
     page: 'sound',
     prompt: 'A shaker sounds too harsh for a quiet song. What is usually worth trying first?',
-    options: ['A softer shaker or a gentler touch, before any mic change', 'A brighter mic placed a little closer to the shaker', 'Treble cut on the desk, with the same shaker and stroke'],
+    options: ['A softer shaker or a gentler touch, before any mic change', 'A brighter mic placed a little closer to the shaker', 'Treble cut on the mixer, with the same shaker and stroke'],
     correct: 'A softer shaker or a gentler touch, before any mic change',
     explain: 'The fill, shell and stroke make the sound — shakers come in different sizes and sounds for this. A mic or EQ cannot change how the instrument is played.',
     why: {
       'A brighter mic placed a little closer to the shaker': 'Closer and brighter usually makes harshness stronger, not gentler.',
-      'Treble cut on the desk, with the same shaker and stroke': 'EQ can soften it a little, but the instrument and the touch change the sound at its source.',
+      'Treble cut on the mixer, with the same shaker and stroke': 'EQ can soften it a little, but the instrument and the touch change the sound at its source.',
     },
   },
   {

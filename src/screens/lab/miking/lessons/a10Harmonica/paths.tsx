@@ -5,7 +5,7 @@
  *   AMPLIFIED  the harmonica cupped round a harp mic → instrument cable →
  *              the amp's input → speaker → air → a speaker mic → mic cable → the desk
  * and one PATCH, checked: a harp mic into the amp (OK), the same harp mic
- * straight into a desk mic input (CHECK: it is high-impedance; it needs a
+ * straight into a mixer mic input (CHECK: it is high-impedance; it needs a
  * matching transformer, and a connector's shape proves nothing), the amp's
  * SPEAKER output into the desk (STOP: a speaker output goes to a speaker
  * only), a stand mic into a mic input (OK). The verdicts are the speaker

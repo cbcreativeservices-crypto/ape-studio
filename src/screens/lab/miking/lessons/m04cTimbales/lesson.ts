@@ -264,7 +264,7 @@ const scenarios: MikingScenario[] = [
     correct: 'Not at every frequency — reposition with the player, or mic it separately',
     explain: 'No cardioid null or EQ move removes a nearby ringing bell at every frequency. Discuss its position with the player, re-aim, or give it independent pickup only if justified.',
     why: {
-      'Yes — aim the null at the bell and it disappears': 'Real nulls are shallower than drawn and change with pitch; a close, loud bell still spills.',
+      'Yes — aim the null at the bell and it disappears': 'Real nulls are shallower than drawn and change with frequency; a close, loud bell still spills.',
       'Yes — one narrow EQ cut on the timbale channel removes the bell completely': 'A bell has many frequencies, shared with the drums; a cut cannot remove it alone.',
     },
   },
@@ -436,7 +436,7 @@ const symptoms: Symptom[] = [
     correct: 'The accessory’s position, the mic’s aim and the other open mics',
     explain: 'Discuss the accessory’s position with the player; re-aim, or add independent pickup only if justified.',
     why: {
-      'Aim a null at the bell and expect it to disappear from the channel': 'Real nulls are shallower than drawn and change with pitch; a nearby bell still spills.',
+      'Aim a null at the bell and expect it to disappear from the channel': 'Real nulls are shallower than drawn and change with frequency; a nearby bell still spills.',
       'Cut the high frequencies until the bell is gone': 'A cut also dulls the drums; the bell shares their frequencies.',
     },
   },

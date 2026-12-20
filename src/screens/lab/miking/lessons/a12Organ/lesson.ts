@@ -227,12 +227,12 @@ const scenarios: MikingScenario[] = [
     id: 'org.place.3',
     page: 'placement',
     prompt: 'When does a division spot earn its place?',
-    options: ['To solve a stated balance or separation need', 'At each service, with one per division', 'Whenever there are spare channels on the desk'],
+    options: ['To solve a stated balance or separation need', 'At each service, with one per division', 'Whenever there are spare channels on the mixer'],
     correct: 'To solve a stated balance or separation need',
     explain: 'Bring spots up under the main pair only enough to solve the stated problem, then recheck both sides, soft and full registrations and the mono sum.',
     why: {
       'At each service, with one per division': 'More spots mean more delays and noise; each must have a reason.',
-      'Whenever there are spare channels on the desk': 'A spare channel is not a reason; a balance problem is.',
+      'Whenever there are spare channels on the mixer': 'A spare channel is not a reason; a balance problem is.',
     },
   },
   {
@@ -344,11 +344,11 @@ const symptoms: Symptom[] = [
     id: 'org.s.pedal',
     observation: 'Pedal notes vanish or boom',
     firstChecks: 'Is the position in a low-frequency peak or dip of the room, or is a filter active? Compare nearby safe floor positions; verify the filter, a full passage and the monitoring.',
-    options: ['Compare nearby positions; check the filter', 'Boost the lows on the desk until they return', 'Ask the organist to add more pedal stops'],
+    options: ['Compare nearby positions; check the filter', 'Boost the lows on the mixer until they return', 'Ask the organist to add more pedal stops'],
     correct: 'Compare nearby positions; check the filter',
     explain: 'The room’s low resonances change the pedal over short moves; a filter may be removing it. Compare and verify before EQ.',
     why: {
-      'Boost the lows on the desk until they return': 'A boost fights a room dip and makes peaks boom; move first.',
+      'Boost the lows on the mixer until they return': 'A boost fights a room dip and makes peaks boom; move first.',
       'Ask the organist to add more pedal stops': 'The registration is the music; the position is the problem.',
     },
   },

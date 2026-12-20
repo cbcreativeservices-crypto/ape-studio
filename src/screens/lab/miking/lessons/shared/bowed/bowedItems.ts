@@ -68,8 +68,8 @@ export const matchedLevels = (id: string): MikingScenario => ({
   id,
   page: 'twoMic',
   prompt: 'With mic B inverted, the pair sounds fuller and reads 2 dB louder. What do you conclude?',
-  options: ['Not yet: match the levels, then compare both states in mono', 'Inverted is the right setting for this instrument, so keep it', 'Normal polarity was wrong, because it was quieter'],
-  correct: 'Not yet: match the levels, then compare both states in mono',
+  options: ['Nothing yet: match the levels, then compare both states in mono', 'Inverted is the right setting for this instrument, so keep it', 'Normal polarity was wrong, because it was quieter'],
+  correct: 'Nothing yet: match the levels, then compare both states in mono',
   explain: 'A louder state sounds “better” at first. Compare at matched level, in mono, across the instrument’s range — and move a mic before trusting a switch.',
   why: {
     'Inverted is the right setting for this instrument, so keep it': 'No setting is right for an instrument: the result depends on where the mics are.',

@@ -68,7 +68,7 @@ const SPEC = ensembleHandSpec({
     ],
   },
   practice: {
-    orderNote: 'A big-band comparison, as a sequence: put the steps in order. A step tapped too early is answered with why it cannot come yet.',
+    orderNote: 'A big-band comparison, as a sequence: put the steps in order. If you tap a step too early, you are told why it has to wait.',
     gainId: 'bb.prac.gain',
     secondId: 'bb.prac.3',
     mixIds: ['bb.need', 'bb.hole', 'bb.ms'],
