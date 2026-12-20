@@ -31,10 +31,11 @@ const HOST = read('src/features/lab/walkthrough/WalkthroughHost.tsx');
 describe('a guide card with too little room scrolls every word (owner 2026-12-04)', () => {
   it('1. nothing folds on a squeezed card: the WHY is in the one scroll', () => {
     assert.match(HOST, /const whyFolded = hasWhy && view\.kind !== 'intro' && folded && !expanded && !squeezed;/);
-    // both squeezed layouts put the top (head, DONE, NOTICE) and the WHY in the squeeze scroll
-    const layouts = HOST.slice(HOST.indexOf('{squeezed && keepWords ? ('), HOST.indexOf('{ctlEl}', HOST.indexOf('{squeezed && keepWords ? (')));
-    assert.equal(layouts.split('<ScrollView ref={squeezeRef}').length - 1, 2, 'two squeezed layouts, each one scroll');
-    assert.equal(layouts.split('{hasScroll && !whyFolded ? scrollInner : null}').length - 1, 2);
+    // every squeezed layout puts the WHY in its one squeeze scroll (three since 2026-12-20: noticeWhole keeps the
+    // NOTICE fixed and scrolls the next task's words and the WHY; test/pixelGroupOneFixes_20261220)
+    const layouts = HOST.slice(HOST.indexOf('{noticeWhole ? ('), HOST.indexOf('{ctlEl}', HOST.indexOf('{noticeWhole ? (')));
+    assert.equal(layouts.split('<ScrollView ref={squeezeRef}').length - 1, 3, 'three squeezed layouts, each one scroll');
+    assert.equal(layouts.split('{hasScroll && !whyFolded ? scrollInner : null}').length - 1, 3);
   });
 
   it('2. the reading window is never a slit: under 150 pt the next task joins the scroll', () => {
@@ -62,7 +63,7 @@ describe('a guide card with too little room scrolls every word (owner 2026-12-04
 
   it('3b. a new card starts at its top: its scroll is a new one', () => {
     assert.match(HOST, /const sqKey = `sq:\$\{view\.kind\}:\$\{view\.at\}`;/);
-    assert.equal(HOST.split('style={styles.squeezeScroll} key={sqKey}').length - 1, 2);
+    assert.equal(HOST.split('style={styles.squeezeScroll} key={sqKey}').length - 1, 3);
     assert.match(HOST, /useEffect\(\(\) => \{\s*setSqY\(0\);\s*\}, \[view\.at, view\.kind\]\);/);
   });
 

@@ -119,7 +119,8 @@ describe('3. only one "First": on a card, and in the whole guide', () => {
   });
   it('the slider a lead line asks for is put on the lane, so the hint is not needed there', () => {
     assert.match(HOST, /const leadLane =\s*view\?\.kind === 'do'\s*\? laneOf\(\[\s*\.\.\.\(doNow\?\.tap \?\? \[\]\),\s*\.\.\.keepNames\.filter\(\(n\) => \(view\.step\.tapTargets \?\? \[\]\)\.includes\(`lane:\$\{n\}` as AnchorId\)\)\.map\(\(n\) => `lane:\$\{n\}`\),\s*\]\)\s*: null;/);
-    assert.match(HOST, /const laneWanted =\s*leadLane \?\? \(/);
+    // …except while a done card is up: then the finished step's slider stays (C1, test/pixelGroupOneFixes_20261220).
+    assert.match(HOST, /const laneWanted = doneCard\s*\? laneOf\([^;]*\)\s*: leadLane \?\? \(/);
   });
   it('every Compression step, from any wrong starting settings, leads with at most one "First"', () => {
     const wrong = { ...START, thresh: -50, ratio: 20, attack: 25, release: 500, makeup: 6, source: 'click' };

@@ -1487,7 +1487,8 @@ describe('21. the change in view, then the next task (owner 2026-11-29: "when I 
     assert.match(host, /importantForAccessibility=\{view\.notice && nextHidden \? 'no-hide-descendants' : 'auto'\}/, 'a screen reader does not read it early');
     // 2026-12-04: the button stays while the NOTICE is up; hidden-phase tap = show the next task (as before),
     // after that = fold the NOTICE away.
-    assert.match(host, /\{view\.notice && \(nextHidden \|\| \(onDropNotice != null && !showNext\)\) \? \(\s*<Pressable\s*onPress=\{nextHidden \? onRevealNext : onDropNotice\}/);
+    // In the card's foot since 2026-12-20 (G-C: never in a scroll; test/pixelGroupOneFixes_20261220).
+    assert.match(host, /view\.kind === 'do' && view\.notice && \(nextHidden \|\| \(onDropNotice != null && !showNext\)\) \? \(\s*<Pressable\s*onPress=\{nextHidden \? onRevealNext : onDropNotice\}/);
     assert.match(host, /<Text style=\{styles\.revealNextText\}>\{SEGUE_TEXT\.nextTaskButton\}<\/Text>/);
     assert.match(host, /\? \[\.\.\.list\(view\.step\.anchor\), \.\.\.\(doNow\?\.tap \?\? \[\]\)\]\.filter/, 'a precondition’s controls wait with the block');
   });

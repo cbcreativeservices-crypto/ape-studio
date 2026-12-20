@@ -912,7 +912,7 @@ describe('L1 + L6. a squeezed card keeps the next task (and the end card’s wor
   it('wired: two squeeze levels — words and foot fixed while the scroll keeps a usable window; all words scroll only below that', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /const keepWords = squeezed && maxHeight != null && maxHeight - \(CARD_PAD \+ CARD_BORDER \+ botH \+ \(ctlH > 0 \? ctlH \+ CARD_GAP_IN : 0\) \+ 2 \* CARD_GAP_IN\) >= SQUEEZE_WINDOW;/);
-    assert.match(host, /\{squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*<\/ScrollView>\s*\{moreCue\}\s*\{wordsEl\}\s*<\/>/);
+    assert.match(host, /\) : squeezed && keepWords \? \(\s*<>\s*<ScrollView ref=\{squeezeRef\}[^>]*>\s*\{topEl\}\s*\{hasScroll && !whyFolded \? scrollInner : null\}\s*<\/ScrollView>\s*\{moreCue\}\s*\{wordsEl\}\s*<\/>/);
     // The next task's DO and the end card's lines live in wordsEl, never in topEl.
     const words = host.slice(host.indexOf('const wordsEl = ('), host.indexOf('const ctlEl = ('));
     assert.match(words, /<Text style=\{styles\.doText\}>\{doNow\?\.text \?\? view\.step\.do\}<\/Text>/);

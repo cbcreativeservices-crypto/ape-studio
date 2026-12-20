@@ -48,7 +48,17 @@ import { isRealAccount } from '../commercial/realAccount';
 import { colors, fonts } from '../../theme/tokens';
 import { SoundSafetyWarning } from './SoundSafetyWarning';
 import { soundSafetyFullText } from './soundSafetyText';
-import { isAcknowledged, loadSoundSafetyAck, noteSoundSafetyDeclined, recordSoundSafetyAck } from './soundSafetyAck';
+import {
+  clearSoundAsk,
+  isAcknowledged,
+  isSoundSafetyDeclinedThisSession,
+  loadSoundSafetyAck,
+  noteSoundSafetyDeclined,
+  pendingSoundAskKind,
+  recordSoundSafetyAck,
+  soundSafetyDecision,
+} from './soundSafetyAck';
+import { isIntroCardOwed, isScreenWorkUnderway } from '../intro/screenIntros';
 import { optionalModule } from '../tools/capture/optionalModule';
 
 /** The one-time "professionals take sound seriously" card (owner 2026-12-05),
@@ -143,6 +153,13 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   /** The Sound Safety acknowledgment is being written (ACCEPT pressed). */
   const [savingAck, setSavingAck] = useState(false);
 
+  /** CLOSE / CANCEL / BACK on the gate's own cards ("Audio output is off", the one-time card, the 5 s
+   *  HOLD): "keep muted" is the same choice as KEEP SOUND OFF, honoured for the session, so the next lab's
+   *  arrival ask stays quiet (L-A). A tap for sound still asks (owner 2026-12-08, sound always reachable). */
+  const keepOff = () => {
+    noteSoundSafetyDeclined();
+    settle(false);
+  };
   const settle = (ok: boolean) => {
     const r = resolver.current;
     resolver.current = null;
@@ -232,6 +249,25 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
               }, HOST_DISMISS_MS);
             }
             return;
+          }
+          // AN ARRIVAL ASK IS QUIET AFTER A DECLINE, ON EVERY CARD (Pixel walk 2026-12-14/15, L-A: after
+          // KEEP SOUND OFF every lab arrival still raised "Audio output is off … PROCEED / CLOSE"). The
+          // once-per-session rule (soundSafetyDecision) was only read by the Sound Safety sheet; a learner who
+          // had already accepted the sheet skips it, so an 'auto' ask went straight to this popup. The same
+          // rule now runs here first: an 'auto' ask after a decline (or over work under way / a first-open
+          // card) answers "sound off" with no popup. A tap for sound ('play', 'deliberate') still asks.
+          if (isAcknowledged()) {
+            const quiet = soundSafetyDecision({
+              kind: pendingSoundAskKind(),
+              declined: isSoundSafetyDeclinedThisSession(),
+              workUnderway: isScreenWorkUnderway(),
+              cardOwed: isIntroCardOwed(),
+            });
+            if (quiet !== 'show') {
+              clearSoundAsk();
+              resolve(false);
+              return;
+            }
           }
           resolver.current = resolve;
           setBypassTimer(false); // checkbox resets every time the popup opens
@@ -527,7 +563,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
     <View style={styles.backdrop} accessibilityViewIsModal>
       <Pressable
         style={StyleSheet.absoluteFill}
-        onPress={() => settle(false)}
+        onPress={() => keepOff()}
         accessibilityRole="button"
         accessibilityLabel="Close"
       />
@@ -546,7 +582,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         </Pressable>
         <Pressable
           style={styles.btnSecondary}
-          onPress={() => settle(false)}
+          onPress={() => keepOff()}
           accessibilityRole="button"
           accessibilityLabel="Close, keep muted"
         >
@@ -564,7 +600,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
     <View style={styles.backdrop} accessibilityViewIsModal>
       <Pressable
         style={StyleSheet.absoluteFill}
-        onPress={() => settle(false)}
+        onPress={() => keepOff()}
         accessibilityRole="button"
         accessibilityLabel="Close, keep muted"
       />
@@ -594,7 +630,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
     <View style={styles.backdrop} accessibilityViewIsModal>
       <Pressable
         style={StyleSheet.absoluteFill}
-        onPress={() => settle(false)}
+        onPress={() => keepOff()}
         accessibilityRole="button"
         accessibilityLabel="Cancel"
       />
@@ -656,7 +692,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         />
         <Pressable
           style={styles.btnSecondary}
-          onPress={() => settle(false)}
+          onPress={() => keepOff()}
           accessibilityRole="button"
           accessibilityLabel="Cancel, keep muted"
         >
@@ -711,8 +747,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
   // sheet: it is KEEP SOUND OFF all the same, honoured for the session
   // (owner 2026-11-14, "Once per session (Recommended)").
   const onHostedBack = () => {
-    if (phaseRef.current === 'safety') noteSoundSafetyDeclined();
-    settle(false);
+    keepOff(); // KEEP SOUND OFF all the same, on every card (L-A)
   };
   useEffect(() => {
     setHostedOverlay(hostedBody ? { node: hostedBody, onBack: onHostedBack } : null);
@@ -762,7 +797,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         transparent
         animationType="fade"
         statusBarTranslucent
-        onRequestClose={() => settle(false)}
+        onRequestClose={() => keepOff()}
       >
         {explainBody}
       </Modal>
@@ -774,7 +809,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         transparent
         animationType="fade"
         statusBarTranslucent
-        onRequestClose={() => settle(false)}
+        onRequestClose={() => keepOff()}
       >
         {onPurposeBody}
       </Modal>
@@ -786,7 +821,7 @@ export function AudioOutputGate({ children }: { children: React.ReactNode }) {
         transparent
         animationType="fade"
         statusBarTranslucent
-        onRequestClose={() => settle(false)}
+        onRequestClose={() => keepOff()}
       >
         {holdBody}
       </Modal>

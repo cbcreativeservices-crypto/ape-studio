@@ -156,7 +156,9 @@ describe('Sound Safety: once per session (owner 2026-11-14, "Once per session (R
 
   it('SN3: Android BACK on the HOSTED sheet is KEEP SOUND OFF too (remembered for the session)', () => {
     const gate = code('features/audio/AudioOutputGate.tsx');
-    assert.match(gate, /const onHostedBack = \(\) => \{\s*if \(phaseRef\.current === 'safety'\) noteSoundSafetyDeclined\(\);\s*settle\(false\);\s*\};/);
+    // 2026-12-20 (L-A, test/pixelGroupOneFixes_20261220): BACK on ANY hosted gate card is KEEP SOUND OFF (keepOff).
+    assert.match(gate, /const onHostedBack = \(\) => \{\s*keepOff\(\);[^\n]*\s*\};/);
+    assert.match(gate, /const keepOff = \(\) => \{\s*noteSoundSafetyDeclined\(\);\s*settle\(false\);\s*\};/);
     assert.match(gate, /setHostedOverlay\(hostedBody \? \{ node: hostedBody, onBack: onHostedBack \} : null\);/);
   });
 });

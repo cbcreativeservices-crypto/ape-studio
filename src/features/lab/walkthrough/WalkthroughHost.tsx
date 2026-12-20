@@ -777,8 +777,15 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
           ...keepNames.filter((n) => (view.step.tapTargets ?? []).includes(`lane:${n}` as AnchorId)).map((n) => `lane:${n}`),
         ])
       : null;
-  const laneWanted =
-    leadLane ?? (view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null);
+  // THE SLIDER STAYS ON THE FINISHED STEP'S CONTROL WHILE ITS DONE CARD IS UP (Pixel walk 2026-12-15, C1,
+  // Compression: at "STEP 5 DONE" the slider had already switched from RATIO to MAKEUP, so more "+" taps
+  // finished step 6 and the guide said ALL TASKS DONE before the STEP 6 card ever showed). The next step's
+  // slider comes when its card does (NEXT TASK, or a change that folds the NOTICE). A done step with no
+  // slider of its own asks for none: the slider stays as the student left it.
+  const doneCard = view && (view.kind === 'do' || view.kind === 'free') && view.notice?.done ? view.notice.step : null;
+  const laneWanted = doneCard
+    ? laneOf([...(restore?.tap ?? []), ...list(doneCard.anchor), ...(doneCard.tapTargets ?? [])])
+    : leadLane ?? (view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null);
   useEffect(() => {
     if (laneWanted) requestLane(laneWanted);
   }, [cardKey, laneWanted]);
@@ -1788,6 +1795,23 @@ function WalkCard({
    *  MORE BELOW line plus about 120 pt to read in) every word scrolls together in the card's whole height. */
   const SQUEEZE_WINDOW = 150;
   const keepWords = squeezed && maxHeight != null && maxHeight - (CARD_PAD + CARD_BORDER + botH + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + 2 * CARD_GAP_IN) >= SQUEEZE_WINDOW;
+  /**
+   * THE NOTICE IS NEVER CUT (rule 65; Pixel walk 2026-12-15, D-A Distortion step 2 and Ph-A Phase step 2: the
+   * display is tall, the done card was squeezed, and its NOTICE stopped mid-sentence behind "SCROLL FOR MORE"
+   * while the next task's words stayed whole). On a card with a NOTICE, the head, DONE line and NOTICE stay
+   * whole and fixed; the next task's words (and the WHY) scroll under them, and NEXT TASK › and ‹ BACK stay in
+   * the foot. The next task's words are whole again on its own card. Only where even that leaves no window to
+   * read in does the older layout come back.
+   */
+  const NOTICE_WHOLE_WINDOW = 56;
+  /** The ▾ SCROLL FOR MORE line (styles.moreBelow minHeight). */
+  const MORE_CUE_H = 22;
+  /** The least height that still shows the NOTICE whole (0 = this card has no NOTICE, or is not measured). */
+  const noticeWholeMin =
+    !compact && fixedH > 0 && topH > 0 && (view.kind === 'do' || view.kind === 'free') && view.notice != null
+      ? Math.round(CARD_PAD + CARD_BORDER + topH + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + 3 * CARD_GAP_IN + MORE_CUE_H + NOTICE_WHOLE_WINDOW)
+      : 0;
+  const noticeWhole = squeezed && maxHeight != null && noticeWholeMin > 0 && maxHeight >= noticeWholeMin;
   const squeezeRef = useRef<ScrollView>(null);
   useEffect(() => {
     if (squeezed) squeezeRef.current?.flashScrollIndicators?.();
@@ -1812,9 +1836,14 @@ function WalkCard({
   const sqOverflows = squeezed && sqViewH > 0 && sqContentH > sqViewH + 2;
   const sqMoreBelow = sqOverflows && sqContentH - (sqY + sqViewH) > 8;
   const natural = fixedH > 0 ? Math.round(fixedH + (hasScroll && !compact ? contentH : 0)) : 0;
+  // PLACEMENT'S FLOOR (layout.ts placeCard minH): a card with a NOTICE needs only the room that keeps the NOTICE
+  // whole (noticeWhole, below), so it sits BESIDE the display and the readouts the NOTICE talks about rather than
+  // over them (Pixel walk 2026-12-15, P-B: Phaser step 3's done card covered the lit DIPS readout; L-D: Limiter's
+  // end card covered the GR graph). Every other card's floor is its whole fixed part, as before.
+  const placeFloor = noticeWholeMin > 0 ? Math.min(fixedH, noticeWholeMin) : fixedH;
   useEffect(() => {
-    if (natural > 0) onHeight(natural, fixedH);
-  }, [natural, fixedH, onHeight]);
+    if (natural > 0) onHeight(natural, placeFloor);
+  }, [natural, placeFloor, onHeight]);
   // A squeezed card draws no READ MORE (owner 2026-12-04: "the full guided should always be available to
   // read. make it scroll if necessary."): every word, the WHY too, is already in its one scroll, so the
   // button would have nothing more to show. ▴ SHOW LESS stays while the card is open.
@@ -1969,19 +1998,7 @@ function WalkCard({
               ))}
               <Text style={styles.doText}>{doNow?.text ?? view.step.do}</Text>
             </View>
-            {/* NEXT TASK › stays for as long as the NOTICE is up (2026-12-04): first it shows the next task,
-                then it folds the NOTICE away, so a card that covers an open tray always has a way on. */}
-            {view.notice && (nextHidden || (onDropNotice != null && !showNext)) ? (
-              <Pressable
-                onPress={nextHidden ? onRevealNext : onDropNotice}
-                hitSlop={8}
-                style={nextHidden ? styles.revealNext : styles.goNext}
-                accessibilityRole="button"
-                accessibilityLabel={nextHidden ? 'Show the next task' : 'Go to the next task'}
-              >
-                <Text style={styles.revealNextText}>{SEGUE_TEXT.nextTaskButton}</Text>
-              </Pressable>
-            ) : null}
+            {/* NEXT TASK › is in the foot now (ctlEl), never in a scroll. */}
           </View>
         ) : null}
         {view.kind === 'free' ? (
@@ -2000,9 +2017,28 @@ function WalkCard({
         ))}
       </View>
   );
-  // THE FOOT (fixed, never clipped): the idle row and the nav buttons.
+  // NEXT TASK › stays for as long as the NOTICE is up (2026-12-04): first it shows the next task, then it folds
+  // the NOTICE away, so a card that covers an open tray always has a way on.
+  // IN THE FOOT, NEVER IN A SCROLL (Pixel walk 2026-12-15, G-C: on Gate step 5's done card NEXT TASK › sat
+  // below "SCROLL FOR MORE", so the student had to scroll to go on). It is drawn with ‹ BACK, which never scrolls.
+  const nextTaskBtn =
+    view.kind === 'do' && view.notice && (nextHidden || (onDropNotice != null && !showNext)) ? (
+      <Pressable
+        onPress={nextHidden ? onRevealNext : onDropNotice}
+        hitSlop={8}
+        style={nextHidden ? styles.revealNext : styles.goNext}
+        accessibilityRole="button"
+        accessibilityLabel={nextHidden ? 'Show the next task' : 'Go to the next task'}
+      >
+        <Text style={styles.revealNextText}>{SEGUE_TEXT.nextTaskButton}</Text>
+      </Pressable>
+    ) : null;
+  /** Beside a lone ‹ BACK it shares BACK's row, so the foot is no taller than before. */
+  const taskInRow = nextTaskBtn != null && nav && !fwd;
+  // THE FOOT (fixed, never clipped): NEXT TASK ›, the idle row and the nav buttons.
   const ctlEl = (
       <View style={styles.group} onLayout={(e) => setCtlH(e.nativeEvent.layout.height)}>
+      {nextTaskBtn && !taskInRow ? nextTaskBtn : null}
       {idle ? (
         <View style={styles.idleRow}>
           <Pressable onPress={onSkipStep} hitSlop={6} style={styles.linkBtn} accessibilityRole="button" accessibilityLabel="Skip this step">
@@ -2022,6 +2058,7 @@ function WalkCard({
               <Text style={styles.navText}>{WALK_TEXT.back}</Text>
             </Pressable>
           ) : null}
+          {taskInRow ? <View style={styles.navTask}>{nextTaskBtn}</View> : null}
           {!fwd ? null : view.kind === 'free' ? (
             <Pressable onPress={onDone} style={[styles.navBtn, styles.primary]} accessibilityRole="button" accessibilityLabel="Done">
               <Text style={[styles.navText, styles.primaryText]}>{WALK_TEXT.done}</Text>
@@ -2063,7 +2100,16 @@ function WalkCard({
       onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
       accessibilityLabel={head}
     >
-      {squeezed && keepWords ? (
+      {noticeWhole ? (
+        <>
+          {topEl}
+          <ScrollView ref={squeezeRef} style={styles.squeezeScroll} key={sqKey} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator onLayout={onSqLayout} onContentSizeChange={onSqSize} onScroll={onSqScroll} scrollEventThrottle={64}>
+            {wordsEl}
+            {hasScroll && !whyFolded ? scrollInner : null}
+          </ScrollView>
+          {moreCue}
+        </>
+      ) : squeezed && keepWords ? (
         <>
           <ScrollView ref={squeezeRef} style={styles.squeezeScroll} key={sqKey} contentContainerStyle={styles.squeezeBody} showsVerticalScrollIndicator onLayout={onSqLayout} onContentSizeChange={onSqSize} onScroll={onSqScroll} scrollEventThrottle={64}>
             {topEl}
@@ -2178,7 +2224,8 @@ const styles = StyleSheet.create({
   // HANDOFF: the next task in its own block, under a clear divider.
   nextDo: { borderTopWidth: 1.5, borderTopColor: 'rgba(255,198,77,.35)', paddingTop: 8, marginTop: 2 },
   nextWaiting: { opacity: 0 },
-  revealNext: { position: 'absolute', left: 0, bottom: 0, minHeight: 34, justifyContent: 'center' },
+  revealNext: { minHeight: 34, justifyContent: 'center' },
+  navTask: { flex: 1, alignItems: 'flex-end', justifyContent: 'center' },
   // …and once the next task's words show, the same button sits under them, in the flow (never on top of a line).
   goNext: { alignSelf: 'flex-end', minHeight: 30, justifyContent: 'center' },
   revealNextText: { fontFamily: fonts.barlowSemiBold, fontSize: 14, color: colors.amber },

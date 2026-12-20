@@ -364,7 +364,9 @@ export const LIMITER_WALK: Walk | undefined = {
       requires: [NEEDS.click],
       tapTargets: ['key:ceiling', 'lane:ceiling', 'key:rls', 'chip:rls'],
       anchor: ['key:rls', 'bezel:rls', 'limit.out'],
-      noticeAnchor: ['limit.out'],
+      // "The limiter turns each click down" is the GR graph: lit with OUT, so the end card keeps clear of it
+      // (Pixel walk 2026-12-15, L-D: ALL TASKS DONE covered the GR graph).
+      noticeAnchor: ['limit.out', 'limit.gr'],
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
