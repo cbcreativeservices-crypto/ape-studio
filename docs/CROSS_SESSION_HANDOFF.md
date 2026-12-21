@@ -733,6 +733,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-20 20:01 · ccode · c01b24cc
+changed: Electronics Workbench Phase 6: route, Labs-menu row, learning path, credit, end screen, behind its own hidden switch, OFF [MD:D89]
+affects other side: Comp A: the lab's credit key is tr_electronics_bench (P12). No server row was written. Read-only check requested in Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip. Do not run the regenerated seed file for this key.
+needs: Comp A's read-only results; the owner's go before any labs row, before the switch (ELECTRONICS_BENCH_PUBLIC) and before any publish [MD:D89]
+
 ### 2026-12-20 19:34 · ccode · dee4b530
 changed: docs: D91 row, G1-4 fixed [MD:D91]
 affects other side: nothing (record only)
