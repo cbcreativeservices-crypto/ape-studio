@@ -225,7 +225,7 @@ function shieldsView(p: Phone): View {
 /** Lesson 8 (290 … 360, 42 %). */
 function loopView(p: Phone): View {
   const g = glass(p, 290, 360, 0.42);
-  const sp = FITB.splitStageFont(g.w, g.h, 1, LOOP_M.KEY_SYMBOLS.length, LESSON_08.figure.key);
+  const sp = FITB.splitStageFont(g.w, g.h, 1, LOOP_M.KEY_SYMBOLS.length, LESSON_08.figure.key, 183);
   return view(FITB.fitBox(LOOP.BOX, { x: 0, y: 0, w: g.w, h: sp.scene.h }, 6), g.w);
 }
 

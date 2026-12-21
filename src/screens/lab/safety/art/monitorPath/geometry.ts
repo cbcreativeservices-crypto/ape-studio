@@ -1,7 +1,7 @@
 /**
  * Lesson 3 drawing — WHERE THINGS ARE: a schematic monitor console page.
  *
- *   MONITOR PATH  console → IEM amplifier → listener (a labeled box, no body),
+ *   MONITOR PATH  console → IEM transmitter → listener (a labeled box, no body),
  *                 a relative output meter (LOW … HIGH, a visual model, never a
  *                 level at the ear) and the FEEDBACK FAULT marker (lit, steady,
  *                 while the spike card is the one in hand; unlit otherwise);
@@ -135,7 +135,7 @@ export const FAULT_INK = { unlit: '#c98a83', lit: '#2a0705' } as const;
 export const LABELS: readonly FigLabel[] = [
   { x: 16, y: 11, text: 'MONITOR PATH', fs: 9.5, color: SA_INK.muted, align: 'left', w: 120 },
   { x: CONSOLE.x + CONSOLE.w / 2, y: CONSOLE.y + 13, text: 'CONSOLE', fs: 10, color: SA_INK.text, align: 'center', w: CONSOLE.w },
-  { x: AMP.x + AMP.w / 2, y: AMP.y + 13, text: 'IEM AMP', fs: 10, color: SA_INK.text, align: 'center', w: AMP.w },
+  { x: AMP.x + AMP.w / 2, y: AMP.y + 13, text: 'IEM TRANSMITTER', fs: 9, color: SA_INK.text, align: 'center', w: AMP.w },
   { x: LISTENER.x + LISTENER.w / 2, y: LISTENER.y + 13, text: 'LISTENER', fs: 10, color: SA_INK.performer, align: 'center', w: LISTENER.w },
   { x: METER.x, y: METER.y + 13, text: 'LOW', fs: 9, color: SA_INK.muted, align: 'left', w: 30 },
   { x: METER.x + METER.w, y: METER.y + 13, text: 'HIGH', fs: 9, color: SA_INK.muted, align: 'right', w: 30 },

@@ -30,7 +30,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'Six scenario panels, each a schematic task scene with its task controls listed first and its PPE icons second. Below them, a tool tray shows a flush cutter, a utility knife and a cutter with a cracked handle.',
+      'Six scenario panels, one for each task card. Answer a card correctly and its panel fills in: the task controls first, then the PPE. Below them, a tool tray shows a flush cutter, a utility knife and a cutter with a cracked handle.',
     key: [
       'Task controls (listed first)',
       'Hearing protection (earplugs or earmuffs)',
@@ -377,7 +377,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
     {
       id: 't_panels',
       anchor: 'sa.04.panels',
-      says: 'Six task scenes, each with its task controls listed first and its protective equipment second.',
+      says: 'Six task panels. Answer a task card correctly and its panel fills in: the task controls first, then the protective equipment.',
     },
     {
       id: 't_key',

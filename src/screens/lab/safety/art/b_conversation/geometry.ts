@@ -1,7 +1,8 @@
 /**
  * Lesson 13 drawing, WHERE THINGS ARE. Left: the request in a speech box,
  * with WHO IS ASKING beside it (a role tag, not a drawn person), and under it
- * the reply area: the reply choices and the four parts of a good reply. Right:
+ * the four parts of a good reply (the dummy reply rows were taken out: owner
+ * answer R8, 2026-12-20). Right:
  * the closed loop (say, repeat back, confirm). The speech box quotes the OPEN
  * card's request (words from data/lesson13). No person is drawn, no gear.
  *
@@ -20,9 +21,9 @@ export const REQUEST_BLUE = '#9fd0ff';
 export const LOOP_GREEN = '#7fe0a0';
 export const PART_COLORS = ['#ffc64d', '#ff6b5e', '#7fe0a0', '#9fd0ff'] as const;
 export const PARTS = ['NAME THE CONCERN', 'HOLD OR STOP', 'OFFER A SAFER WAY', 'NOTIFY AND CONFIRM'] as const;
-export const CHOICE_Y = [REPLY.y + 22, REPLY.y + 36, REPLY.y + 50] as const;
-export const PART_Y0 = REPLY.y + 76;
-export const PART_STEP = 14;
+export const PART_Y0 = REPLY.y + 37;
+export const PART_STEP = 26;
+export const PART_R = 9;
 
 /** Who is asking, and the request in their words, per card. */
 export const REQUESTS: Readonly<Record<string, { role: string; says: string }>> = {
@@ -47,10 +48,9 @@ export const loopPoint = (deg: number, r: number = LOOP.r) => ({ x: LOOP.cx + r 
 
 export const LABELS: readonly FigLabel[] = [
   { x: ROLE.x + ROLE.w / 2, y: ROLE.y + 3, text: 'WHO', fs: 9, color: INK.text, align: 'center', w: ROLE.w }, // on the badge's colored header band: the muted grey was hard to read on the red band (lead, seen at 375 x 812)
-  { x: REPLY.x + 8, y: REPLY.y + 5, text: 'REPLY CHOICES · UNDER TRY IT', fs: 9, color: INK.title, align: 'left', w: 200 },
-  { x: REPLY.x + 8, y: REPLY.y + 60, text: 'A GOOD REPLY:', fs: 9, color: INK.title, align: 'left', w: 200 },
-  ...PARTS.map((p, i): FigLabel => ({ x: REPLY.x + 30, y: PART_Y0 + i * PART_STEP - 5.5, text: p, fs: 9, color: INK.text, align: 'left', w: 190 })),
-  ...PARTS.map((_, i): FigLabel => ({ x: REPLY.x + 17, y: PART_Y0 + i * PART_STEP - 5.5, text: String(i + 1), fs: 9, color: PART_COLORS[i], align: 'center', w: 12 })),
+  { x: REPLY.x + 8, y: REPLY.y + 6, text: 'A GOOD REPLY:', fs: 10.5, color: INK.title, align: 'left', w: 200 },
+  ...PARTS.map((p, i): FigLabel => ({ x: REPLY.x + 38, y: PART_Y0 + i * PART_STEP - 7, text: p, fs: 11.5, color: INK.text, align: 'left', w: 186 })),
+  ...PARTS.map((_, i): FigLabel => ({ x: REPLY.x + 20, y: PART_Y0 + i * PART_STEP - 7, text: String(i + 1), fs: 11.5, color: PART_COLORS[i], align: 'center', w: 12 })),
   { x: LOOP.x + LOOP.w / 2, y: LOOP.y + 5, text: 'CLOSED LOOP', fs: 9.5, color: LOOP_GREEN, align: 'center', w: LOOP.w },
   ...LOOP_STEPS.map((s): FigLabel => {
     const p = loopPoint(s.a, LOOP.r + 14);
@@ -82,7 +82,6 @@ export function requestWords(cardId: string | undefined): string {
 /** One swatch per figure.key line (data/lesson13), same order. */
 export const KEY_SWATCHES: readonly KeySwatch[] = [
   { kind: 'box', fill: '#0e1622', stroke: REQUEST_BLUE, text: 'REQUEST', textColor: REQUEST_BLUE },
-  { kind: 'dots', color: '#8a8e98', n: 3 },
   { kind: 'letter', text: '1', color: PART_COLORS[0] },
   { kind: 'letter', text: '2', color: PART_COLORS[1] },
   { kind: 'letter', text: '3', color: PART_COLORS[2] },

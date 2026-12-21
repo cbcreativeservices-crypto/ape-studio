@@ -32,6 +32,7 @@ import { Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } fro
 import { colors, fonts } from '../../../../theme/tokens';
 import { WalkAnchor } from '../../../../features/lab/walkthrough/WalkAnchor';
 import { StopGlyph, cardStyles, isRight, type Answers } from '../../grounding/pages/DecisionCards';
+import { whyInStopBox } from '../../grounding/pages/stopBoxText';
 import type { LessonDef } from '../../grounding/labTypes';
 import type { Choice, DecisionCard, SafetyLessonDef } from '../labTypes';
 import { entryAnchor, lessonCards, type BLayout } from './bWalk';
@@ -108,7 +109,7 @@ function BChoiceList({
                     <StopGlyph size={15} />
                     <Text style={styles.stopHead}>STOP WORK</Text>
                   </View>
-                  <Text style={styles.stopText}>{c.why}</Text>
+                  <Text style={styles.stopText}>{whyInStopBox(c.why)}</Text>
                 </View>
               ) : (
                 <Text style={[styles.why, isRightChoice ? styles.whyRight : picked ? styles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>

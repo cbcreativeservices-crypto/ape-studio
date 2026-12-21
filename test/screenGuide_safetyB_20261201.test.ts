@@ -154,7 +154,7 @@ describe('3. the guides quote the real names', () => {
     s10_electrical_fire: ['THE DRAWING', 'KEYBOARD SUPPLY', 'METAL RACK', 'RESPONSE TAGS', 'ROUTINE USE', 'NO USE + NOTIFY', 'EMERGENCY', 'NO PIN BY DESIGN', 'PIN GONE', 'THE ITEMS · OPEN ONE', 'Emergency: possible contact with energized gear', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Smoke from the amp rack'],
     s11_ergonomics: ['THE DRAWING', 'WORKSTATION · SIDE VIEW', 'SHIFT TIMELINE', 'CHAIR', 'DISPLAY', 'RAISE IT HERE', 'KEYBOARD + MOUSE', 'REACH AREA', 'FOOT SUPPORT', 'LOAD-IN', 'DRIVE HOME: TRANSPORT PLAN', 'STUDIO AND SHIFT CARDS · OPEN ONE', 'QUICK CHECKS', 'BREAK / SWAP', 'NO BREAKS PLANNED', 'RESTED DRIVER', 'MOST-USED CONTROLLER: OUT OF REACH', 'Studio: the low display', 'Studio: the long reach', 'Shift: a sixteen-hour day', 'Shift: the drive home'],
     s12_outdoor: ['LATER', 'EARLIER', 'THE DAY · STEP THROUGH', 'WEATHER (FICTIONAL)', 'SITE PLAN (FICTIONAL)', 'SHELTER BUILDING', 'HARD-TOP VEHICLES', 'STAGE', 'MIX TENT', 'CREW CANOPY', 'WIND', 'PLAN THRESHOLD', 'THUNDER CLOCK', 'THE DAY, IN ORDER', 'OVER THRESHOLD', 'BACK TO 0', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', '1:45 p.m. A crew member is confused', '3:40 p.m. Thunder', '4:10 p.m. Thunder again'],
-    s13_communication: ['REQUESTS · OPEN ONE', 'TRY IT', 'THE DRAWING', 'WHO', 'REQUEST', 'REPLY CHOICES · UNDER TRY IT', 'A GOOD REPLY:', 'CLOSED LOOP', 'SAY IT', 'REPEAT BACK', 'CONFIRM', 'NAME THE CONCERN', 'HOLD OR STOP', 'OFFER A SAFER WAY', 'NOTIFY AND CONFIRM', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'The manager insists'],
+    s13_communication: ['REQUESTS · OPEN ONE', 'TRY IT', 'THE DRAWING', 'WHO', 'REQUEST', 'A GOOD REPLY:', 'CLOSED LOOP', 'SAY IT', 'REPEAT BACK', 'CONFIRM', 'NAME THE CONCERN', 'HOLD OR STOP', 'OFFER A SAFER WAY', 'NOTIFY AND CONFIRM', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'The manager insists'],
     s14_emergency: ['THE DRAWING', 'Juniper Street Theater', 'FIND IT BEFORE WORK', 'EMERGENCIES · PRACTICE ONLY', 'STAGE', 'SEATING', 'MIX', 'LOBBY', 'BACKSTAGE CORRIDOR', 'EQUIPMENT ROOM', 'LOADING DOCK', 'PARKING LOT', 'ALT. ROUTE', 'ASSEMBLY AREA', 'BOX OFFICE', 'AED', 'AL', 'EL', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS', 'Before work: exits and an alternative route', 'Before work: the AED and the first-aid kit', 'Emergency: smoke in the equipment room'],
     ref_principles: ['THE TEN PRINCIPLES', 'People first'],
     ref_checklist: ['BEFORE WORK', 'DURING WORK', 'AFTER WORK', 'CLEAR MY CHECKS'],
@@ -341,7 +341,7 @@ describe('6. wiring and the stop rules', () => {
     // …but never a choice the lesson marks `cautious` (pass-1 redo, S-TXT2-002: Grounding's rule, G2-007).
     assert.match(P, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(P, /STOP-WORK DECISION/);
-    assert.match(P, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
+    assert.match(P, /<Text style=\{styles\.stopText\}>\{whyInStopBox\(c\.why\)\}<\/Text>/);
     assert.match(P, /Try another answer\./);
     assert.doesNotMatch(P, /disabled=\{(right|picked|tried)/, 'answered choices stay pressable');
   });

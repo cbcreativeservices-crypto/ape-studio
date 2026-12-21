@@ -904,7 +904,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'not_tripped', text: 'Keep it; nothing has tripped.', level: 'administrative', valid: false, unsafe: true, why: 'Overheating connections can start a fire before any protection acts.' },
         ],
         debrief: 'Chained strips feeding a heater, with a discolored plug, are a fire hazard. Remove the chain and the heater load, and get the outlet checked.',
-        at: { x: 0.2, y: 0.76 },
+        at: { x: 0.148, y: 0.66 },
       },
       {
         id: 'drink',
@@ -1242,7 +1242,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'boots', text: 'Wear safety boots and keep loading.', level: 'ppe', valid: false, unsafe: true, why: 'Boots do not stop a fall from a dock edge.' },
         ],
         debrief: 'An open dock edge is a fall hazard. Stop, keep back, and wait for the dock lead to confirm the truck and plate are ready.',
-        at: { x: 0.86, y: 0.56 },
+        at: { x: 0.762, y: 0.173 },
       },
       {
         id: 'rolling_slope',
@@ -1329,7 +1329,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
           { id: 'climb_cases', text: 'Climb on top of the cases to push them back.', level: 'administrative', valid: false, unsafe: true, why: 'Never climb on cases; it is a fall hazard and can bring the stack down.' },
         ],
         debrief: 'An unsecured load can shift in transit and fall on people at the next stop. Hold departure until it is secured.',
-        at: { x: 0.92, y: 0.24 },
+        at: { x: 0.939, y: 0.173 },
       },
       {
         id: 'ped_lane',

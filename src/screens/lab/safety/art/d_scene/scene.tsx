@@ -33,7 +33,7 @@ import { FigLabels, FigureCanvas, figFont } from '../../../grounding/pages/Decis
 import { FigWords } from '../figureWords';
 import type { InspectEnvironment, InspectObject } from '../../labTypes';
 import { STATUS_WORDS, markerShown, objectA11yLabel, objectLetter, type InspectMode, type ObjectStatus } from '../../engine/inspection';
-import { AisleRunner, CableProtector, Console, ExitDoor, RampTop, Room, RoadCase, SMAT, SeatRow, StageDeck, TruckTop } from '../sharedA/objects';
+import { AisleRunner, CableProtector, Console, ExitDoor, RampTop, Room, RoadCase, SMAT, SeatRow, StageDeck } from '../sharedA/objects';
 import { SpeakerOnStandTop } from '../sharedA/gear';
 import { BOX, ROOM_TABLE, SCENES, keySwatches, objectPoint, type Shape } from './geometry';
 import { BADGE, SPOT, spotRects } from './spots';
@@ -413,6 +413,24 @@ function Rest({ b }: { b: B }) {
   );
 }
 
+/** A box trailer in plan, its rear to the left, against the dock: the ribbed
+ *  roof, the rear frame and the three marker lamps over the doors. Its front
+ *  runs off the plan's right edge, so no cab is drawn. */
+function TrailerTop({ b }: { b: B }) {
+  let ribs = '';
+  for (let x = b.x + 9; x < b.x + b.w - 3; x += 6) ribs += `M${f2(x)} ${f2(b.y + 1.5)} L${f2(x)} ${f2(b.y + b.h - 1.5)} `;
+  return (
+    <Group>
+      <Body x={b.x} y={b.y} w={b.w} h={b.h} r={1.5} ramp={SMAT.truck} outline="#0b0c0f" />
+      <Path path={ribs} style="stroke" strokeWidth={0.5} color="rgba(40,44,52,0.45)" />
+      <Rect x={b.x} y={b.y} width={2.4} height={b.h} color="#4a4e57" />
+      {[b.y + 4, b.y + b.h / 2, b.y + b.h - 4].map((y) => (
+        <Circle key={y} cx={b.x + 4.6} cy={y} r={0.9} color="#ff8a1e" />
+      ))}
+    </Group>
+  );
+}
+
 function Strip({ b }: { b: B }) {
   return (
     <Group>
@@ -686,7 +704,7 @@ function RectArt({ s }: { s: RectShape }) {
     case 'lane':
       return <Lane b={b} color={s.stroke} />;
     case 'trailer':
-      return <TruckTop b={b} rear="b" cab={false} />;
+      return <TrailerTop b={b} />;
     case 'van':
       return <Van b={b} />;
     default:
@@ -718,6 +736,17 @@ function RectView({ s }: { s: RectShape }) {
 
 /* ── lines ───────────────────────────────────────────────────────────────── */
 
+/** Where a cord's path (M, then H and V runs) ends. */
+function cordEnd(d: string): { x: number; y: number } {
+  const p = { x: 0, y: 0 };
+  for (const m of d.matchAll(/([MHV])\s*([\d.]+)(?:\s+([\d.]+))?/g)) {
+    if (m[1] === 'V') p.y = Number(m[2]);
+    else p.x = Number(m[2]);
+    if (m[1] === 'M') p.y = Number(m[3]);
+  }
+  return p;
+}
+
 function LineView({ s }: { s: LineShape }) {
   const e = ends(s.d);
   const plain = (
@@ -728,6 +757,7 @@ function LineView({ s }: { s: LineShape }) {
   // A cord bends, so `ends` (one straight run only) cannot read it: draw it
   // from its own path, before the straight-line objects (art audit S-ART1-012).
   if (s.obj === 'cord') {
+    const end = cordEnd(s.d);
     return (
       <Group>
         <Group transform={[{ translateX: 0.4 }, { translateY: 0.8 }]}>
@@ -735,6 +765,9 @@ function LineView({ s }: { s: LineShape }) {
         </Group>
         <Path path={s.d} style="stroke" strokeWidth={s.width + 0.6} color="#3a1a06" strokeJoin="round" />
         <Path path={s.d} style="stroke" strokeWidth={s.width} color={s.color} strokeJoin="round" />
+        {/* the plug, where the cord ends */}
+        <RoundedRect x={end.x - 2.2} y={end.y - 2.2} width={4.4} height={4.4} r={1} color="#1b1c20" />
+        <RoundedRect x={end.x - 2.2} y={end.y - 2.2} width={4.4} height={4.4} r={1} style="stroke" strokeWidth={0.8} color={s.color} />
       </Group>
     );
   }
@@ -832,10 +865,10 @@ function LineView({ s }: { s: LineShape }) {
             <DashPathEffect intervals={[5, 3.5]} />
           </Path>
           <Line p1={vec(b.x + b.w + 0.4, b.y)} p2={vec(b.x + b.w + 0.4, b.y + b.h)} color="#b6bbc4" strokeWidth={0.9} />
-          {[0.15, 0.5, 0.85].map((t) => (
-            <Group key={t}>
-              <RoundedRect x={b.x + b.w + 0.6} y={b.y + b.h * t - 3} width={3} height={6} r={0.8} color="#121316" />
-              <Screw x={b.x + b.w + 2.1} y={b.y + b.h * t} r={0.6} slot />
+          {(s.bumpers ?? [0.15, 0.5, 0.85].map((t) => b.y + b.h * t)).map((y) => (
+            <Group key={y}>
+              <RoundedRect x={b.x + b.w + 0.6} y={y - 3} width={3} height={6} r={0.8} color="#121316" />
+              <Screw x={b.x + b.w + 2.1} y={y} r={0.6} slot />
             </Group>
           ))}
         </Group>

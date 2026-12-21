@@ -375,7 +375,7 @@ const STAGES = [
   { n: '04', lo: 290, hi: 370, share: 0.43, min: Math.round(FLT.BOX.h * 0.75) },
   { n: '06', lo: 290, hi: 370, share: 0.43, min: Math.round(BAL.BOX.h * 0.7) },
   { n: '07', lo: 290, hi: 360, share: 0.42, min: Math.round(SHD.BOX.h * 0.75) },
-  { n: '08', lo: 290, hi: 360, share: 0.42, min: 0 },
+  { n: '08', lo: 290, hi: 360, share: 0.42, min: 183, short: 205 },
   { n: '10', lo: 290, hi: 360, share: 0.42, min: HUM.scopeNeedH(1) },
 ] as const;
 const PHONES = [[320, 568], [360, 640], [375, 667], [360, 800], [375, 812], [393, 852], [430, 932]] as const;
@@ -421,8 +421,10 @@ describe('A7 (b) · the KEY measures a line with the font’s own widths', () =>
       const key = KEYS[s.n];
       for (const [pw, ph] of PHONES) {
         const g = glass(pw, ph, s.lo, s.hi, s.share);
-        const a = KEYA.stageSplit(g.w, g.h, 1, key.length, key, s.min);
-        const b = KEYA.stageSplit(g.w, g.h, 1, key.length, key, s.min, TW.keyLineW);
+        // Lesson 8 asks for more on a short display (owner answer R15, 2026-12-20: art/groundLoop minSceneH)
+        const min = 'short' in s && g.h < 260 ? s.short : s.min;
+        const a = KEYA.stageSplit(g.w, g.h, 1, key.length, key, min);
+        const b = KEYA.stageSplit(g.w, g.h, 1, key.length, key, min, TW.keyLineW);
         const at = `Lesson ${s.n} at ${pw} × ${ph}`;
         assert.ok(b.scene.h >= a.scene.h, `${at}: drawing ${a.scene.h} → ${b.scene.h}`);
         assert.ok(b.key.need - b.key.shown <= a.key.need - a.key.shown, `${at}: behind MORE`);

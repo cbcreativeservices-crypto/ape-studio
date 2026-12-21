@@ -12,18 +12,21 @@
  * Built ONCE (owner answer F2, 2026-12-15; the Lesson 1 technique, code audit
  * S-C-006): the drawing never changes, yet a tap on any card choice or quick
  * check re-rendered the page and rebuilt all of it. Now the figure is
- * memoised (its props are the lesson's own constants, so a tap no longer
- * reaches it) and the scene is one element made once. Performance only:
- * nothing drawn has changed.
+ * memoised (its props are the lesson's own constants and one short string, so
+ * a tap reaches it only when a panel's card has just been answered right) and
+ * the scene under the answers is one element made once.
+ *
+ * THE ANSWERS (owner answer R7, 2026-12-20): a panel's tick, controls line and
+ * PPE chips are drawn only once its card is answered right.
  */
-import { memo } from 'react';
+import { memo, useCallback, useMemo } from 'react';
 import { Circle, Group, Line, LinearGradient, Path, RadialGradient, Rect, RoundedRect, vec } from '@shopify/react-native-skia';
 import { FigLabels, FigureCanvas } from '../../../grounding/pages/DecisionCards';
 import { FigWords } from '../figureWords';
 import { Body, Card, Recess, Screw, mkP } from '../../../grounding/art/sharedB/finish';
 import { SA_INK, type Box } from '../sharedA/ink';
 import { Block } from '../sharedA/parts';
-import { BOX, DEFECT_TAG, KEY_SWATCHES, KNIFE, LABELS, PANELS, PPE, TOOLS, TRAY, chipBox, cutterPaths, panelBox, zoneBox } from './geometry';
+import { BOX, DEFECT_TAG, KEY_SWATCHES, KNIFE, PANELS, PPE, TOOLS, TRAY, chipBox, cutterPaths, figureLabels, panelBox, panelWords, zoneBox, type PanelsRight } from './geometry';
 
 /** A flush cutter from above: the steel head and jaws, the pivot screw, the
  *  bare steel shanks, the return spring and the two dipped grips. A cracked
@@ -152,19 +155,9 @@ function Drawing() {
         return (
           <Group key={p.cardId}>
             <Card x={b.x} y={b.y} w={b.w} h={b.h} r={6} fill="#0f1116" edge="#2c2f37" width={1} head={18} />
-            {/* task controls first: the tick box */}
+            {/* task controls first: the tick box (its tick comes with the answer) */}
             <Recess x={b.x + 8} y={b.y + 23} w={11} h={11} r={2} fill="#14161b" />
             <RoundedRect x={b.x + 8} y={b.y + 23} width={11} height={11} r={2} style="stroke" strokeWidth={1.2} color={SA_INK.title} />
-            <Path path={`M${b.x + 10} ${b.y + 28.5} L${b.x + 12.6} ${b.y + 31.4} L${b.x + 17} ${b.y + 25.6}`} style="stroke" strokeWidth={1.7} strokeCap="round" strokeJoin="round" color={SA_INK.title} />
-            {/* then the PPE chips: printed tags in each item's color */}
-            {p.ppe.map((id) => {
-              const c = chipBox(b, p.ppe.indexOf(id));
-              return (
-                <Group key={id}>
-                  <Card x={c.x} y={c.y} w={c.w} h={c.h} r={4} fill="#121419" edge={PPE[id].color} width={1.2} />
-                </Group>
-              );
-            })}
             {p.zone ? (
               <Group>
                 <Block b={zoneBox(b)} fill={SA_INK.stopFill} stroke={SA_INK.stop} r={2} sw={1.4} dash />
@@ -197,12 +190,42 @@ function Drawing() {
   );
 }
 
+/** The answered panels: the tick, then the PPE chips (printed tags in each item's color). */
+function Answered({ right }: { right: PanelsRight }) {
+  return (
+    <Group>
+      {PANELS.map((p, i) => {
+        if (right[i] !== '1') return null;
+        const b = panelBox(i);
+        return (
+          <Group key={p.cardId}>
+            <Path path={`M${b.x + 10} ${b.y + 28.5} L${b.x + 12.6} ${b.y + 31.4} L${b.x + 17} ${b.y + 25.6}`} style="stroke" strokeWidth={1.7} strokeCap="round" strokeJoin="round" color={SA_INK.title} />
+            {p.ppe.map((id, j) => {
+              const c = chipBox(b, j);
+              return <Card key={id} x={c.x} y={c.y} w={c.w} h={c.h} r={4} fill="#121419" edge={PPE[id].color} width={1.2} />;
+            })}
+          </Group>
+        );
+      })}
+    </Group>
+  );
+}
+
 /** The static scene, made once and handed to every draw (React skips an
  *  element it has already rendered). */
 const DRAWING = <Drawing />;
-const drawScene = () => DRAWING;
 
-export const PpePanelsFigure = memo(function PpePanelsFigure({ keyItems, a11yLabel }: { keyItems: readonly string[]; a11yLabel: string }) {
+export const PpePanelsFigure = memo(function PpePanelsFigure({ keyItems, a11yLabel, right }: { keyItems: readonly string[]; a11yLabel: string; right: PanelsRight }) {
+  const labels = useMemo(() => figureLabels(right), [right]);
+  const drawScene = useCallback(
+    () => (
+      <Group>
+        {DRAWING}
+        <Answered right={right} />
+      </Group>
+    ),
+    [right],
+  );
   return (
     <FigureCanvas
       box={BOX}
@@ -210,11 +233,11 @@ export const PpePanelsFigure = memo(function PpePanelsFigure({ keyItems, a11yLab
       keyAnchor="sa.04.key"
       keyItems={keyItems}
       swatches={KEY_SWATCHES}
-      a11yLabel={a11yLabel}
+      a11yLabel={`${a11yLabel}${panelWords(right)}`}
       draw={drawScene}
       overlay={(k) => (
         <FigWords>
-          <FigLabels labels={LABELS} k={k} />
+          <FigLabels labels={labels} k={k} />
         </FigWords>
       )}
     />

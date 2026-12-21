@@ -66,8 +66,8 @@ export function labeledPeaks(sound: SoundId, region: Region, ab: AB): RecipePeak
 
 /* ── the drawing's KEY: exactly the lesson's figure.key, in its order ─────── */
 
-export type KeySymbol = 'waveform' | 'spectrum' | 'region' | 'power' | 'ripple' | 'harmonic' | 'broadband' | 'ab';
-export const KEY_SYMBOLS: readonly KeySymbol[] = ['waveform', 'spectrum', 'region', 'power', 'ripple', 'harmonic', 'broadband', 'ab'];
+export type KeySymbol = 'waveform' | 'spectrum' | 'region' | 'power' | 'ripple' | 'harmonic' | 'broadband' | 'tone' | 'ab';
+export const KEY_SYMBOLS: readonly KeySymbol[] = ['waveform', 'spectrum', 'region', 'power', 'ripple', 'harmonic', 'broadband', 'tone', 'ab'];
 
 export function keyHere(sym: KeySymbol, sound: SoundId, region: Region, ab: AB): boolean {
   if (sym === 'waveform' || sym === 'spectrum' || sym === 'region' || sym === 'ab') return true;
@@ -76,6 +76,8 @@ export function keyHere(sym: KeySymbol, sound: SoundId, region: Region, ab: AB):
   if (sym === 'broadband') return r.broadband;
   if (sym === 'power') return r.peaks.some((p) => p.kind === 'power');
   if (sym === 'ripple') return r.peaks.some((p) => p.kind === 'ripple');
+  // the white triangle over the switching whine (owner answer R11, 2026-12-20)
+  if (sym === 'tone') return r.peaks.some((p) => p.kind === 'tone');
   return r.peaks.filter((p) => p.kind === 'harmonic' || p.kind === 'burst').length >= 2;
 }
 

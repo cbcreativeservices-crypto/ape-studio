@@ -374,8 +374,9 @@ function LaneWords({ c, box, L, st, picked = false }: { c: CircuitId; box: LaneB
       <Text {...fitValue(fs.meterTitle)} style={[styles.meterLine, { left: m.x, top: box.m.title - fs.meterTitle * 0.7, width: m.w, fontSize: fs.meterTitle, lineHeight: fs.meterTitle * 1.3, color: INK.dim, fontFamily: fonts.oswaldMedium }]}>
         {`METER ${c} · TOTAL`}
       </Text>
-      <Text {...fitValue(r?.totalA != null ? fs.total : fs.meterText * 1.15)} style={[styles.meterLine, r?.totalA != null ? { left: m.x, top: box.m.total - fs.total * 0.7, width: m.w, fontSize: fs.total, lineHeight: fs.total * 1.3, color: verdictInk, fontFamily: fonts.mono } : { left: m.x, top: box.m.total - fs.meterText * 0.8, width: m.w, fontSize: fs.meterText * 1.15, lineHeight: fs.meterText * 1.5, color: INK.unknown, fontFamily: fonts.oswaldSemiBold }]}>
-        {r ? (r.totalA != null ? fmtA(r.totalA) : 'NOT VERIFIED') : 'NO VALUE'}
+      {/* an unknown total is a dash; the verdict line below says NOT VERIFIED, once (owner answer R12, 2026-12-20) */}
+      <Text {...fitValue(r ? fs.total : fs.meterText * 1.15)} style={[styles.meterLine, r ? { left: m.x, top: box.m.total - fs.total * 0.7, width: m.w, fontSize: fs.total, lineHeight: fs.total * 1.3, color: verdictInk, fontFamily: fonts.mono } : { left: m.x, top: box.m.total - fs.meterText * 0.8, width: m.w, fontSize: fs.meterText * 1.15, lineHeight: fs.meterText * 1.5, color: INK.unknown, fontFamily: fonts.oswaldSemiBold }]}>
+        {r ? (r.totalA != null ? fmtA(r.totalA) : '—') : 'NO VALUE'}
       </Text>
       <Text {...fitValue(fs.meterText)} style={[styles.meterLine, { left: m.x, top: box.m.limit - fs.meterText * 0.7, width: m.w, fontSize: fs.meterText, lineHeight: fs.meterText * 1.3, color: INK.print, fontFamily: fonts.oswaldMedium }]}>
         {`LIMIT ${fmtA(limit)} · ${r?.limitedBy === 'strip' ? 'STRIP' : 'CIRCUIT'}`}

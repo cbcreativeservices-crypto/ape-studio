@@ -196,7 +196,7 @@ describe('2. the stop-work mark', () => {
     assert.doesNotMatch(D, /\{isRightChoice \? 'Correct\. ' : picked \? 'Not quite\. ' : ''\}/);
     assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(D, /const tone = picked \? \(isRightChoice \? 'right' : stop \? 'stop' : 'wrong'\) : 'idle';/);
-    assert.match(D, /stop && picked \? \(\s*<View style=\{styles\.stopBox\}[\s\S]{0,400}?STOP WORK<\/Text>[\s\S]{0,200}?<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
+    assert.match(D, /stop && picked \? \(\s*<View style=\{styles\.stopBox\}[\s\S]{0,400}?STOP WORK<\/Text>[\s\S]{0,200}?<Text style=\{styles\.stopText\}>\{whyInStopBox\(c\.why\)\}<\/Text>/);
     // and it is the copy the quick checks use
     const quick = D.slice(D.indexOf('export function QuickChecks('), D.indexOf('export type CardAnchors'));
     assert.match(quick, /<CheckCard key=\{q\.id\} n=\{i \+ 1\} q=\{q\} tried=\{answers\[q\.id\] \?\? \[\]\} onPick=\{\(id\) => onPick\(q\.id, id\)\} \/>/);
@@ -478,7 +478,7 @@ describe('3. the words each finding asked for', () => {
     has(all(8), 'Tap key: turns the arrows along the loop path on or off.', 'the SHOW PATHS note');
     assert.match(page(8), /s2_susceptible: 'OLD INPUT'/);
     assert.doesNotMatch(page(8), /LEGACY/);
-    has(guideText('l08_ground_loops'), 'an older input design lets shield current in', 'the Lesson 8 screen guide');
+    has(guideText('l08_ground_loops'), 'pin 1 now runs into the speaker’s AUDIO CIRCUIT instead of straight to the chassis, so shield current gets in', 'the Lesson 8 screen guide');
     assert.doesNotMatch(guideText('l08_ground_loops'), /legacy/i);
   });
 

@@ -411,9 +411,10 @@ function Speaker({ L, x, y, w, h }: { L: StabLayout; x: number; y: number; w: nu
 /** A tripod stand: the two visible struts out to their rubber feet, the
  *  third strut toward the viewer, the hub collar with its locking knob, the
  *  center pole and the cabinet on top. */
-function Tripod({ L, cx, footL, footR, top }: { L: StabLayout; cx: number; footL: number; footR: number; top: number }) {
+function Tripod({ L, cx, footL, footR, top, hub = 0.38 }: { L: StabLayout; cx: number; footL: number; footR: number; top: number; hub?: number }) {
+  // `hub` = where the legs join the pole. The legs keep their length, so a stand whose legs are not fully open
+  // carries its hub higher (LEG BLOCKED).
   const k = L.ts;
-  const hub = 0.38;
   const P = (x: number, y: number) => ({ x: px(L, x), y: py(L, y) });
   const h = P(cx, hub);
   const feet = [P(footL, 0), P(footR, 0)];
@@ -430,7 +431,7 @@ function Tripod({ L, cx, footL, footR, top }: { L: StabLayout; cx: number; footL
       {[...feet, front].map((f, i) => (
         <RoundedRect key={`f${i}`} x={f.x - 2.4 * k} y={f.y - 1.8 * k} width={4.8 * k} height={1.8 * k} r={0.8 * k} color="#0b0c0f" />
       ))}
-      <Tube x0={px(L, cx)} y0={py(L, 0.22)} x1={px(L, cx)} y1={py(L, top)} w={3} k={k} metal="#a9aeb7" />
+      <Tube x0={px(L, cx)} y0={py(L, hub - 0.16)} x1={px(L, cx)} y1={py(L, top)} w={3} k={k} metal="#a9aeb7" />
       <RoundedRect x={h.x - 3 * k} y={h.y - 4 * k} width={6 * k} height={8 * k} r={1.2 * k} color="#2c2f36" />
       <Circle cx={h.x + 4.4 * k} cy={h.y - 1 * k} r={1.8 * k} color="#1b1c20" />
       <RoundedRect x={px(L, cx) - 2.6 * k} y={py(L, top) - 0.5 * k} width={5.2 * k} height={4 * k} r={1 * k} color="#2c2f36" />
@@ -524,7 +525,9 @@ function SceneArt({ L, st }: { L: StabLayout; st: StabilityStageState }) {
         <Group>
           <Floor L={L} w={w} />
           <CaseSide L={L} m={{ x: 0.0, y: 0, w: 0.58, h: 0.36 }} />
-          <Tripod L={L} cx={-0.3} footL={-0.8} footR={-0.03} top={0.82} />
+          {/* the legs of a stand open together: the case stops one, so both reach only 0.27 m (0.5 m when
+              fully open) and the hub rides at 0.57 m, the same 0.63 m legs (owner answer R5, 2026-12-20) */}
+          <Tripod L={L} cx={-0.3} footL={-0.57} footR={-0.03} top={0.82} hub={0.57} />
           <Circle cx={px(L, -0.03)} cy={py(L, 0)} r={6 * k} style="stroke" strokeWidth={1.4 * k} color={colors.amber} />
         </Group>
       );
@@ -576,7 +579,7 @@ export const SCENE_WORDS: Readonly<Record<string, { tags: { text: string; x: num
   approved: { tags: [{ text: 'LEGS FULLY OPEN', x: 0.25, y: 0.5 }], line: 'APPROVED PAIRING · FIRM, LEVEL FLOOR' },
   stacked: { tags: [{ text: 'ROAD CASE', x: 0.42, y: 0.4 }], line: 'A ROAD CASE IS NOT A STAND · NO RATING' },
   // LEG BLOCKED starts just right of the pole, above the road case: the word LEG is over the circled foot.
-  leg_blocked: { tags: [{ text: 'LEG BLOCKED', x: -0.16, y: 0.52 }], line: 'ONE LEG CANNOT OPEN · A NARROWER BASE' },
+  leg_blocked: { tags: [{ text: 'LEG BLOCKED', x: -0.16, y: 0.52 }], line: 'THE LEGS CANNOT OPEN FULLY · A NARROWER BASE' },
   rack_unbraked: { tags: [{ text: 'MAY ROLL', x: 0.4, y: 0.62 }], line: 'CASTER BRAKES OFF · A SLIGHT SLOPE' },
   public: { tags: [{ text: 'AUDIENCE AREA', x: 0.25, y: 0.2 }], line: 'A LEANING SPEAKER BESIDE THE AUDIENCE' },
 };

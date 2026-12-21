@@ -12,7 +12,7 @@
  *      "Elimination" in the inspector;
  *   5. S-T-103: a cable is a "cord" (a "power lead" is a person in this app);
  *   6. S-T-048: the Lesson 7 page and plate say NO HAZARD SHOWN, and the data
- *      keeps the spec's "simulated controls addressed".
+ *      says what it shows (owner answer W3, 2026-12-20) and never "safe".
  *
  * The tour / walkthrough arrays belong to the guide writer and are not read
  * here, except by the arrow rule.
@@ -85,7 +85,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-016', 'L2', 'Decibels do not grow in even steps: each 3 dB more is about double the sound energy', 'logarithmic'],
   ['S-T-017', 'L2', 'Average the levels to about 91 dBA, so the day is under the recommended dose', 'which is under 100%'], // T4 2026-12-15: no final full stop on a choice
   // Lesson 3
-  ['S-T-021', 'L3', 'Monitor path: console, then amplifier, then listener', 'console → amplifier'],
+  ['S-T-021', 'L3', 'Monitor path: console, then transmitter, then listener', 'console → amplifier'],
   ['S-T-022', 'L3', 'the cue send (the console control that sets how much of each sound goes to that listener)', 'headphone amplifiers and cue sends all change'],
   ['S-T-023', 'L3', 'dBFS readings (digital level numbers inside the console)', 'faders and dBFS readings are not'],
   ['S-T-025', 'L3', 'the wedges (the floor monitor speakers that face the performers)', 'through the wedges. Two'],
@@ -106,7 +106,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-045', 'L7', 'its combined center of mass (the balance point of the object and everything on it)', null],
   ['S-T-046', 'L7', 'Height and extra weight up high make that balance easier to upset', 'all move that balance toward the edge'],
   ['S-T-047', 'L7', 'Outside the base: the object can no longer stay standing on its own.', 'static stability'],
-  ['S-T-048', 'L7', 'Nothing in this scene shows a hazard; simulated controls addressed.', 'hazard cue'],
+  ['S-T-048', 'L7', 'Nothing in this scene shows a hazard, so there is nothing to respond to. A real site still needs its own checks.', 'hazard cue'],
   ['S-T-050', 'L7', 'If that line lands outside the base, the object tips over and can fall on anyone beside it.', null],
   // Lesson 8
   ['S-T-053', 'L8', 'Stay clear of moving lift trucks (forklifts) and anything suspended.', 'make eye contact or talk with the operator'],
@@ -266,9 +266,10 @@ describe('safety text fixes 2026-12-14: S-T-048 Lesson 7 says what a beginner ca
     assert.ok(plate.includes("'NO HAZARD SHOWN'"));
     for (const src of [page, plate]) assert.ok(!/hazard cue/i.test(src));
   });
-  it('the approved scene keeps the spec’s "simulated controls addressed" and never reads "safe"', () => {
+  it('the approved scene says there is nothing to respond to (owner answer W3, 2026-12-20) and never reads "safe"', () => {
     const t = SCOPE.L7;
-    assert.ok(t.includes('simulated controls addressed'));
+    assert.ok(t.includes('so there is nothing to respond to'));
+    assert.ok(!t.includes('simulated controls addressed'));
     assert.ok(!/\bis (now )?safe\b/i.test(t));
   });
 });

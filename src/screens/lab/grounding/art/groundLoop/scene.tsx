@@ -35,6 +35,7 @@ import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { arrowCount, hiddenAt, pointAlong } from '../circuit/geometry';
 import { fitBox, measurePath, polylineD, splitStageFont, toScreen, type Pt } from '../sharedB/fit';
+import { oswaldWidth } from '../sharedB/textWidth';
 import { Braid, CHEVRON_PATH, ChassisMark, INK, KeyStrip, Lbl, PeMark, SwArrows, SwPair, SwPe, SwShield, mk, type KeyCellSpec } from '../sharedB/parts';
 import { CopperCoil, CoreBar, Jacket, JACKET, Knob, Led, Recess, RoundRecess, Shadow } from '../sharedB/finish';
 import { coilD } from '../shields/geometry';
@@ -42,6 +43,7 @@ import { KEY_SYMBOLS, barsLit, groundLoopModel, keyHere, partsShown, pin1ViaAudi
 import { NOISE_BARS } from '../../engine/hum';
 import {
   AUDIO,
+  minSceneH,
   AUDIO_LANE,
   BOND1,
   BOND1_AUDIO,
@@ -105,7 +107,7 @@ export function loopSummary(st: LoopStageState): string {
 
 export function GroundLoopStage({ w, h, st }: { w: number; h: number; st: LoopStageState }) {
   const ts = useStageTextScale();
-  const S = useMemo(() => splitStageFont(w, h, ts, KEY_SYMBOLS.length, st.keyItems), [w, h, ts, st.keyItems]);
+  const S = useMemo(() => splitStageFont(w, h, ts, KEY_SYMBOLS.length, st.keyItems, minSceneH(h)), [w, h, ts, st.keyItems]);
   const cells = useMemo<KeyCellSpec[]>(() => KEY_SYMBOLS.map((sym) => keyCell(sym, st.scenario, st.paths)), [st.scenario, st.paths]);
   return (
     <View style={{ width: w, height: h, backgroundColor: INK.glass }}>
@@ -120,6 +122,9 @@ export function GroundLoopStage({ w, h, st }: { w: number; h: number; st: LoopSt
     </View>
   );
 }
+
+/** The building's protective earth. Where the whole line does not fit (a short phone) it is BUILDING PE, never a cut line. */
+const EARTH_WORDS = 'BUILDING PE · ONE CONCEPTUAL PATH';
 
 function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: LoopStageState }) {
   const fit = useMemo(() => fitBox(BOX, { x: 0, y: 0, w, h }, 6 * ts), [w, h, ts]);
@@ -204,11 +209,11 @@ function LoopScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: Loo
         OUTLET
       </Lbl>
       <Lbl x={P(LABEL_AT.earth).x} y={P(LABEL_AT.earth).y} fs={fs} color={INK.pe} value width={W(190)}>
-        BUILDING PE · ONE CONCEPTUAL PATH
+        {oswaldWidth(EARTH_WORDS, fs, 0.5) <= W(190) ? EARTH_WORDS : 'BUILDING PE'}
       </Lbl>
       {viaAudio ? (
         // 9 pt, no letter spacing: 53.2 pt of words in a box 66 DU wide: one line on a 360 pt wide tall phone and up.
-        // A 320 x 568 phone's short window cuts it, like this drawing's other words there (open G-ART1-016 … -020).
+        // A 375 x 667 phone shows it whole too (owner answer R15, 2026-12-20); a 320 x 568 phone still cuts it.
         <Lbl x={P(LABEL_AT.audio).x} y={P(LABEL_AT.audio).y} fs={9 * ts} color={INK.print} width={W(AUDIO.w)} tight>
           AUDIO CIRCUIT
         </Lbl>
@@ -706,6 +711,18 @@ function keyCell(sym: KeySymbol, s: L08ScenarioId, paths: boolean): KeyCellSpec 
             <Line p1={vec(9, 4)} p2={vec(9, 0.5)} color="#9a9ea8" strokeWidth={1} />
             <RoundedRect x={7} y={4} width={6} height={7.5} r={1} color="#3a3c42" />
             <Path path={mk(arcD(10, 6, 5.5))} style="stroke" strokeWidth={0.8} color={INK.orange} />
+          </Group>
+        ),
+      };
+    case 'audio':
+      return {
+        here,
+        swatch: (
+          <Group>
+            <RoundedRect x={5} y={0.5} width={14} height={7} r={1.2} color="#16181c" />
+            <RoundedRect x={5} y={0.5} width={14} height={7} r={1.2} style="stroke" strokeWidth={0.9} color="#8a8e98" />
+            <Path path={mk('M2 11.4 L10 11.4 L10 7.5')} style="stroke" strokeWidth={1.2} strokeJoin="round" color={INK.steel} />
+            <Circle cx={10} cy={7.5} r={1.1} color={INK.steel} />
           </Group>
         ),
       };

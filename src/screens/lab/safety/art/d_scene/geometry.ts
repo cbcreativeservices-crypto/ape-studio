@@ -36,7 +36,7 @@ export type LineObj = 'exit' | 'door' | 'channel' | 'lip' | 'drape' | 'queue' | 
 
 export type Shape =
   | { kind: 'rect'; x: number; y: number; w: number; h: number; fill: string; stroke: string; dash?: true; key?: number; obj?: Obj; floor?: 'wood' | 'carpet' | 'concrete' | 'grass' }
-  | { kind: 'line'; d: string; color: string; width: number; dash?: true; key?: number; obj?: LineObj }
+  | { kind: 'line'; d: string; color: string; width: number; dash?: true; key?: number; obj?: LineObj; /** A dock edge's bumpers (y). */ bumpers?: readonly number[] }
   | { kind: 'arrow'; x1: number; y1: number; x2: number; y2: number; color: string; key?: number };
 
 export type SceneDef = { shapes: readonly Shape[]; labels: readonly FigLabel[] };
@@ -161,10 +161,17 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
   home_studio: {
     shapes: [
       { kind: 'rect', x: 14, y: 14, w: 332, h: 242, ...ROOM, obj: 'shell', floor: 'wood' },
+      // Three strips, one plugged into the next, reaching under the desk's left end (drawn before the desk, so it
+      // covers their last part), as the object's words say (owner answer R3, 2026-12-20: two were drawn, out on the
+      // floor). Each cord leaves its strip's left end and ends in its plug: the first at the wall, the second on the
+      // first strip, the third on the second.
+      { kind: 'rect', x: 72, y: 112, w: 26, h: 8, fill: '#2b1e10', stroke: '#ff8a1e', key: 1, obj: 'strip' },
+      { kind: 'rect', x: 72, y: 126, w: 26, h: 8, fill: '#2b1e10', stroke: '#ff8a1e', obj: 'strip' },
+      { kind: 'rect', x: 72, y: 140, w: 26, h: 8, fill: '#2b1e10', stroke: '#ff8a1e', obj: 'strip' },
       { kind: 'rect', x: 90, y: 112, w: 160, h: 38, fill: '#2b2418', stroke: '#cfb46a', key: 0, obj: 'desk' },
-      { kind: 'rect', x: 50, y: 214, w: 26, h: 8, fill: '#2b1e10', stroke: '#ff8a1e', key: 1, obj: 'strip' },
-      { kind: 'rect', x: 92, y: 220, w: 26, h: 8, fill: '#2b1e10', stroke: '#ff8a1e', obj: 'strip' },
-      { kind: 'line', d: 'M76 218 H84 V224 H92', color: '#ff8a1e', width: 1.6, obj: 'cord' },
+      { kind: 'line', d: 'M72 114 H20', color: '#ff8a1e', width: 1.6, obj: 'cord' },
+      { kind: 'line', d: 'M72 130 H62 V118 H75', color: '#ff8a1e', width: 1.6, obj: 'cord' },
+      { kind: 'line', d: 'M72 144 H62 V132.5 H75', color: '#ff8a1e', width: 1.6, obj: 'cord' },
       { kind: 'rect', x: 262, y: 124, w: 70, h: 58, fill: '#1a1622', stroke: '#8a7aa8', key: 2, obj: 'couch' },
       { kind: 'line', d: 'M148 256 H212', color: EXIT, width: 4, key: 3, obj: 'door' },
       { kind: 'rect', x: 318, y: 74, w: 16, h: 10, fill: '#2b2418', stroke: '#ffc64d', key: 4, obj: 'charger' },
@@ -191,19 +198,23 @@ export const SCENES: Readonly<Record<EnvironmentId, SceneDef>> = {
   },
 
   // ── Touring load-in and load-out ─────────────────────────────────────────
+  // The trailer stands REAR TO THE DOCK (owner answer R4, 2026-12-20: it stood side-on, its long side along the
+  // dock edge, inside the building). The dock edge is the building's right wall; the trailer is outside, flush to the
+  // bumpers (the plan never draws the gap: that is the object's hazard), and its front runs off the plan. At the
+  // plan's scale (the van is 44 long) a trailer is far longer than the yard shown.
   touring: {
     shapes: [
-      { kind: 'rect', x: 14, y: 14, w: 332, h: 242, ...FLOOR, obj: 'shell', floor: 'concrete' },
+      { kind: 'rect', x: 14, y: 14, w: 278, h: 242, ...FLOOR, obj: 'shell', floor: 'concrete' },
       { kind: 'line', d: 'M14 90 V128', color: EXIT, width: 4, key: 0, obj: 'exit' },
-      { kind: 'rect', x: 150, y: 190, w: 150, h: 22, fill: '#141a14', stroke: '#5bff85', dash: true, key: 1, obj: 'lane' },
+      { kind: 'rect', x: 150, y: 190, w: 136, h: 22, fill: '#141a14', stroke: '#5bff85', dash: true, key: 1, obj: 'lane' },
       { kind: 'rect', x: 190, y: 24, w: 48, h: 160, fill: '#1d1a10', stroke: '#ffc64d', dash: true, key: 2, obj: 'lane' },
       { kind: 'rect', x: 106, y: 150, w: 44, h: 34, fill: '#1d1a14', stroke: '#cfb46a', key: 3, obj: 'ramp' },
-      { kind: 'line', d: 'M312 26 V200', color: '#ff8a1e', width: 3, key: 4, obj: 'dock' },
-      { kind: 'rect', x: 314, y: 36, w: 30, h: 150, fill: '#1c1e23', stroke: '#9a9faa', key: 5, obj: 'trailer' },
+      { kind: 'line', d: 'M290 26 V214', color: '#ff8a1e', width: 3, key: 4, obj: 'dock', bumpers: [40, 64] },
+      { kind: 'rect', x: 296.4, y: 35, w: 80, h: 34, fill: '#1c1e23', stroke: '#9a9faa', key: 5, obj: 'trailer' },
       { kind: 'rect', x: 48, y: 210, w: 92, h: 42, fill: '#16181d', stroke: '#9a9ca5', dash: true, key: 6 },
       { kind: 'rect', x: 20, y: 20, w: 44, h: 20, fill: '#1c1e23', stroke: '#e6e6e6', key: 7, obj: 'van' },
     ],
-    labels: [lab(18, 150, 'STAGE DOOR', 70), lab(244, 30, 'LIFT TRUCK', 60), lab(270, 214, 'WALK', 40), lab(112, 132, 'RAMP', 40), lab(304, 204, 'DOCK', 40), lab(54, 196, 'STAGING', 80)],
+    labels: [lab(18, 150, 'STAGE DOOR', 70), { ...lab(186, 108, 'LIFT TRUCK', 60), align: 'right' }, lab(250, 214, 'WALK', 34), lab(112, 132, 'RAMP', 40), lab(260, 152, 'DOCK', 26), lab(302, 90, 'OUTSIDE', 50), lab(54, 196, 'STAGING', 80)],
   },
 };
 

@@ -36,6 +36,7 @@ export const LESSON_08: LessonDef = {
       'Laptop on its charger — second path',
       'Radio transmitter',
       'Modeled noise meter',
+      'Audio circuit (pin 1 runs into it on an older input)',
     ],
   },
   interaction: {
@@ -230,7 +231,7 @@ export const LESSON_08: LessonDef = {
       id: 'tap_susceptible',
       anchor: ['ge.08.scenario', 'ge.08.meter'],
       do: 'Tap SCENARIO and pick “Susceptible system”.',
-      notice: 'The loop is the same, but the noise meter now reads AUDIBLE HUM: a steady low hum would be heard.',
+      notice: 'Pin 1 now runs into the AUDIO CIRCUIT box, not straight to the chassis, and the noise meter reads AUDIBLE HUM: a steady low hum would be heard.',
       why: 'The design of the gear decides how much loop current becomes noise. Nothing here is a sign of an electrical hazard.',
       target: { control: 'scenario', value: 's2_susceptible' },
     },

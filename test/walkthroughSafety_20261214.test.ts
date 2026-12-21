@@ -346,7 +346,7 @@ describe('6. audit pass 2 (2026-12-14): what the second read found', () => {
     // was unlit in every state). The NOTICE still speaks of the card, in the past tense.
     assert.match(read(`${SRC}art/monitorPath/scene.tsx`), /The FEEDBACK FAULT marker is\n \* drawn LIT, steady, while the spike card is the card in hand/);
     assert.match(read(`${SRC}art/monitorPath/scene.tsx`), /<LampLens b=\{FAULT\} color=\{SA_INK\.stop\} on=\{faultLit\} \/>/);
-    assert.match(step(3, 'handle_spike').notice, /^On this card, the relative meter jumped to its top and the FEEDBACK FAULT marker lit\./);
+    assert.match(step(3, 'handle_spike').notice, /^On this card, the FEEDBACK FAULT marker lit\. The right response mutes the path before anything else\.$/);
     assert.doesNotMatch(step(3, 'handle_spike').notice, /marker is lit/);
     assert.match(read(`${SRC}data/lesson03.ts`), /'Path MUTED \/ UNMUTED tag'/);
     for (const t of ['PATH', 'LISTENER', 'ROUTING', 'TEST', 'LIMITER', 'PERFORMER']) assert.ok(tour(3, 't_status').line.includes(t), t);

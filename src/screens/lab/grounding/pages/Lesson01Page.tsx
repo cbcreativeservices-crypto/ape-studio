@@ -43,6 +43,7 @@ import { QuickChecks } from './DecisionCards';
 import { GROUNDING_WALKS } from './groundingGuides';
 import { goalLine } from './handsOnGoal';
 import { useGoalReached } from './useGoalReached';
+import { lessonGlass } from './lessonGlass';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_01;
@@ -55,12 +56,9 @@ const WALK = GROUNDING_WALKS[1];
  *  simplification said once, in plain words). */
 const MODEL_NOTE = 'A simplified model of a virtual circuit; the arrows show direction, not speed.';
 
-/** Glass height on a tall phone (the drawing and its key share it); a phone
- *  under 760 pt keeps the rack's own rule. */
-function glassHeight(winH: number): number | undefined {
-  if (!(winH >= 760)) return undefined;
-  return Math.max(290, Math.min(360, Math.round(winH * 0.42)));
-}
+/** The display's share of a tall phone (the drawing and its key share it); a short phone has its own rule
+ *  (lessonGlass). */
+const GLASS = { share: 0.42, lo: 290, hi: 360 } as const;
 
 export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost?: boolean }) {
   const [volts, setVolts] = useState<number>(START.volts);
@@ -229,9 +227,7 @@ export function Lesson01Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       <RackUnit
         stage={{
           render: (w, h) => <GroundingCircuitStage w={w} h={h} st={stageState} />,
-          size: 'L',
-          phoneHeight: glassHeight(winH),
-          minWell: 96,
+          ...lessonGlass(winH, GLASS),
           bezel,
           modelNote: MODEL_NOTE,
           fullScreen: true,

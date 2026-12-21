@@ -314,12 +314,18 @@ export type StageLayout = {
   layout: KeyLayout;
 };
 
+/** The least height the drawing keeps (px) while the glass has it: what a 360 x 800 phone already gave it, so no
+ *  tall phone changes. On a short phone the KEY shows less and scrolls more (owner answer R15, 2026-12-20). */
+export const MIN_SCENE_H = 183;
+/** … and on a short display (a phone under 760 pt tall) as much as leaves the KEY its heading and first lines. */
+export const minSceneH = (h: number): number => (h < 260 ? 205 : MIN_SCENE_H);
+
 export function stageLayout(w: number, h: number, ts: number, labels?: readonly string[]): StageLayout {
   const layout = keyLayout(w, ts, KEY_ITEMS, labels);
   // The drawing keeps at least 55 % of the glass; the key scrolls if it must.
   // Wrapped lines make the key longer, never the drawing smaller: the key
   // shows what its one-line layout would and scrolls the rest.
-  const shown = Math.min(keyLayout(w, ts, KEY_ITEMS).height, Math.max(40, h * 0.45));
+  const shown = Math.min(keyLayout(w, ts, KEY_ITEMS).height, Math.max(40, h * 0.45), Math.max(40, h - minSceneH(h)));
   return { scene: { x: 0, y: 0, w, h: h - shown }, key: { y: h - shown, need: layout.height, shown }, layout };
 }
 

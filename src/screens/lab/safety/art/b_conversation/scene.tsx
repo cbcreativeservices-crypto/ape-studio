@@ -1,15 +1,14 @@
 /**
  * Lesson 13 drawing, HOW IT LOOKS: the role badge and the speech box, the
- * reply area (three choice bars and the four parts of a good reply) and the
- * closed loop. No person, no body: the asker is a printed ID badge on its
+ * four parts of a good reply and the closed loop. No person, no body: the asker is a printed ID badge on its
  * lanyard clip, and the loop is spoken over a two-way radio drawn on its own.
  * Static.
  *
  * Art pass 2026-12-02 (the Kick Drum standard, charter §12): the badge is a
  * printed card in a clear holder (slot punch, colored header band, barcode),
  * hung from a metal clip and strap; the request is a lit speech bubble with
- * its tail toward the badge; the reply choices are printed option rows with
- * recessed radio circles; the loop arrows are round green rails with
+ * its tail toward the badge; the four parts of a good reply are numbered
+ * badges (the dummy option rows went out: owner answer R8, 2026-12-20); the loop arrows are round green rails with
  * arrowheads, around a radio (antenna, knobs, screen, grille, side key).
  * Light from the upper left, soft shadows.
  */
@@ -18,7 +17,7 @@ import { Body, Knob, MAT, Recess, RoundRecess, Vents } from '../../../grounding/
 import { BFigure, Badge, Panel } from '../b_common/BFigure';
 import { Tube } from '../b_common/kit';
 import {
-  BOX, CHOICE_Y, KEY_SWATCHES, LABELS, LOOP, LOOP_GREEN, LOOP_STEPS, MARK_LOOP, PARTS, PART_COLORS, PART_STEP, PART_Y0, REPLY, REQUEST_BLUE, ROLE, SPEECH, loopPoint, requestLabels, requestWords,
+  BOX, KEY_SWATCHES, LABELS, LOOP, LOOP_GREEN, LOOP_STEPS, MARK_LOOP, PARTS, PART_COLORS, PART_R, PART_STEP, PART_Y0, REPLY, REQUEST_BLUE, ROLE, SPEECH, loopPoint, requestLabels, requestWords,
 } from './geometry';
 
 /** An arc of the loop from one step to the next (clockwise), ending in an arrowhead. */
@@ -104,24 +103,10 @@ function Drawing({ critical }: { critical: boolean }) {
       <Line p1={vec(SPEECH.x + 10, SPEECH.y + 1.2)} p2={vec(SPEECH.x + SPEECH.w - 10, SPEECH.y + 1.2)} color="rgba(255,255,255,0.1)" strokeWidth={0.7} />
       <Path path={bubble} style="stroke" strokeWidth={1.4} strokeJoin="round" color={rim} />
 
-      {/* the reply area: three printed option rows, then the four parts of a good reply */}
+      {/* the four parts of a good reply */}
       <Panel {...REPLY} r={8} />
-      {CHOICE_Y.map((y, i) => (
-        <Group key={y}>
-          <RoundedRect x={REPLY.x + 8} y={y - 6} width={REPLY.w - 16} height={12} r={4} color="rgba(255,255,255,0.025)" />
-          <Circle cx={REPLY.x + 16} cy={y} r={4.4} color="#07080a" />
-          <Circle cx={REPLY.x + 16} cy={y} r={4} style="stroke" strokeWidth={1.2} color="#8a8e98" />
-          <Line p1={vec(REPLY.x + 13.4, y + 2.6)} p2={vec(REPLY.x + 18.6, y + 2.6)} color="rgba(255,255,255,0.12)" strokeWidth={0.5} />
-          <RoundedRect x={REPLY.x + 26} y={y - 3} width={180 - (y % 3) * 20} height={6} r={3}>
-            <LinearGradient start={vec(0, y - 3)} end={vec(0, y + 3)} colors={['#3a3e48', '#2a2d35', '#202228']} />
-          </RoundedRect>
-          <RoundedRect x={REPLY.x + 26} y={y - 3} width={(180 - (y % 3) * 20) * (0.55 + i * 0.12)} height={1.2} r={0.6} color="rgba(255,255,255,0.08)" />
-        </Group>
-      ))}
-      <Line p1={vec(REPLY.x + 8, REPLY.y + 60)} p2={vec(REPLY.x + REPLY.w - 8, REPLY.y + 60)} color="#23252b" strokeWidth={1} />
-      <Line p1={vec(REPLY.x + 8, REPLY.y + 61)} p2={vec(REPLY.x + REPLY.w - 8, REPLY.y + 61)} color="rgba(255,255,255,0.04)" strokeWidth={0.6} />
       {PARTS.map((p, i) => (
-        <Badge key={p} cx={REPLY.x + 17} cy={PART_Y0 + i * PART_STEP} r={6.5} stroke={PART_COLORS[i]} />
+        <Badge key={p} cx={REPLY.x + 20} cy={PART_Y0 + i * PART_STEP} r={PART_R} stroke={PART_COLORS[i]} />
       ))}
 
       {/* the closed loop around a radio handset */}

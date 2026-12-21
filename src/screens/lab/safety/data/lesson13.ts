@@ -30,10 +30,9 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A conversation panel: the request appears in a speech box from a supervisor, client, performer or coworker, with reply choices below. A small loop diagram shows say, repeat back, confirm.',
+      'A conversation panel: the request appears in a speech box from a supervisor, client, performer or coworker, with the four parts of a good reply below. A small loop diagram shows say, repeat back, confirm.',
     key: [
       'Request (who is asking)',
-      'Reply choices',
       'Concern named',
       'Hold or stop',
       'Safer alternative',
@@ -414,7 +413,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
     {
       id: 't_key',
       anchor: 'sa.13.key',
-      says: 'The key names the request, reply choices, the parts of a good reply, and the closed loop.',
+      says: 'The key names the request, the parts of a good reply, and the closed loop.',
     },
     {
       id: 't_replies',

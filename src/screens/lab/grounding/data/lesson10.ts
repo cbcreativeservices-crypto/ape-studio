@@ -35,6 +35,7 @@ export const LESSON_10: LessonDef = {
       'Ripple peak — 120 Hz (100 Hz)',
       'Harmonic peaks',
       'Broadband (no single peak)',
+      'Marker: one steady high frequency',
       'A — clean / B — noisy',
     ],
   },

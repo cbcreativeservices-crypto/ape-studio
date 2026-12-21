@@ -34,6 +34,7 @@ import { useDecorativeMotion } from '../../../../../features/settings/decorative
 import { useStageTextScale } from '../../../rack/stageAspect';
 import { WalkAnchor } from '../../../../../features/lab/walkthrough/WalkAnchor';
 import { Recess, ScopeGlass, Screw, Shadow } from '../sharedB/finish';
+import { oswaldWidth } from '../sharedB/textWidth';
 import type { ResistiveLoadResult } from '../../engine/idealResistiveLoad';
 import { AC_EXAMPLE_HZ, KEY_SYMBOLS, TRACE_TICK_MS, TRACE_WINDOW_MS, sig3, fmtAmps, fmtMilliamps, fmtOhms, fmtVolts, fmtWatts, type KeySymbol, type ViewId } from './model';
 import {
@@ -84,6 +85,10 @@ const INK = {
 const RED_WIRE = { base: '#c0392b', edge: '#5a140e', lite: 'rgba(255,150,135,0.55)' };
 const BLACK_WIRE = { base: '#25272c', edge: '#050506', lite: 'rgba(150,156,168,0.5)' };
 const CLIP_LEAD = { base: '#e3bf34', edge: '#5c4a08', lite: 'rgba(255,240,170,0.6)' };
+
+/** The words on the battery. Where they do not fit (a short phone) they are DC SOURCE, never a cut line; the KEY's
+ *  first line says it is a virtual source. */
+const SOURCE_WORDS = 'VIRTUAL DC SOURCE';
 
 const mk = (d: string) => Skia.Path.MakeFromSVGString(d) ?? Skia.Path.Make();
 
@@ -206,7 +211,7 @@ function CircuitScene({ w, h, ts, st }: { w: number; h: number; ts: number; st: 
             {`V = ${fmtVolts(st.volts)}`}
           </Lbl>
           <Lbl x={S(LABEL_AT.batteryNote).x} y={S(LABEL_AT.batteryNote).y} fs={9.5 * ts} color={INK.dim} width={BATTERY.w * fit.s - 8}>
-            VIRTUAL DC SOURCE
+            {oswaldWidth(SOURCE_WORDS, 9.5 * ts, 0.6) <= BATTERY.w * fit.s - 8 ? SOURCE_WORDS : 'DC SOURCE'}
           </Lbl>
         </>
       )}

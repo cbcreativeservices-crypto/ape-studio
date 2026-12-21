@@ -344,6 +344,16 @@ function keyCell(sym: KeySymbol, st: HumStageState): KeyCellSpec {
         here,
         swatch: <Path path={mk('M1 6 L2 4.5 L3 6.5 L4 5 L5 6.2 L6 4.2 L7 6.4 L8 5.1 L9 5.9 L10 4.4 L11 6.3 L12 5 L13 6.1 L14 4.6 L15 6.5 L16 5.2 L17 5.8 L18 4.3 L19 6.2 L20 5 L21 6 L22 4.8 L23 5.6')} style="stroke" strokeWidth={0.9} color={TRACE} />,
       };
+    case 'tone':
+      return {
+        here,
+        swatch: (
+          <Group>
+            <Path path={mk('M2 11 L15 11 L17 4 L19 11 L22 11')} style="stroke" strokeWidth={1} color={TRACE} />
+            <Path path={mk('M14.5 0.5 L19.5 0.5 L17 3 Z')} color={PEAK_INK.tone} />
+          </Group>
+        ),
+      };
     case 'ab':
     default:
       return { here, swatch: <Group />, letter: 'A/B', letterColor: INK.amber };

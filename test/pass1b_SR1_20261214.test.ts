@@ -242,7 +242,7 @@ describe('pass-1 redo SR1 · 2. Lesson 7, the stability drawing', () => {
   it('S-ART1-013: LEG BLOCKED sits over the circled foot, clear of the stand, the road case, the speaker and the plates', () => {
     // the scene the numbers below describe
     assert.match(SCENE, /<CaseSide L=\{L\} m=\{\{ x: 0\.0, y: 0, w: 0\.58, h: 0\.36 \}\} \/>/);
-    assert.match(SCENE, /<Tripod L=\{L\} cx=\{-0\.3\} footL=\{-0\.8\} footR=\{-0\.03\} top=\{0\.82\} \/>/);
+    assert.match(SCENE, /<Tripod L=\{L\} cx=\{-0\.3\} footL=\{-0\.57\} footR=\{-0\.03\} top=\{0\.82\} hub=\{0\.57\} \/>/);
     assert.match(SCENE, /<Circle cx=\{px\(L, -0\.03\)\} cy=\{py\(L, 0\)\} r=\{6 \* k\}/, 'the circled foot');
     const m = /leg_blocked: \{ tags: \[\{ text: 'LEG BLOCKED', x: (-?[\d.]+), y: (-?[\d.]+) \}\]/.exec(SCENE);
     assert.ok(m, 'the tag');
@@ -410,10 +410,10 @@ describe('pass-1 redo SR1 · 3. the Safety Inspector plans', () => {
 
   it('S-ART1-012: the cord (three bends) is drawn by its own case, before the straight-line early return', () => {
     const cords = Object.values(PLAN.SCENES as Record<string, { shapes: Shape[] }>).flatMap((s) => s.shapes.filter((x) => x.kind === 'line' && x.obj === 'cord'));
-    assert.equal(cords.length, 1, 'one cord in the plans (home studio)');
+    assert.equal(cords.length, 3, 'three cords in the plans (home studio: one for each strip, 2026-12-20)');
     // scene.tsx `ends` reads one straight run only
     assert.match(SCENE, /const m = \/\^M\\s\*\(\[\\d\.\]\+\)\\s\+\(\[\\d\.\]\+\)\\s\*\(\[VH\]\)\\s\*\(\[\\d\.\]\+\)\$\/\.exec\(d\.trim\(\)\);/);
-    assert.equal(/^M\s*([\d.]+)\s+([\d.]+)\s*([VH])\s*([\d.]+)$/.test(cords[0].d!.trim()), false, 'the cord bends, so `ends` returns null for it');
+    assert.equal(/^M\s*([\d.]+)\s+([\d.]+)\s*([VH])\s*([\d.]+)$/.test(cords[1].d!.trim()), false, 'the cord bends, so `ends` returns null for it');
     const view = SCENE.slice(SCENE.indexOf('function LineView('), SCENE.indexOf('function ShapeView('));
     const cordAt = view.indexOf("if (s.obj === 'cord') {");
     const earlyAt = view.indexOf('if (!e || !s.obj) return plain;');

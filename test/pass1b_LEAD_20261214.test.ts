@@ -99,9 +99,9 @@ describe('site plan words clear of the lines beside them', () => {
     assert.match(g, /x: 160, y: 96, w: 92, h: 60, fill: '#1d1a14', stroke: '#cfb46a', key: 0, obj: 'roofstage'/);
     assert.match(g, /lab\(166, 159, 'STAGE'\)/);
   });
-  it('Touring: DOCK starts right of the walking lane’s end (x 300) and under the dock edge’s end (y 200)', () => {
-    assert.match(g, /x: 150, y: 190, w: 150, h: 22, fill: '#141a14', stroke: '#5bff85', dash: true, key: 1, obj: 'lane'/);
-    assert.match(g, /lab\(304, 204, 'DOCK', 40\)/);
+  it('Touring: DOCK is inside the building, left of the dock edge (x 290), above the walking lane (y 190)', () => {
+    assert.match(g, /x: 150, y: 190, w: 136, h: 22, fill: '#141a14', stroke: '#5bff85', dash: true, key: 1, obj: 'lane'/);
+    assert.match(g, /lab\(260, 152, 'DOCK', 26\)/);
   });
 });
 

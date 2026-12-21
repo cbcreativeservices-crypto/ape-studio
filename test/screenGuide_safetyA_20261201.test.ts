@@ -152,7 +152,7 @@ describe('3. the guides quote the real names', () => {
   const COMMON = ['THE DRAWING', 'KEY', 'TRY IT', 'STOP-WORK DECISION', 'STOP WORK', 'QUICK CHECKS'];
   const NAMES: Record<string, string[]> = {
     s01_culture_risk: [...COMMON, 'THE RESPONSE', 'CREW', 'PERFORMER', 'PUBLIC', 'Heavy case beside the exit', 'A crew member offers to fix it', 'Let them'],
-    s03_monitors_audience: [...COMMON, 'MONITOR PATH', 'CONSOLE', 'IEM AMP', 'LISTENER', 'FEEDBACK FAULT', 'ROUTING', 'LIMITER', 'AUDIENCE AREA', 'SPEAKER ZONE', 'QUIET ZONE', 'STATUS · AS FOUND', 'SETTING UP', 'LISTENING', 'Starting condition', 'Verifying the signal', 'Before a test signal on stage', 'Bringing the mix up', 'Unexpected spike in the cue'],
+    s03_monitors_audience: [...COMMON, 'MONITOR PATH', 'CONSOLE', 'IEM TRANSMITTER', 'LISTENER', 'FEEDBACK FAULT', 'ROUTING', 'LIMITER', 'AUDIENCE AREA', 'SPEAKER ZONE', 'QUIET ZONE', 'STATUS · AS FOUND', 'SETTING UP', 'LISTENING', 'Starting condition', 'Verifying the signal', 'Before a test signal on stage', 'Bringing the mix up', 'Unexpected spike in the cue'],
     s04_ppe_tools: [...COMMON, 'TASK CARDS', 'TOOL CHECK', 'TOOL TRAY', 'EAR', 'FOOT', 'GLOVE', 'EYE', 'HEAD', 'VEST', 'OVERHEAD ZONE', 'ZONE', 'FLUSH CUTTER', 'UTILITY KNIFE', 'CRACKED HANDLE', 'DEFECTIVE', 'Approved overhead work zone', 'Tool check: cutting a cable tie'],
     s05_lifting: [...COMMON, 'TRUCK', 'RAMP', 'THRESHOLD', 'TIGHT CORNER', 'SET-DOWN', 'STAGE', 'CART', 'HAND TRUCK', 'CREW LEAD', 'RISER', 'PINCH', 'Microphone case, 8 kg / 18 lb', 'Transport case, 110 kg / 243 lb', 'Team lift onto a riser'],
     s06_slips_trips: [...COMMON, 'BEFORE', 'AFTER', 'ROUTE CHECK', 'PUBLIC CORRIDOR', 'CABLE ACROSS AISLE', 'PROPOSED REROUTE', 'EXIT', 'WET', 'OPEN PANEL', 'STEP-FREE ROUTE', 'ENTRANCE', 'AISLE', 'BLOCKS EXIT', 'BLOCKS ACCESS', 'CLEAR', 'Cases stacked in front of an exit', 'A reroute that crosses the exit'],
@@ -365,7 +365,7 @@ describe('6. wiring and the stop rules', () => {
     // `!c.cautious` is the Grounding lab's flag for a careful wrong answer (audit pass 2, G2-007); no Safety choice sets it.
     assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(D, /STOP-WORK DECISION/);
-    assert.match(D, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
+    assert.match(D, /<Text style=\{styles\.stopText\}>\{whyInStopBox\(c\.why\)\}<\/Text>/);
     assert.doesNotMatch(D.slice(D.indexOf('function ChoiceList'), D.indexOf('function CheckCard')), /disabled=\{(?!closed)/, 'a wrong pick never locks');
     // every critical card in group A has at least one choice that is wrong
     for (const x of LESSONS) for (const c of cardsOf(x.L).filter((k) => k.critical)) assert.ok(c.choices.some((ch) => ch.id !== c.correctId), c.id);

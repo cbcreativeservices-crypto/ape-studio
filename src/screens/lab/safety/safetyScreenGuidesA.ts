@@ -59,7 +59,7 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
       start: 'Look at the status tags on THE DRAWING: STATUS · AS FOUND. Then answer “Starting condition”, the first card under TRY IT, and watch the tags change.',
     },
     seeing: [
-      'THE DRAWING: the MONITOR PATH from the CONSOLE through the IEM AMP to the LISTENER, a relative output meter from LOW to HIGH, and a FEEDBACK FAULT marker that is lit only on the card “Unexpected spike in the cue”.',
+      'THE DRAWING: the MONITOR PATH from the CONSOLE through the IEM TRANSMITTER to the LISTENER, a relative output meter from LOW to HIGH, and a FEEDBACK FAULT marker that is lit only on the card “Unexpected spike in the cue”.',
       'Six status tags: PATH, LISTENER, ROUTING, TEST, LIMITER and PERFORMER. Below, the AUDIENCE AREA: speakers, SPEAKER ZONE, audience and QUIET ZONE. The KEY names every part.',
     ],
     control: [
@@ -87,10 +87,10 @@ export const SAFETY_SCREEN_GUIDES_A: Readonly<Record<SafetyGroupAGuideKey, Scree
   s04_ppe_tools: {
     intro: {
       learning: 'Why protective equipment comes after the task is controlled, how it must match the hazard and fit, and how to choose, check and retire a cutting tool.',
-      start: 'Look at THE DRAWING: six task panels, each with its controls listed first and its PPE second, and the TOOL TRAY. Then answer the first of the TASK CARDS.',
+      start: 'Look at THE DRAWING: six task panels, still empty, and the TOOL TRAY. Then answer the first of the TASK CARDS and watch its panel fill in.',
     },
     seeing: [
-      'THE DRAWING: six task panels. Each lists its task controls first, beside a check box, and its protective equipment second as chips: EAR, FOOT, GLOVE, EYE, HEAD and VEST.',
+      'THE DRAWING: six task panels. Once its card is answered correctly, a panel lists its task controls first, beside a check mark, and its protective equipment second as chips: EAR, FOOT, GLOVE, EYE, HEAD and VEST.',
       'The OVERHEAD ZONE panel shows the dashed exclusion ZONE. Below, the TOOL TRAY: a FLUSH CUTTER, a UTILITY KNIFE and a cutter with a CRACKED HANDLE and a DEFECTIVE tag. The KEY names each one.',
     ],
     control: [

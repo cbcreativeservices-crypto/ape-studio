@@ -28,6 +28,11 @@ import type { Pt, Rect } from '../sharedB/fit.ts';
 import type { LoopId } from './model.ts';
 
 export const BOX = { w: 340, h: 214 } as const;
+/** The least height the drawing keeps (px) while the glass has it: what a 360 x 800 phone already gave it, so no
+ *  tall phone changes. On a short phone the KEY shows less and scrolls more (owner answer R15, 2026-12-20). */
+export const MIN_SCENE_H = 183;
+/** … and on a short display (a phone under 760 pt tall) as much as leaves the KEY its heading and first lines. */
+export const minSceneH = (h: number): number => (h < 260 ? 205 : MIN_SCENE_H);
 
 export const METER: Rect = { x: 8, y: 2, w: 146, h: 40 };
 

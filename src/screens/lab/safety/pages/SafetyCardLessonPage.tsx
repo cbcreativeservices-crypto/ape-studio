@@ -51,6 +51,7 @@ import { RehearsalRoomFigure } from '../art/rehearsalRoom/scene';
 import { MonitorPathFigure } from '../art/monitorPath/scene';
 import { SPIKE_CARD, monitorRight } from '../art/monitorPath/geometry';
 import { PpePanelsFigure } from '../art/ppePanels/scene';
+import { panelsRight } from '../art/ppePanels/geometry';
 import { LoadInFigure } from '../art/loadIn/scene';
 import { VenuePlanFigure } from '../art/venuePlan/scene';
 import { DockRouteFigure } from '../art/dockRoute/scene';
@@ -255,7 +256,15 @@ export function SafetyLesson04Page({ ctx, walkHost = false }: PageProps) {
       lesson={L}
       layout={SA04_LAYOUT}
       walk={WALK_04}
-      figure={() => <PpePanelsFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} />}
+      figure={(answers) => {
+        // a panel fills in only once its card is answered right (owner answer R7, 2026-12-20)
+        const cards = lessonCards(L);
+        const right = panelsRight((id) => {
+          const c = cards.find((x) => x.id === id);
+          return !!c && isRight(answers, c.id, c.correctId);
+        });
+        return <PpePanelsFigure keyItems={L.figure.key} a11yLabel={L.figure.caption} right={right} />;
+      }}
     />
   );
 }

@@ -382,7 +382,6 @@ describe('A6 and C4: the two site plans', () => {
 // ── F2 and F5 ───────────────────────────────────────────────────────────────
 describe('F2: the drawings of Lessons 4, 5 and 8 are built once', () => {
   for (const [file, name] of [
-    ['art/ppePanels/scene.tsx', 'PpePanelsFigure'],
     ['art/loadIn/scene.tsx', 'LoadInFigure'],
     ['art/dockRoute/scene.tsx', 'DockRouteFigure'],
   ] as const) {
@@ -394,6 +393,15 @@ describe('F2: the drawings of Lessons 4, 5 and 8 are built once', () => {
       assert.ok(!SCENE.includes('draw={() => <Drawing'));
     });
   }
+
+  it('PpePanelsFigure: the scene is still one element; it redraws only when a panel’s card is answered right (owner answer R7, 2026-12-20)', () => {
+    const SCENE = src('art/ppePanels/scene.tsx');
+    assert.ok(SCENE.includes('const DRAWING = <Drawing />;\n'));
+    assert.ok(SCENE.includes('export const PpePanelsFigure = memo(function PpePanelsFigure('));
+    assert.ok(SCENE.includes('      draw={drawScene}\n'));
+    assert.match(SCENE, /const drawScene = useCallback\([\s\S]{0,160}\{DRAWING\}\s*<Answered right=\{right\} \/>[\s\S]{0,60}\[right\],/);
+    assert.match(SCENE, /right: PanelsRight \}/, 'one short string, so memo can compare it');
+  });
 
   it('the page hands Lesson 5 its card titles as one constant, so the skip really happens', () => {
     const PAGE = src('pages/SafetyCardLessonPage.tsx');

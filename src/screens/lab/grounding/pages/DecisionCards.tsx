@@ -53,6 +53,7 @@ import { SWATCH_W, swatchColumn } from '../art/figureKey/swatchColumn';
 
 export type { FigLabel };
 import { cardAnchor, choicesAnchor, entryAnchor, type PickLayout, type StackLayout } from './cardWalk';
+import { whyInStopBox } from './stopBoxText';
 
 type AnchorName = `${string}.${string}`;
 const MIN_PT = 9;
@@ -220,7 +221,7 @@ function ChoiceList({
                     <StopGlyph size={15} />
                     <Text style={styles.stopHead}>STOP WORK</Text>
                   </View>
-                  <Text style={styles.stopText}>{c.why}</Text>
+                  <Text style={styles.stopText}>{whyInStopBox(c.why)}</Text>
                 </View>
               ) : (
                 <Text style={[styles.why, isRightChoice ? styles.whyRight : picked ? styles.whyWrong : null]} accessibilityLiveRegion={last === c.id ? 'polite' : 'none'}>

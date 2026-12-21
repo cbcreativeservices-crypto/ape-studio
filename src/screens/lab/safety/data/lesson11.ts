@@ -49,7 +49,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         id: 's11_card_display',
         title: 'Studio: the low display',
         details: [
-          'An editor works with the display flat on the desk, well below eye level, and leans forward to read it.',
+          'An editor works with a display that sits too low, well below eye level, and leans forward to read it.',
           'By mid-afternoon their neck feels stiff.',
         ],
         choices: [
@@ -346,7 +346,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       id: 'open_display',
       anchor: 'sa.11.workstation',
       do: 'Open “Studio: the low display”.',
-      notice: 'On this card, the editor leans forward to read a display that lies flat on the desk.',
+      notice: 'On this card, the editor leans forward to read a display that sits too low.',
       why: 'Raising the display removes the cause of the strain.',
       target: { control: 'card', value: 's11_card_display' },
       showMe: false,

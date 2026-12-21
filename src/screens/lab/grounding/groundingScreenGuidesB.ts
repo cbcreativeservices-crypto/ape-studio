@@ -73,7 +73,7 @@ export const GROUNDING_SCREEN_GUIDES_B: Partial<Record<LessonId, ScreenGuide>> =
       'Below the lesson text: three QUICK CHECKS, then NEXT at the end of the page.',
     ],
     changes: [
-      'Healthy to Susceptible: the same loop, but an older input design lets shield current in, so the meter rises to AUDIBLE HUM.',
+      'Healthy to Susceptible: pin 1 now runs into the speaker’s AUDIO CIRCUIT instead of straight to the chassis, so shield current gets in and the meter rises to AUDIBLE HUM.',
       'The isolator breaks the shield path in the cable (LOOP BROKEN HERE), and both PE lines stay.',
       'A second path or a radio brings noise back: SOME HUM REMAINS or RADIO BUZZ.',
     ],

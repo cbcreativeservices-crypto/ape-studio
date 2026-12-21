@@ -39,7 +39,7 @@ export const SAFETY_SCREEN_GUIDES_D: Readonly<Record<GroupDGuideKey, ScreenGuide
       'A critical hazard left unaddressed, or an unsafe action on a normal item, opens a STOP WORK box with the lesson that teaches it.',
     ],
     teaches: [
-      'Inspected is not corrected: a hazard counts only once a fitting control is chosen and the work does not just proceed.',
+      'Inspected is not corrected: a hazard counts only once a fitting control is chosen and the decision fits: never Proceed, and an emergency needs Emergency.',
       'Some controls belong to a qualified person, so they stay pending until that person confirms them.',
       'Normal items need no action, and PPE alone never clears a major hazard.',
     ],

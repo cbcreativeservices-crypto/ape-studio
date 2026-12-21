@@ -37,6 +37,7 @@ import { LessonEnd, LessonReading, NowBox, TryIt, partStyles } from './groupBPar
 import { GROUNDING_WALKS } from './groundingGuides';
 import { goalLine } from './handsOnGoal';
 import { useGoalReached } from './useGoalReached';
+import { lessonGlass } from './lessonGlass';
 
 type Sim = Extract<Interaction, { kind: 'simulator' }>;
 const L = LESSON_08;
@@ -57,10 +58,9 @@ const SHORT: Readonly<Record<L08ScenarioId, string>> = {
   s5_rf: 'RADIO',
 };
 
-function glassHeight(winH: number): number | undefined {
-  if (!(winH >= 760)) return undefined;
-  return Math.max(290, Math.min(360, Math.round(winH * 0.42)));
-}
+/** The display's share of a tall phone (the drawing and its key share it); a short phone has its own rule
+ *  (lessonGlass). */
+const GLASS = { share: 0.42, lo: 290, hi: 360 } as const;
 
 const asScenario = (v: unknown): L08ScenarioId | null => (typeof v === 'string' && (L08_SCENARIOS as readonly string[]).includes(v) ? (v as L08ScenarioId) : null);
 
@@ -139,9 +139,7 @@ export function Lesson08Page({ ctx, walkHost = false }: { ctx: PageCtx; walkHost
       <RackUnit
         stage={{
           render: (w, h) => <GroundLoopStage w={w} h={h} st={stageState} />,
-          size: 'L',
-          phoneHeight: glassHeight(winH),
-          minWell: 96,
+          ...lessonGlass(winH, GLASS),
           bezel,
           modelNote: MODEL_NOTE,
           fullScreen: true,

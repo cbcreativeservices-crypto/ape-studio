@@ -62,8 +62,8 @@ export function conductorsShown(s: L08ScenarioId): ConductorId[] {
 
 /* ── the drawing's KEY: exactly the lesson's figure.key, in its order ─────── */
 
-export type KeySymbol = 'mixer' | 'speaker' | 'pe' | 'pair' | 'shield' | 'loop' | 'isolator' | 'laptop' | 'radio' | 'meter';
-export const KEY_SYMBOLS: readonly KeySymbol[] = ['mixer', 'speaker', 'pe', 'pair', 'shield', 'loop', 'isolator', 'laptop', 'radio', 'meter'];
+export type KeySymbol = 'mixer' | 'speaker' | 'pe' | 'pair' | 'shield' | 'loop' | 'isolator' | 'laptop' | 'radio' | 'meter' | 'audio';
+export const KEY_SYMBOLS: readonly KeySymbol[] = ['mixer', 'speaker', 'pe', 'pair', 'shield', 'loop', 'isolator', 'laptop', 'radio', 'meter', 'audio'];
 
 export function keyHere(sym: KeySymbol, s: L08ScenarioId, paths: boolean): boolean {
   const st = L08_SETUP[s];
@@ -76,6 +76,9 @@ export function keyHere(sym: KeySymbol, s: L08ScenarioId, paths: boolean): boole
       return st.laptopUsb;
     case 'radio':
       return st.radio;
+    // the AUDIO CIRCUIT box is drawn only where pin 1 runs into it (owner answer N2, 2026-12-20)
+    case 'audio':
+      return pin1ViaAudio(s);
     default:
       return true;
   }

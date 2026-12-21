@@ -118,7 +118,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
         id: 'scene_approved',
         label: 'Approved stand and speaker',
         caption:
-          'A stand and speaker pairing the maker approves, on a firm, level floor, with its legs fully open and clear. Nothing in this scene shows a hazard; simulated controls addressed. A real site still needs its own checks.',
+          'A stand and speaker pairing the maker approves, on a firm, level floor, with its legs fully open and clear. Nothing in this scene shows a hazard, so there is nothing to respond to. A real site still needs its own checks.',
       },
       {
         id: 'scene_stacked',
@@ -129,7 +129,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       {
         id: 'scene_leg_blocked',
         label: 'Stand leg blocked',
-        caption: 'One stand leg cannot open fully because a case is in the way, so the real base is narrower than designed.',
+        caption: 'A case is in the way of one leg. The legs of a stand open together, so none of them opens fully, and the real base is narrower than designed.',
         alert: 'HOLD. Restrict the area and have the stand set up correctly.',
       },
       {

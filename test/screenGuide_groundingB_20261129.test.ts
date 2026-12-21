@@ -278,8 +278,12 @@ describe('7. the drawings the guides describe', () => {
     assert.equal(SH.KEY_SYMBOLS[5], 'shell');
     assert.match(LESSON_08.figure.key[9], /meter/i);
     assert.equal(GL.KEY_SYMBOLS[9], 'meter');
-    assert.match(LESSON_10.figure.key[7], /A — clean/);
-    assert.equal(HS.KEY_SYMBOLS[7], 'ab');
+    assert.match(LESSON_08.figure.key[10], /^Audio circuit/);
+    assert.equal(GL.KEY_SYMBOLS[10], 'audio');
+    assert.match(LESSON_10.figure.key[7], /^Marker: one steady high frequency$/);
+    assert.equal(HS.KEY_SYMBOLS[7], 'tone');
+    assert.match(LESSON_10.figure.key[8], /A — clean/);
+    assert.equal(HS.KEY_SYMBOLS[8], 'ab');
   });
 
   it('L7 XLR: pin 1 shield, pin 2 positive, pin 3 negative; both faces from the mating face, the female the mirror of the male', () => {

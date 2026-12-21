@@ -86,7 +86,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-002', 13, 'Long arguments lose time, and the crew stays out in the open while lightning is nearby.', "why: 'Long arguments lose time. Point"],
   // 009: the three responses are the drawing's tags
   ['S-TXT2-009', 10, 'For each item, choose what to do. The drawing then tags the item: routine use within the maker', 'For each item, choose the response:'],
-  ['S-TXT2-009', 10, 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, remove from use and notify, or emergency response.', 'There are three responses: routine use as the maker intends'],
+  ['S-TXT2-009', 10, 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, no use and notify, or emergency response.', 'There are three responses: routine use as the maker intends'],
   // 010: what a stop-work card does differently
   ['S-TXT2-010', 9, 'On those scenes a wrong answer is shown in a STOP WORK box.', 'On those scenes every choice is explained in full.'],
   ['S-TXT2-010', 10, 'On those items a wrong answer is shown in a STOP WORK box.', 'On those items every choice is explained in full.'],

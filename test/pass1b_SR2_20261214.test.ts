@@ -556,7 +556,6 @@ describe('Lead: the pages hand the drawings the right answers; the keys show wha
     assert.match(types, /kind: 'line';[^}]*under\?: string/);
     assert.match(read('src/screens/lab/grounding/pages/DecisionCards.tsx'), /case 'dots': \{/);
     assert.ok(read('src/screens/lab/safety/art/b_scenes/geometry.ts').includes("{ kind: 'line', color: CUE_ORANGE, dash: true, under: '#f2f2ee' }"));
-    assert.ok(read('src/screens/lab/safety/art/b_conversation/geometry.ts').includes("{ kind: 'dots', color: '#8a8e98', n: 3 }"));
     assert.ok(!read('src/screens/lab/safety/art/b_conversation/geometry.ts').includes('○'));
     for (const f of ['loadIn', 'dockRoute']) assert.ok(read(`src/screens/lab/safety/art/${f}/geometry.ts`).includes("{ kind: 'dots', color: SA_INK.lead, fill: true }"), f);
     const venue = read('src/screens/lab/safety/art/venuePlan/geometry.ts');

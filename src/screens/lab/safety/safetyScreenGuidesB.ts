@@ -154,7 +154,7 @@ export const SAFETY_SCREEN_GUIDES_B: Readonly<Record<SafetyGroupBGuideKey, Scree
       start: 'Open the manager’s request to move the console from REQUESTS · OPEN ONE under TRY IT. The request appears in the speech box on THE DRAWING.',
     },
     seeing: [
-      'THE DRAWING: WHO is asking and their REQUEST in a speech box, the REPLY CHOICES · UNDER TRY IT, and A GOOD REPLY: four numbered parts.',
+      'THE DRAWING: WHO is asking and their REQUEST in a speech box, and A GOOD REPLY: four numbered parts.',
       'On the right, the CLOSED LOOP: SAY IT, REPEAT BACK, CONFIRM. No person is drawn and no gear is handled.',
     ],
     control: [

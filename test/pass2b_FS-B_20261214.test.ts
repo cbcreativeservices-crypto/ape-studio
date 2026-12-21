@@ -250,7 +250,7 @@ describe('X2-005: Lessons 9 and 10 print curly quotes', () => {
       [9, '“It has not fallen yet” is not a check.', '"It has not fallen yet" is not a check.'],
       [9, 'the rigger “probably checked it”.', 'the rigger "probably checked it".'],
       [9, '“Probably checked” is not verified approval.', '"Probably checked" is not verified approval.'],
-      [10, 'routine use within the maker’s guidance, remove from use and notify', "routine use within the maker\\'s guidance"],
+      [10, 'routine use within the maker’s guidance, no use and notify', "routine use within the maker\\'s guidance"],
       [10, 'threaten people’s lives.', "threaten people\\'s lives."],
       [10, 'Never remove or work around another person’s lock or tag.', "another person\\'s lock or tag"],
       [10, 'never use it “just for today”.', 'never use it "just for today".'],

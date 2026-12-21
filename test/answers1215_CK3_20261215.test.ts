@@ -74,7 +74,7 @@ describe('H1, H2, L7: learner lines made true', () => {
   it('H2: Lesson 11’s two studio NOTICE lines speak of the card, as steps 3 and 4 do', () => {
     const L11 = read(`${SA}data/lesson11.ts`);
     assert.ok(L11.includes("notice: 'On this card, the controller the engineer uses most sits outside the reach area.'"));
-    assert.ok(L11.includes("notice: 'On this card, the editor leans forward to read a display that lies flat on the desk.'"));
+    assert.ok(L11.includes("notice: 'On this card, the editor leans forward to read a display that sits too low.'"));
   });
   it('L7: a wrong item points at what the result really shows', () => {
     const P = read(`${SA}pages/SafetyAssessmentPage.tsx`);

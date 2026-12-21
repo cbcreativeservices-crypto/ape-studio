@@ -329,7 +329,7 @@ describe('6. wiring and the stop rules', () => {
     const D = code(`${GP}pages/DecisionCards.tsx`);
     assert.match(D, /const stop = !isRightChoice && !c\.cautious && \(critical \|\| !!c\.dangerous\);/);
     assert.match(D, /STOP-WORK DECISION/);
-    assert.match(D, /<Text style=\{styles\.stopText\}>\{c\.why\}<\/Text>/);
+    assert.match(D, /<Text style=\{styles\.stopText\}>\{whyInStopBox\(c\.why\)\}<\/Text>/);
   });
   it('the lesson marks itself done only when every quick check is right; no credit call yet', () => {
     const D = code(`${GP}pages/DecisionCards.tsx`);

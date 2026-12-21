@@ -32,9 +32,9 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
   ],
   figure: {
     caption:
-      'A schematic monitor console page: a monitor path from the console through a headphone or IEM amplifier to a listener shown as a box labeled LISTENER, with an in-ear pack and earphones drawn inside it. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
+      'A schematic monitor console page: a monitor path from the console through an IEM (in-ear monitor) transmitter to a listener shown as a box labeled LISTENER, with an in-ear pack and earphones drawn inside it. Status tags show each part of the state, and a relative level meter (a visual model, not a sound level) sits beside the output. A second panel shows an audience area in front of speakers.',
     key: [
-      'Monitor path: console, then amplifier, then listener',
+      'Monitor path: console, then transmitter, then listener',
       'Path MUTED / UNMUTED tag',
       'Listener WEARING / NOT WEARING tag',
       'Routing VERIFIED / UNVERIFIED tag',
@@ -367,7 +367,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
     {
       id: 't_path',
       anchor: 'sa.03.path',
-      says: 'The monitor path runs from CONSOLE through IEM AMP (the in-ear monitor amplifier) to LISTENER, the person who wears the earpieces.',
+      says: 'The monitor path runs from CONSOLE through IEM TRANSMITTER (IEM means in-ear monitor; it sends the mix by radio) to LISTENER, the person who wears the earpieces.',
     },
     {
       id: 't_key',
@@ -419,7 +419,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
       id: 'handle_spike',
       anchor: ['sa.03.card_spike', 'sa.03.alert'],
       do: 'On the card “Unexpected spike in the cue”, pick the response that fits.',
-      notice: 'On this card, the relative meter jumped to its top and the FEEDBACK FAULT marker lit. The right response mutes the path before anything else.',
+      notice: 'On this card, the FEEDBACK FAULT marker lit. The right response mutes the path before anything else.',
       why: 'The path is muted first. It is unmuted only after the cause is found and the path is verified again.',
       target: { control: 's03_card_spike', value: 'c_mute_verify' },
       showMe: false,

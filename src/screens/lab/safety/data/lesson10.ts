@@ -34,7 +34,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       'A rack and stage area with eleven numbered items: a keyboard power supply, a bass amp plug, a speaker cord, a vocal mic, a distribution box, a breaker panel, a power amp, an amp rack giving off smoke, a battery pack, a locked and tagged switch, and a metal rack with a damaged cord against it. Each item gets one of three response tags.',
     key: [
       'Routine use (within the maker’s guidance)',
-      'Remove from use and notify',
+      'No use and notify',
       'Emergency response',
       'Stop-work symbol',
       'Ground pin (present or missing)',
@@ -45,7 +45,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     kind: 'cards',
     unit: 's10_task',
     intro:
-      'For each item, choose what to do. The drawing then tags the item: routine use within the maker’s guidance, remove from use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
+      'For each item, choose what to do. The drawing then tags the item: routine use within the maker’s guidance, no use and notify, or emergency response. When a person is in danger, people come before equipment, every time.',
     cards: [
       {
         id: 's10_card_class2',
@@ -480,7 +480,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
     {
       id: 't_responses',
       anchor: 'sa.10.items',
-      says: 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, remove from use and notify, or emergency response.',
+      says: 'The drawing tags each item with one of three responses once its card is answered correctly: routine use within the maker’s guidance, no use and notify, or emergency response.',
     },
     {
       id: 't_stop_work',
