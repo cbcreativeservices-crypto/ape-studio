@@ -367,7 +367,7 @@ const V: [string, string, Record<string, unknown>, Record<string, number> | stri
   // ── rackheat
   ['rackheat', 'heatLoad', { watts: 800, mains: 120, dTempF: 10 }, { 'AC CURRENT': 800 / 120, 'HEAT OUTPUT (BTU/hr)': 800 * BTU, 'COOLING AIRFLOW (CFM)': 800 * BTU / 10.8 }],
   ['rackheat', 'heatLoad', { watts: 1, mains: 230, dTempF: 1 }, { 'HEAT OUTPUT (BTU/hr)': BTU }],
-  ['rackheat', 'safeLoad', { breaker: 15, mains: 120 }, { 'SAFE CONTINUOUS POWER (80%)': 1440, 'ABSOLUTE MAX POWER': 1800 }],
+  ['rackheat', 'safeLoad', { breaker: 15, mains: 120 }, { 'CONTINUOUS-LOAD LIMIT (80%)': 1440, 'ABSOLUTE MAX POWER': 1800 }],
   ['rackheat', 'safeLoad', { breaker: 20, mains: 230 }, { 'SAFE CONTINUOUS CURRENT': 16 }],
   // ── complexz
   ['complexz', 'impedance', { r: 8, indmH: 1, capuF: 10, f: 1000 }, { 'IMPEDANCE MAGNITUDE |Z|': sq(64 + pw(2 * PI - 1 / (2 * PI * 1000 * 1e-5), 2)), 'PHASE ANGLE': Math.atan2(2 * PI - 1 / (2 * PI * 0.01), 8) * 180 / PI }],

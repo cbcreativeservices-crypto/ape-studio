@@ -250,11 +250,44 @@ export function OverheadFixture({ b, chordY }: { b: Box; chordY: number }) {
 
 /* ── seating and aisles ─────────────────────────────────────────────────── */
 
+/** A closed rounded box as SVG path text. */
+const boxD = (x: number, y: number, w: number, h: number, r: number) =>
+  `M${f2(x + r)} ${f2(y)} h${f2(w - 2 * r)} a${r} ${r} 0 0 1 ${r} ${r} v${f2(h - 2 * r)} a${r} ${r} 0 0 1 ${-r} ${r} h${f2(2 * r - w)} a${r} ${r} 0 0 1 ${-r} ${-r} v${f2(2 * r - h)} a${r} ${r} 0 0 1 ${r} ${-r} Z `;
+
 /** A row of theater seats in plan, facing up (toward the stage): each seat a
- *  cushion with its back along the lower edge and an arm divider between. */
-export function SeatRow({ b, pitch = 9.4 }: { b: Box; pitch?: number }) {
+ *  cushion with its back along the lower edge and an arm divider between.
+ *  `fast`: the Lesson 1 room (owner answers F5 and N9, 2026-12-20). */
+export function SeatRow({ b, pitch = 9.4, fast = false }: { b: Box; pitch?: number; fast?: boolean }) {
   const n = Math.max(1, Math.floor(b.w / pitch));
   const sw = b.w / n;
+  if (fast) {
+    // F5 (Lesson 1 speed-up): the whole row as four shapes (every cushion, every back, every highlight, every
+    // arm divider) instead of four per seat, and a shadow with no blur.
+    let cushions = '';
+    let backs = '';
+    let shine = '';
+    let arms = '';
+    for (let i = 0; i < n; i++) {
+      const x = b.x + i * sw;
+      cushions += boxD(x + 0.9, b.y, sw - 1.8, b.h * 0.66, 1.6);
+      backs += boxD(x + 0.5, b.y + b.h * 0.62, sw - 1, b.h * 0.38, 1.2);
+      shine += `M${f2(x + 1.2)} ${f2(b.y + 0.5)} H${f2(x + sw - 1.2)} `;
+      if (i > 0) arms += `M${f2(x - 0.45)} ${f2(b.y + 0.6)} h0.9 v${f2(b.h - 1)} h-0.9 Z `;
+    }
+    return (
+      <Group>
+        <RoundedRect x={b.x + 0.8} y={b.y + 1.2} width={b.w} height={b.h} r={1.5} color="rgba(0,0,0,0.42)" />
+        <Path path={mkP(cushions)}>
+          <LinearGradient start={vec(b.x, b.y)} end={vec(b.x, b.y + b.h * 0.66)} colors={['#3a3e47', '#2a2d34']} />
+        </Path>
+        <Path path={mkP(backs)}>
+          <LinearGradient start={vec(b.x, b.y + b.h * 0.62)} end={vec(b.x, b.y + b.h)} colors={['#464a54', '#1e2026']} />
+        </Path>
+        <Path path={mkP(shine)} style="stroke" strokeWidth={0.4} color="rgba(255,255,255,0.12)" />
+        {arms ? <Path path={mkP(arms)} color="#121318" /> : null}
+      </Group>
+    );
+  }
   const out: ReactNode[] = [];
   for (let i = 0; i < n; i++) {
     const x = b.x + i * sw;
@@ -281,7 +314,7 @@ export function SeatRow({ b, pitch = 9.4 }: { b: Box; pitch?: number }) {
 
 /** An aisle runner in plan: the KEY's blue-gray carpet with a woven texture,
  *  its bound edges and the low aisle lights set into the seat ends. */
-export function AisleRunner({ b, lights = true }: { b: Box; lights?: boolean }) {
+export function AisleRunner({ b, lights = true, fast = false }: { b: Box; lights?: boolean; fast?: boolean }) {
   let weave = '';
   for (let t = -b.h; t < b.w; t += 3.4) weave += `M${f2(b.x + Math.max(0, t))} ${f2(b.y + Math.max(0, -t))} L${f2(b.x + Math.min(b.w, t + b.h))} ${f2(b.y + Math.min(b.h, b.w - t))} `;
   const dots: ReactNode[] = [];
@@ -290,9 +323,16 @@ export function AisleRunner({ b, lights = true }: { b: Box; lights?: boolean }) 
       for (const x of [b.x + 2.4, b.x + b.w - 2.4]) {
         dots.push(
           <Group key={`${x}-${y}`}>
-            <Circle cx={x} cy={y} r={3.2} color="rgba(190,214,255,0.16)">
-              <BlurMask blur={2} style="normal" />
-            </Circle>
+            {fast ? (
+              // F5: the glow as a soft-edged gradient disc, no blur pass
+              <Circle cx={x} cy={y} r={4.4}>
+                <RadialGradient c={vec(x, y)} r={4.4} colors={['rgba(190,214,255,0.17)', 'rgba(190,214,255,0.08)', 'rgba(190,214,255,0)']} />
+              </Circle>
+            ) : (
+              <Circle cx={x} cy={y} r={3.2} color="rgba(190,214,255,0.16)">
+                <BlurMask blur={2} style="normal" />
+              </Circle>
+            )}
             <Circle cx={x} cy={y} r={0.9} color="#d7e4ff" />
           </Group>,
         );

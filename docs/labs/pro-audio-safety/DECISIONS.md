@@ -21,7 +21,7 @@ Each is a one-line change if the owner rules otherwise.
 | S8 | Activation | Same as Grounding: server row added inactive first, switched on only when every supported app version can open the lab. |
 | S9 | Standards names | Not in learner text, except where the spec needs the model's label in optional "More detail" (the exposure model is "a recommended occupational exposure model, not a legal compliance meter"). |
 | S10 | People in scenes | No person drawn touching a hazard; hands parked; people shown as the existing figures standing clear, or as text. |
-| S11 | Reviewers | Owner + audio-expert and cognitive reviews (house rule) + the spec's domain reviewers (occupational safety, hearing conservation, electrical/rigging/event safety, emergency response) before release. Owner to name them. |
+| S11 | Reviewers | Owner + audio-expert and cognitive reviews (house rule) + the spec's domain reviewers (occupational safety, hearing conservation, electrical/rigging/event safety, emergency response) before release. **ANSWERED 2026-12-20: the owner reviews the lab himself** (checklist: Downloads/2026-12-20_SAFETY_LAB_CRITICAL_STATEMENTS_CHECKLIST.html). OPEN: the owner's answers on it. |
 | S12 | Poster / checklist | The spec's "Ten principles" and pre-production checklist ship as in-lab reference pages using the spec's proposed copy, PAUSED for the owner's wording review. |
 
 Build approach: reuse the Grounding lab's types, card component, page frame, tests and checker routine; Lesson 2's

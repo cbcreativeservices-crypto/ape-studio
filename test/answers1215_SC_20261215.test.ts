@@ -19,7 +19,7 @@
  *   A6  Lesson 15, House of Worship: badge A stands clear of badge D.
  *   C4  Lesson 15, Commercial Installation: the table is under the speaker.
  *   F2  Lessons 4, 5 and 8: the drawing is built once (no visible change).
- *   F5  Lesson 1: the look is unchanged until the owner decides.
+ *   F5  Lesson 1: the faster drawing (applied 2026-12-20, owner answer N9).
  *   also: two stale guide lines, the guide line after B5, a type narrowing.
  *
  * Source is read as text with line endings normalised (Windows checkouts are
@@ -27,7 +27,6 @@
  * functions pinned by behaviour are cut out of the source and run here.
  */
 import assert from 'node:assert/strict';
-import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { stripTypeScriptTypes } from 'node:module';
 import { join } from 'node:path';
@@ -410,10 +409,12 @@ describe('F2: the drawings of Lessons 4, 5 and 8 are built once', () => {
   });
 });
 
-describe('F5: Lesson 1’s room keeps its look until the owner decides', () => {
-  it('the speed-up trial was taken out whole: neither file differs from the last commit', () => {
-    const out = execFileSync('git', ['status', '--porcelain', '--', `${SAFETY}/art/rehearsalRoom`, `${SAFETY}/art/sharedA/objects.tsx`], { cwd: ROOT, encoding: 'utf8' });
-    assert.equal(out.trim(), '');
+describe('F5: Lesson 1’s room draws the faster way (owner answer N9, 2026-12-20: apply the trial)', () => {
+  it('its seat rows and its aisle use the fast drawing; no other lesson’s do', () => {
+    const room = read(`${SAFETY}/art/rehearsalRoom/scene.tsx`);
+    assert.match(room, /<SeatRow key=\{i\} b=\{s\} fast \/>/);
+    assert.match(room, /<AisleRunner b=\{AISLE\} fast \/>/);
+    for (const f of ['b_theater', 'd_scene', 'venuePlan']) assert.doesNotMatch(read(`${SAFETY}/art/${f}/scene.tsx`), /<(?:SeatRow|AisleRunner)[^>]* fast/, f);
   });
 });
 

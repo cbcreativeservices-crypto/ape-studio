@@ -31,7 +31,7 @@ function Drawing() {
       <DoorGap x={ROOM.x + ROOM.w - WALL} y={EXIT_DOOR.y} len={EXIT_DOOR.h} wall={WALL} />
       {/* seats, row by row, facing the stage */}
       {[...SEATS_LEFT, ...SEATS_RIGHT].map((s, i) => (
-        <SeatRow key={i} b={s} />
+        <SeatRow key={i} b={s} fast />
       ))}
       {/* the required clear path to the exit, and the exit door with its push bar and sign */}
       <Block b={EXIT_PATH} fill={SA_INK.exitFill} stroke={SA_INK.exit} r={2} dash />
@@ -42,7 +42,7 @@ function Drawing() {
       <TrussSpan x0={TRUSS.x0} x1={TRUSS.x1} y={TRUSS.y} />
       <OverheadFixture b={FIXTURE} chordY={TRUSS.y + 3.5} />
       {/* the main aisle (a carpet runner with its aisle lights) */}
-      <AisleRunner b={AISLE} />
+      <AisleRunner b={AISLE} fast />
       {/* the mix desk and the loose cable across the aisle */}
       <Console b={DESK} />
       <CableRun d={CABLE} w={2.6} ends={CABLE_ENDS} />

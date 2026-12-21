@@ -318,13 +318,18 @@ export function recordsForRetry(records: Readonly<Record<string, ObjectRecord>>,
   return first ? { ...kept, [first]: { inspected: true } } : kept;
 }
 
+/** A control's words as a whole sentence, for the lists that run on into its
+ *  reason: the choice itself has no final full stop (owner answer N7,
+ *  2026-12-20); one that ends in a quoted sentence already has its own. */
+export const asSentence = (text: string): string => (/[.!?][”"’']?$/.test(text) ? text : `${text}.`);
+
 /** The debrief's "Controls that fit:" list: one control per line. A control
  *  that needs another authorized role carries its pending note INSIDE the
  *  sentence, before the full stop (S-CODE-013: the controls ran together and
  *  the note sat after the full stop). */
 export function fitLine(c: { text: string; needsAuthorized?: boolean }): string {
   // The sentence's own full stop goes, also when it sits inside a closing quote (“Do not use.” → “Do not use”): checker CHK-3.
-  return c.needsAuthorized ? `${c.text.replace(/\.(?=[”"’']?$)/, '')} (pending qualified confirmation).` : c.text;
+  return c.needsAuthorized ? `${c.text.replace(/\.(?=[”"’']?$)/, '')} (pending qualified confirmation).` : asSentence(c.text);
 }
 
 /** "a", "a and b", "a, b and c". */

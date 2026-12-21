@@ -1,7 +1,7 @@
 /**
  * The owner's answers of 2026-12-20 for the Grounding and Safety labs, pinned.
- * R3 … R15, W1 and W3, N2, N4 … N6 (the wording and drawing answers that
- * changed the app). An answer that changed nothing has no pin.
+ * R3 … R15, W1 and W3, N2, N4 … N7, N12 and D8 (the wording and drawing answers
+ * that changed the app; N9 is pinned in answers1215_SC). An answer that changed nothing has no pin.
  */
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
@@ -31,6 +31,8 @@ const TALK = await import('../src/screens/lab/safety/art/b_conversation/geometry
 const CIR = await import('../src/screens/lab/grounding/art/circuit/geometry.ts');
 const LOOP = await import('../src/screens/lab/grounding/art/groundLoop/geometry.ts');
 const { lessonGlass } = await import('../src/screens/lab/grounding/pages/lessonGlass.ts');
+const { ENVIRONMENTS } = await import('../src/screens/lab/safety/data/environments.ts');
+const { asSentence, fitLine } = await import('../src/screens/lab/safety/engine/inspection.ts');
 const { whyInStopBox } = await import('../src/screens/lab/grounding/pages/stopBoxText.ts');
 
 type Shape = { kind: string; x?: number; y?: number; w?: number; h?: number; d?: string; obj?: string };
@@ -91,6 +93,36 @@ describe('the lesson drawings', () => {
     // a word that does not fit is a shorter word, never a cut one
     assert.match(read('grounding/art/circuit/scene.tsx'), /oswaldWidth\(SOURCE_WORDS, 9\.5 \* ts, 0\.6\) <= BATTERY\.w \* fit\.s - 8 \? SOURCE_WORDS : 'DC SOURCE'/);
     assert.match(read('grounding/art/groundLoop/scene.tsx'), /oswaldWidth\(EARTH_WORDS, fs, 0\.5\) <= W\(190\) \? EARTH_WORDS : 'BUILDING PE'/);
+  });
+});
+
+describe('the second set of answers', () => {
+  it('N7 · Safety Inspector: no control choice ends with a bare full stop; a quoted ending keeps its own', () => {
+    let n = 0;
+    for (const e of ENVIRONMENTS) for (const o of e.objects) for (const c of o.controls) {
+      assert.doesNotMatch(c.text, /\.$/, `${e.id}/${o.id}/${c.id}`);
+      n++;
+    }
+    assert.equal(n, 235);
+  });
+  it('N7 · where a control runs on into its reason, it is still a whole sentence', () => {
+    assert.equal(asSentence('Leave it, and catch it if it starts to slide'), 'Leave it, and catch it if it starts to slide.');
+    assert.equal(asSentence('Put up a sign saying “squeeze through carefully.”'), 'Put up a sign saying “squeeze through carefully.”');
+    assert.equal(fitLine({ text: 'Hold work below' }), 'Hold work below.');
+    const w = read('safety/pages/InspectorWorkbench.tsx');
+    assert.equal(w.split('asSentence(c.text)').length - 1, 2);
+    assert.doesNotMatch(w, /\$\{c\.text\}/);
+  });
+  it('N12 · the Grounding tile’s name may take three lines on a wide phone; the other tiles are unchanged', () => {
+    const s = read('EarLabScreen.tsx');
+    assert.match(s, /return leaf\.route === 'GroundingElectricalLab' \? Math\.max\(3, name\) : name;/);
+    assert.match(s, /numberOfLines=\{tileNameLines\(leaf, winW\)\}>\{leaf\.name\}/);
+    assert.match(s, /if \(winW >= 390\) return \{ name: 2, blurb: 3 \};/);
+  });
+  it('D8 · the breaker calculator names the 80% figure a continuous-load limit', () => {
+    const s = read('calc/workspaces/powerElec.ts');
+    assert.ok(s.includes("{ label: 'CONTINUOUS-LOAD LIMIT (80%)', value: 0.8 * full,"));
+    assert.ok(!s.includes('SAFE CONTINUOUS POWER'));
   });
 });
 

@@ -48,6 +48,7 @@ import {
   SEVERITY_ORDER,
   SEVERITY_WORDS,
   STATUS_WORDS,
+  asSentence,
   evaluateInspection,
   evaluateObject,
   fitLine,
@@ -472,7 +473,7 @@ function InspectorSheet({
               {obj.controls
                 .filter((c) => chosen.has(c.id))
                 .map((c) => (
-                  <Text key={c.id} style={[styles.whyLine, c.valid ? { color: '#bdf5cb' } : c.unsafe ? { color: '#ffb3a8' } : { color: '#ffd0a6' }]}>{`${c.valid ? '✓' : '✕'} ${c.text} ${c.why}`}</Text>
+                  <Text key={c.id} style={[styles.whyLine, c.valid ? { color: '#bdf5cb' } : c.unsafe ? { color: '#ffb3a8' } : { color: '#ffd0a6' }]}>{`${c.valid ? '✓' : '✕'} ${asSentence(c.text)} ${c.why}`}</Text>
                 ))}
             </View>
           ) : null}
@@ -561,7 +562,7 @@ function InspectorDebrief({
                 </View>
                 {out.reason ? <Text style={styles.reviewLine}>{MISS_WORDS[out.reason]}</Text> : null}
                 {unsafe.map((c) => (
-                  <Text key={c.id} style={[styles.reviewLine, { color: '#ffd9d3' }]}>{`“${c.text}” ${c.why}`}</Text>
+                  <Text key={c.id} style={[styles.reviewLine, { color: '#ffd9d3' }]}>{`“${asSentence(c.text)}” ${c.why}`}</Text>
                 ))}
                 <Text style={styles.reviewLine}>
                   <Text style={styles.reviewLabel}>Debrief: </Text>

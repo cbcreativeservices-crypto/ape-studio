@@ -16,7 +16,7 @@ Must-do row: D89 (split 2026-11-29 into three labs; this is the first).
 | D6 | Standards names | No standard/authority names (AES48, AES54, NEC, OSHA) in learner text. Connector family names (NEMA 5-15, IEC C13/C14) allowed. Sources stay in SOURCES.md. |
 | D7 | Regions | US first (120 V / 60 Hz, American English) with the 230 V / 50 Hz example beside it; 50/60 Hz key in Lesson 10. |
 | D8 | Breaker calculator | Separate small fix to `safeLoad` (src/screens/lab/calc/workspaces/powerElec.ts): the 80% figure becomes a "continuous-load limit (US 80% figure)" with an exceptions/local-rules caveat, never "safe". The lab links to it only after that fix. |
-| D9 | Electrical reviewer | A qualified electrical reviewer approves safety statements, drawings and emergency text before release. **OPEN: owner to name the reviewer.** |
+| D9 | Electrical reviewer | A qualified electrical reviewer approves safety statements, drawings and emergency text before release. **ANSWERED 2026-12-20: the owner reviews the lab himself** (checklist: Downloads/2026-12-20_GROUNDING_LAB_CRITICAL_STATEMENTS_CHECKLIST.html). OPEN: the owner's answers on it. |
 | D10 | People in scenes | No person drawn touching equipment; no new hands (hands parked 2026-11-26). Text card + equipment; any person stands clear, existing figures only. |
 | D11 | Sounds | Made in the app (fixed seed, 48 kHz); no recordings, no bucket upload. |
 | D12 | Name and key | Title "Grounding & Electrical Fundamentals"; key `af_grounding_electrical` (permanent); deep link `labs/grounding-electrical`. |

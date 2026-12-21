@@ -86,7 +86,7 @@ describe('pass-1 redo SD3 · 1. the site words say where the plan draws the thin
     assert.match(o.observe, /cocktail table among the seats on the right side of the room\./);
     assert.match(o.observe, /guests will sit and walk right beside it\.$/);
     assert.ok(!/registration line|queue/.test(o.observe + o.controls.map((c) => c.text).join(' ')));
-    assert.match(o.controls.find((c) => c.id === 'proper_support')!.text, /away from the seats\.$/);
+    assert.match(o.controls.find((c) => c.id === 'proper_support')!.text, /away from the seats$/); // N7 2026-12-20: no final full stop on a control choice
   });
   it('S-TXT3-009 home studio: the battery is not said to be on the couch (the laptop is)', () => {
     const o = obj('home_studio', 'swollen_battery');
@@ -128,7 +128,7 @@ describe('pass-1 redo SD3 · 2. site wording', () => {
   it('S-TXT3-015: the unsafe control does not repeat where the cord already lies', () => {
     const o = obj('studio', 'damaged_lead');
     const c = o.controls.find((x) => x.id === 'tuck')!;
-    assert.equal(c.text, 'Pick up the cord and push it out of sight under the rack.');
+    assert.equal(c.text, 'Pick up the cord and push it out of sight under the rack'); // N7 2026-12-20: no final full stop on a control choice
     assert.equal(c.unsafe, true);
     assert.match(o.observe, /lies behind the rack/);
   });
@@ -144,7 +144,7 @@ describe('pass-1 redo SD3 · 2. site wording', () => {
   });
   it('S-TXT3-018: cool water goes on the skin; no drinks while confused (site and F15)', () => {
     const c = obj('festival', 'heat').controls.find((x) => x.id === 'rapid_cool')!;
-    assert.match(c.text, /shade and cool water on the skin\. Give no drinks while they are confused\./);
+    assert.match(c.text, /shade and cool water on the skin\. Give no drinks while they are confused$/); // N7 2026-12-20: no final full stop on a control choice
     const right = item('F15').choices.find((x) => x.id === 'c_call')!;
     assert.match(right.text, /with shade and cool water on the skin, stay with them, and give no drinks while they are confused$/); // T4 2026-12-15: no final full stop on a choice
     assert.ok(!/cool water[.,]/.test(ENV_SRC + ASSESS_SRC), 'never "cool water" alone');

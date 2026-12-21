@@ -417,6 +417,14 @@ export function tileTextLines(winW: number): { name: number; blurb: number } {
   return { name: 4, blurb: 5 };
 }
 
+/** Lines a tile's NAME may take. The Grounding tile's name needs a third line
+ *  on a 390 to 430 wide phone, where it was cut (owner answer N12,
+ *  2026-12-20); every other tile keeps tileTextLines. Pure. */
+export function tileNameLines(leaf: Pick<LabLeaf, 'route'>, winW: number): number {
+  const { name } = tileTextLines(winW);
+  return leaf.route === 'GroundingElectricalLab' ? Math.max(3, name) : name;
+}
+
 /** The credit key a tile's ✓ reads: the Fundamentals lab's own key, else
  *  the training lab's (by route); '' (never done) for anything else, such as
  *  a Miking family tile, which holds many lessons. Pure. */
@@ -483,7 +491,7 @@ function LeafTile({
       {/* The Miking family tiles lose their "Miking Techniques" heading in
           the path, so each says what it is (HOLD 6). */}
       {path?.miking ? <Text style={styles.mikingEyebrow}>MIKING</Text> : null}
-      <Text style={styles.tileName} numberOfLines={lines.name}>{leaf.name}</Text>
+      <Text style={styles.tileName} numberOfLines={tileNameLines(leaf, winW)}>{leaf.name}</Text>
       <Text style={styles.tileSub} numberOfLines={lines.blurb}>{leaf.tileBlurb ?? leaf.blurb}</Text>
       {/* A count (the Miking family tiles' "17 Miking Lab
           Lessons"): never cut short — its words wrap,

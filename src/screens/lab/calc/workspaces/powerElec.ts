@@ -499,7 +499,7 @@ const RACK: Workspace = {
       compute: (v) => {
         const full = n(v.breaker) * n(v.mains);
         return [
-          { label: 'SAFE CONTINUOUS POWER (80%)', value: 0.8 * full, quantity: 'power', meaning: 'power:circuit' },
+          { label: 'CONTINUOUS-LOAD LIMIT (80%)', value: 0.8 * full, quantity: 'power', meaning: 'power:circuit' },
           { label: 'ABSOLUTE MAX POWER', value: full, quantity: 'power', chainable: false },
           { label: 'SAFE CONTINUOUS CURRENT', value: 0.8 * n(v.breaker), quantity: 'current', chainable: false },
         ];
