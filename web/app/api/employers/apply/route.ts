@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
-import { isPublicHostname } from "../../../../lib/publicHostname";
+import { lookup } from "node:dns/promises";
+import { isPublicAddress, isPublicHostname } from "../../../../lib/publicHostname";
 
 /**
  * POST /api/employers/apply — the network half of employer verification.
@@ -49,6 +50,8 @@ export const maxDuration = 30;
 
 /** Give up quickly. A slow site is a QUEUE reason, not a reason to hang. */
 const PROBE_TIMEOUT_MS = 6000;
+/** Redirect hops the probe follows, each one re-checked (SEC-22). */
+const MAX_REDIRECTS = 3;
 
 type Remote = {
   domain_resolves: boolean;
@@ -76,12 +79,40 @@ async function probe(domain: string): Promise<Remote> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), PROBE_TIMEOUT_MS);
   try {
-    const res = await fetch(`https://${domain}/`, {
-      method: "GET",
-      redirect: "follow",
-      signal: controller.signal,
-      headers: { "User-Agent": "ProAudioTrainingAcademy-EmployerCheck/1.0" },
-    });
+    // SEC-22 (security audit 2026-12-13): redirects are no longer followed
+    // blindly. Every hop's host must pass isPublicHostname AND resolve only to
+    // public addresses, else the probe stops there and reports what it saw so
+    // far. (A name that changes its answer between this lookup and the fetch
+    // is not covered; only a status and a title ever come back, and they go to
+    // the reviewer, not the applicant.)
+    let url = `https://${domain}/`;
+    let res: Response | null = null;
+    for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+      const host = new URL(url).hostname.toLowerCase();
+      if (!isPublicHostname(host)) break;
+      const addrs = await lookup(host, { all: true });
+      // The name answered, so it resolves (even if we refuse to open it).
+      out.domain_resolves = true;
+      if (addrs.length === 0 || !addrs.every((a) => isPublicAddress(a.address))) break;
+      res = await fetch(url, {
+        method: "GET",
+        redirect: "manual",
+        signal: controller.signal,
+        headers: { "User-Agent": "ProAudioTrainingAcademy-EmployerCheck/1.0" },
+      });
+      const next = res.status >= 300 && res.status < 400 ? res.headers.get("location") : null;
+      if (!next) break;
+      let to: URL;
+      try {
+        to = new URL(next, url);
+      } catch {
+        break;
+      }
+      if (to.protocol !== "https:" && to.protocol !== "http:") break;
+      if (hop === MAX_REDIRECTS) break;
+      url = to.toString();
+    }
+    if (!res) return out;
     // It answered, so the name resolved.
     out.domain_resolves = true;
     out.site_status = res.status;
@@ -93,7 +124,9 @@ async function probe(domain: string): Promise<Remote> {
       if (m) out.site_title = m[1].replace(/\s+/g, " ").trim().slice(0, 200);
     }
   } catch (e) {
-    const code = String((e as { cause?: { code?: string } })?.cause?.code ?? "");
+    // fetch wraps a DNS error in `cause`; the lookup above throws it bare.
+    const err = e as { code?: string; cause?: { code?: string } };
+    const code = String(err?.cause?.code ?? err?.code ?? "");
     // A DNS failure means the name does not exist. Anything else (refused,
     // timeout, TLS) means it exists but did not answer — a weaker signal, and
     // the reviewer should see which one it was.

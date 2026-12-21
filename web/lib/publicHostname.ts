@@ -32,3 +32,46 @@ export function isPublicHostname(h: string): boolean {
   if (/(^|\.)(localhost|local|internal|intranet|localdomain)$/.test(h)) return false;
   return true;
 }
+
+/**
+ * Is this resolved IP address a PUBLIC one (security audit 2026-12-13, SEC-22)?
+ *
+ * `isPublicHostname` reads only the TEXT of a name, and a public-looking name
+ * can resolve to a private address (or be pointed there later). The probe now
+ * resolves the name first and refuses any private, loopback, link-local,
+ * shared (CGNAT), multicast, reserved or unspecified address, IPv4 and IPv6
+ * (IPv4-mapped IPv6 is unwrapped). Anything that does not parse is refused.
+ */
+export function isPublicAddress(ip: string): boolean {
+  const a = ip.trim().toLowerCase();
+  const mapped = /^::ffff:(\d{1,3}(?:\.\d{1,3}){3})$/.exec(a);
+  if (mapped) return isPublicAddress(mapped[1]);
+  const v4 = /^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/.exec(a);
+  if (v4) {
+    const [o1, o2, o3, o4] = v4.slice(1).map(Number);
+    if ([o1, o2, o3, o4].some((n) => n > 255)) return false;
+    if (o1 === 0 || o1 === 10 || o1 === 127) return false; // this-net, private, loopback
+    if (o1 === 100 && o2 >= 64 && o2 <= 127) return false; // shared / CGNAT
+    if (o1 === 169 && o2 === 254) return false; // link-local, cloud metadata
+    if (o1 === 172 && o2 >= 16 && o2 <= 31) return false; // private
+    if (o1 === 192 && o2 === 168) return false; // private
+    if (o1 === 192 && o2 === 0 && (o3 === 0 || o3 === 2)) return false; // IETF, TEST-NET-1
+    if (o1 === 198 && (o2 === 18 || o2 === 19)) return false; // benchmarking
+    if (o1 === 198 && o2 === 51 && o3 === 100) return false; // TEST-NET-2
+    if (o1 === 203 && o2 === 0 && o3 === 113) return false; // TEST-NET-3
+    if (o1 >= 224) return false; // multicast, reserved, broadcast
+    return true;
+  }
+  if (!a.includes(':') || !/^[0-9a-f:.]+$/.test(a)) return false;
+  if (a === '::' || a === '::1') return false;
+  const first = a.split(':')[0];
+  const head = parseInt(first || '0', 16);
+  if (Number.isNaN(head)) return false;
+  if ((head & 0xfe00) === 0xfc00) return false; // unique local fc00::/7
+  if ((head & 0xffc0) === 0xfe80) return false; // link-local fe80::/10
+  if ((head & 0xff00) === 0xff00) return false; // multicast
+  if (head === 0) return false; // ::/16 family (unspecified, mapped forms, NAT64 well-known handled as refuse)
+  if (a.startsWith('64:ff9b:')) return false; // NAT64 can reach private IPv4
+  if (a.startsWith('2001:db8:') || a === '2001:db8::') return false; // documentation
+  return true;
+}
