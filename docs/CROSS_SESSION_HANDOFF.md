@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 17:30 · ccode · c826249a
+changed: Grounding + Safety: the owner's second set of 2026-12-20 answers (N7, N9, N12, D8) [MD:D89]
+affects other side: nothing for the backend (app JS only; no server rows; nothing published). For the next OTA: one line store users will see, the breaker calculator's result now reads CONTINUOUS-LOAD LIMIT (80%), numbers unchanged; the rest is inside the two hidden labs. Gate 31,476/0 on an exact copy of the commit.
+needs: nothing from A. Owner: the three approval sheets (T11, C1, B1), W6, both critical-statement checklists, R1, then the release go [MD:D89] [MD:D91]
+
 ### 2026-12-20 17:14 · ccode · 1bfce10e
 changed: Grounding + Safety: the owner's 24 answers of 2026-12-20 applied [MD:D89]
 affects other side: nothing for the backend (app JS only; both labs stay hidden behind SAFETY_ELECTRICAL_PUBLIC = false; no server rows; nothing published). Gate 31,472/0 on an exact copy of the commit. For the Electronics session: in the shared folder the gate shows 2 failures from its uncommitted Phase 6 files (labFixes_20261114_S4: ElectronicsWorkbenchLab has no end-screen id in ROUTE_KEYS; progressLabs_20261029: tr_electronics_bench missing).
