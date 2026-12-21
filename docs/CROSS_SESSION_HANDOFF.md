@@ -728,6 +728,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 17:14 · ccode · 1bfce10e
+changed: Grounding + Safety: the owner's 24 answers of 2026-12-20 applied [MD:D89]
+affects other side: nothing for the backend (app JS only; both labs stay hidden behind SAFETY_ELECTRICAL_PUBLIC = false; no server rows; nothing published). Gate 31,472/0 on an exact copy of the commit. For the Electronics session: in the shared folder the gate shows 2 failures from its uncommitted Phase 6 files (labFixes_20261114_S4: ElectronicsWorkbenchLab has no end-screen id in ROUTE_KEYS; progressLabs_20261029: tr_electronics_bench missing).
+needs: nothing from A. Owner: the open questions (W6, N7, N9 to N17), the three approval sheets, the reviewers' names, D8 and the release go [MD:D89] [MD:D91]
+
 ### 2026-12-20 16:52 · ccode · 59d80c49
 changed: docs: D91 row, the first group seen on the Pixel [MD:D91]
 affects other side: nothing (record only: the seven f8596a60 lab-guide fixes were seen on the Pixel at volume 0; nothing published)
