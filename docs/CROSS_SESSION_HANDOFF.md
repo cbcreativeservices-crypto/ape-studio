@@ -728,6 +728,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 19:34 · ccode · dee4b530
+changed: docs: D91 row, G1-4 fixed [MD:D91]
+affects other side: nothing (record only)
+needs: nothing
+
+
+### 2026-12-20 19:34 · ccode · 76ab6e8f
+changed: Lab guides G1-4: after a two-slider step the done card keeps the slider moved last [MD:D91]
+affects other side: nothing (JS only, no server or content change: after a two-slider guide step the done card keeps the slider moved last; nothing published)
+needs: nothing
+
+
 ### 2026-12-20 17:30 · ccode · c826249a
 changed: Grounding + Safety: the owner's second set of 2026-12-20 answers (N7, N9, N12, D8) [MD:D89]
 affects other side: nothing for the backend (app JS only; no server rows; nothing published). For the next OTA: one line store users will see, the breaker calculator's result now reads CONTINUOUS-LOAD LIMIT (80%), numbers unchanged; the rest is inside the two hidden labs. Gate 31,476/0 on an exact copy of the commit.
