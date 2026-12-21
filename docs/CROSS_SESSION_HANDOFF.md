@@ -743,6 +743,11 @@ changed: LIVE on Supabase, SEC-13/18/26: admin-codes v20, community-flag-digest 
 affects other side: Comp A: deploy these six from the repo from now on, never from an older local copy (it would drop the new check). Keep verify_jwt ON for the four service functions.
 needs: nothing
 
+### 2026-12-20 20:47 · ccode · d151a1da
+changed: Electronics Workbench: safety-wording fixes C1-C6 from the critical-items checklist (owner: "Apply C1–C6") [MD:D89]
+affects other side: nothing (lab text and one engine rule; no server or store change; the lab is still hidden)
+needs: nothing
+
 ### 2026-12-20 20:01 · ccode · c01b24cc
 changed: Electronics Workbench Phase 6: route, Labs-menu row, learning path, credit, end screen, behind its own hidden switch, OFF [MD:D89]
 affects other side: Comp A: the lab's credit key is tr_electronics_bench (P12). No server row was written. Read-only check requested in Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip. Do not run the regenerated seed file for this key.
