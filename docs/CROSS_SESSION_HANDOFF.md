@@ -705,6 +705,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
+### 2026-12-20 · ccode · website deploy 2cb19086 (audio-tools-engine)
+changed: live website: Next 16.5.2 (SEC-05), security headers with the script policy report-only (SEC-09), employer-site probe checks every redirect hop (SEC-22). Five files, the same as 263b228f; no page text changed, Privacy Policy still 3.5. Read back live. [MD:D100]
+affects other side: Comp A: SEC-05, SEC-09 (script policy report-only) and SEC-22 are live. Do not deploy this branch's web/ folder whole: its Privacy Policy is 3.4.
+needs: nothing
+
 ### 2026-12-20 19:39 · ccode · 263b228f
 changed: Security fixes from the 12-13 audit, code only (owner: "fix as much as you can"; "Yes, commit mine") [MD:D100]
 affects other side: Comp A: your 12-15 security brief is done in code for SEC-05, 09, 13, 16, 17, 18, 22, 24, 26; nothing is deployed, so the live website and functions are unchanged. Not started: SEC-12, SEC-20 and the decision items. Gate 31,520/0 on a clean copy of the commit.
