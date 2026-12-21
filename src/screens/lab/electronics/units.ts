@@ -3,17 +3,18 @@
  * imported by the boot-loaded labCompletion store at Phase 8, so NOTHING
  * React/Skia may ever live here, and it imports nothing).
  *
- * PAUSED for the owner's review [MD:D89] (docs/labs/electronics-workbench/
- * DECISIONS.md, HOLD 1–3): the key below is the suggested one for a Training
- * Lab ("Audio Electronics"); it becomes `af_electronics_workbench` if the
- * owner rules the lab required for everyone. A key is permanent once the
- * server row exists, so nothing reads this constant until Phase 8.
+ * The server key is P12's `tr_electronics_bench` (owner 2026-12-20: an
+ * optional Training lab, E1; this build IS the P12 lab, E23). It is the key in
+ * features/lab/trainingLabKeys.ts, reported once every page is done (PagedLab
+ * labDoneKey); this constant mirrors it and a test keeps the two equal. A key
+ * is permanent once the server row exists.
  *
- * NOT WIRED into labCompletion.ts, the Labs menu or navigation. Every unit
- * comes from a solved hands-on task, a set of quick checks answered right, or
- * a passed case — never from viewing a page.
+ * The per-unit ids below are NOT wired into labCompletion.ts: a Training lab
+ * reports one whole-lab key. They name what each page needs: a solved hands-on
+ * task, a set of quick checks answered right, or a passed case — never
+ * viewing a page.
  */
-export const ELECTRONICS_LAB_KEY = 'tr_electronics_workbench' as const;
+export const ELECTRONICS_LAB_KEY = 'tr_electronics_bench' as const;
 
 /** The id PagedLab keeps this lab's page progress under (device-local). */
 export const ELECTRONICS_LAB_ID = 'electronics_workbench' as const;

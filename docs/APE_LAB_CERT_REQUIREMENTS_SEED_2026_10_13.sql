@@ -14,6 +14,9 @@
 -- ⛔ 2026-11-19 [MD:D70]: this file now also lists tr_room_design (Room Design & Monitoring, 5 requirement rows)
 --   and 3 Wave 0 rows (tr_reverb, ear_loudness, tr_dj). Do NOT run this seed for them: their SQL is
 --   written for Comp A separately (Downloads 2026-11-19_FOR_COMP_A_WAVE0_LAB_REQUIREMENTS.zip).
+-- ⛔ 2026-12-20 [MD:D89]: this file now also lists tr_electronics_bench (Electronics Workbench, NO requirement
+--   rows: an optional lab, owner 2026-12-20). Do NOT run this seed for it: Comp A checks the server read-only first
+--   (Downloads 2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip); its labs row is a separate step.
 --
 -- Assumes (Comp A creates them):
 --   labs(id uuid primary key default gen_random_uuid(), key text unique not null, name text not null, area text not null)
@@ -22,7 +25,7 @@
 -- Idempotent: labs are inserted ON CONFLICT (key) DO NOTHING; requirements are upserted, and any
 -- requirement row NOT in this file is deleted — the map is the whole truth.
 -- Aborts (nothing written) if any slug or lab key fails to resolve.
--- 219 labs rows, 596 requirement rows, 132 credentials.
+-- 220 labs rows, 596 requirement rows, 132 credentials.
 
 BEGIN;
 
@@ -42,6 +45,7 @@ INSERT INTO labs (key, name, area) VALUES
   ('tr_distortion', 'Distortion Lab', 'training'),
   ('tr_dj', 'DJ Systems Lab', 'training'),
   ('tr_drum_tuning', 'Drum Tuning Lab', 'training'),
+  ('tr_electronics_bench', 'Electronics Workbench', 'training'),
   ('tr_envelope', 'Sound Envelope & Transients Lab', 'training'),
   ('tr_eq', 'EQ Lab', 'training'),
   ('tr_flanger', 'Flanger Lab', 'training'),

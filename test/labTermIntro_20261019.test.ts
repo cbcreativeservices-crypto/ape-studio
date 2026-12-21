@@ -70,6 +70,8 @@ registerHooks({
 process.env.EXPO_PUBLIC_MIKING_PREVIEW = '1';
 // The hidden Safety & Electrical subject has its own preview switch (2026-12-15).
 process.env.EXPO_PUBLIC_SAFETY_ELECTRICAL_PREVIEW = '1';
+// The hidden Electronics Workbench row has its own preview switch too (Phase 6, 2026-12-20).
+process.env.EXPO_PUBLIC_ELECTRONICS_BENCH_PREVIEW = '1';
 const { LAB_CATEGORIES, categoryEntries, isMemberOnlyLabRoute } = await import('../src/screens/lab/labCatalog.ts');
 const L = await import('../src/features/intro/labTermIntros.ts');
 const intros = await import('../src/features/intro/screenIntros.ts');
@@ -117,7 +119,8 @@ describe('1. every catalog lab is mapped (wired, HOLD or none) — and nothing e
     // no popup until one is copied verbatim with its id.
     // Phase 6 (2026-12-15, MD:D89): the two Safety & Electrical labs join them on HOLD (no glossary row chosen and
     // copied yet, so no popup). They are catalog labs only in the preview state this file runs in.
-    assert.deepEqual(all.filter(([, e]) => e.status === 'hold').map(([k]) => k), ['GameAudioLab', 'StagePlotLab', 'ProAudioSafetyLab', 'GroundingElectricalLab']);
+    // Phase 6 (2026-12-20, MD:D89): the Electronics Workbench joins them on HOLD, for the same reason.
+    assert.deepEqual(all.filter(([, e]) => e.status === 'hold').map(([k]) => k), ['GameAudioLab', 'StagePlotLab', 'ProAudioSafetyLab', 'ElectronicsWorkbenchLab', 'GroundingElectricalLab']);
     assert.deepEqual(all.filter(([, e]) => e.status === 'none').map(([k]) => k), ['CalcLab']);
     assert.equal(L.wiredLabTerm(L.labTermKey('CalcLab')), null);
   });

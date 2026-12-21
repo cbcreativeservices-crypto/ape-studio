@@ -112,8 +112,13 @@ describe('1. every menu tile is on the path exactly once, and nothing else is', 
       // Miking and Mixing Guides are public (MIKING_PUBLIC / MIXING_PUBLIC), so every entry of theirs has a tile.
       // Safety & Electrical (Phase 6, 2026-12-15, MD:D89) is HIDDEN on a store build, the state this file runs in
       // (__DEV__ false, no preview switch): its two path entries have no tile there, and the path view skips them.
-      const hidden = section === 'fundamentals' && !CAT.safetyElectricalVisible() ? ['name:Pro Audio Safety Lab', 'name:Grounding & Electrical Fundamentals'] : [];
+      // The Electronics Workbench (Phase 6, 2026-12-20, MD:D89) is hidden the same way, behind its own switch.
+      const hidden =
+        section === 'fundamentals' && !CAT.safetyElectricalVisible() ? ['name:Pro Audio Safety Lab', 'name:Grounding & Electrical Fundamentals']
+        : section === 'training' && !CAT.electronicsBenchVisible() ? ['name:Electronics Workbench']
+        : [];
       assert.equal(CAT.safetyElectricalVisible(), false, 'this file pins the store state');
+      assert.equal(CAT.electronicsBenchVisible(), false, 'this file pins the store state');
       assert.deepEqual(PATH.learningPathGaps(section), { unplaced: [], absent: hidden, repeated: [] });
     });
     it(`${section}: the path view shows the same tiles as the category view, once each`, () => {

@@ -607,6 +607,9 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
   // (Comp A check 2026-11-29); the Safety lab's terms are mostly unverified
   // (Comp A check sent 2026-12-01), so it has no candidate yet.
   ProAudioSafetyLab: { status: 'hold', lab: "Pro Audio Safety Lab", candidates: [], suggested: null },
+  // Electronics Workbench (Phase 6, owner's go 2026-12-20): on the menu only while electronicsBenchVisible().
+  // No glossary row chosen and copied verbatim yet, so NO popup (HOLD), the same precedent.
+  ElectronicsWorkbenchLab: { status: 'hold', lab: "Electronics Workbench", candidates: [], suggested: null },
   GroundingElectricalLab: { status: 'hold', lab: "Grounding & Electrical Fundamentals", candidates: ["Ground loop", "Equipment Grounding Conductor", "GFCI"], suggested: null },
   // Owner 2026-10-19: the Calculator lab gets NO glossary popup.
   CalcLab: { status: 'none', lab: "Audio Calculator Laboratory", reason: "owner 2026-10-19: no glossary popup for the calculator lab" },

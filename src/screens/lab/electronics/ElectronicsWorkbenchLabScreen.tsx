@@ -1,10 +1,13 @@
 /**
  * Electronics Workbench Lab (third of the three new required Audio
  * Fundamentals labs, must-do D89; docs/labs/electronics-workbench/
- * DECISIONS.md): the lab frame, its lessons and its service-bench cases,
- * reached ONLY from the web dev harness (`#labpreview/ElectronicsWorkbenchLab`).
- * ⏸ No Labs-menu row, no route in RootNavigator and no credit wiring until
- * the owner's go for Phase 6 [MD:D89].
+ * DECISIONS.md): the lab frame, its lessons and its service-bench cases.
+ * LISTED 2026-12-20 [MD:D89] (Phase 6, owner's go): an OPTIONAL members-only
+ * Training lab under Audio Electronics (E1); route ElectronicsWorkbenchLab
+ * (ElectronicsWorkbenchLabRoute, guides on); credit tr_electronics_bench, the
+ * P12 key (E23), once every page is done (labDoneKey). The Labs-menu row is
+ * behind the lab's own hidden switch (../electronicsBenchGate.ts), OFF.
+ * The dev web harness still opens it at `#labpreview/ElectronicsWorkbenchLab`.
  *
  * The PagedLab shell (kit/PagedLab): the shared header (HOME / MENU format),
  * the PREV / NEXT / CONTENTS strip, the in-flow NEXT at the end of each page
@@ -19,6 +22,7 @@
 import { Text, View } from 'react-native';
 import { PagedLab, type PageCtx, type PageDef } from '../kit/PagedLab';
 import { GlossaryLinkProvider } from '../../../features/glossary/glossaryLink';
+import { trainingKeyFor } from '../../../features/lab/trainingLabKeys';
 import { withGuidePreview } from '../grounding/pages/groupTypes';
 import { ELECTRONICS_LESSONS } from './data';
 import { BenchLessonPage } from './pages/BenchLessonPage';
@@ -96,7 +100,17 @@ export function ElectronicsWorkbenchLabScreen({ guidePreview = false }: { guideP
         handsOnDetail={HANDS_ON}
         accuracy={false}
         onStartOver={clearEwMemory}
+        // CERTIFICATE CREDIT (Phase 6, 2026-12-20): tr_electronics_bench once every page is done. A page is
+        // done only on a real pass (its task and quick checks, or every job of a case), never on viewing.
+        labDoneKey={trainingKeyFor('ElectronicsWorkbenchLab')}
       />
     </GlossaryLinkProvider>
   );
+}
+
+/** The lab as a navigation route (Phase 6, owner's go 2026-12-20): each lesson's guide is ON, exactly as in
+ *  the harness's `…LabGuide` preview (the Grounding pattern). A route is handed navigation props, never
+ *  `guidePreview`, so the route has this component of its own. The navigator registers ONLY this. */
+export function ElectronicsWorkbenchLabRoute() {
+  return <ElectronicsWorkbenchLabScreen guidePreview />;
 }

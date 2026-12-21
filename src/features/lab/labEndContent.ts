@@ -40,6 +40,7 @@ import type { RootStackParamList } from '../../navigation/types';
 // The one runtime import: a file with no imports of its own, named with its
 // extension so the tests that import this file without a resolver still load.
 import { safetyElectricalVisible } from '../../screens/lab/safetyElectricalGate.ts';
+import { electronicsBenchVisible } from '../../screens/lab/electronicsBenchGate.ts'; // no imports of its own either
 
 export type LabEndNext = {
   /** The screen to open (a RootStackParamList route with no params). */
@@ -391,6 +392,20 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
       'A positioned sound needs an emitter, where it comes from, and a listener, where it is heard from and which way it faces.',
       'A blocked direct path, sound through a wall, reflections, reverberation and bending through a doorway are five different things.',
       'A networked game usually sends events, not audio, so each machine plays the sound for its own listener.',
+    ],
+    next: { route: 'TubeLab', title: 'Vacuum Tube Fundamentals', why: 'inside the gear: how a tube amplifies by steering a flow of electrons' },
+  },
+  // ══ ADVANCED TRAINING · AUDIO ELECTRONICS (Phase 6, 2026-12-20) ══════════
+  // Hidden on store builds until the owner approves (electronicsBenchVisible).
+  // The lines are the lab's own takeaways (Lessons 1, 4, 5, 14, 20). While it
+  // shows, Game Audio points at it (ELECTRONICS_BENCH_PREVIOUS_NEXT, below).
+  'electronics-workbench': {
+    recap: [
+      'Parts are changed only with the supply off, and work stops and is reported whenever wall power, a tube amplifier or stored charge is involved.',
+      'Parts in series share one current, parts in parallel share one voltage, and a divider’s output holds its value only while nothing draws current from it.',
+      'A meter reading can be trusted only when the dial, the red lead’s jack and the probe points all fit the question.',
+      'Negative feedback and two resistors set an op-amp’s gain; whatever the gain asks for, the output stops at its limits.',
+      'Fault-finding starts with hazards, confirms the symptom, rules causes in or out with readings, and changes one thing at a time.',
     ],
     next: { route: 'TubeLab', title: 'Vacuum Tube Fundamentals', why: 'inside the gear: how a tube amplifies by steering a flow of electrons' },
   },
@@ -817,11 +832,22 @@ export const SAFETY_ELECTRICAL_HIDDEN_NEXT: Readonly<Record<string, LabEndNext>>
   'pro-audio-safety': { route: 'GainLabHome', title: 'Gain Staging', why: 'healthy levels at every stage of the chain, from input to output' },
 };
 
+/**
+ * While the Electronics Workbench shows, it sits between Game Audio and the
+ * Vacuum Tube lab on the Advanced path, so Game Audio points at it. While it
+ * is hidden, Game Audio keeps its own entry and never names it.
+ */
+export const ELECTRONICS_BENCH_PREVIOUS_NEXT: Readonly<Record<string, LabEndNext>> = {
+  'game-audio': { route: 'ElectronicsWorkbenchLab', title: 'Electronics Workbench', why: 'circuits, parts and safe bench measurements for audio work' },
+};
+
 /** The entry for a lab, or an empty one (nothing extra is drawn). `shown` is
  *  whether the hidden Safety & Electrical subject is on the menu (a parameter
- *  so a test can ask for both answers). */
+ *  so a test can ask for both answers). The Electronics Workbench has its own
+ *  switch, read here. */
 export function labEndContentFor(labId: string | undefined, shown: boolean = safetyElectricalVisible()): LabEndContent {
   const content = (labId && LAB_END_CONTENT[labId]) || {};
   const next = labId ? (shown ? SAFETY_ELECTRICAL_PREVIOUS_NEXT : SAFETY_ELECTRICAL_HIDDEN_NEXT)[labId] : undefined;
-  return next ? { ...content, next } : content;
+  const benchNext = labId && electronicsBenchVisible() ? ELECTRONICS_BENCH_PREVIOUS_NEXT[labId] : undefined;
+  return next || benchNext ? { ...content, next: next ?? benchNext } : content;
 }

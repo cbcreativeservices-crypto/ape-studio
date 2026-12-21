@@ -108,6 +108,7 @@ const ROUTE_KEYS: Record<string, readonly string[]> = {
   MicSelectLab: ['micselect'],
   MikingHub: MIKING_FAMILIES.map((f) => `miking-${f}`),
   SpeechLab: ['speech'],
+  ElectronicsWorkbenchLab: ['electronics-workbench'], // Phase 6, 2026-12-20 [MD:D89]: hidden on a store build
   TubeLab: ['tube'],
   AmpLab: ['amp'],
   EarTrainingLab: ['ear-training'],

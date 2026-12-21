@@ -112,7 +112,7 @@ describe('Electronics Workbench: completion units', () => {
     for (const c of ELECTRONICS_FINAL_CASES) assert.ok(ELECTRONICS_UNITS.includes(c.unit), `${c.id}: unit`);
   });
 
-  it('the lab key is the working one until the owner rules on it ⏸ on HOLD [MD:D89]', () => {
-    assert.equal(ELECTRONICS_LAB_KEY, 'tr_electronics_workbench');
+  it('the lab key is P12\'s tr_electronics_bench (owner 2026-12-20, E23) and equals the Training key [MD:D89]', () => {
+    assert.equal(ELECTRONICS_LAB_KEY, 'tr_electronics_bench');
   });
 });

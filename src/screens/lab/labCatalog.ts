@@ -17,6 +17,7 @@ import type { RootStackParamList } from '../../navigation/types';
 import { computeLabRouteMembership } from './labMembership';
 import { lessonsOf, readyLabs } from './miking/data/registry';
 import { safetyElectricalVisible } from './safetyElectricalGate';
+import { electronicsBenchVisible } from './electronicsBenchGate';
 
 /**
  * MIKING LABS RELEASE GATE (owner 2026-10-06: "Go to Apple sooner with the
@@ -70,6 +71,8 @@ export function mixingGuidesVisible(): boolean {
  * it too) and publish an update. JS only, no new build.
  */
 export { SAFETY_ELECTRICAL_PUBLIC, safetyElectricalVisible } from './safetyElectricalGate';
+/** The Electronics Workbench's own hidden switch (Phase 6, owner's go 2026-12-20, must-do D89): same pattern. */
+export { ELECTRONICS_BENCH_PUBLIC, electronicsBenchVisible } from './electronicsBenchGate';
 
 /**
  * The Calculator Laboratory's row count, worked out on first READ (perf start
@@ -648,6 +651,14 @@ const RAW_LAB_CATEGORIES: LabCategory[] = [
     section: 'training',
     kind: 'list',
     labs: [
+      // Electronics Workbench (Phase 6, owner's go 2026-12-20, must-do D89): an OPTIONAL members-only
+      // Training lab (decision E1), listed first here; server key tr_electronics_bench (E23: this build
+      // IS the P12 lab). HIDDEN UNTIL APPROVED: the row is ABSENT while electronicsBenchVisible() is false
+      // (electronicsBenchGate.ts), so a store user's menu, counts and learning path are unchanged.
+      // Plain glass tile until the owner supplies an image (E18): no tile art.
+      ...(electronicsBenchVisible()
+        ? [{ name: 'Electronics Workbench', blurb: 'Circuits, parts and bench measurements for audio work: read a schematic, measure safely, and find the fault on a service bench.', route: 'ElectronicsWorkbenchLab' as const, member: true, tileBlurb: 'Circuits, parts and safe bench measurements.' }]
+        : []),
       { name: 'Vacuum Tube Fundamentals', blurb: 'How a tube amplifies by controlling electron flow — with an Electron View that shows the invisible.', route: 'TubeLab', tileBlurb: 'How a tube amplifies by steering a flow of electrons.' },
       // The planned 'Cable Troubleshooting Lab' and 'Audio Connectors and
       // Connections Lab' rows were REMOVED (owner ruling 2026-08-15) —
@@ -811,6 +822,9 @@ const MEMBER_ONLY_EXTRA_ROUTES: Record<string, string> = {
   // Inside the Cymatics Lab (its own catalog row is `CymaticsLab`).
   // The Miking family route stays members-only while its tiles are hidden.
   MikingHub: 'Miking Labs',
+  // The Electronics Workbench route (Phase 6, 2026-12-20) stays members-only while its row is hidden
+  // (electronicsBenchGate.ts): without this, its deep link would open the lab unlocked on a store build.
+  ElectronicsWorkbenchLab: 'Electronics Workbench',
   CymaticsModule: 'Cymatics Lab',
   CymaticsPlateStudio: 'Cymatics Lab',
   CymaticsLiquidStudio: 'Cymatics Lab',

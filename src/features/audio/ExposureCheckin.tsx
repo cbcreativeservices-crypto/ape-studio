@@ -63,6 +63,8 @@ const AUDIO_ROUTES = new Set<string>([
   'DJSystemsLab', 'GameAudioLab', 'StagePlotLab',
   // Phase 6 step 1 (2026-12-15): Grounding plays the Lesson 10 hum examples; Safety has no sound (S7) and is listed as every *Lab route is.
   'GroundingElectricalLab', 'ProAudioSafetyLab',
+  // Phase 6 (2026-12-20): the Electronics Workbench has no sound (decision E12) and is listed as every *Lab route is.
+  'ElectronicsWorkbenchLab',
   'TuningLab', 'EarTrainingLab', 'EarModule', 'AmpLab', 'AmpModule',
   'DeEsserLab', 'EnvelopeLab', 'SpeechLab', 'SmartProcessorsLab',
   'CymaticsLab', 'CymaticsModule', 'CymaticsGallery', 'CymaticsPlateStudio',

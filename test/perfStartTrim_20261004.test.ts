@@ -408,6 +408,9 @@ const GATE_AT_HEAD: Record<string, [boolean, string | null]> = {
   // has its lab name. In the STORE state there is no row and no name: test/answers1215_P6_20261215 pins that.
   GroundingElectricalLab: [false, 'Grounding & Electrical Fundamentals'],
   ProAudioSafetyLab: [false, 'Pro Audio Safety Lab'],
+  // Electronics Workbench (Phase 6, 2026-12-20, MD:D89): members-only in EVERY state (MEMBER_ONLY_EXTRA_ROUTES), while
+  // its row is hidden too. This file does not set its preview switch, so the counts below are unchanged.
+  ElectronicsWorkbenchLab: [true, 'Electronics Workbench'],
   HarmonicLab: [true, 'Harmonics'],
   HarmonographLab: [true, 'Harmonograph'],
   Help: [false, null],
@@ -532,12 +535,12 @@ describe('3. the members-only gate decides exactly as before', () => {
     assert.deepEqual(new Set(reached), before);
   });
 
-  it('GUARD: same membersOnly decision and same lab name for all 155 routes (147 + ProductionPacket, 2026-10-04; + MixingGuides, MixingGuide, 2026-10-07; + DJSystemsLab, 2026-10-18; + GameAudioLab, StagePlotLab, 2026-11-13; + GroundingElectricalLab, ProAudioSafetyLab, 2026-12-15)', async () => {
+  it('GUARD: same membersOnly decision and same lab name for all 155 routes (147 + ProductionPacket, 2026-10-04; + MixingGuides, MixingGuide, 2026-10-07; + DJSystemsLab, 2026-10-18; + GameAudioLab, StagePlotLab, 2026-11-13; + GroundingElectricalLab, ProAudioSafetyLab, 2026-12-15; + ElectronicsWorkbenchLab, 2026-12-20)', async () => {
     const cat = await import('../src/screens/lab/labCatalog.ts');
     const now: Record<string, [boolean, string | null]> = {};
     for (const r of Object.keys(GATE_AT_HEAD)) now[r] = [cat.isMemberOnlyLabRoute(r), cat.labRouteName(r) ?? null];
     assert.deepEqual(now, GATE_AT_HEAD);
-    assert.equal(Object.values(now).filter(([m]) => m).length, 79, '79 members-only routes (72 + ProductionPacket + MikingHub + MikingLesson + MixingGuides + MixingGuide + DJSystemsLab + GameAudioLab + StagePlotLab, - MeterLab freed 2026-11-21 D74; SignalChainLab members-only again)');
+    assert.equal(Object.values(now).filter(([m]) => m).length, 80, '80 members-only routes (72 + ProductionPacket + MikingHub + MikingLesson + MixingGuides + MixingGuide + DJSystemsLab + GameAudioLab + StagePlotLab, - MeterLab freed 2026-11-21 D74; SignalChainLab members-only again; + ElectronicsWorkbenchLab 2026-12-20)');
   });
 
   it('GUARD: every route the catalog and the navigator name is in that comparison', () => {

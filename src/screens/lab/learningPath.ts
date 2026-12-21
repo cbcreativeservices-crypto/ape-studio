@@ -17,7 +17,8 @@
  *
  * Absent tiles are SKIPPED: Mixing Guides shows only when
  * mixingGuidesVisible(), the Miking tiles only when mikingVisible(), the two
- * Safety & Electrical labs only when safetyElectricalVisible(). A menu
+ * Safety & Electrical labs only when safetyElectricalVisible(), the
+ * Electronics Workbench only when electronicsBenchVisible(). A menu
  * tile the path does not name is never hidden: it is added at the end (and
  * test/labLearningPath_20261129 fails, so it gets a place in the order).
  *
@@ -131,6 +132,10 @@ export const ADVANCED_PATH: readonly PathRef[] = [
   lab('Audio Post-Production'),
   lab('Game Audio Lab'),
   // Stage 12: electronics and live systems
+  // Electronics Workbench (Phase 6, owner's go 2026-12-20, must-do D89): first of the stage, as it is
+  // first under Audio Electronics: its bench basics (Ohm's law, the meter, the scope) come before tubes
+  // and amplifiers. On the menu only while electronicsBenchVisible(); until then it is skipped.
+  lab('Electronics Workbench'), // only while electronicsBenchVisible()
   lab('Vacuum Tube Fundamentals'),
   lab('Amplifier Principles Lab'),
   lab('Speaker Placement & Coverage'),

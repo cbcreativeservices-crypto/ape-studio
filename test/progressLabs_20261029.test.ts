@@ -67,13 +67,20 @@ describe('creditLabs — what the LABS tile counts', () => {
     }
   });
 
-  it('every whole Training lab in the catalog is a Training row; nothing else is', () => {
+  it('every whole Training lab in the catalog is a Training row; nothing else is', async () => {
+    const { electronicsBenchVisible } = await import('../src/screens/lab/labCatalog.ts');
     const training = labs.filter((l) => l.section === 'training');
     const known = new Set([...TRAINING_LABS.map((t) => t.key), ...MOVED_TO_TRAINING]);
     for (const l of training) assert.ok(known.has(l.key), `${l.key} is not a credit key`);
     // Every training key whose route the catalog lists is counted.
     const catalog = read('src/screens/lab/labCatalog.ts');
     for (const t of TRAINING_LABS) {
+      // Phase 6 (2026-12-20, MD:D89): the Electronics Workbench is HIDDEN on a store build (the state this file
+      // runs in), so it is not a row and the LABS tile counts what it counted before.
+      if (t.key === 'tr_electronics_bench' && !electronicsBenchVisible()) {
+        assert.ok(!training.some((l) => l.key === t.key), `${t.key} is hidden: no LABS row on a store build`);
+        continue;
+      }
       if (new RegExp(`route: '${t.route}'`).test(catalog)) {
         assert.ok(training.some((l) => l.key === t.key), `${t.key} (${t.route}) missing`);
       }

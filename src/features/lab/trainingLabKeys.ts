@@ -110,6 +110,11 @@ export const TRAINING_LABS: readonly TrainingLab[] = [
   // on the end screen (labId 'roomdesign'). Server `labs` row + requirement rows are Comp A's,
   // after the update that reports it is on phones; until then lab_not_found keeps it unsent.
   { route: 'RoomDesignLab', key: 'tr_room_design', completion: 'understanding' },
+  // Electronics Workbench (Phase 6, owner's go 2026-12-20, must-do D89): the owner ruled this build IS the
+  // P12 lab, so its key is P12's tr_electronics_bench (decisions E3, E23). Every page done (20 lessons,
+  // 3 cases; each marks itself done only on a real pass): PagedLab labDoneKey. No server row yet: until
+  // Comp A adds it, the finished lab is kept unsent and retried (lab_not_found), never dropped.
+  { route: 'ElectronicsWorkbenchLab', key: 'tr_electronics_bench', completion: 'all-modules' },
 ];
 
 export function trainingLabByRoute(route: string): TrainingLab | undefined {

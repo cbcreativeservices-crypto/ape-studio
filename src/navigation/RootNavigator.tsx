@@ -263,6 +263,10 @@ const MemberGated = {
   // by eye is how 31 of them were missed.
   AdvancedMixingLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/mixing/AdvancedMixingLabScreen').AdvancedMixingLabScreen)),
   AmpLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/amp/AmpLabHomeScreen').AmpLabHomeScreen)),
+  // Electronics Workbench (Phase 6, owner's go 2026-12-20, must-do D89): members only (decision E1), under
+  // Audio Electronics; its Labs-menu row is behind its own hidden switch (electronicsBenchGate.ts). The route
+  // mounts the lab with each lesson's guide ON.
+  ElectronicsWorkbenchLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/electronics/ElectronicsWorkbenchLabScreen').ElectronicsWorkbenchLabRoute)),
   AutotuneLab: lazyScreen(() => withMembershipPreview(Gated.AutotuneLab())),
   BassLab: lazyScreen(() => withMembershipPreview(Gated.BassLab())),
   BeginningMixingLab: lazyScreen(() => withMembershipPreview(require('../screens/lab/mixing/BeginningMixingLabScreen').BeginningMixingLabScreen)),
@@ -599,6 +603,7 @@ export function RootNavigator() {
       <Stack.Screen name="EarTrainingLab" getComponent={MemberGated.EarTrainingLab} options={swipe} />
       <Stack.Screen name="EarModule" getComponent={MemberGated.EarModule} />
       <Stack.Screen name="AmpLab" getComponent={MemberGated.AmpLab} />
+      <Stack.Screen name="ElectronicsWorkbenchLab" getComponent={MemberGated.ElectronicsWorkbenchLab} />
       <Stack.Screen name="AmpModule" getComponent={MemberGated.AmpModule} />
       <Stack.Screen name="TuningLab" getComponent={MemberGated.TuningLab} />
       <Stack.Screen name="EnvelopeLab" getComponent={MemberGated.EnvelopeLab} />

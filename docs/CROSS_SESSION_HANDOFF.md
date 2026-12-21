@@ -761,6 +761,16 @@ affects other side: nothing (record only: the seven f8596a60 lab-guide fixes wer
 needs: nothing (HOLDs G1-1..4 wait for the owner)
 
 
+### 2026-12-20 14:14 · ccode · 52eea38c
+changed: Electronics tests: one kind of line ending per file, not LF only (clean-checkout failure) [MD:D89]
+affects other side: nothing for the backend (three test files only). For other sessions: the pushed branch now passes the Electronics tests on a fresh Windows (CRLF) checkout; nothing had been left uncommitted. One clean-checkout failure remains and is not Electronics': test/topicFoundations_20261103 hashes docs/foundations/approved/3060.md, which is CRLF on a fresh checkout (strip CR before hashing). Gate 31,456/0 on an LF copy of HEAD.
+needs: nothing
+
+### 2026-12-16 10:30 · ccode · 1311722b (entry written 2026-12-20; it was owed)
+changed: docs: Electronics Workbench narrow-phone check (R43, no change) and handoff entry for 69022e2e [MD:D89]
+affects other side: nothing (docs only: DECISIONS row R43; every page measured at 360 x 640 and 320 x 640, no letter off screen; the XLR face drawings NOT VERIFIED against a datasheet).
+needs: nothing
+
 ### 2026-12-20 12:53 · ccode · 4f1906f3
 changed: Text review D98 remainder: pitch->frequency, shared slips, skipped fixes, quiz rewordings [MD:D98]
 affects other side: nothing for the backend (app JS only in src/ and test/ plus one docs note; no server rows, nothing published; rides OTA 23 on both runtimes). For other sessions: miking learner text now says "mixer" (not "desk") for the console, "frequency" (not "pitch") for patterns, beams and nulls; the order-task line reads "If you tap a step too early, you are told why it has to wait."; quiz items touched in 14 lessons and stringsContent two.3. Stage plot / room design / production text items from the 12-13 skips are done (agent). Report: Downloads/2026-12-20_TEXT_REVIEW_D98_REMAINDER_APPLIED.md

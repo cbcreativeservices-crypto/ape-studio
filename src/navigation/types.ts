@@ -384,6 +384,10 @@ export type RootStackParamList = {
    *  behind the hidden switch (screens/lab/safetyElectricalGate.ts). */
   GroundingElectricalLab: undefined;
   ProAudioSafetyLab: undefined;
+  /** Electronics Workbench (must-do D89; Phase 6, owner's go 2026-12-20): members-only Training lab,
+   *  credit tr_electronics_bench. The Labs-menu row is behind its own hidden switch
+   *  (screens/lab/electronicsBenchGate.ts). */
+  ElectronicsWorkbenchLab: undefined;
   /** Ear Training Lab (owner brief 2026-09-02) — offline-rendered critical
    *  listening drills; modules land in waves. Route name avoids the existing
    *  'EarLab' (the Audio Learning landing menu). */

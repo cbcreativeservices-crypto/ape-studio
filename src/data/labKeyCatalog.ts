@@ -65,6 +65,7 @@ export const TRAINING_LAB_NAMES: Readonly<Record<string, string>> = {
   tr_tube: 'Vacuum Tube Fundamentals',
   tr_amp: 'Amplifier Principles Lab',
   tr_room_design: 'Room Design & Monitoring',
+  tr_electronics_bench: 'Electronics Workbench',
 };
 
 /** Mixing page titles, by page id — the `title` each page carries in

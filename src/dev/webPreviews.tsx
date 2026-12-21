@@ -197,7 +197,7 @@ import { SafetyLabScreen } from '../screens/lab/safety/SafetyLabScreen';
 const GroundingElectricalLabGuide = () => <GroundingElectricalLabScreen guidePreview />;
 const SafetyLabGuide = () => <SafetyLabScreen guidePreview />;
 // Electronics Workbench Lab (third D89 lab, 2026-12-14): `#labpreview/ElectronicsWorkbenchLab` and, with each lesson's guided walk on,
-// `#labpreview/ElectronicsWorkbenchLabGuide`. ⏸ Harness only until the owner's go for Phase 6: no Labs-menu row, no route, no credit [MD:D89].
+// `#labpreview/ElectronicsWorkbenchLabGuide`. Since Phase 6 (2026-12-20) the lab also has its route and a Labs-menu row behind its own hidden switch [MD:D89].
 import { ElectronicsWorkbenchLabScreen } from '../screens/lab/electronics/ElectronicsWorkbenchLabScreen';
 const ElectronicsWorkbenchLabGuide = () => <ElectronicsWorkbenchLabScreen guidePreview />;
 import { ElectronicsArtCheckScreen } from '../screens/lab/electronics/dev/ArtCheck'; // dev check of the lab's drawing kits: `#labpreview/ElectronicsArtCheck`
