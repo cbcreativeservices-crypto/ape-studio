@@ -705,6 +705,11 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
+### 2026-12-20 19:39 · ccode · 263b228f
+changed: Security fixes from the 12-13 audit, code only (owner: "fix as much as you can"; "Yes, commit mine") [MD:D100]
+affects other side: Comp A: your 12-15 security brief is done in code for SEC-05, 09, 13, 16, 17, 18, 22, 24, 26; nothing is deployed, so the live website and functions are unchanged. Not started: SEC-12, SEC-20 and the decision items. Gate 31,520/0 on a clean copy of the commit.
+needs: owner GO for the website deploy, the function deploys and the SQL (brief Downloads/2026-12-20_SESSION_06a1dfe9_SECURITY_STATUS_BRIEF) [MD:D100]
+
 ## 2026-09-26 (overnight) â€” ccode -> A: lab legibility pass done, client only
 
 - **Eleven labs + Sound Systems**: every display label â‰¥ 9 pt at 375/390, FULL SCREEN on every display **with the lab's controls docked inside it** (owner's ruling that night). Shared rack now owns the full-screen view (`f3be3797`, `eeece891`, `62ae564b`); one commit per lab (Cable Install `26fb82d3`, De-Esser `6293cb24`, Wave `58b6fe79`, Meter `a360c57f`, Speech `309e60b3`, Foundations `fa535552`, Mic Principles `3107cbb7`, Amplifier `78b652c9`, EQ `8ed7fbc8`, Oscillator `20a8fc69`, Envelope `2160048d`). Report `docs/APE_LAB_LEGIBILITY_PASS_2026_09_26.md`.
