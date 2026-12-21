@@ -103,6 +103,7 @@ const UNDEPLOYED_OK: Record<string, string> = {
 const NO_CLIENT_SELECT_OK: Record<string, string> = {
   access_codes: 'supabase/functions/admin-codes — runs as service_role in an edge function.',
   notification_concept_deliveries: 'supabase/functions/on-weekly-concept — service_role.',
+  lab_audio_assets: 'supabase/functions/lab-audio — service_role (repo copy added 2026-12-16 for SEC-26).',
 };
 
 test('every edge function this repo invokes is deployed', () => {

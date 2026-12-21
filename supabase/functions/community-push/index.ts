@@ -54,10 +54,29 @@ export function alertText(d: Due): { title: string; body: string } {
 // role claim is safe. A plain string compare fails whenever the runtime's
 // SUPABASE_SERVICE_ROLE_KEY is a different (newer-format) key: that 401'd
 // every run on 2026-10-04 (Comp A).
+// SEC-18 (security audit 2026-12-13): a second check that does not lean on
+// the gateway alone. VERIFY_JWT MUST STAY ON for this function (never deploy
+// it with the flag that switches JWT verification off; test/security_20261216
+// pins this note): only the gateway checks the signature. This refuses at
+// least the forged UNSIGNED token (alg "none" or an empty signature) if
+// verification were ever switched off by mistake.
+function looksSigned(token: string): boolean {
+  const parts = token.split(".");
+  if (parts.length !== 3 || parts[2].length < 43) return false;
+  try {
+    const h = parts[0].replace(/-/g, "+").replace(/_/g, "/");
+    const header = JSON.parse(atob(h + "=".repeat((4 - (h.length % 4)) % 4)));
+    return typeof header?.alg === "string" && header.alg.toLowerCase() !== "none";
+  } catch {
+    return false;
+  }
+}
+
 function isServiceRoleJwt(auth: string): boolean {
   const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
   const part = token.split(".")[1];
   if (!part) return false;
+  if (!looksSigned(token)) return false;
   try {
     const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
     const claims = JSON.parse(atob(b64 + "=".repeat((4 - (b64.length % 4)) % 4)));

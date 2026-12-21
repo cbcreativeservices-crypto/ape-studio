@@ -96,6 +96,20 @@
       ],
       "port": 8091,
       "autoPort": false
+    },
+    {
+      "name": "web-prod-3107",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "web",
+        "run",
+        "start",
+        "--",
+        "-p",
+        "3107"
+      ],
+      "port": 3107
     }
   ]
 }

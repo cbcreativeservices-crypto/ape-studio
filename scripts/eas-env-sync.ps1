@@ -75,8 +75,19 @@ if ($vals.ContainsKey("SENTRY_AUTH_TOKEN") -and -not [string]::IsNullOrWhiteSpac
     # Same PowerShell 5.1 stderr trap as the push loop below: judge by exit code.
     $prev = $ErrorActionPreference
     $ErrorActionPreference = 'Continue'
-    $null = & npx --yes @sentry/cli@latest --auth-token $vals["SENTRY_AUTH_TOKEN"] info
-    $code = $LASTEXITCODE
+    # SEC-24 (security audit 2026-12-13): the token goes in through the
+    # environment, never on the command line (other processes can read a
+    # command line), and the CLI is PINNED to the version in package-lock.json
+    # instead of whatever @latest happens to be today.
+    $prevTok = $env:SENTRY_AUTH_TOKEN
+    $env:SENTRY_AUTH_TOKEN = $vals["SENTRY_AUTH_TOKEN"]
+    try {
+        $null = & npx --yes @sentry/cli@2.58.4 info
+        $code = $LASTEXITCODE
+    }
+    finally {
+        $env:SENTRY_AUTH_TOKEN = $prevTok
+    }
     $ErrorActionPreference = $prev
     if ($code -eq 0) {
         $tokenOk = $true

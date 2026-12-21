@@ -10,10 +10,29 @@ const json = (body: unknown, status = 200) =>
 const esc = (v: unknown) =>
   String(v ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+// SEC-18 (security audit 2026-12-13): a second check that does not lean on
+// the gateway alone. VERIFY_JWT MUST STAY ON for this function (never deploy
+// it with the flag that switches JWT verification off; test/security_20261216
+// pins this note): only the gateway checks the signature. This refuses at
+// least the forged UNSIGNED token (alg 'none' or an empty signature) if
+// verification were ever switched off by mistake.
+function looksSigned(token: string): boolean {
+  const parts = token.split('.');
+  if (parts.length !== 3 || parts[2].length < 43) return false;
+  try {
+    const h = parts[0].replace(/-/g, '+').replace(/_/g, '/');
+    const header = JSON.parse(atob(h + '='.repeat((4 - (h.length % 4)) % 4)));
+    return typeof header?.alg === 'string' && header.alg.toLowerCase() !== 'none';
+  } catch {
+    return false;
+  }
+}
+
 function jwtRole(auth: string): string | null {
   const tok = auth.replace(/^Bearer\s+/i, '');
   const part = tok.split('.')[1];
   if (!part) return null;
+  if (!looksSigned(tok)) return null;
   try {
     const pad = part.length % 4 ? '='.repeat(4 - (part.length % 4)) : '';
     const payload = JSON.parse(atob((part + pad).replace(/-/g, '+').replace(/_/g, '/'))) as { role?: string };

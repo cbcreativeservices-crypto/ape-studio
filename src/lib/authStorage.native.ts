@@ -90,10 +90,52 @@ async function secureSet(store: SecureStoreModule, key: string, value: string): 
 
 /** Supabase auth `storage` interface. Uses the keychain when the native module
  *  is present, else AsyncStorage (stale client / never on release). Every path
- *  is defensive: a keychain error falls back rather than throwing. */
+ *  is defensive: a keychain read error falls back to AsyncStorage (older
+ *  copies only), a keychain WRITE error keeps the session in memory (SEC-16). */
+/** Set once this install has been checked (SEC-17). */
+// Outside the `ape:` namespace on purpose: the account wipes only touch `ape:*`,
+// so the marker survives them and a wipe can never make a member's phone look
+// freshly installed.
+export const INSTALL_MARKER_KEY = 'apeInstall:checked';
+let installCheck: Promise<void> | null = null;
+
+/**
+ * Same behaviour on both platforms after an uninstall (security audit
+ * 2026-12-13, SEC-17): Android wipes the keystore on uninstall, but iOS keeps
+ * keychain items, so a reinstalled iPhone app opened signed in to the old
+ * session. A FRESH install is one whose AsyncStorage is completely empty on the
+ * first session read (the app writes intro flags, meters and its device id on
+ * every install that has run, and an app update keeps them). Only then is the
+ * keychain session cleared. Any doubt keeps the session: a failed read of the
+ * keys leaves everything as it is and checks again next launch, and a key that
+ * lands first (another start-up write) only means no purge, never a sign-out.
+ */
+function checkInstall(store: SecureStoreModule, key: string): Promise<void> {
+  if (!installCheck) {
+    installCheck = (async () => {
+      try {
+        if (await AsyncStorage.getItem(INSTALL_MARKER_KEY)) return;
+        const keys = await AsyncStorage.getAllKeys();
+        if (keys.length === 0) {
+          try {
+            await secureRemove(store, key);
+          } catch {
+            /* nothing to purge, or the keychain is unreachable: keep going */
+          }
+        }
+        await AsyncStorage.setItem(INSTALL_MARKER_KEY, '1');
+      } catch {
+        /* unknown: never sign anyone out on a doubt; check again next launch */
+      }
+    })();
+  }
+  return installCheck;
+}
+
 export const authStorage = {
   async getItem(key: string): Promise<string | null> {
     if (!SecureStore) return AsyncStorage.getItem(key);
+    await checkInstall(SecureStore, key);
     try {
       return await secureGet(SecureStore, key);
     } catch {
@@ -102,10 +144,22 @@ export const authStorage = {
   },
   async setItem(key: string, value: string): Promise<void> {
     if (!SecureStore) return AsyncStorage.setItem(key, value);
+    // A failed keychain write no longer leaves a PLAINTEXT copy (security
+    // audit 2026-12-13, SEC-16): the tokens stayed readable on a rooted phone
+    // or in a device backup. The session now lives in memory for this run
+    // only, and the next launch asks the person to sign in again. Any older
+    // plaintext copy (from a fallback write before this fix) goes either way,
+    // so it can never outlive the keychain value. Never throws: auth-js would
+    // turn a throw here into a failed sign-in.
     try {
       await secureSet(SecureStore, key, value);
     } catch {
-      await AsyncStorage.setItem(key, value);
+      /* memory-only session for this run (see above) */
+    }
+    try {
+      await AsyncStorage.removeItem(key);
+    } catch {
+      /* nothing readable was written by this call */
     }
   },
   async removeItem(key: string): Promise<void> {

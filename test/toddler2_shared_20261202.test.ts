@@ -118,11 +118,9 @@ describe('authStorage.native: sign-out never leaves a token that reads back (FO1
     assert.equal(sessionOf(await h.authStorage.getItem(KEY)), null);
   });
 
-  it('a plaintext copy from a failed keychain write goes at sign-out', async () => {
-    const h = loadAuthStorage({ set: true });
-    await h.authStorage.setItem(KEY, TOKEN);
-    assert.equal(h.plain.get(KEY), TOKEN, 'fallback write, as before');
-    h.fail.set = false;
+  it('a plaintext copy from an old fallback write (before SEC-16) goes at sign-out', async () => {
+    const h = loadAuthStorage({});
+    h.plain.set(KEY, TOKEN);
     await h.authStorage.removeItem(KEY);
     assert.equal(h.plain.has(KEY), false, 'the wipe never sweeps sb-*: removeItem must');
   });

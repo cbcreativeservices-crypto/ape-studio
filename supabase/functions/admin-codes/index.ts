@@ -290,7 +290,7 @@ const PAGE = String.raw`<!doctype html>
   <p class="foot">Locked · server-verified · unlisted</p>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js" integrity="sha384-FwcSWLQVADltHPNUvAcFYVAWQOxfo21+ooyn1d4/w2k41CctUzs4Fn9o3nO11RE7" crossorigin="anonymous"></script>
 <script>
 const URL_ = "%%URL%%", ANON = "%%ANON%%";
 const FN = URL_ + "/functions/v1/admin-codes";

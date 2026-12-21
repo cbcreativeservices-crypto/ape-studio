@@ -433,6 +433,7 @@ const SILENT: Record<string, { count: number; why: string }> = {
   'features/tools/measure/measurementsBackend.ts': { count: 1, why: 'B: setting a damaged library aside (housekeeping)' },
   'features/tools/measure/measurementStore.ts': { count: 1, why: 'B: freeing the legacy key after the SQLite migration (kept and logged when it fails)' },
   'features/tuning/tuningProgress.ts': { count: 1, why: 'B: setting a damaged progress copy aside under :damaged, like the safe store (owner-approved 2026-12-02, Top 5 #5)' },
+  'lib/authStorage.native.ts': { count: 2, why: 'B: SEC-16/17 (2026-12-16): dropping an old plaintext session copy after a keychain write, and the install-checked marker; a lost marker only re-checks next launch (never a sign-out while any key exists)' },
   'lib/coachMark.ts': { count: 2, why: 'B: the coach-mark retire counters; a lost count shows the hint once more' },
   'screens/auth/AuthScreen.tsx': { count: 1, why: 'B: inside the Guest Mode total wipe — the no-account identity marker (the Finder write-back is gone, guestEphemeral 2026-10-04)' },
   'screens/awards/AwardsScreen.tsx': { count: 2, why: 'B: the RE-write on every open once the tier resolves (usually the value already stored); the pick’s own write reports' },
@@ -449,7 +450,7 @@ const PROPAGATES: Record<string, { count: number; why: string }> = {
   'features/intro/screenIntros.ts': { count: 1, why: 'resetScreenIntros: Help and Settings say "Couldn’t reset hints"' },
   'features/notifications/localSchedule.ts': { count: 2, why: 'the new-terms reminder bookkeeping; the scheduler run catches it' },
   'features/tools/measure/measurementsBackend.ts': { count: 2, why: 'the web library’s row write and clear: measurementStore reports a refused edit and says a refused save itself' },
-  'lib/authStorage.native.ts': { count: 4, why: 'the Supabase auth session adapter: supabase-js owns the failure' },
+  'lib/authStorage.native.ts': { count: 3, why: 'the Supabase auth session adapter: supabase-js owns the failure' },
   'lib/coachMark.ts': { count: 1, why: 'resetCoachMarks: Help and Settings say "Couldn’t reset hints"' },
 };
 
