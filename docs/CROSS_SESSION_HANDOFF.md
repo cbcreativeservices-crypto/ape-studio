@@ -728,6 +728,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
 
 ## LOG (newest first)
 
+### 2026-12-20 16:52 · ccode · 59d80c49
+changed: docs: D91 row, the first group seen on the Pixel [MD:D91]
+affects other side: nothing (record only: the seven f8596a60 lab-guide fixes were seen on the Pixel at volume 0; nothing published)
+needs: nothing (HOLDs G1-1..4 wait for the owner)
+
+
 ### 2026-12-20 12:53 · ccode · 4f1906f3
 changed: Text review D98 remainder: pitch->frequency, shared slips, skipped fixes, quiz rewordings [MD:D98]
 affects other side: nothing for the backend (app JS only in src/ and test/ plus one docs note; no server rows, nothing published; rides OTA 23 on both runtimes). For other sessions: miking learner text now says "mixer" (not "desk") for the console, "frequency" (not "pitch") for patterns, beams and nulls; the order-task line reads "If you tap a step too early, you are told why it has to wait."; quiz items touched in 14 lessons and stringsContent two.3. Stage plot / room design / production text items from the 12-13 skips are done (agent). Report: Downloads/2026-12-20_TEXT_REVIEW_D98_REMAINDER_APPLIED.md
