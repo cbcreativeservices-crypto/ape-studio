@@ -304,3 +304,15 @@ The spec's numbers were checked by calculation in the engine tests; the outside 
 | HOLD 8 (N16) / N17 | Keep the 11-29 rule (the card covers the strip, its words never scroll); no window scroll. No engine change. |
 | E16 | The owner reviews the lab himself: checklist of the spec §13 critical items in Downloads (2026-12-20_ELECTRONICS_WORKBENCH_CRITICAL_ITEMS_CHECKLIST). It carries six new HOLDs (C1–C6) found while building it. |
 | Phase 6 | YES (R45). Plus a Comp A READ-ONLY server check for `tr_electronics_bench` (no server writes). |
+
+## 2026-12-20 (late evening): the owner tapped "Apply C1–C6"
+
+| HOLD | Done |
+|---|---|
+| C1 | Case A hazard card: says what an Ω or BEEP test on a plugged-in cable does (wrong reading, possible damage), not that the bench refuses it. |
+| C2 | Case C hazard card: "On this bench the clip stays on REF." |
+| C3 | Lesson 1: removing the protective earth on low-voltage work is a dangerous choice. |
+| C4 | Lesson 9: "empty the moment the power goes off" and "empty one time constant after" are dangerous choices. |
+| C5 | Lesson 20: only a fuse of the TYPE and rating the maker specifies goes back in. |
+| C6 | `rc.ts` capacitorFit refuses a rating equal to the circuit voltage. No bench offers one, so no learner sees a change. |
+| C7 | OPEN: a repeated unsafe action after a fault is not in the lab. |

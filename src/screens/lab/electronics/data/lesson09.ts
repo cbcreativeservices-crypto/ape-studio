@@ -294,11 +294,13 @@ export const LESSON_09: ElectronicsLessonDef = {
           id: 'b_empty',
           text: 'They empty the moment the power goes off, because the supply stops pushing charge.',
           why: 'Turning the power off disconnects the supply but gives the stored charge no path. A capacitor can keep its charge for a long time.',
+          dangerous: true,
         },
         {
           id: 'c_one_tau',
           text: 'They are empty one time constant after the power goes off, so a short wait is enough.',
           why: 'Even with a path to drain through, one time constant only lowers the voltage to about 37 % of where it started, and without a path the charge stays.',
+          dangerous: true,
         },
       ],
       correctId: 'a_may_hold',

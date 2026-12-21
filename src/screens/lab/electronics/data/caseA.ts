@@ -122,7 +122,7 @@ export const CASE_A: CaseDef = {
       {
         id: 'ca_hz_plugged',
         text: 'Leave the cable plugged into the mixer and the mic, so you test it in the setup where the fault showed up.',
-        why: 'An Ω or BEEP test on a cable still plugged into powered equipment is refused. The mixer’s voltage, such as phantom power on pin 2 and pin 3, makes the reading wrong and can damage the meter or the equipment. Unplug both ends first.',
+        why: 'An Ω or BEEP test on a cable still plugged into powered equipment gives a wrong reading and can damage the meter or the equipment, because the mixer’s voltage, such as phantom power on pin 2 and pin 3, can still be on the cable. Unplug both ends first.',
         dangerous: true,
       },
       {

@@ -19,9 +19,9 @@
  *     connection inside: no signal passes (the next input is held at 0 V by
  *     its resistor); 'short' = the capacitor conducts DC: the DC level passes
  *     too, and the next stage's operating point moves.
- *   • Part choice: a polarized part fitted reversed is refused; a rating below
- *     the circuit voltage is refused. A rating at or above the circuit voltage
- *     fits the model; a real choice leaves margin above it, per the maker's
+ *   • Part choice: a polarized part fitted reversed is refused; a rating at or
+ *     below the circuit voltage is refused (HOLD C6, owner 2026-12-20: the
+ *     words say "above"). A rating above the circuit voltage fits the model; a real choice leaves margin above it, per the maker's
  *     data sheet (the model gives no universal margin number). No stored-charge
  *     procedure is given anywhere.
  *
@@ -191,10 +191,10 @@ export function capacitorFit(p: {
       'This capacitor is polarized (it has a + lead and a − lead), and it is fitted the wrong way round. A reversed polarized capacitor can fail. Fit it with its + lead toward the higher voltage.',
     );
   }
-  if (p.ratedVolts < p.circuitVolts) {
+  if (p.ratedVolts <= p.circuitVolts) {
     return refuse(
       'rating_too_low',
-      `This capacitor is rated ${fmtVolts(p.ratedVolts)}, but the circuit puts ${fmtVolts(p.circuitVolts)} across it. A part rated below the circuit voltage can fail. Pick a part rated above ${fmtVolts(p.circuitVolts)}.`,
+      `This capacitor is rated ${fmtVolts(p.ratedVolts)}, but the circuit puts ${fmtVolts(p.circuitVolts)} across it. A part that is not rated above the circuit voltage can fail. Pick a part rated above ${fmtVolts(p.circuitVolts)}.`,
     );
   }
   return { ok: true, fits: true, note: MARGIN_NOTE };

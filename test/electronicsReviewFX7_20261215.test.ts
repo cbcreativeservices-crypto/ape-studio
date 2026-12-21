@@ -85,7 +85,7 @@ describe('Lesson 20', () => {
     }
     assert.equal(choice(check('e20_q1'), 'b_middle').text, 'TP2 or TP3, near the middle of the signal path.');
     assert.equal(choice(check('e20_q3'), 'c_find_cause').text, 'Leave the bigger fuse out and find what drew too much current.');
-    assert.match(choice(check('e20_q3'), 'c_find_cause').why, /only the rating the maker specifies ever goes back in\.$/);
+    assert.match(choice(check('e20_q3'), 'c_find_cause').why, /only a fuse of the type and rating the maker specifies ever goes back in\.$/); // C5, owner 2026-12-20
   });
 
   it('CG-4-011 (cases): no right answer is the longest choice by far on a diagnosis or action card', () => {

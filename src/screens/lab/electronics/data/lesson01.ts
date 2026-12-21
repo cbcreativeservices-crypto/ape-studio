@@ -358,6 +358,7 @@ export const LESSON_01: ElectronicsLessonDef = {
           id: 'b_low_voltage',
           text: 'The protective earth can be removed while the bench works on low-voltage circuits.',
           why: 'The instrument itself runs on wall power, whatever circuit it is measuring. Its protective earth stays connected.',
+          dangerous: true,
         },
         {
           id: 'c_always',

@@ -243,7 +243,7 @@ export const LESSON_20: ElectronicsLessonDef = {
         {
           id: 'c_find_cause',
           text: 'Leave the bigger fuse out and find what drew too much current.',
-          why: 'Right. The fuse did its job: a blown fuse means something drew too much current. That cause is found and repaired first, and only the rating the maker specifies ever goes back in.',
+          why: 'Right. The fuse did its job: a blown fuse means something drew too much current. That cause is found and repaired first, and only a fuse of the type and rating the maker specifies ever goes back in.',
         },
       ],
       correctId: 'c_find_cause',
