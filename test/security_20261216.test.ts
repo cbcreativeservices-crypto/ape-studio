@@ -160,3 +160,17 @@ describe('SEC-22 · the probe follows redirects by hand, re-checking each host',
     assert.match(probe, /err\?\.cause\?\.code \?\? err\?\.code/);
   });
 });
+
+// ── 2026-12-20 deploy: the live copies held forum work the repo had lost ─────
+describe('deployed functions keep the live forum work (added on the server 2026-11-01/02)', () => {
+  it('community-flag-digest still sends the Forum section, even with nobody flagged', () => {
+    const s = read('supabase/functions/community-flag-digest/index.ts');
+    assert.match(s, /function forumSection\(/);
+    assert.match(s, /if \(people\.length === 0 && !forum\) return/);
+    assert.match(s, /\$\{flagsPart\}\$\{forumPart\}/);
+  });
+  it('employer-verified-email still names all four verified kinds', () => {
+    const s = read('supabase/functions/employer-verified-email/email.ts');
+    for (const k of ['employer', 'company', 'institution', 'instructor']) assert.ok(s.includes(`${k}: "${k}"`), k);
+  });
+});

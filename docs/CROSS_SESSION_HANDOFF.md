@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-20 21:00 · ccode · six server functions deployed (owner: "Yes, deploy them")
+changed: LIVE on Supabase, SEC-13/18/26: admin-codes v20, community-flag-digest v6, community-push v9, employer-verified-email v4, on-weekly-concept v22, lab-audio v15. verify_jwt left as it was on each. The live digest and verified-email functions held forum work (2026-11-01/02) that was never in the repo: kept, and copied back into supabase/functions. Read back identical; calls without the service login refused; on-weekly-concept's timer run returned 200 [MD:D100]
+affects other side: Comp A: deploy these six from the repo from now on, never from an older local copy (it would drop the new check). Keep verify_jwt ON for the four service functions.
+needs: nothing
+
 ### 2026-12-20 20:01 · ccode · c01b24cc
 changed: Electronics Workbench Phase 6: route, Labs-menu row, learning path, credit, end screen, behind its own hidden switch, OFF [MD:D89]
 affects other side: Comp A: the lab's credit key is tr_electronics_bench (P12). No server row was written. Read-only check requested in Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip. Do not run the regenerated seed file for this key.

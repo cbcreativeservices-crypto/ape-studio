@@ -8,7 +8,7 @@
 // with entitlements.user_id, which holds the APP user id (users.id), so every
 // paying member would have been refused once an asset became members-only. It
 // now maps the login to users.id first (users.auth_id). No effect today: all
-// assets are tier 'public'. NOT DEPLOYED: deploying needs the owner's GO.
+// assets are tier 'public'. Deployed 2026-12-20 (owner GO).
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
 
