@@ -66,10 +66,10 @@ import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './f
 import { inRackWell } from './wellAnchors';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
-import { onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
+import { getRackLane, onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
 import { WALK_IDLE_MS, type AnchorId, type DoneRule, type WalkBinding, type WalkStep } from './types';
-import { laneOf, requestLane } from './laneRequest';
+import { laneForDone, laneOf, requestLane } from './laneRequest';
 
 /** About 62 % black (plan 4.3: 60–65 %): the bright spots lead, the rest stays readable. */
 const DIM = 'rgba(0,0,0,0.62)';
@@ -781,13 +781,18 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   // Compression: at "STEP 5 DONE" the slider had already switched from RATIO to MAKEUP, so more "+" taps
   // finished step 6 and the guide said ALL TASKS DONE before the STEP 6 card ever showed). The next step's
   // slider comes when its card does (NEXT TASK, or a change that folds the NOTICE). A done step with no
-  // slider of its own asks for none: the slider stays as the student left it.
+  // slider of its own asks for none: the slider stays as the student left it. A step with two sliders keeps
+  // the one moved last (laneForDone, G1-4), read when the card comes up, never re-asked as the lane changes.
   const doneCard = view && (view.kind === 'do' || view.kind === 'free') && view.notice?.done ? view.notice.step : null;
   const laneWanted = doneCard
     ? laneOf([...(restore?.tap ?? []), ...list(doneCard.anchor), ...(doneCard.tapTargets ?? [])])
     : leadLane ?? (view?.kind === 'tour' ? laneOf(list(view.card.anchor)) : view?.kind === 'do' || view?.kind === 'listen' ? laneOf(list(view.step.anchor)) : null);
   useEffect(() => {
-    if (laneWanted) requestLane(laneWanted);
+    const lane = doneCard
+      ? laneForDone(restore?.tap ?? [], [...list(doneCard.anchor), ...(doneCard.tapTargets ?? [])], getRackLane())
+      : laneWanted;
+    if (lane) requestLane(lane);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [cardKey, laneWanted]);
   // TourCard.hide (owner 2026-12-01): parts covered completely while this card is up.
   const hideKey = view?.kind === 'tour' ? (view.card.hide ?? []).join('|') : '';

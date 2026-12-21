@@ -29,3 +29,16 @@ export function laneOf(anchors: readonly string[]): string | null {
   for (const a of anchors) if (a.startsWith('lane:')) return a.slice(5);
   return null;
 }
+
+/**
+ * The slider a done card asks for, given the one on the lane now (Pixel walk 2026-12-20, G1-4: at Compression
+ * "STEP 5 DONE", THRESH then RATIO, the lane went back to THRESH and one more "+" moved it). A restore line's
+ * slider comes first. Else a slider of the finished step that is already up stays: it is the one the student
+ * moved last. Else the finished step's first; none if it has none.
+ */
+export function laneForDone(restoreTap: readonly string[], own: readonly string[], current: string | null): string | null {
+  const back = laneOf(restoreTap);
+  if (back) return back;
+  if (current && own.includes(`lane:${current}`)) return null;
+  return laneOf(own);
+}

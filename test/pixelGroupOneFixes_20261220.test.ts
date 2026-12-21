@@ -19,6 +19,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
+const { laneForDone } = await import('../src/features/lab/walkthrough/laneRequest.ts');
 const read = (p: string) => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8').replace(/\r\n/g, '\n');
 const GATE = read('src/features/audio/AudioOutputGate.tsx');
 const HOST = read('src/features/lab/walkthrough/WalkthroughHost.tsx');
@@ -54,7 +55,20 @@ describe('C1: the slider stays on the finished step while its done card is up', 
   it('a done card asks for its own step\'s slider (or none), never the next step\'s', () => {
     assert.match(HOST, /const doneCard = view && \(view\.kind === 'do' \|\| view\.kind === 'free'\) && view\.notice\?\.done \? view\.notice\.step : null;/);
     assert.match(HOST, /const laneWanted = doneCard\s*\? laneOf\(\[\.\.\.\(restore\?\.tap \?\? \[\]\), \.\.\.list\(doneCard\.anchor\), \.\.\.\(doneCard\.tapTargets \?\? \[\]\)\]\)\s*: leadLane/);
-    assert.match(HOST, /if \(laneWanted\) requestLane\(laneWanted\);/);
+    assert.match(HOST, /: laneWanted;\s*if \(lane\) requestLane\(lane\);/);
+  });
+  it('G1-4: a step with two sliders keeps the one moved last; a restore line still brings its own', () => {
+    const ratioStep = ['lane:thresh', 'bezel:thresh', 'lane:ratio', 'comp.gr'];
+    assert.equal(laneForDone([], ratioStep, 'ratio'), null);
+    assert.equal(laneForDone([], ratioStep, 'thresh'), null);
+    // not one of its own (or no rack lane): the finished step's first, as before
+    assert.equal(laneForDone([], ratioStep, 'makeup'), 'thresh');
+    assert.equal(laneForDone([], ratioStep, null), 'thresh');
+    assert.equal(laneForDone(['lane:thresh'], ratioStep, 'ratio'), 'thresh');
+    assert.equal(laneForDone([], ['comp.gr'], 'ratio'), null);
+    // read as the card comes up, never a dependency: a slider the student picks afterwards is not taken away
+    assert.match(HOST, /laneForDone\(restore\?\.tap \?\? \[\], \[\.\.\.list\(doneCard\.anchor\), \.\.\.\(doneCard\.tapTargets \?\? \[\]\)\], getRackLane\(\)\)/);
+    assert.match(HOST, /\}, \[cardKey, laneWanted\]\);/);
   });
 });
 

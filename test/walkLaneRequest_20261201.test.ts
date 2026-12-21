@@ -24,7 +24,7 @@ test('laneOf picks the first lane anchor; requestLane reaches every listener onc
 
 test('wired: the host asks per card, the rack binds the fader with that walk anchor (after the finger lifts)', () => {
   const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
-  assert.match(host, /if \(laneWanted\) requestLane\(laneWanted\);/);
+  assert.match(host, /: laneWanted;\s*if \(lane\) requestLane\(lane\);/);
   assert.match(host, /view\?\.kind === 'tour' \? laneOf\(list\(view\.card\.anchor\)\)/);
   const rack = code('src/screens/lab/rack/RackUnit.tsx');
   assert.match(rack, /const f = faders\.find\(\(x\) => x\.anchor === name\);/);
