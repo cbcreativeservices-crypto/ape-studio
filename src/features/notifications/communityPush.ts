@@ -13,9 +13,11 @@
  * WHO OWNS A PHONE (token cleanup — K5)
  *  The server keeps one row per INSTALL (`push_devices.device_id`). Registering
  *  moves that row to the account now signed in, and the foreground sync below
- *  RELEASES it for an account that has alerts off. So after an account switch
- *  the departing account's alerts stop reaching this phone the first time the
- *  new account opens the app — and Log out releases it before signing out.
+ *  TAKES IT OVER, then releases it, for an account that has alerts off (SEC-20:
+ *  the server is to let an account release only its OWN phone). So after an
+ *  account switch the departing account's alerts stop reaching this phone the
+ *  first time the new account opens the app — and Log out releases it before
+ *  signing out.
  *
  * Until Comp A applies the migration every RPC here is missing: Settings does
  * not offer the switch (status 'unsupported'), and nothing else changes.
@@ -179,11 +181,16 @@ export async function notificationPermission(ask: boolean): Promise<OsPermission
   }
 }
 
+/** Registrations started this run: lets the launch sync see that Settings
+ *  turned alerts ON while it was working (syncCommunityDevice). */
+let registerCount = 0;
+
 /**
  * Register THIS phone for the signed-in account's member alerts. True only
  * when the server stored it. Needs the permission already granted.
  */
 export async function registerCommunityDevice(): Promise<boolean> {
+  registerCount++;
   try {
     const N = getNotifications();
     if (!N) return false;
@@ -210,7 +217,11 @@ export async function registerCommunityDevice(): Promise<boolean> {
   }
 }
 
-/** Stop alerts reaching THIS phone (whichever account it was registered to). */
+/**
+ * Stop the signed-in account's alerts reaching THIS phone. Do not rely on it to
+ * remove ANOTHER account's registration (SEC-20): the launch sync takes the
+ * phone over first.
+ */
 export async function releaseCommunityDevice(): Promise<boolean> {
   try {
     const deviceId = await getDeviceId().catch(() => null);
@@ -228,11 +239,15 @@ export async function releaseCommunityDevice(): Promise<boolean> {
  * phone's registration true to the signed-in account's choice.
  *  - alerts ON and permission already granted → register (refreshes a rotated
  *    push address, and takes the phone over from a previous account);
- *  - alerts OFF → release (a previous account's registration stops here).
+ *  - alerts OFF → take the phone over, then release it, so a previous
+ *    account's registration stops here (SEC-20). Without the permission there
+ *    is no push address to take it over with, and the phone shows no alerts:
+ *    the takeover (alerts ON or OFF) waits until the permission is there.
  * Never asks for permission. An unknown session, a failed read, or a server
  * without the feature does nothing — and is tried again next time.
  */
 let syncedFor: string | null = null;
+let takeoverWaits = false;
 let syncing: Promise<void> | null = null;
 
 export function syncCommunityDevice(): Promise<void> {
@@ -241,15 +256,28 @@ export function syncCommunityDevice(): Promise<void> {
     const who = await accountUid('communityDeviceSync');
     if (who.unknown || !who.uid) return;
     await syncQuietTimeZone(who.uid).catch(() => {});
-    if (syncedFor === who.uid) return;
+    const granted = (await notificationPermission(false)) === 'granted';
+    if (syncedFor === who.uid && !(takeoverWaits && granted)) return;
+    const before = registerCount;
     const load = await fetchCommunityPrefs();
     if (load.status !== 'ok') return;
     let ok: boolean;
     if (load.prefs.pushEnabled) {
-      ok = (await notificationPermission(false)) === 'granted' ? await registerCommunityDevice() : true;
+      ok = granted ? await registerCommunityDevice() : true;
     } else {
-      ok = await releaseCommunityDevice();
+      const took = granted && (await registerCommunityDevice());
+      const mine = before + (granted ? 1 : 0);
+      // Settings turned alerts ON meanwhile: leave that registration alone and
+      // read the choice again next time.
+      if (registerCount !== mine) return;
+      const released = await releaseCommunityDevice();
+      if (registerCount !== mine) {
+        syncedFor = null;
+        return;
+      }
+      ok = released && (took || !granted);
     }
+    takeoverWaits = !granted;
     if (ok) syncedFor = who.uid;
   })()
     .catch(() => {})
@@ -262,6 +290,7 @@ export function syncCommunityDevice(): Promise<void> {
 /** Account wipe: the next account syncs afresh. */
 export function resetCommunityDeviceSync(): void {
   syncedFor = null;
+  takeoverWaits = false;
   tzSentFor = null;
 }
 registerLocalStoreReset(resetCommunityDeviceSync);

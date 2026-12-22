@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-22 · ccode · SEC-20 app change built for OTA 23 (owner: "Yes, make it")
+changed: src/features/notifications/communityPush.ts (launch sync takes a shared phone over before releasing it; waits for the alert permission; never undoes alerts turned ON in Settings meanwhile), test/sharedPhoneAlerts_20261222.test.ts. JS only. Not seen on a phone. The SEC-20 SQL stays on HOLD until OTA 23 is on the phones [MD:D100]
+affects other side: OTA 23 must include this commit before the SEC-20 SQL is pasted.
+needs: nothing
+
 ### 2026-12-22 · ccode · SQL paste files written, NOT run (SEC-12, SEC-20)
 changed: Downloads/2026-12-22_SECURITY_SQL_PASTE_SEC12_SEC20. SEC-12 uploads OFF/ON is ready for the owner to paste. SEC-20 is on HOLD: owner-only push_device_release alone would let a previous account's alerts keep reaching a shared phone after an offline log out; the app must take the phone over before releasing it first [MD:D100]
 affects other side: Comp A: do not apply SEC-20 from the 12-15 brief on its own.
