@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-22 · ccode · SQL paste files written, NOT run (SEC-12, SEC-20)
+changed: Downloads/2026-12-22_SECURITY_SQL_PASTE_SEC12_SEC20. SEC-12 uploads OFF/ON is ready for the owner to paste. SEC-20 is on HOLD: owner-only push_device_release alone would let a previous account's alerts keep reaching a shared phone after an offline log out; the app must take the phone over before releasing it first [MD:D100]
+affects other side: Comp A: do not apply SEC-20 from the 12-15 brief on its own.
+needs: nothing
+
 ### 2026-12-20 21:00 · ccode · six server functions deployed (owner: "Yes, deploy them")
 changed: LIVE on Supabase, SEC-13/18/26: admin-codes v20, community-flag-digest v6, community-push v9, employer-verified-email v4, on-weekly-concept v22, lab-audio v15. verify_jwt left as it was on each. The live digest and verified-email functions held forum work (2026-11-01/02) that was never in the repo: kept, and copied back into supabase/functions. Read back identical; calls without the service login refused; on-weekly-concept's timer run returned 200 [MD:D100]
 affects other side: Comp A: deploy these six from the repo from now on, never from an older local copy (it would drop the new check). Keep verify_jwt ON for the four service functions.
