@@ -19,6 +19,9 @@
  *   • a hazard is ADDRESSED when it was inspected, classified as a hazard, at
  *     least one valid control was chosen, no unsafe control was chosen, and
  *     the decision is not 'proceed';
+ *   • a critical hazard with `mustInclude` (owner answer C1, 2026-12-23) also
+ *     needs those controls among the chosen ones: the control that protects
+ *     people, not only one that reports the hazard;
  *   • an EMERGENCY hazard (the scene's own fitting decision, `obj.decision`,
  *     is 'emergency': the festival's thunder and heat-stroke today) is
  *     addressed ONLY with the Emergency decision. Correct or Hold leaves it
@@ -131,6 +134,7 @@ export type MissReason =
   | 'classified_normal'
   | 'unsafe_control'
   | 'no_valid_control'
+  | 'missing_must'
   | 'no_decision'
   | 'decision_proceed'
   | 'decision_not_emergency'
@@ -143,6 +147,7 @@ export const MISS_WORDS: Readonly<Record<MissReason, string>> = {
   classified_normal: 'Classified as no apparent hazard, but it is a hazard.',
   unsafe_control: 'An unsafe control was chosen.',
   no_valid_control: 'No control that fits this hazard was chosen.',
+  missing_must: 'A control this hazard needs was not chosen.',
   no_decision: 'No decision was recorded.',
   decision_proceed: 'The decision was to proceed with the hazard still in place.',
   decision_not_emergency: 'This hazard is an emergency. Only the Emergency decision addresses it, and a different decision was recorded.',
@@ -203,6 +208,8 @@ export function evaluateObject(obj: InspectObject, rec: ObjectRecord | undefined
   else if (rec.classification !== 'hazard') reason = 'classified_normal';
   else if (unsafe) reason = 'unsafe_control';
   else if (!validPicked.length) reason = 'no_valid_control';
+  // C1 (owner, 2026-12-23): a critical hazard's must-have control(s) must be among the chosen ones.
+  else if (obj.mustInclude && !obj.mustInclude.every((g) => g.some((id) => chosen.has(id)))) reason = 'missing_must';
   else if (!rec.decision) reason = 'no_decision';
   else if (rec.decision === 'proceed') reason = 'decision_proceed';
   // B2 (owner, 2026-12-15): an emergency is addressed only with the Emergency decision.

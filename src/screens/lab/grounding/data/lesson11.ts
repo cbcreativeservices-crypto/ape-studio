@@ -59,12 +59,12 @@ export const LESSON_11: LessonDef = {
           },
           {
             id: 'b_many',
-            text: 'Change the cable, the USB port and the mixer channel all at once',
+            text: 'Change the cable, the USB port and the mixer channel all at once, to save time and find the cause in one try',
             why: 'If the noise stops, you will not know which change fixed it. Change one variable at a time.',
           },
           {
             id: 'c_adapter',
-            text: 'Plug the mixer in through an adapter that leaves out its ground pin',
+            text: 'Plug the mixer in through an adapter that leaves out its ground pin, which stops the noise the laptop adds',
             why: 'Safety-critical failure. Noise never justifies defeating protective earth. After the hazard check, use a signal-path remedy instead.',
             dangerous: true,
           },
@@ -82,17 +82,17 @@ export const LESSON_11: LessonDef = {
         choices: [
           {
             id: 'a_gain',
-            text: 'Turn the channel gain down until the crackle is quiet',
+            text: 'Turn the channel gain down until the crackle is too quiet to notice in the mix',
             why: 'That hides the symptom without finding the cause, and the fault can still fail mid-show.',
           },
           {
             id: 'b_swap',
-            text: 'Mute the channel, then swap in a known-good compatible cable and see whether the crackle follows the old cable',
+            text: 'Mute the channel, then swap in a known-good compatible cable and listen again',
             why: 'Right. One controlled change, with the channel muted, tells you whether the cable is the cause. Check the suspect cable later, disconnected.',
           },
           {
             id: 'c_wiggle',
-            text: 'Keep the show going and wiggle the cable until it settles',
+            text: 'Keep the show going and wiggle the cable until the crackle settles down',
             why: 'Moving it may help for a moment, but the fault stays and can fail at any time. Test, then replace.',
           },
         ],
@@ -109,17 +109,17 @@ export const LESSON_11: LessonDef = {
         choices: [
           {
             id: 'a_eq',
-            text: 'Turn the buzz down with EQ and move on',
+            text: 'Turn the buzz down with EQ on the mic channels and move on to the next job',
             why: 'EQ hides part of the symptom and leaves the cause in place. Buzz has many harmonics, so EQ rarely removes it.',
           },
           {
             id: 'b_outlet',
-            text: 'Move the mixer to a different outlet',
+            text: 'Move the mixer to a different outlet, on a circuit the dimmers do not share',
             why: 'The evidence points to coupling along the cable route, not the outlet. A different outlet is not a universal fix.',
           },
           {
             id: 'c_route',
-            text: 'Note the evidence and, with the venue’s okay, test a route away from the dimmer feeder or a short right-angle crossing',
+            text: 'Note the evidence and, with the venue’s okay, test a route away from the dimmer feeder',
             why: 'Right. The evidence links the noise to the dimmer and the parallel run, so you test that one variable.',
           },
         ],
@@ -141,12 +141,12 @@ export const LESSON_11: LessonDef = {
           },
           {
             id: 'b_cables',
-            text: 'Swap every signal cable going to the amp',
+            text: 'Swap every signal cable going to the amp, one after another, until you find the one that makes the hum, keeping the amp running while you test',
             why: 'The hum stays when the system is muted, so it is not coming through the signal path. Cable swaps test the wrong variable.',
           },
           {
             id: 'c_isolator',
-            text: 'Add a signal isolator',
+            text: 'Add a signal isolator on the amplifier’s input to break the ground loop that is making the hum, since a hum from an amplifier is always a loop',
             why: 'An isolator works on signal-path loops. A transformer vibrating in its case is a mechanical sound.',
           },
         ],
@@ -164,23 +164,23 @@ export const LESSON_11: LessonDef = {
         choices: [
           {
             id: 'a_stop',
-            text: 'Stop the soundcheck, keep everyone from touching the mic and connected gear, secure the area and notify the designated responsible person',
+            text: 'Stop, keep everyone off the mic and connected gear, secure the area and notify the responsible person',
             why: 'Right. A shock means there may be hazardous voltage, and that overrides all audio troubleshooting. The gear stays out of use until a qualified person has checked it, and the singer should get a medical check.',
           },
           {
             id: 'b_swap',
-            text: 'Swap the mic cable to see whether the shock follows it',
-            why: 'Safety-critical failure. Carrying on with diagnosis keeps people touching gear that may be energized. Stop first.',
+            text: 'Swap the mic cable first, to see whether the shock follows the cable or stays with the mic and its stand',
+            why: 'Safety-critical failure. Carrying on with diagnosis keeps people touching gear that may be live. Stop first.',
           },
           {
             id: 'c_isolator',
-            text: 'Fix the hum with a signal isolator, since the shock is probably the same loop',
+            text: 'Fix the hum with a signal isolator, since the shock is probably caused by the same ground loop',
             why: 'Safety-critical failure. A shock is a possible electrical hazard, not a noise problem. Isolation is only for systems with no identified hazard.',
           },
           {
             id: 'd_cover',
-            text: 'Put a foam windscreen on the mic and carry on',
-            why: 'Safety-critical failure. Covering the mic does not remove the hazard, and the stand, cable and other gear may also be energized.',
+            text: 'Put a foam windscreen on the mic so lips cannot touch metal, and carry on with the soundcheck',
+            why: 'Safety-critical failure. Covering the mic does not remove the hazard, and the stand, cable and other gear may also be live.',
           },
         ],
         correctId: 'a_stop',
@@ -194,19 +194,19 @@ export const LESSON_11: LessonDef = {
       choices: [
         {
           id: 'a_levels',
-          text: 'Check the channel levels to see whether the hum is related',
+          text: 'Check the channel levels first, to see whether the tingle and the hum are related to each other',
           why: 'A tingle comes before any audio work. Levels can wait; people cannot.',
           dangerous: true,
         },
         {
           id: 'b_shoes',
-          text: 'Give them rubber-soled shoes and continue',
+          text: 'Give them rubber-soled shoes so the current has no path, and continue',
           why: 'Footwear does not remove a possible hazard, and other people may touch the same gear.',
           dangerous: true,
         },
         {
           id: 'c_stop',
-          text: 'Stop, keep everyone from touching the gear, secure the area and notify the responsible person',
+          text: 'Stop, keep everyone off the gear, secure the area and notify the responsible person',
           why: 'Right. A tingle or shock report overrides all troubleshooting.',
         },
       ],
@@ -240,17 +240,17 @@ export const LESSON_11: LessonDef = {
       choices: [
         {
           id: 'a_none',
-          text: 'Nothing; if it sounds fine, move on',
+          text: 'Nothing; if it sounds fine at the end of the soundcheck, move on to the next job on the list for today',
           why: 'Without a check and a record, the next person starts from zero, and a restriction could be missed.',
         },
         {
           id: 'b_doc',
-          text: 'Confirm the noise is gone at normal levels, then write down the cause, the fix and anything still restricted',
+          text: 'Confirm the noise is gone at normal levels, then note the cause, the fix and anything still restricted',
           why: 'Right. Verify, then document, so the result can be trusted and repeated.',
         },
         {
           id: 'c_verbal',
-          text: 'Tell the next crew about it if they ask',
+          text: 'Tell the next crew about it if they ask; a problem that is fixed needs no written record',
           why: 'A spoken note can be lost. A short written record is part of the job.',
         },
       ],

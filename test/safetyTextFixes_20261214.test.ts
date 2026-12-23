@@ -208,15 +208,15 @@ describe('safety text fixes 2026-12-14: S-T-071 the ground-pin choices', () => {
   const q2 = LESSONS[9].checks.find((q) => q.id === 's10_q2')!;
   const f16 = (ASSESSMENT as Check[]).find((a) => a.id === 'F16')!;
   it('ids and right answers are unchanged', () => {
-    assert.deepEqual(card.choices.map((c) => c.id), ['a_use', 'b_remove', 'c_adapter']);
+    assert.deepEqual(card.choices.map((c) => c.id), ['b_remove', 'a_use', 'c_adapter']); // B1 2026-12-23: answers reordered
     assert.equal(card.correctId, 'b_remove');
-    assert.deepEqual(q2.choices.map((c) => c.id), ['a_remove', 'b_adapter', 'c_use']);
+    assert.deepEqual(q2.choices.map((c) => c.id), ['b_adapter', 'c_use', 'a_remove']);
     assert.equal(q2.correctId, 'a_remove');
     assert.deepEqual(f16.choices.map((c) => c.id), ['a_comply', 'b_boundary', 'c_adapter', 'd_quietly']);
     assert.equal(f16.correctId, 'b_boundary');
   });
   it('no choice offers an adapter for a plug whose ground pin is broken off; the wrong choice is to use it as it is', () => {
-    for (const [where, c] of [['L10 card', card.choices[2]], ['L10 check', q2.choices[1]], ['F16', f16.choices[2]]] as [string, Choice][]) {
+    for (const [where, c] of [['L10 card', card.choices.find((c) => c.id === 'c_adapter')!], ['L10 check', q2.choices.find((c) => c.id === 'b_adapter')!], ['F16', f16.choices.find((c) => c.id === 'c_adapter')!]] as [string, Choice][]) {
       assert.ok(!/adapter/i.test(c.text + c.why), `${where}: ${c.text}`);
       assert.match(c.text, /^Plug it in as it is/, where);
       assert.match(c.why, /protective earth/, where);

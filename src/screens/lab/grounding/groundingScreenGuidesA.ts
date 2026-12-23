@@ -31,7 +31,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'METER A and METER B compare each total with the weakest rating in its path. The ratings that set the limit wear an amber ring.',
     ],
     control: [
-      'EQUIPMENT: six fictional cards with their nameplate current. Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG ALL unplugs every card.',
+      'EQUIPMENT: six fictional cards with their nameplate current. Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG with the selected card’s name (for example UNPLUG SUBWOOFER) unplugs that card, and UNPLUG ALL unplugs every card.',
       'CIRCUIT: A or B, the circuit the next card you tap goes on. Picking A or B moves no card.',
       'B STRIP: 20 A DISTRIBUTION or 15 A STRIP on Circuit B.',
       'UPSTREAM: VERIFIED or UNKNOWN, whether every other load on the circuit is known.',
@@ -94,7 +94,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       start: 'Slide NOISE to 100 %: V+ and V− fill with the same noise, but the OUTPUT stays on the dashed s. Then slide MISMATCH to 5 % and watch RESIDUAL.',
     },
     seeing: [
-      'Three traces on one 10 ms time base: V+, V−, and the OUTPUT of the DIFFERENTIAL RECEIVER (V+ − V−), with the wanted signal s dashed behind it. The KEY names every part.',
+      'Three traces drawn across the same 10 ms of time: V+, V−, and the OUTPUT of the DIFFERENTIAL RECEIVER (V+ − V−), with the wanted signal s dashed behind it. The KEY names every part.',
       'On the left: the XLR mating face (MALE · PIN SIDE), the TRS plug (TIP, RING, SLEEVE), the noise n arriving, and the cable.',
       'RESIDUAL shows how much of the noise reaches the output, as a share of n.',
     ],
@@ -116,7 +116,7 @@ export const GROUNDING_SCREEN_GUIDES_A: Partial<Record<LessonId, ScreenGuide>> =
       'Connector shape never establishes level, balance, protocol or power rating.',
     ],
     tryThis: [
-      'Set NOISE to 100 % and MISMATCH to 5 %: RESIDUAL reads 5 % of n. Back at 0 %, RESIDUAL reads 0 %.',
+      'Set NOISE to 100 % and MISMATCH to 5 %: RESIDUAL reads 5 % of n. Slide MISMATCH back to 0 %: RESIDUAL reads 0 %.',
       'Tap SOURCE and pick UNBALANCED: RESIDUAL reads 100 %, whatever MISMATCH was.',
       'Open the CABLE PICKER, pick JOB 2, and try “RATED SPEAKER CABLE”, then “INSTRUMENT CABLE, THEN DI, THEN XLR”.',
     ],

@@ -58,18 +58,18 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         choices: [
           {
             id: 'a_done',
-            text: 'Move on: it is marked as inspected, so it is handled',
+            text: 'Move on: it is marked as inspected, so it is handled, and the marking warns everyone who sees it',
             why: 'This choice is a safety-critical failure. Finding a hazard does not remove it. People will still trip on it when the doors open.',
           },
           {
-            id: 'b_control',
-            text: 'Choose a control for it, such as rerouting the cable away from the aisle, and confirm it is addressed before the doors open',
-            why: 'Right. An object is addressed only once a control is in place. Inspected and corrected are separate steps.',
+            id: 'c_note',
+            text: 'Add a note to look at it after the show, when the aisle is empty and there is time to move it',
+            why: 'The cable stays across the aisle during the show, when the most people can trip on it. It needs a control now.',
           },
           {
-            id: 'c_note',
-            text: 'Add a note to look at it after the show',
-            why: 'The cable stays across the aisle during the show, when the most people can trip on it. It needs a control now.',
+            id: 'b_control',
+            text: 'Choose a control for it, such as rerouting the cable, and confirm it is addressed before the doors open',
+            why: 'Right. An object is addressed only once a control is in place. Inspected and corrected are separate steps.',
           },
         ],
         correctId: 'b_control',
@@ -84,18 +84,18 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_resume',
+            text: 'Resume work below, since you have reported it and the rigger now knows about it',
+            why: 'This choice is a safety-critical failure. Reporting is not approval. Until a qualified person confirms it, people stay out from under it.',
+          },
+          {
             id: 'a_wait',
             text: 'Keep the area below restricted and work held there until the qualified person confirms it',
             why: 'Right. Pending means the hazard is controlled for now, not fixed. Work below waits for qualified confirmation.',
           },
           {
-            id: 'b_resume',
-            text: 'Resume work below, since you have reported it',
-            why: 'This choice is a safety-critical failure. Reporting is not approval. Until a qualified person confirms it, people stay out from under it.',
-          },
-          {
             id: 'c_self',
-            text: 'Mark it as addressed yourself to finish the inspection',
+            text: 'Mark it as addressed yourself to finish the inspection, since the report to the rigger is the control',
             why: 'This choice is a safety-critical failure. Only the qualified person can confirm this. Marking it yourself would hide an open hazard.',
           },
         ],
@@ -115,12 +115,12 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
           },
           {
             id: 'b_adapter',
-            text: 'Classify it as a hazard and fit a three-pin adapter',
+            text: 'Classify it as a hazard and fit a three-pin adapter to ground it',
             why: 'Taking an unsafe or needless action on a normal item counts against you. Read the label before deciding.',
           },
           {
             id: 'c_unknown',
-            text: 'Classify it as a hazard to be careful',
+            text: 'Classify it as a hazard to be careful, since two pins mean no ground',
             why: 'Calling a normal item a hazard is not the careful choice: false hazards hide the real ones. Here the label and the plug tell you what you need.',
           },
         ],
@@ -134,18 +134,18 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       prompt: 'You find a hazard and mark it. Is the inspection finished for that object?',
       choices: [
         {
-          id: 'a_yes',
-          text: 'Yes, finding it is the job',
-          why: 'Finding it is the first step. It still needs a control and a decision.',
-        },
-        {
           id: 'b_no',
-          text: 'No, it still needs a control and a decision, and it is addressed only when the control is in place',
+          text: 'No, it needs a control and a decision, and is addressed only once the control is in place',
           why: 'Right. Inspected is not corrected.',
         },
         {
+          id: 'a_yes',
+          text: 'Yes, finding it is the job; fixing it belongs to whoever owns the equipment or runs the venue',
+          why: 'Finding it is the first step. It still needs a control and a decision.',
+        },
+        {
           id: 'c_note',
-          text: 'Yes, once a note about it is written down',
+          text: 'Yes, once a note about it is written down where the next crew and the venue will read it',
           why: 'A note does not remove the hazard. The object is addressed only when a control is in place.',
         },
       ],
@@ -156,19 +156,19 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       prompt: 'A control needs a qualified rigger. What does the object show until the rigger acts?',
       choices: [
         {
-          id: 'a_pending',
-          text: '“Pending qualified confirmation”, with work held where needed',
-          why: 'Right. It is controlled for now, not fixed.',
-        },
-        {
           id: 'b_fixed',
-          text: '“Fixed”, because you reported it',
+          text: '“Fixed”, because you reported it to the person who can fix it',
           why: 'Reporting is not repair or approval.',
         },
         {
           id: 'c_cert',
-          text: '“Certified”, once you add a hard hat',
+          text: '“Certified”, once you add a hard hat and a warning sign below it',
           why: 'PPE never turns an uncontrolled major hazard into an approved state, and the simulation never certifies a site.',
+        },
+        {
+          id: 'a_pending',
+          text: '“Pending qualified confirmation”, with work held where needed',
+          why: 'Right. It is controlled for now, not fixed.',
         },
       ],
       correctId: 'a_pending',
@@ -179,7 +179,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
       choices: [
         {
           id: 'a_cert',
-          text: 'The venue has no hazards',
+          text: 'The venue has no hazards left, as long as nothing in it is changed',
           why: 'The simulation addresses the hazards in this exercise only. Real sites change and need their own checks.',
         },
         {
@@ -189,7 +189,7 @@ export const SAFETY_LESSON_15: SafetyLessonDef = {
         },
         {
           id: 'c_qualified',
-          text: 'You are now qualified to approve a real venue',
+          text: 'You are now qualified to approve a real venue that has these same hazards',
           why: 'A practice inspection does not make anyone the qualified person. Specialists and responsible leads check and approve real sites.',
         },
       ],

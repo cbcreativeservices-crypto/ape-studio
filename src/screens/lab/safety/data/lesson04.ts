@@ -59,18 +59,18 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_none',
-            text: 'Nothing; you are used to loud drums',
-            why: 'Getting used to loud sound is not protection. Damage builds up without pain.',
-          },
-          {
             id: 'b_plan_plugs',
             text: 'Ask the drummer to stop while you move mics, limit time in the room, and wear well-fitted earplugs that let speech through when you are in the room',
             why: 'Right. Task controls first (stop the playing during adjustments, less time near the kit), then fitted hearing protection suited to hearing speech.',
           },
           {
+            id: 'a_none',
+            text: 'Nothing; you are used to loud drums, and three hours is a normal session, so your ears have already toughened up to that level',
+            why: 'Getting used to loud sound is not protection. Damage builds up without pain.',
+          },
+          {
             id: 'c_old_plugs',
-            text: 'The squashed foam earplugs from the bottom of your bag',
+            text: 'The squashed foam earplugs from the bottom of your bag, since any earplug blocks sound as well as a new one, however old it is',
             why: 'Worn or dirty protection may not seal or may irritate the ear. Protection has to fit and be in good condition.',
           },
         ],
@@ -85,19 +85,19 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_gloves_lift',
+            text: 'Wear thick loose gloves and help guide the cases on the powered lift gate as it rises, so the cases stay steady and the load goes faster for the whole crew',
+            why: 'Loose gloves can catch in moving machinery, and the lift gate belongs to its authorized operator.',
+            dangerous: true,
+          },
+          {
             id: 'a_full_kit',
             text: 'Plan the route and the crew first, then wear protective footwear, handling gloves and a high-visibility vest; stay clear of the lift gate unless you are the authorized operator',
             why: 'Right. Planning comes first; then footwear for dropped cases, gloves for handling, high visibility around vehicles. Moving machinery stays with its operator.',
           },
           {
-            id: 'b_gloves_lift',
-            text: 'Wear thick loose gloves and help guide cases on the powered lift gate',
-            why: 'Loose gloves can catch in moving machinery, and the lift gate belongs to its authorized operator.',
-            dangerous: true,
-          },
-          {
             id: 'c_sneakers',
-            text: 'Soft sneakers, no vest: it is only a short load',
+            text: 'Soft sneakers and no vest: it is only a short load, and the drivers can see the dock, so protective gear only matters on long, busy loads',
             why: 'A case can drop and a vehicle can reverse during a short job just as in a long one. Footwear and visibility fit this task.',
           },
         ],
@@ -112,17 +112,17 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'a_knife_pry',
-            text: 'Pry the bands off with a screwdriver',
+            text: 'Pry the bands off with a screwdriver, standing to one side as they spring free, so they cannot hit your face',
             why: 'Improvised prying can slip, and tensioned bands can spring back. Use the right cutting tool.',
           },
           {
             id: 'b_gloves_eyes',
-            text: 'Use a proper band or tie cutter, cut away from yourself and others, and wear cut-resistant handling gloves and eye protection',
+            text: 'Use a proper band cutter, cut away from yourself and others, and wear cut-resistant gloves and eye protection',
             why: 'Right. The right tool and the cutting direction control the hazard; gloves and eye protection cover what remains.',
           },
           {
             id: 'c_bare',
-            text: 'Bare hands are fine if you go slowly',
+            text: 'Bare hands are fine if you go slowly and keep your fingers away from the metal corners and the cut ends',
             why: 'Going slowly does not stop a sharp edge or a springing band. The task needs the right tool and suitable gloves.',
           },
         ],
@@ -138,19 +138,19 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'a_hat_enter',
-            text: 'Put on the hard hat and cross the zone quickly',
+            text: 'Put on the hard hat and cross the zone quickly, watching the crew above as you go through',
             why: 'Never. A hard hat does not give permission to enter an exclusion zone. The zone keeps everyone out while work happens overhead.',
             dangerous: true,
           },
           {
-            id: 'b_stay_out',
-            text: 'Stay out of the zone, route around it, and wait for the zone lead to open it if you need to pass',
-            why: 'Right. The exclusion zone is the control. Respect it, and ask the person in charge of it when you need access.',
+            id: 'c_ask_up',
+            text: 'Shout up to the crew that you are coming through, then cross when they answer',
+            why: 'Shouting does not make the zone clear. Only the person controlling the zone can open it.',
           },
           {
-            id: 'c_ask_up',
-            text: 'Shout up to the crew that you are coming through',
-            why: 'Shouting does not make the zone clear. Only the person controlling the zone can open it.',
+            id: 'b_stay_out',
+            text: 'Stay out of the zone, route around it, and wait for the zone lead if you need to pass',
+            why: 'Right. The exclusion zone is the control. Respect it, and ask the person in charge of it when you need access.',
           },
         ],
         correctId: 'b_stay_out',
@@ -163,18 +163,18 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'a_hardhat',
-            text: 'Hard hat, boots and gloves, just in case',
+            text: 'Hard hat, boots and gloves, just in case, since PPE is the first step in every job',
             why: 'PPE should match a real hazard. Unneeded gear adds discomfort and nothing else.',
           },
           {
-            id: 'b_level_breaks',
-            text: 'No special PPE: keep headphone levels moderate and take regular listening breaks',
-            why: 'Right. The hazards here are listening level and posture (Lesson 11). Controls, not gear, address them.',
+            id: 'c_earplugs_under',
+            text: 'Earplugs under the headphones, with the volume turned up enough to compensate for them',
+            why: 'Turning up to compensate defeats the point and can raise exposure. Keep levels moderate instead.',
           },
           {
-            id: 'c_earplugs_under',
-            text: 'Earplugs under the headphones, with the volume turned up to compensate',
-            why: 'Turning up to compensate defeats the point and can raise exposure. Keep levels moderate instead.',
+            id: 'b_level_breaks',
+            text: 'No special PPE, but keep headphone levels moderate and take regular listening breaks',
+            why: 'Right. The hazards here are listening level and posture (Lesson 11). Controls, not gear, address them.',
           },
         ],
         correctId: 'b_level_breaks',
@@ -188,19 +188,19 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_hold_assess',
+            text: 'Hold your work and ask the site lead for a qualified assessment of the dust before entering',
+            why: 'Right. An unknown airborne hazard needs a qualified assessment first. Controls such as stopping the dust come before masks.',
+          },
+          {
             id: 'a_mask_go',
-            text: 'Put on a paper mask and get started',
+            text: 'Put on a paper mask from the box and get started; a mask is what dust calls for',
             why: 'Breathing protection depends on what the dust is. Without an assessment and a program, a paper mask is a guess.',
             dangerous: true,
           },
           {
-            id: 'b_hold_assess',
-            text: 'Hold your work there and ask the site lead for a qualified assessment of the dust and the right controls before entering',
-            why: 'Right. An unknown airborne hazard needs a qualified assessment first. Controls such as stopping the dust come before masks.',
-          },
-          {
             id: 'c_open_window',
-            text: 'Open a window and work fast',
+            text: 'Open a window to clear the air and work fast, so you breathe less of it',
             why: 'Fresh air may help, but it does not identify the hazard. Ask for the assessment first.',
           },
         ],
@@ -217,18 +217,18 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'a_knife_toward',
-            text: 'Slice it with the utility knife, pulling toward you',
+            text: 'Slice it with the utility knife, pulling toward you so the blade stays under control, and leave the end on the floor',
             why: 'A blade can slip into the cables or into you. Use a flush cutter instead.',
+          },
+          {
+            id: 'c_scissors_twist',
+            text: 'Scissors, twisting the tie until it snaps and falls away from the bundle',
+            why: 'Twisting with the wrong tool can make the piece fly unpredictably and leave a sharp edge.',
           },
           {
             id: 'b_flush',
             text: 'Flush cutter, eye protection on, the cut aimed away from the crew member, and the clipped end picked up',
             why: 'Right. The right tool leaves a flatter, less sharp end, eye protection guards your eyes from the flying piece, and the cut points away from people.',
-          },
-          {
-            id: 'c_scissors_twist',
-            text: 'Scissors, twisting until it snaps',
-            why: 'Twisting with the wrong tool can make the piece fly unpredictably and leave a sharp edge.',
           },
         ],
         correctId: 'b_flush',
@@ -240,17 +240,17 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'a_tape',
-            text: 'Wrap the handle in tape and keep using it',
+            text: 'Wrap the handle in tape so it stops pinching, and keep using it',
             why: 'Tape hides the damage; it does not repair it. The tool can fail in use.',
           },
           {
             id: 'b_remove',
-            text: 'Take it out of use, tag it as defective, report it, and get a sound replacement',
+            text: 'Take it out of use, tag it as defective, report it, and get a replacement',
             why: 'Right. Defective tools come out of service so no one else picks them up.',
           },
           {
             id: 'c_careful',
-            text: 'Use it carefully for today only',
+            text: 'Use it carefully for today only, then throw it out after the job',
             why: 'Care does not stop a cracked tool failing. Remove it and use another.',
           },
         ],
@@ -265,7 +265,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       choices: [
         {
           id: 'a_first',
-          text: 'First: put it on before thinking about anything else',
+          text: 'First: put it on before thinking about anything else, since it is the quickest control',
           why: 'PPE is chosen after the task controls, not instead of them.',
         },
         {
@@ -275,7 +275,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         },
         {
           id: 'c_only',
-          text: 'It is the only control that really works',
+          text: 'It is the only control that really works when a hazard cannot be removed',
           why: 'PPE depends on fit, condition and use every time. Controls that change the hazard are stronger.',
         },
       ],
@@ -286,18 +286,18 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       prompt: 'Your earplugs feel loose and keep working out of your ears. What does that mean?',
       choices: [
         {
-          id: 'a_fine',
-          text: 'Nothing; any earplug gives its full rating',
-          why: 'A rating assumes a good fit. A loose plug may block far less sound.',
-        },
-        {
           id: 'b_refit',
           text: 'They are not protecting as intended; refit them or get a size or type that fits',
           why: 'Right. Fit decides how much protection you actually get.',
         },
         {
+          id: 'a_fine',
+          text: 'Nothing; any earplug gives its full rating however it sits in the ear',
+          why: 'A rating assumes a good fit. A loose plug may block far less sound.',
+        },
+        {
           id: 'c_turn_up',
-          text: 'Turn your monitors down a little to make up for it',
+          text: 'Turn your monitors down a little to make up for the loose fit',
           why: 'Lower levels help, but loose protection is still loose. Fix the fit.',
         },
       ],
@@ -308,19 +308,19 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       prompt: 'Before using a hand tool, what comes first?',
       choices: [
         {
-          id: 'a_inspect',
-          text: 'Check it is the right tool and inspect it for damage; remove it from use if it is defective',
-          why: 'Right. The right tool in good condition comes before the task starts.',
-        },
-        {
           id: 'b_gloves',
-          text: 'Put on gloves; then any tool will do',
+          text: 'Put on gloves; with your hands protected, any tool will do the job well enough',
           why: 'Gloves do not make a wrong or damaged tool acceptable.',
         },
         {
           id: 'c_speed',
-          text: 'Work fast so the tool has less time to fail',
+          text: 'Work fast so the tool has less time to fail in your hands',
           why: 'Speed adds risk. Inspection prevents the failure.',
+        },
+        {
+          id: 'a_inspect',
+          text: 'Check it is the right tool and inspect it for damage; remove it from use if it is defective',
+          why: 'Right. The right tool in good condition comes before the task starts.',
         },
       ],
       correctId: 'a_inspect',
@@ -330,19 +330,19 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
       prompt: 'An exclusion zone is set below overhead work. You are wearing a hard hat. May you enter?',
       choices: [
         {
+          id: 'c_no',
+          text: 'No; stay out until the person controlling the zone opens it',
+          why: 'Right. The exclusion zone is the control; a hard hat is not a pass.',
+        },
+        {
           id: 'a_yes_hat',
-          text: 'Yes; the hard hat protects you',
+          text: 'Yes; the hard hat protects you from anything that falls from above',
           why: 'PPE never overrides an exclusion zone. The zone keeps people out entirely.',
         },
         {
           id: 'b_quick',
-          text: 'Only for a quick crossing',
+          text: 'Only for a quick crossing, looking up as you go',
           why: 'A quick crossing is still being under the work. Stay out.',
-        },
-        {
-          id: 'c_no',
-          text: 'No. Stay out until the person controlling the zone opens it',
-          why: 'Right. The exclusion zone is the control; a hard hat is not a pass.',
         },
       ],
       correctId: 'c_no',

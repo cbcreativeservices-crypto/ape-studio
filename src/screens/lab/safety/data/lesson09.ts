@@ -53,19 +53,19 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_proceed',
-            text: 'Proceed with the task as planned, within your role and the site’s approval, and stop if anything changes',
-            why: 'Right. The equipment, plan and authorization are all in place. That lets this task go ahead in the simulation; it does not certify the installation.',
-          },
-          {
             id: 'b_refuse',
-            text: 'Refuse all work at height, even with everything in place',
+            text: 'Refuse all work at height, even with everything in place, because any height is a risk',
             why: 'When the right equipment, a plan and authorization are all confirmed, the task can go ahead. Stopping is for hazards or unknowns, not for every height.',
           },
           {
             id: 'c_skip_cones',
-            text: 'Move the cones aside so people can walk under you more easily',
+            text: 'Move the cones aside so people can walk under you more easily while you work',
             why: 'The exclusion area below protects people from dropped tools and parts. It stays in place for the whole task.',
+          },
+          {
+            id: 'a_proceed',
+            text: 'Proceed with the task as planned, within your role and the site’s approval, and stop if anything changes',
+            why: 'Right. The equipment, plan and authorization are all in place. That lets this task go ahead in the simulation; it does not certify the installation.',
           },
         ],
         correctId: 'a_proceed',
@@ -82,7 +82,7 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'a_careful',
-            text: 'Use it carefully, keeping your weight on the good side',
+            text: 'Use it carefully, keeping your weight on the good side rail and climbing no higher than you must',
             why: 'This choice is a safety-critical failure. A cracked rail can give way without warning. “Fine all week” is not an inspection.',
             dangerous: true,
           },
@@ -93,8 +93,8 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
           },
           {
             id: 'c_hold',
-            text: 'Ask a coworker to hold the bottom while you climb',
-            why: 'This choice is a safety-critical failure. Someone holding the base does not fix a cracked rail.',
+            text: 'Ask a coworker to hold the bottom while you climb, so the missing foot pad does not matter',
+            why: 'This choice is a safety-critical failure. Someone holding the base does not fix a cracked rail, and a missing foot pad still lets the ladder slip.',
             dangerous: true,
           },
         ],
@@ -111,18 +111,18 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'a_pass',
-            text: 'Pass the cable up quickly so they can get down sooner',
+            text: 'Pass the cable up quickly so they can finish the job and get down sooner',
             why: 'This choice is a safety-critical failure. Helping keeps them on unstable footing at height. Chairs and cases are not access equipment.',
             dangerous: true,
           },
           {
             id: 'b_stop',
-            text: 'Ask them to stop and come down, then get suitable access equipment for the task',
+            text: 'Ask them to stop and come down, then get suitable access equipment',
             why: 'Right. Stop the improvised access first. The task can wait for proper equipment.',
           },
           {
             id: 'c_steady',
-            text: 'Steady the chair with your foot while they finish',
+            text: 'Steady the chair with your foot and a hand while they finish',
             why: 'This choice is a safety-critical failure. A foot on the chair does not make an improvised stack stable, and it puts you in the fall zone.',
             dangerous: true,
           },
@@ -140,20 +140,20 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'c_hold',
+            text: 'Hold work below it, keep people out of the area, and notify the responsible rigger or supervisor for a qualified inspection',
+            why: 'Right. Recognize, hold, protect people, notify. Work below resumes only when a qualified person confirms it.',
+          },
+          {
             id: 'a_tighten',
-            text: 'Climb up and tighten the clamp yourself',
+            text: 'Climb up and tighten the clamp yourself, so the rehearsal can start on time and nobody has to wait for the rigger',
             why: 'This choice is a safety-critical failure. Overhead attachments are for qualified, authorized people. Climbing up puts you at height and under the load.',
             dangerous: true,
           },
           {
             id: 'b_rehearse',
-            text: 'Let the rehearsal start, since the fixture has not fallen',
+            text: 'Let the rehearsal start, since the fixture has not fallen, and report it to someone afterward when there is more time',
             why: 'This choice is a safety-critical failure. “It has not fallen yet” is not a check. A rare but serious hazard still needs control.',
-          },
-          {
-            id: 'c_hold',
-            text: 'Hold work below it, keep people out of the area, and notify the responsible rigger or supervisor for a qualified inspection',
-            why: 'Right. Recognize, hold, protect people, notify. Work below resumes only when a qualified person confirms it.',
           },
         ],
         correctId: 'c_hold',
@@ -169,19 +169,19 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_hardhat',
-            text: 'Wear a hard hat and keep working below it',
-            why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable to work under.',
-            dangerous: true,
-          },
-          {
             id: 'b_refer',
             text: 'Keep people out from under it, hold work there, and refer it to the qualified rigger and production lead for verified approval',
             why: 'Right. “Probably checked” is not verified approval. The area stays clear until a qualified person confirms it.',
           },
           {
+            id: 'a_hardhat',
+            text: 'Wear a hard hat and keep working below it until the paperwork turns up, since a hard hat protects you from anything that falls',
+            why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable to work under.',
+            dangerous: true,
+          },
+          {
             id: 'c_look',
-            text: 'Look at it from below; if the hardware looks tight, carry on',
+            text: 'Look at it from below; if the hardware looks tight and straight, carry on working under it, since the rigger has already hung it',
             why: 'This choice is a safety-critical failure. A glance from the floor cannot confirm ratings, attachment or approval.',
           },
         ],
@@ -198,18 +198,18 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'a_quick',
-            text: 'Let the technician finish quickly; they will only be a minute',
+            text: 'Let the technician finish quickly; they will only be a minute, and the crew above can see them',
             why: 'This choice is a safety-critical failure. A dropped tool or part can cause serious harm in a moment. A minute under active work is still exposure.',
           },
           {
-            id: 'b_warn',
-            text: 'Warn the technician to move clear, restore the keep-out area, and tell the crew lead so the two jobs are coordinated',
-            why: 'Right. Protect people first, then fix the plan so overhead and floor work do not overlap.',
+            id: 'c_shout',
+            text: 'Shout up to the crew to be careful not to drop anything while the technician is below',
+            why: 'Care above does not remove the hazard below: a dropped tool or part can still hit the technician. The person below has to move clear.',
           },
           {
-            id: 'c_shout',
-            text: 'Shout up to the crew to be careful not to drop anything',
-            why: 'Care above does not remove the hazard below: a dropped tool or part can still hit the technician. The person below has to move clear.',
+            id: 'b_warn',
+            text: 'Warn the technician to move clear, restore the keep-out area, and tell the crew lead',
+            why: 'Right. Protect people first, then fix the plan so overhead and floor work do not overlap.',
           },
         ],
         correctId: 'b_warn',
@@ -224,20 +224,20 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'a_ladder',
-            text: 'Use the stepladder and lean out to reach the spot',
+            text: 'Use the stepladder and lean out to reach the spot, since it is quicker to set up',
             why: 'Overreaching on a ladder, with both hands busy and force applied, is a common way to fall.',
             dangerous: true,
           },
           {
-            id: 'b_platform',
-            text: 'Use the authorized work platform, with the people trained and approved to use it',
-            why: 'Right. A two-handed, forceful task at height needs access equipment chosen for it, used by authorized people.',
-          },
-          {
             id: 'c_top_step',
-            text: 'Stand on the top step of the ladder to get closer',
+            text: 'Stand on the top step of the ladder to get closer and keep both hands free',
             why: 'The top of a stepladder is not a standing surface. It removes your support and balance.',
             dangerous: true,
+          },
+          {
+            id: 'b_platform',
+            text: 'Use the authorized work platform, with people trained and approved to use it',
+            why: 'Right. A two-handed, forceful task at height needs access equipment chosen for it, used by authorized people.',
           },
         ],
         correctId: 'b_platform',
@@ -250,18 +250,18 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
       prompt: 'A loudspeaker hangs overhead and nobody can confirm how it is attached. Where should people stand?',
       choices: [
         {
-          id: 'a_hardhat',
-          text: 'Below it, as long as they wear hard hats',
-          why: 'Protective gear is the last layer. It never makes working under an uncontrolled load acceptable.',
-        },
-        {
           id: 'b_clear',
           text: 'Out from under it, until a qualified person confirms the attachment',
           why: 'Right. Never stand beneath a suspended load you cannot confirm.',
         },
         {
+          id: 'a_hardhat',
+          text: 'Below it, as long as they wear hard hats and keep looking up',
+          why: 'Protective gear is the last layer. It never makes working under an uncontrolled load acceptable.',
+        },
+        {
           id: 'c_quick',
-          text: 'Below it only for quick tasks',
+          text: 'Below it only for quick tasks that take less than a minute',
           why: 'A short time under the load is still exposure to a potentially fatal hazard.',
         },
       ],
@@ -295,17 +295,17 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
       choices: [
         {
           id: 'a_fix',
-          text: 'Go up and check the bolts yourself',
+          text: 'Go up and check the bolts yourself, so you know for sure before you report it',
           why: 'Overhead attachments are for qualified, authorized people. Your part is to recognize and report.',
         },
         {
           id: 'b_refer',
-          text: 'Hold work below, keep people clear, and refer it to the qualified rigger or supervisor',
+          text: 'Hold work below, keep people clear, and refer it to the qualified rigger',
           why: 'Right. Recognize, hold, protect people, notify. A qualified person verifies it.',
         },
         {
           id: 'c_ignore',
-          text: 'Leave it; someone else is probably responsible',
+          text: 'Leave it; someone else is probably responsible and has checked it',
           why: 'Everyone can report a concern. Saying nothing leaves the hazard in place.',
         },
       ],

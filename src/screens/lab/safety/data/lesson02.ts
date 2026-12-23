@@ -203,18 +203,18 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_proves',
-          text: 'Exposure is below 85 dBA, so the crew needs no hearing plan',
+          text: 'Exposure is below 85 dBA all night, so the crew needs no hearing plan for this show or venue',
           why: 'A phone microphone is not a calibrated instrument, and one reading is not a day’s exposure.',
-        },
-        {
-          id: 'b_estimate',
-          text: 'Only a rough estimate. It cannot establish actual exposure; that needs measurement with a calibrated instrument',
-          why: 'Right. Phone readings vary with the microphone, the case and placement. Decisions rely on suitable measurement and a plan.',
         },
         {
           id: 'c_add_rating',
           text: 'Subtract the earplugs’ package rating to find the exposure at the ear',
           why: 'Package ratings are not personal guarantees and are not simply subtracted from a dBA reading.',
+        },
+        {
+          id: 'b_estimate',
+          text: 'Only a rough estimate, since actual exposure needs measurement with a calibrated instrument',
+          why: 'Right. Phone readings vary with the microphone, the case and placement. Decisions rely on suitable measurement and a plan.',
         },
       ],
       correctId: 'b_estimate',
@@ -225,18 +225,18 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
       choices: [
         {
           id: 'a_when_ringing',
-          text: 'When your ears start ringing',
+          text: 'When your ears start ringing, which is the sign that the level is too high',
           why: 'Ringing can appear after damage is already done, or not appear at all. It does not measure your dose.',
         },
         {
-          id: 'b_when_painful',
-          text: 'When the sound becomes painful',
-          why: 'Damage happens well below the level of pain.',
+          id: 'c_before',
+          text: 'Before exposure, planned across the whole day, not after symptoms',
+          why: 'Right. Plan the day, control the sound first, and add hearing protection as needed before symptoms appear.',
         },
         {
-          id: 'c_before',
-          text: 'Before exposure, planned across the whole day, without waiting for symptoms',
-          why: 'Right. Plan the day, control the sound first, and add hearing protection as needed before symptoms appear.',
+          id: 'b_when_painful',
+          text: 'When the sound becomes painful, because pain is where damage begins',
+          why: 'Damage happens well below the level of pain.',
         },
       ],
       correctId: 'c_before',

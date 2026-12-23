@@ -44,7 +44,7 @@ describe('Comp B 2026-12-16 · owner rulings', () => {
   it('F-0018: Route D is a short path, never "the shortest" (Route C is shorter on the plan)', () => {
     const t = G('data/lesson09.ts');
     assert.ok(!t.includes('The shortest path runs right alongside') && !t.includes("'Fine, because it is the shortest path'"));
-    assert.ok(t.includes("text: 'Fine, because it is a short path',"));
+    assert.ok(t.includes("text: 'Fine: a short path always picks up the least noise',")); // B1 2026-12-23, still never "the shortest"
     assert.ok(t.includes("'This short path runs right alongside a dimmer rack with a large transformer.'"));
   });
   it('F-0019: ROUTE CHECK BEFORE names the cases at the exit, and the box keeps its bottom edge', async () => {

@@ -58,19 +58,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_both',
-            text: 'Lobby doors (E1) as the nearest exit, and the house-left side exit (E2) as the alternative route',
-            why: 'Right. Knowing two ways out matters when smoke or a crowd blocks the first.',
-          },
-          {
             id: 'b_one',
-            text: 'Lobby doors (E1) only; one exit is enough to know',
+            text: 'Lobby doors (E1) only; one exit is enough to know, and it is the one the audience uses',
             why: 'If that route is blocked, you need a second one already in mind.',
           },
           {
             id: 'c_dock',
-            text: 'Through the stage, the backstage corridor and out the dock (E3)',
+            text: 'Through the stage, the backstage corridor and out the dock (E3), the way the gear came in',
             why: 'That route crosses the whole building and the stage. Your nearest exits are E1 and E2.',
+          },
+          {
+            id: 'a_both',
+            text: 'Lobby doors (E1) nearest, and the house-left side exit (E2) as the alternative',
+            why: 'Right. Knowing two ways out matters when smoke or a crowd blocks the first.',
           },
         ],
         correctId: 'a_both',
@@ -104,19 +104,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         details: ['Find the AED and the first-aid kit on the map.'],
         choices: [
           {
-            id: 'a_correct',
-            text: 'The AED is in the lobby beside the box office; the first-aid kit is at the stage manager’s desk',
-            why: 'Right. Knowing where they are saves minutes when someone collapses.',
-          },
-          {
             id: 'b_truck',
-            text: 'Both are in the production truck',
+            text: 'Both are in the production truck, where the crew keeps its own safety gear',
             why: 'Not on this map. Find the venue’s own locations before work.',
           },
           {
             id: 'c_ask_later',
-            text: 'You will ask someone if it ever comes up',
+            text: 'You will ask someone if it ever comes up; venue staff know where both of them are kept and how to use them',
             why: 'In an emergency there is no time to ask. Find them now.',
+          },
+          {
+            id: 'a_correct',
+            text: 'The AED is in the lobby beside the box office; the first-aid kit is at the stage manager’s desk',
+            why: 'Right. Knowing where they are saves minutes when someone collapses.',
           },
         ],
         correctId: 'a_correct',
@@ -133,12 +133,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_pa',
-            text: 'Use the show’s PA (its sound system) to announce emergencies; you are the emergency lead',
+            text: 'Use the show’s PA (its sound system) to announce emergencies; as the person at the mixer, you are the emergency lead',
             why: 'The show’s sound system is not the venue’s emergency alarm and announcement system, and the venue names its own emergency lead. Support their announcements when asked.',
           },
           {
             id: 'c_unknown',
-            text: 'There is no need to know; venue staff handle emergencies',
+            text: 'There is no need to know either one; venue staff handle emergencies, and the crew simply follows what they say',
             why: 'Everyone on site needs to know how to raise the alarm and who to tell.',
           },
         ],
@@ -155,7 +155,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_pull',
-            text: 'Pull them away from the rack right away',
+            text: 'Pull them away from the rack right away by their clothing, because every second of contact does more harm, then call for help',
             why: 'This choice is a safety-critical failure. If the source is still live, you can become a current path too. Do not touch them.',
             dangerous: true,
           },
@@ -166,7 +166,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'c_report',
-            text: 'Write down what you see first, so the report is accurate',
+            text: 'Write down what you see first, so the report is accurate, then go and look for the duty manager in person to decide what to do',
             why: 'This choice is a safety-critical failure. Never delay an emergency call to write a report.',
           },
         ],
@@ -188,12 +188,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_wait',
-            text: 'Wait a few minutes to see if they wake up',
+            text: 'Wait a few minutes to see if they wake up, and call for help only if they do not, since most people who faint wake up on their own',
             why: 'This choice is a safety-critical failure. Minutes matter. Call for help right away.',
           },
           {
             id: 'c_drive',
-            text: 'Carry them to a car and drive them to a hospital',
+            text: 'Carry them to a car and drive them to a hospital, which is faster than waiting for an ambulance and gets them to a doctor sooner',
             why: 'This choice is a safety-critical failure. Moving them can cause harm and delays trained help. Call emergency services.',
             dangerous: true,
           },
@@ -210,19 +210,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_laptop',
-            text: 'Grab the laptop quickly, then raise the alarm',
-            why: 'This choice is a safety-critical failure. Smoke can overcome you quickly. Equipment is never worth going in for.',
-            dangerous: true,
-          },
-          {
             id: 'b_alarm',
             text: 'Close the door, raise the alarm, alert others, evacuate by the planned route, and do not go back in',
             why: 'Right. Alarm, evacuate, call the emergency number as the site plan directs, and stay out until the fire department says it is clear.',
           },
           {
+            id: 'a_laptop',
+            text: 'Grab the laptop and drives quickly, since they are right by the door, then raise the alarm',
+            why: 'This choice is a safety-critical failure. Smoke can overcome you quickly. Equipment is never worth going in for.',
+            dangerous: true,
+          },
+          {
             id: 'c_look',
-            text: 'Go in to find where the smoke is coming from',
+            text: 'Go in to find where the smoke is coming from, so you can tell the fire department exactly what is burning',
             why: 'This choice is a safety-critical failure. Stay clear of smoke. Finding the source is for the fire department.',
             dangerous: true,
           },
@@ -240,19 +240,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_lift',
-            text: 'Help them stand up and walk it off',
+            text: 'Help them stand up and walk it off, since staying down on a hard floor makes an injury stiffen and moving keeps the blood flowing',
             why: 'This choice is a safety-critical failure. Moving someone after a serious fall can make injuries worse. Keep them still unless they are in immediate danger.',
             dangerous: true,
+          },
+          {
+            id: 'c_continue',
+            text: 'Carry on with the changeover (switching the stage between acts) and check on them after it is done, since the show schedule comes first',
+            why: 'A person hurt in a fall can get worse fast when left without help, and the open edge can drop someone else. A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
           },
           {
             id: 'b_secure',
             text: 'Keep others clear of the edge, call emergency services, avoid moving them unless they are in immediate danger, and follow the dispatcher',
             why: 'Right. Secure the scene, call for help, and let trained responders decide on movement.',
-          },
-          {
-            id: 'c_continue',
-            text: 'Carry on with the changeover (switching the stage between acts) and check on them after',
-            why: 'A person hurt in a fall can get worse fast when left without help, and the open edge can drop someone else. A serious fall needs a call for help now, and the edge needs to be guarded so it does not happen again.',
           },
         ],
         correctId: 'b_secure',
@@ -268,19 +268,19 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'a_jump',
-            text: 'Leave the mix position and push into the crowd to pull people out',
+            text: 'Leave the mix position and push into the crowd to pull people out from the front of the barrier yourself, before security arrives',
             why: 'This choice is a safety-critical failure. Crowd control is for trained venue staff. Going in can add to the crush and puts you at risk.',
             dangerous: true,
+          },
+          {
+            id: 'c_announce',
+            text: 'Make your own announcement on the PA telling the crowd to move back, without waiting for security',
+            why: 'An improvised announcement can set off a panic and get more people hurt, and it can conflict with the venue’s plan. Support authorized announcements only.',
           },
           {
             id: 'b_alert',
             text: 'Alert venue security and the emergency lead at once, then pause or lower the audio as they direct and support their announcements',
             why: 'Right. Your part is to alert the right people and support the authorized response. Production audio does not replace the venue’s emergency alarm and announcement system.',
-          },
-          {
-            id: 'c_announce',
-            text: 'Make your own announcement on the PA telling the crowd to move back',
-            why: 'An improvised announcement can set off a panic and get more people hurt, and it can conflict with the venue’s plan. Support authorized announcements only.',
           },
         ],
         correctId: 'b_alert',
@@ -293,14 +293,14 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       prompt: 'When should you find the exits, assembly area and AED at a new venue?',
       choices: [
         {
-          id: 'a_before',
-          text: 'Before work starts',
-          why: 'Right. Know the emergency plan before you need it.',
-        },
-        {
           id: 'b_during',
           text: 'During the emergency',
           why: 'There is no time to search then.',
+        },
+        {
+          id: 'a_before',
+          text: 'Before work starts',
+          why: 'Right. Know the emergency plan before you need it.',
         },
         {
           id: 'c_never',
@@ -316,17 +316,17 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       choices: [
         {
           id: 'a_touch',
-          text: 'Check their breathing by kneeling beside them',
+          text: 'Check their breathing by kneeling beside them, since breathing is the first thing to check in first aid',
           why: 'Getting close may bring you into contact with the energized source. Scene safety comes first.',
         },
         {
           id: 'b_scene',
-          text: 'Stay clear, keep others back and call emergency services, and have an authorized person cut the power',
+          text: 'Stay clear, keep others back, call emergency services, and have an authorized person cut the power',
           why: 'Right. Scene safety and the emergency call come first.',
         },
         {
           id: 'c_report',
-          text: 'Fill in an incident report',
+          text: 'Fill in an incident report while the details are fresh, then call for help',
           why: 'Reports come after the immediate danger is managed.',
         },
       ],
@@ -337,18 +337,18 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       prompt: 'You evacuated because of smoke. When can you go back in?',
       choices: [
         {
-          id: 'a_clear',
-          text: 'When the smoke seems to have cleared',
-          why: 'Smoke and heat can remain where you cannot see them. Wait for authorization.',
-        },
-        {
           id: 'b_auth',
           text: 'Only when the fire department or emergency lead says it is clear',
           why: 'Right. No re-entry until authorized.',
         },
         {
+          id: 'a_clear',
+          text: 'When the smoke seems to have cleared and the alarm has stopped sounding',
+          why: 'Smoke and heat can remain where you cannot see them. Wait for authorization.',
+        },
+        {
           id: 'c_gear',
-          text: 'Quickly, to get your gear',
+          text: 'Quickly, to get your gear, if you stay low and are out within a minute',
           why: 'Equipment is never worth re-entering for.',
         },
       ],
@@ -359,14 +359,14 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       prompt: 'When is the incident reported?',
       choices: [
         {
-          id: 'a_first',
-          text: 'Before calling for help, so the facts are fresh',
-          why: 'Never delay an emergency response for a report.',
-        },
-        {
           id: 'b_after',
           text: 'After the immediate danger is managed',
           why: 'Right. Act first, then report so the cause can be fixed.',
+        },
+        {
+          id: 'a_first',
+          text: 'Before calling for help, so the facts are fresh',
+          why: 'Never delay an emergency response for a report.',
         },
         {
           id: 'c_never',

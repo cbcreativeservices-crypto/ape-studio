@@ -77,7 +77,7 @@ describe('Lesson 8: the words agree with the route map', () => {
       'The dock has a marked pedestrian lane and, beside it, an active lane where a lift truck is moving pallets.',
       'The lift-truck lane is wider and has no crew standing in it, so it looks like the faster way across the dock.',
     ]);
-    assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_short').text, 'Take the lift-truck lane; it is wider and the operator will see you'); // T4 2026-12-15: no final full stop on a choice
+    assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_short').text, 'Take the lift-truck lane; it is wider, and the operator will see you clearly from the seat'); // B1 2026-12-23. T4 2026-12-15: no final full stop on a choice
     const step = lesson(8).walkthrough.find((s: AnyRec) => s.id === 'choose_lane');
     assert.equal(step.notice, 'The answer takes the pedestrian lane and waits for the lift-truck operator’s clear signal before stepping into any part of the truck’s area.');
     assert.ok(step.notice.length <= WALK_BUDGET.notice);
@@ -115,7 +115,7 @@ describe('Lesson 8: the words agree with the route map', () => {
       'The truck has just backed up to the dock. No one has said whether the dock plate (the metal plate that bridges the gap between the dock and the truck) is in place or the truck is secured against moving.',
     );
     assert.equal(c.choices.find((x: AnyRec) => x.id === 'a_roll_in').why, 'A gap, a loose plate or a truck that creeps forward can drop a case and a person off the dock edge.');
-    assert.equal(c.choices.find((x: AnyRec) => x.id === 'b_confirm').text, 'Wait for the responsible person to confirm the dock is ready and the truck secured, then go'); // T4 2026-12-15
+    assert.equal(c.choices.find((x: AnyRec) => x.id === 'b_confirm').text, 'Wait until the responsible person confirms the dock is ready and the truck secured'); // T4 2026-12-15
     assert.ok(!/trailer/i.test(stringsOf(c).join('\n')), 'the card');
     assert.ok(!L(8).includes('Dock edge and trailer'));
     const labels: string[] = DOCK.LABELS.map((l: AnyRec) => l.text);

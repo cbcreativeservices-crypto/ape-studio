@@ -491,9 +491,9 @@ const RACK: Workspace = {
       name: 'Safe wattage for a breaker',
       inputs: ['breaker', 'mains'],
       formula: 'P_safe = 0.8 · I_breaker · V',
-      plainFormula: 'The safe continuous power equals 0.8 times the breaker’s current rating times the voltage.',
+      plainFormula: 'The continuous-load limit equals 0.8 times the breaker’s current rating times the voltage.',
       explain:
-        'The 80% rule for continuous loads (US NEC, 3 hours or more): keep a circuit’s ongoing draw under 80% of its breaker rating so the breaker and wiring don’t overheat or trip. This turns a breaker’s amp rating and the AC voltage into the safe continuous wattage — and the absolute maximum for reference.',
+        'The 80% rule for continuous loads (US NEC, 3 hours or more): keep a circuit’s ongoing draw under 80% of its breaker rating so the breaker and wiring don’t overheat or trip. This turns a breaker’s amp rating and the AC voltage into the continuous-load limit in watts — and the absolute maximum for reference.',
       keySymbols: ['·'],
       note: 'The US 80% rule for loads that run for hours keeps the breaker and wires from getting too hot or tripping.',
       compute: (v) => {
@@ -501,7 +501,7 @@ const RACK: Workspace = {
         return [
           { label: 'CONTINUOUS-LOAD LIMIT (80%)', value: 0.8 * full, quantity: 'power', meaning: 'power:circuit' },
           { label: 'ABSOLUTE MAX POWER', value: full, quantity: 'power', chainable: false },
-          { label: 'SAFE CONTINUOUS CURRENT', value: 0.8 * n(v.breaker), quantity: 'current', chainable: false },
+          { label: 'CONTINUOUS-LOAD LIMIT, CURRENT', value: 0.8 * n(v.breaker), quantity: 'current', chainable: false },
         ];
       },
       steps: (v) => {

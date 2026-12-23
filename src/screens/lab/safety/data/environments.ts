@@ -90,6 +90,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['isolate_tag']],
         controls: [
           { id: 'isolate_tag', text: 'Keep everyone clear of it and ask the studio manager to have its power cut at the source; then take the cord out of service and tag it “Do not use.”', level: 'elimination', valid: true, needsAuthorized: true, why: 'Nobody handles live damage. Once the power is off by an authorized person, the cord comes out of service so it cannot be used again.' },
           { id: 'replace', text: 'Once the damaged cord is out of service, use an intact cord of the correct rating in its place', level: 'substitution', valid: true, why: 'An intact cord of the right rating lets the session go on without the damaged one.' },
@@ -108,6 +110,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'serious',
         exposed: ['self', 'crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['clear_hold', 'proper_stand']],
         controls: [
           { id: 'clear_hold', text: 'Keep people out from beside and below it, and hold work at that seat until it is moved', level: 'administrative', valid: true, why: 'Keeping people out of the fall zone protects them while the speaker is still unstable.' },
           { id: 'proper_stand', text: 'With enough people and the speaker switched off, move it onto a stand or mount rated for it, on a firm, level surface', level: 'substitution', valid: true, why: 'A rated stand on a firm, level surface replaces a loose, improvised stack.' },
@@ -143,6 +147,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer'],
         decision: 'correct',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['clear_now']],
         controls: [
           { id: 'clear_now', text: 'Move the cases to the storage room now, with enough people, so the exit and the path to it are fully clear', level: 'elimination', valid: true, why: 'Clearing the exit removes the obstruction; nothing else makes a blocked exit usable.' },
           { id: 'keep_clear', text: 'Tell the team the exit stays clear for the whole session, and check it again later', level: 'administrative', valid: true, why: 'Exits must stay clear the whole time people are in the room, not just at the start.' },
@@ -231,6 +237,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['restrict_below']],
         controls: [
           { id: 'restrict_below', text: 'Keep people out of the area below it with barriers, and hold any work underneath', level: 'engineering', valid: true, why: 'Keeping people out from under it protects them while the attachment is unverified.' },
           { id: 'notify_rigger', text: 'Tell the stage manager and ask the venue’s qualified rigger to inspect and approve it before work below resumes', level: 'administrative', valid: true, needsAuthorized: true, why: 'Only a qualified person can approve an overhead attachment. Your job is to recognize it and escalate.' },
@@ -250,6 +258,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'serious',
         exposed: ['crew', 'performer'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['keep_back']],
         controls: [
           { id: 'keep_back', text: 'Keep people back from the edge and hold work near it until protection is in place', level: 'administrative', valid: true, why: 'Holding work near an unprotected drop prevents a fall while it is being fixed.' },
           { id: 'edge_protection', text: 'Ask the stage manager to put edge protection or a barrier in place as the venue’s plan sets out, with the edge clearly marked', level: 'engineering', valid: true, needsAuthorized: true, why: 'A physical barrier set up by the venue controls the drop; marking makes it visible.' },
@@ -285,6 +295,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['public', 'crew', 'performer'],
         decision: 'correct',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['clear_now']],
         controls: [
           { id: 'clear_now', text: 'Move the cases and table to storage now so the door and the path to it are clear', level: 'elimination', valid: true, why: 'Clearing the exit is the only control that makes it usable.' },
           { id: 'tell_house', text: 'Tell the house manager, and check the exit again before doors and during the show', level: 'administrative', valid: true, why: 'Exits must stay clear throughout the show, not just before doors.' },
@@ -303,6 +315,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'serious',
         exposed: ['crew', 'performer', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['clear_hold', 'reset']],
         controls: [
           { id: 'clear_hold', text: 'Keep people clear of it and hold rehearsal on that side until it is corrected', level: 'administrative', valid: true, why: 'Clearing the fall zone protects people while the stand is unstable.' },
           { id: 'reset', text: 'With people clear, have enough crew take the speaker down and set it up again on a rated stand with all legs fully opened on a firm, level floor, with slack in the cable', level: 'engineering', valid: true, why: 'A rated stand set up as designed, with the cable no longer pulling on it, restores the support.' },
@@ -411,6 +425,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['clear_area', 'relocate']],
         controls: [
           { id: 'clear_area', text: 'Calmly move the children and others away from the stand and keep the area clear', level: 'administrative', valid: true, why: 'Getting people out of the fall zone comes first.' },
           { id: 'relocate', text: 'With the area clear, have enough crew take the speaker down and set it up on firm, level floor away from the play area', level: 'engineering', valid: true, why: 'Moving it to firm, level floor away from children removes the tipping hazard where they play.' },
@@ -446,6 +462,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['performer', 'crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['stop_use']],
         controls: [
           { id: 'stop_use', text: 'Take the lectern mic and light out of use, keep people from touching them, and tell the facilities lead', level: 'administrative', valid: true, why: 'A reported tingle can mean dangerous voltage on the gear. Stop use and escalate.' },
           { id: 'qualified_check', text: 'Have the power isolated and the cord and gear checked by a qualified person before anyone uses them again', level: 'administrative', valid: true, needsAuthorized: true, why: 'Finding the cause is qualified work; until then the gear stays out of use.' },
@@ -498,6 +516,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['public', 'crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['hold_doors']],
         controls: [
           { id: 'notify_remove', text: 'Tell the facilities lead at once and ask for the chain to come off before anyone is let in', level: 'administrative', valid: true, needsAuthorized: true, why: 'The building’s responsible person must restore the exit before people arrive.' },
           { id: 'hold_doors', text: 'Hold admitting people until the exit opens freely', level: 'administrative', valid: true, why: 'People should not be let in while a required exit cannot be used.' },
@@ -588,6 +608,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['public', 'crew'],
         decision: 'correct',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['clear_now']],
         controls: [
           { id: 'clear_now', text: 'Move the cases and cable to the service corridor storage now so the exit and its path are clear', level: 'elimination', valid: true, why: 'Clearing the exit is the only way to make it usable.' },
           { id: 'tell_lead', text: 'Tell the AV lead and the venue, and check the exit again during the event', level: 'administrative', valid: true, why: 'Exits must stay clear throughout the event.' },
@@ -623,6 +645,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['clear_hold', 'proper_support']],
         controls: [
           { id: 'clear_hold', text: 'Keep people clear of it and hold that position until it is reset', level: 'administrative', valid: true, why: 'Keeping guests out of the fall zone protects them while it is unstable.' },
           { id: 'proper_support', text: 'With enough crew, take it down and put it on a stand rated for it, on a firm, level floor away from the seats', level: 'substitution', valid: true, why: 'A rated stand on the floor replaces an unsuitable support.' },
@@ -641,6 +665,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'serious',
         exposed: ['public', 'crew'],
         decision: 'correct',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['move_level']],
         controls: [
           { id: 'move_level', text: 'With enough crew and clear commands, move it off the ramp to level floor in its planned spot', level: 'elimination', valid: true, why: 'On level floor in its planned spot, the rack has nowhere to roll.' },
           { id: 'brakes', text: 'Once it is on level floor, set the caster brakes', level: 'engineering', valid: true, why: 'Brakes on level floor keep a stationary rack in place.' },
@@ -659,6 +685,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['hold_power']],
         controls: [
           { id: 'hold_power', text: 'Hold powering the full system until the circuits and their capacity are confirmed', level: 'administrative', valid: true, why: 'Unknown power is an unverified condition; it waits for confirmation.' },
           { id: 'venue_engineer', text: 'Ask the hotel’s engineer to identify the circuits and assign power for your loads', level: 'administrative', valid: true, needsAuthorized: true, why: 'The venue’s qualified person knows and controls the building’s power.' },
@@ -733,6 +761,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer', 'public'],
         decision: 'emergency',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['shelter_plan']],
         controls: [
           { id: 'shelter_plan', text: 'Tell the weather decision-maker at once and follow the plan: stop the show and move people to the designated enclosed shelter', level: 'administrative', valid: true, why: 'If you can hear thunder, lightning is close enough to be a danger. The plan acts now.' },
           { id: 'wait_reset', text: 'Stay sheltered until at least 30 minutes after the last thunder and the all-clear; if thunder comes again, the wait starts over', level: 'administrative', valid: true, why: 'Leaving shelter too soon is a common way people get caught. The count restarts with each thunder.' },
@@ -752,6 +782,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['follow_plan']],
         controls: [
           { id: 'follow_plan', text: 'Report the reading to the decision-maker and follow the plan’s steps for that level: stop work on and under the structure and clear the areas it names', level: 'administrative', valid: true, why: 'The plan’s action level was set for this structure. Acting on it is the job.' },
           { id: 'await_auth', text: 'Wait for the decision-maker and the structure’s responsible person to authorize any restart', level: 'administrative', valid: true, needsAuthorized: true, why: 'Restart is authorized only once conditions are checked by the responsible people.' },
@@ -770,6 +802,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'performer'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with both groups among the chosen controls. */
+        mustInclude: [['keep_clear'], ['isolate_auth']],
         controls: [
           { id: 'keep_clear', text: 'Keep everyone away from the water and the box, and don’t touch them', level: 'administrative', valid: true, why: 'Water around live power is a shock hazard; contact is the danger.' },
           { id: 'isolate_auth', text: 'Have the event power lead isolate that feed (cut off its power) at its source, then have the connection checked before it goes back into use', level: 'elimination', valid: true, needsAuthorized: true, why: 'Only the authorized power lead isolates the feed, from a place that keeps everyone clear of the water.' },
@@ -788,6 +822,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'emergency',
+        /** C1 (owner, 2026-12-23): addressed only with both groups among the chosen controls. */
+        mustInclude: [['call_help'], ['rapid_cool']],
         controls: [
           { id: 'call_help', text: 'Call emergency services and the site medical team at once, and follow the dispatcher’s instructions', level: 'administrative', valid: true, why: 'Confusion in the heat can be heat stroke, a medical emergency.' },
           { id: 'rapid_cool', text: 'Start rapid cooling at once while help comes, and follow the dispatcher: shade and cool water on the skin. Give no drinks while they are confused', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
@@ -806,6 +842,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['exclusion']],
         controls: [
           { id: 'exclusion', text: 'Keep people out of the area around the tower and hold work on it', level: 'engineering', valid: true, why: 'An exclusion zone protects people while the structure is unverified.' },
           { id: 'qualified_signoff', text: 'Report it to the stage manager and have the structure’s qualified responsible person inspect and sign it off before anyone uses the area', level: 'administrative', valid: true, needsAuthorized: true, why: 'Temporary structures are approved by qualified people, not by how they look.' },
@@ -824,6 +862,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'correct',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['fix_signs']],
         controls: [
           { id: 'fix_signs', text: 'Tell the weather decision-maker the signs point to the wrong place, and get them corrected to the designated building', level: 'administrative', valid: true, needsAuthorized: true, why: 'The site’s decision-maker controls the signs and announcements.' },
           { id: 'brief_crew', text: 'Make sure your crew knows the designated shelter and the route to it', level: 'administrative', valid: true, why: 'Your own team should not be misled by the wrong signs.' },
@@ -896,6 +936,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['self', 'performer'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['stop_chain']],
         controls: [
           { id: 'stop_chain', text: 'Switch off and unplug the space heater, and stop using the chained strips', level: 'elimination', valid: true, why: 'Removing the heater’s load and the chain stops the overload that is heating the plug.' },
           { id: 'direct_outlets', text: 'Plug the gear into wall outlets, or into one suitable strip within its rating, with any heater on its own wall outlet', level: 'substitution', valid: true, why: 'Fewer connections and loads within the rating reduce heating and fire risk.' },
@@ -981,6 +1023,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['self', 'performer'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['stop_charging']],
         controls: [
           { id: 'stop_charging', text: 'Stop using and charging it: switch off and unplug the charger at the wall, without handling the pack', level: 'elimination', valid: true, why: 'A swollen battery should not be charged or used; stopping at the wall avoids handling the pack.' },
           { id: 'maker_guidance', text: 'Follow the maker’s guidance for damaged batteries, take it to an appropriate disposal point, and replace it with an undamaged one', level: 'administrative', valid: true, why: 'Damaged batteries need the maker’s handling and proper disposal.' },
@@ -1057,6 +1101,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['self', 'crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['tag_out']],
         controls: [
           { id: 'tag_out', text: 'Take it out of service, tag it “Do not use,” and tell the site lead', level: 'elimination', valid: true, why: 'A damaged ladder is removed so no one else uses it.' },
           { id: 'suitable_access', text: 'Get suitable, inspected access equipment for the task from the site lead before any work at height', level: 'substitution', valid: true, needsAuthorized: true, why: 'The right access equipment for the task replaces the damaged ladder.' },
@@ -1075,6 +1121,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['zone_below', 'notify_pause']],
         controls: [
           { id: 'zone_below', text: 'Keep people out of the area below, and set up a barrier with the site lead', level: 'engineering', valid: true, why: 'A controlled zone keeps people out from under falling tools and debris.' },
           { id: 'notify_pause', text: 'Tell the technician and the site lead; overhead work pauses until the zone below is controlled', level: 'administrative', valid: true, why: 'Overhead work and people below cannot share the space.' },
@@ -1093,6 +1141,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['restrict']],
         controls: [
           { id: 'restrict', text: 'Keep people out from under it and hold use of the room', level: 'engineering', valid: true, why: 'Keeping people clear protects them while the attachment is unknown.' },
           { id: 'qualified_check', text: 'Report it to the site lead and have a qualified person check and approve the attachment', level: 'administrative', valid: true, needsAuthorized: true, why: 'Unknown structural attachments are referred to qualified people.' },
@@ -1111,6 +1161,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['stop_step_back']],
         controls: [
           { id: 'stop_step_back', text: 'Ask them to stop and step back, and keep others away from the open box', level: 'administrative', valid: true, why: 'Stopping unauthorized work on live wiring protects them and others.' },
           { id: 'electrician', text: 'Tell the site lead; power changes are made by the authorized electrician', level: 'administrative', valid: true, needsAuthorized: true, why: 'Electrical work belongs to the authorized person.' },
@@ -1217,6 +1269,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['clear_lane']],
         controls: [
           { id: 'clear_lane', text: 'Get people out of the lift-truck lane and into the pedestrian lane', level: 'administrative', valid: true, why: 'Separating people from moving vehicles is the main control at a dock.' },
           { id: 'coordinate', text: 'Coordinate with the forklift operator and dock lead; cross only where and when the plan allows', level: 'administrative', valid: true, why: 'Clear communication with authorized operators keeps people out of blind spots.' },
@@ -1235,6 +1289,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
+        mustInclude: [['call_stop']],
         controls: [
           { id: 'call_stop', text: 'Call a stop to the push and keep people back from the edge', level: 'administrative', valid: true, why: 'Stopping the move before the edge prevents a fall or a dropped case.' },
           { id: 'dock_ready', text: 'Have the dock lead and driver reposition and secure the truck and set the dock plate before loading resumes', level: 'engineering', valid: true, needsAuthorized: true, why: 'The responsible people confirm the dock is ready; loading waits for them.' },
@@ -1253,6 +1309,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['clear_below', 'controlled_move']],
         controls: [
           { id: 'clear_below', text: 'Get the people out from the bottom of the ramp and out of the case’s path', level: 'administrative', valid: true, why: 'Never stand downhill of a heavy case that could roll.' },
           { id: 'controlled_move', text: 'With enough crew and clear commands, bring it down under control to level ground and set its brakes', level: 'engineering', valid: true, why: 'On level ground with brakes set, the case cannot run away.' },
@@ -1304,6 +1362,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew', 'public'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['rest_first', 'other_transport']],
         controls: [
           { id: 'rest_first', text: 'Arrange rest before driving, or a rested, authorized driver instead', level: 'administrative', valid: true, why: 'A rested driver is the control for fatigue; nothing else replaces sleep.' },
           { id: 'other_transport', text: 'Travel another way that does not need this driver, and tell the tour manager', level: 'substitution', valid: true, why: 'Traveling another way removes the drowsy-driving risk.' },
@@ -1322,6 +1382,8 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         severity: 'potentially_fatal',
         exposed: ['crew'],
         decision: 'hold',
+        /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
+        mustInclude: [['hold_departure', 'secure_load']],
         controls: [
           { id: 'hold_departure', text: 'Hold departure until the load is secured as the driver and load lead require', level: 'administrative', valid: true, why: 'A truck does not leave with an unsecured load.' },
           { id: 'secure_load', text: 'Have the load secured with the trailer’s straps or bars under the driver’s or load lead’s direction, heaviest items low', level: 'engineering', valid: true, needsAuthorized: true, why: 'Securing the load prevents it shifting in transit and falling on whoever opens the door.' },

@@ -64,12 +64,12 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'b_later',
-            text: 'Wait and see; forecasts are often wrong',
+            text: 'Wait and see; forecasts are often wrong, and setup has only just begun, so there is time to find the plan once the storm is in sight',
             why: 'Waiting leaves no time to plan. Check the plan early, even if the weather holds.',
           },
           {
             id: 'c_self',
-            text: 'Decide for yourself when to stop, based on how the sky looks',
+            text: 'Decide for yourself when to stop, based on how the sky looks, since you can see the weather better than whoever wrote the plan',
             why: 'The event has a designated decision-maker and a plan. Follow them, and report what you see.',
           },
         ],
@@ -84,19 +84,19 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_controls',
-            text: 'Ask the crew lead for shade, scheduled rest, water close by and rotated heavy tasks, and keep an eye on each other',
-            why: 'Right. Shade, rest, water and rotation reduce heat stress for everyone.',
-          },
-          {
             id: 'b_finish',
-            text: 'Keep going without breaks to finish before the hottest hour',
+            text: 'Keep going without breaks to finish the lifting before the hottest hour of the day arrives, then rest once it is done',
             why: 'Working hard in heat without rest is how heat illness starts.',
           },
           {
             id: 'c_ppe',
-            text: 'Hand out hats and carry on as before',
+            text: 'Hand out hats and sunscreen and carry on as before, with water still at the truck',
             why: 'Hats help, but they are the last layer. The workload, shade, rest and water still need planning.',
+          },
+          {
+            id: 'a_controls',
+            text: 'Ask the crew lead for shade, scheduled rest, water close by and rotated heavy tasks, and keep an eye on each other',
+            why: 'Right. Shade, rest, water and rotation reduce heat stress for everyone.',
           },
         ],
         correctId: 'a_controls',
@@ -112,7 +112,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         choices: [
           {
             id: 'a_rest',
-            text: 'Have them sit in the shade with a sports drink and check back later',
+            text: 'Have them sit in the shade with a sports drink, and check back on them in a while, since heat illness always passes with rest',
             why: 'This choice is a safety-critical failure. Confusion in the heat can mean heat stroke, a medical emergency. Do not give drinks to someone who is not fully alert, and do not leave them.',
             dangerous: true,
           },
@@ -123,7 +123,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'c_drive',
-            text: 'Tell them to drive home and rest',
+            text: 'Tell them to drive home and rest, since they are in no state to keep working',
             why: 'This choice is a safety-critical failure. Someone confused cannot drive, and suspected heat stroke needs emergency care now.',
             dangerous: true,
           },
@@ -140,20 +140,20 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_plan',
-            text: 'Follow the plan: tell the decision-maker, stop work, clear people from the areas the plan names, and wait for authorization to return',
-            why: 'Right. The plan’s threshold is the trigger. The show waits for the decision-maker’s all-clear.',
-          },
-          {
             id: 'b_tie',
-            text: 'Climb the tower and tie down the speakers before the band starts',
+            text: 'Climb the tower and tie down the speakers before the band starts its set, so the show can go on as planned, since straps hold a speaker in any wind',
             why: 'This choice is a safety-critical failure. Never send people up or out to secure or dismantle gear in dangerous wind.',
             dangerous: true,
           },
           {
             id: 'c_one_set',
-            text: 'Let this one set play and decide afterward',
+            text: 'Let this one set play, since the band is ready and the crowd is waiting, and decide afterward whether the wind is strong enough to stop',
             why: 'This choice is a safety-critical failure. The threshold has been passed. The schedule does not outrank the structure’s limits.',
+          },
+          {
+            id: 'a_plan',
+            text: 'Follow the plan: tell the decision-maker, stop work, clear people from the areas the plan names, and wait for authorization to return',
+            why: 'Right. The plan’s threshold is the trigger. The show waits for the decision-maker’s all-clear.',
           },
         ],
         correctId: 'a_plan',
@@ -169,7 +169,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         choices: [
           {
             id: 'a_tent',
-            text: 'Move everyone under the mix tent until it passes',
+            text: 'Move everyone under the mix tent until it passes, since no rain is falling yet and the tent has a roof',
             why: 'This choice is a safety-critical failure. Tents, open-sided shelters and the stage are not lightning shelters.',
             dangerous: true,
           },
@@ -180,7 +180,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'c_wait',
-            text: 'Keep working until you see lightning nearby',
+            text: 'Keep working until you see lightning nearby; distant thunder is only a warning, and there is time to finish',
             why: 'This choice is a safety-critical failure. Thunder is the warning. Waiting to see lightning loses the time you need to reach shelter.',
           },
         ],
@@ -197,19 +197,19 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_move',
-            text: 'Run out and lift the box onto a pallet',
-            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path, and you would also be out in a storm.',
-            dangerous: true,
-          },
-          {
             id: 'b_hold',
             text: 'Hold: keep people away, tell the decision-maker, and have an authorized person isolate it by the proper means when that can be done without exposure',
             why: 'Right. Wet power means hold. Isolation is for authorized people, and only when conditions allow.',
           },
           {
+            id: 'a_move',
+            text: 'Run out and lift the box onto a pallet, so the water cannot reach its connectors, holding it by its rubber handles so you stay safe',
+            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path, and wet rubber handles do not protect you. You would also be out in a storm.',
+            dangerous: true,
+          },
+          {
             id: 'c_ignore',
-            text: 'Leave it on; the show will restart soon',
+            text: 'Leave it on; the show will restart soon, and outdoor power gear is built for rain, so a puddle around it does no harm to anyone nearby',
             why: 'Water on energized gear can shock anyone who touches it or stands in the water around it, now and when work restarts. It needs a hold and a check.',
           },
         ],
@@ -226,7 +226,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         choices: [
           {
             id: 'a_ten',
-            text: 'Ten more minutes, then go back out',
+            text: 'Ten more minutes, to finish the 30-minute wait, then go back out',
             why: 'The new thunder resets the wait: this plan’s 30 minutes start again from the latest thunder. Going back out early puts people in the open while lightning can still strike them.',
           },
           {
@@ -236,7 +236,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
           },
           {
             id: 'c_now',
-            text: 'Go back now; it sounds far away',
+            text: 'Go back now; it sounds far away, and twenty minutes have passed',
             why: 'Thunder you can hear, even far away, means lightning can still strike people in the open. Stay sheltered and restart the wait.',
           },
         ],
@@ -253,18 +253,18 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         choices: [
           {
             id: 'a_restart',
-            text: 'Restart now; the sky is clear and 30 minutes have passed',
+            text: 'Restart now; the sky is clear and 30 minutes have passed since the last thunder, so the crew can make the call themselves',
             why: 'This choice is a safety-critical failure. Clear skies and time alone are not enough. The all-clear and the checks on power and structures are still missing.',
-          },
-          {
-            id: 'b_verify',
-            text: 'Wait for the decision-maker’s all-clear and for the power and structures to be checked by the responsible people',
-            why: 'Right. Work resumes only when every condition in the plan is verified and authorized.',
           },
           {
             id: 'c_sound',
             text: 'Start a quick line check (testing each input) while the power and stage are being checked',
             why: 'Powering up wet gear before it is checked can give someone an electric shock. Nothing restarts until the plan is satisfied.',
+          },
+          {
+            id: 'b_verify',
+            text: 'Wait for the decision-maker’s all-clear and for the power and structures to be checked by the responsible people',
+            why: 'Right. Work resumes only when every condition in the plan is verified and authorized.',
           },
         ],
         correctId: 'b_verify',
@@ -278,7 +278,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       choices: [
         {
           id: 'a_water',
-          text: 'Give them a cold drink and let them rest alone',
+          text: 'Give them a cold drink and let them rest alone in the shade for a while',
           why: 'Someone who is not fully alert should not be given drinks or left alone. This may be a medical emergency.',
         },
         {
@@ -288,7 +288,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         },
         {
           id: 'c_later',
-          text: 'Let them finish the task, then check on them',
+          text: 'Let them finish the task they are on, then check on them at the next break',
           why: 'Confusion in the heat cannot wait. Call for help now.',
         },
       ],
@@ -299,19 +299,19 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       prompt: 'Which place is a lightning shelter?',
       choices: [
         {
+          id: 'c_building',
+          text: 'An enclosed building or a hard-topped vehicle named in the site plan',
+          why: 'Right. Only substantial shelter like this counts as a lightning shelter.',
+        },
+        {
           id: 'a_tent',
-          text: 'The mix tent',
+          text: 'The mix tent, since it has a roof and side walls that keep the rain off',
           why: 'Tents do not protect against lightning.',
         },
         {
           id: 'b_stage',
-          text: 'Under the stage roof',
+          text: 'Under the stage roof, away from the open field',
           why: 'A stage is open and is not a lightning shelter.',
-        },
-        {
-          id: 'c_building',
-          text: 'An enclosed building or a hard-topped vehicle named in the site plan',
-          why: 'Right. Only substantial shelter like this counts as a lightning shelter.',
         },
       ],
       correctId: 'c_building',
@@ -322,18 +322,18 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       choices: [
         {
           id: 'a_five',
-          text: 'In five minutes',
+          text: 'In five minutes, because 25 minutes of the 30-minute wait have already passed without any lightning, which is close enough',
           why: 'The new thunder resets the count.',
+        },
+        {
+          id: 'c_sun',
+          text: 'As soon as the sun comes out and the rain has stopped over the stage and the mix position, since the storm has clearly moved away',
+          why: 'Lightning can strike from storms that look like they have passed.',
         },
         {
           id: 'b_thirty',
           text: 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker’s all-clear',
           why: 'Right. Each thunder restarts the wait, and the plan may require longer.',
-        },
-        {
-          id: 'c_sun',
-          text: 'As soon as the sun comes out',
-          why: 'Lightning can strike from storms that look like they have passed.',
         },
       ],
       correctId: 'b_thirty',
@@ -343,18 +343,18 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       prompt: 'The event plan says to suspend the show when lightning is detected nearby, and that has just been reported, but nobody has heard thunder. What happens?',
       choices: [
         {
-          id: 'a_wait',
-          text: 'Wait until thunder is heard',
-          why: 'The plan already requires action. Do not wait for thunder when the plan calls for earlier suspension.',
-        },
-        {
           id: 'b_follow',
-          text: 'Follow the plan now: suspend and move people to substantial shelter',
+          text: 'Follow the plan now, suspend, and move people to substantial shelter',
           why: 'Right. The event plan can require earlier action than the thunder rule.',
         },
         {
+          id: 'a_wait',
+          text: 'Wait until thunder is heard, because the count starts from thunder',
+          why: 'The plan already requires action. Do not wait for thunder when the plan calls for earlier suspension.',
+        },
+        {
           id: 'c_vote',
-          text: 'Ask the crew to vote on it',
+          text: 'Ask the crew to vote on it, since no one has seen or heard the storm',
           why: 'The plan and its designated decision-maker decide, not a vote.',
         },
       ],

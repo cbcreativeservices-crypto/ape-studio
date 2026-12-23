@@ -56,18 +56,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_routine',
-            text: 'Routine use: it is designed this way. Use it as the maker intends',
-            why: 'Right. Double-insulated equipment does not use a ground pin. A maker-fitted two-pin plug on Class II gear is not missing a ground pin.',
-          },
-          {
             id: 'b_remove',
-            text: 'Remove it from use: every plug needs a ground pin',
+            text: 'Remove it from use: every plug needs a ground pin to be safe',
             why: 'Class II gear is built without a protective earth. Check the label before deciding a pin is missing.',
           },
           {
+            id: 'a_routine',
+            text: 'Routine use: it is designed this way, so use it as the maker intends',
+            why: 'Right. Double-insulated equipment does not use a ground pin. A maker-fitted two-pin plug on Class II gear is not missing a ground pin.',
+          },
+          {
             id: 'c_adapter',
-            text: 'Fit a three-pin plug to it',
+            text: 'Fit a three-pin plug to it, so it is grounded like the other gear',
             why: 'Changing a maker-fitted plug is not your job and adds nothing to double-insulated gear.',
           },
         ],
@@ -84,18 +84,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_use',
-            text: 'Use it tonight, since it powers on and sounds fine',
-            why: 'This choice is a safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live (carrying dangerous voltage).',
-          },
-          {
             id: 'b_remove',
             text: 'Remove it from use and notify the responsible person; it stays out until a qualified technician restores it',
             why: 'Right. A Class I device with its protective earth missing leaves service until it is properly repaired or replaced. It is never adapted to fit.',
           },
           {
+            id: 'a_use',
+            text: 'Use it tonight, since it powers on and sounds fine, and report the plug afterward so it can be fixed before the next show',
+            why: 'This choice is a safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live (carrying dangerous voltage).',
+          },
+          {
             id: 'c_adapter',
-            text: 'Plug it in as it is, since the two remaining pins still fit the outlet',
+            text: 'Plug it in as it is, since the two remaining pins still fit the outlet and carry the power',
             why: 'This choice is a safety-critical failure. Fitting the outlet does not restore protective earth. Never defeat or work around it.',
             dangerous: true,
           },
@@ -112,19 +112,19 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_tape',
-            text: 'Wrap the split in tape and keep using it',
-            why: 'This choice is a safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
-            dangerous: true,
-          },
-          {
             id: 'b_remove',
             text: 'Keep everyone clear of the cord, have the responsible person isolate the power, then have it taken out of use',
             why: 'Right. A damaged power cord is a shock and fire hazard. Nobody handles it while it is energized. Once the power is isolated, it leaves service and is replaced.',
           },
           {
+            id: 'a_tape',
+            text: 'Wrap the split in tape so the inner wires are covered, and keep using it for tonight, since tape seals the jacket as well as new',
+            why: 'This choice is a safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
+            dangerous: true,
+          },
+          {
             id: 'c_routine',
-            text: 'Routine use: the speaker still works',
+            text: 'Routine use: the speaker still works, so the wires inside are not broken, and the jacket is only there to keep the cord tidy',
             why: 'This choice is a safety-critical failure. Working is not the test. Exposed conductors mean remove from use.',
           },
         ],
@@ -141,18 +141,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         choices: [
           {
             id: 'a_hum',
-            text: 'Treat it as hum: swap the mic cable and carry on',
+            text: 'Treat it as hum: swap the mic cable and carry on, since the tingle and the hum share a cause and a new cable fixes both',
             why: 'This choice is a safety-critical failure. A tingle is a possible electrical hazard, not a noise problem. Audio troubleshooting waits.',
+          },
+          {
+            id: 'c_windscreen',
+            text: 'Put a foam windscreen on the mic so lips cannot touch the metal, and continue',
+            why: 'This choice is a safety-critical failure. Covering the mic does not remove the hazard, and the stand and other gear may also be energized.',
           },
           {
             id: 'b_stop',
             text: 'Stop, keep everyone from touching the mic and connected gear, notify the responsible person, and suggest a medical check',
             why: 'Right. A tingle or shock report overrides all audio work. The gear stays out of use until a qualified person checks it.',
-          },
-          {
-            id: 'c_windscreen',
-            text: 'Put a foam windscreen on the mic and continue',
-            why: 'This choice is a safety-critical failure. Covering the mic does not remove the hazard, and the stand and other gear may also be energized.',
           },
         ],
         correctId: 'b_stop',
@@ -168,19 +168,19 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         choices: [
           {
             id: 'a_dry',
-            text: 'Lift it out of the puddle and dry it off',
+            text: 'Lift it out of the puddle, dry it off and put it on a case, so the stage keeps its power and the show can carry on',
             why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path.',
             dangerous: true,
+          },
+          {
+            id: 'c_cover',
+            text: 'Cover it with a plastic sheet to keep the rain off, and carry on with the show, since the strip is already switched on and working',
+            why: 'This choice is a safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
           },
           {
             id: 'b_hold',
             text: 'Do not touch it. Keep people away, stop using that feed, and get the responsible person to cut the power by the proper means',
             why: 'Right. Moisture on energized gear is a hazard. Avoid contact, stop, and escalate.',
-          },
-          {
-            id: 'c_cover',
-            text: 'Cover it with a plastic sheet and carry on',
-            why: 'This choice is a safety-critical failure. It is already wet and not rated for it. A cover does not remove the hazard.',
           },
         ],
         correctId: 'b_hold',
@@ -192,18 +192,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         details: ['The breaker feeding the monitor amps has tripped for the third time this afternoon.'],
         choices: [
           {
-            id: 'a_reset',
-            text: 'Reset it again; the show starts soon',
-            why: 'This choice is a safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
-          },
-          {
             id: 'b_investigate',
             text: 'Stop using that circuit and have the responsible person find the cause',
             why: 'Right. A protective device that keeps operating needs investigation, never more resets.',
           },
           {
+            id: 'a_reset',
+            text: 'Reset it again; the show starts soon, and it held for a while each time',
+            why: 'This choice is a safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
+          },
+          {
             id: 'c_bigger',
-            text: 'Ask for a higher-rated breaker',
+            text: 'Ask for a higher-rated breaker so the monitor amps stop tripping it',
             why: 'This choice is a safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
           },
         ],
@@ -218,11 +218,6 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_routine',
-            text: 'Routine use: keep the vents clear and keep an eye on it',
-            why: 'Right. Warm within the maker’s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
-          },
-          {
             id: 'b_emergency',
             text: 'Emergency: evacuate the room',
             why: 'Normal warmth within ratings is not an emergency. Smoke or a burning smell would be.',
@@ -231,6 +226,11 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
             id: 'c_cover',
             text: 'Put a road case on top of it to keep it tidy',
             why: 'Blocking vents makes gear run hotter. Keep ventilation clear.',
+          },
+          {
+            id: 'a_routine',
+            text: 'Routine use: keep the vents clear and keep an eye on it',
+            why: 'Right. Warm within the maker’s ratings is normal. Hot, smelling, smoking or a warning light would change the answer.',
           },
         ],
         correctId: 'a_routine',
@@ -246,7 +246,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         choices: [
           {
             id: 'a_save',
-            text: 'Pull the most valuable gear out of the rack first',
+            text: 'Pull the most valuable gear out of the rack first, then tell the stage manager about the smoke, so nothing important is lost',
             why: 'This choice is a safety-critical failure. People come before equipment. Approaching a smoking rack exposes you to smoke, heat and electrical hazards.',
             dangerous: true,
           },
@@ -257,7 +257,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'c_extinguisher',
-            text: 'Grab the nearest extinguisher and put it out before anyone notices',
+            text: 'Grab the nearest extinguisher and put it out before anyone notices, so the show can start',
             why: 'This choice is a safety-critical failure. An extinguisher is only for people who are trained, authorized, have the right type and a clear escape route. Raising the alarm always comes first.',
             dangerous: true,
           },
@@ -274,7 +274,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         choices: [
           {
             id: 'a_charge',
-            text: 'Charge it to see if it still holds power',
+            text: 'Charge it to see if it still holds power; a pack that charges normally is safe to use, even when its case is a little puffed up',
             why: 'Charging a damaged battery can make it overheat. Do not use or charge it.',
             dangerous: true,
           },
@@ -285,8 +285,8 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'c_bin',
-            text: 'Throw it in the trash',
-            why: 'Damaged batteries need the site’s and maker’s handling and disposal guidance, not the trash.',
+            text: 'Throw it in the trash with the other used batteries, since it is not hot or smoking and a cracked case cannot start a fire',
+            why: 'A damaged battery can still overheat or catch fire later, even when it is cool now. It needs the site’s and maker’s handling and disposal guidance, not the trash.',
           },
         ],
         correctId: 'b_remove',
@@ -301,15 +301,15 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_remove',
-            text: 'Take the tag off and switch it on; they are not working on it right now',
-            why: 'This choice is a safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person’s lock or tag.',
-            dangerous: true,
-          },
-          {
             id: 'b_wait',
             text: 'Leave it alone and ask your supervisor to contact the person who placed it',
             why: 'Right. Only the authorized person who placed it, following the site procedure, removes it.',
+          },
+          {
+            id: 'a_remove',
+            text: 'Take the tag off and switch it on; they are not working on it right now, and you will put it back',
+            why: 'This choice is a safety-critical failure. The lock and tag mean someone controls that energy, possibly while working on the circuit. Never remove or work around another person’s lock or tag.',
+            dangerous: true,
           },
           {
             id: 'c_other',
@@ -331,7 +331,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         choices: [
           {
             id: 'a_pull',
-            text: 'Pull them away from the rack by the arm as fast as you can',
+            text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm, then call for help',
             why: 'This choice is a safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
             dangerous: true,
           },
@@ -342,7 +342,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           },
           {
             id: 'c_unplug',
-            text: 'Reach past them and yank the damaged cord out',
+            text: 'Reach past them and yank the damaged cord out of the outlet, so the rack is dead before you touch them, then pull them clear',
             why: 'This choice is a safety-critical failure. Reaching in brings you into contact with possibly energized gear. Isolation is by authorized means.',
             dangerous: true,
           },
@@ -358,7 +358,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       choices: [
         {
           id: 'a_hum',
-          text: 'The hum, because it is louder',
+          text: 'The hum, because it is louder and the whole audience can hear it',
           why: 'Hum alone is a noise problem. It is worth fixing, but the tingle comes first.',
         },
         {
@@ -368,7 +368,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         },
         {
           id: 'c_both_fine',
-          text: 'Neither, as long as the show sounds good',
+          text: 'Neither, as long as the show sounds good and no one is hurt',
           why: 'How the show sounds says nothing about electrical hazards.',
         },
       ],
@@ -379,19 +379,19 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       prompt: 'A grounded (Class I) mixer has a plug with the ground pin missing. What happens to it?',
       choices: [
         {
-          id: 'a_remove',
-          text: 'Remove it from use and notify; it stays out until a qualified technician restores it',
-          why: 'Right. Never adapt it, never use it “just for today”.',
-        },
-        {
           id: 'b_adapter',
-          text: 'Plug it in as it is; the two remaining pins fit the outlet',
+          text: 'Plug it in as it is; the two remaining pins fit the outlet and carry the power',
           why: 'Fitting the outlet does not restore protective earth. Never defeat or work around it.',
         },
         {
           id: 'c_use',
-          text: 'Use it if it is quiet',
+          text: 'Use it if it is quiet and nobody reports a tingle from it',
           why: 'Quiet is not proof of anything about the ground connection.',
+        },
+        {
+          id: 'a_remove',
+          text: 'Remove it from use and notify; it stays out until a qualified technician restores it',
+          why: 'Right. Never adapt it, never use it “just for today”.',
         },
       ],
       correctId: 'a_remove',
@@ -402,18 +402,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       choices: [
         {
           id: 'a_reset',
-          text: 'Keep resetting it until it holds',
+          text: 'Keep resetting it until it holds; a breaker often trips a few times when gear is first switched on',
           why: 'Repeated trips mean an unresolved problem. Resetting ignores it.',
+        },
+        {
+          id: 'c_tape',
+          text: 'Tape the breaker handle on, so the show is not interrupted again',
+          why: 'Holding a protective device on defeats it. Never bypass protection.',
         },
         {
           id: 'b_investigate',
           text: 'Stop using that circuit and have the responsible person find the cause',
           why: 'Right. Investigate; never keep resetting.',
-        },
-        {
-          id: 'c_tape',
-          text: 'Tape the breaker handle on',
-          why: 'Holding a protective device on defeats it. Never bypass protection.',
         },
       ],
       correctId: 'b_investigate',
@@ -423,18 +423,18 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
       prompt: 'Smoke is rising from a power strip and a battery charger next to it feels hot. What comes first?',
       choices: [
         {
-          id: 'a_gear',
-          text: 'Move the gear away from the smoke',
-          why: 'People come before equipment. Approaching smoke and heat exposes you.',
-        },
-        {
           id: 'b_alarm',
           text: 'Raise the alarm, get people out by the planned route and call emergency services per the site plan',
           why: 'Right. Alarm and evacuate first. Leave the gear.',
         },
         {
+          id: 'a_gear',
+          text: 'Move the gear away from the smoke, then unplug the charger and let it cool down by itself',
+          why: 'People come before equipment. Approaching smoke and heat exposes you.',
+        },
+        {
           id: 'c_report',
-          text: 'Write an incident report, then decide',
+          text: 'Write an incident report first, then decide with the crew lead what to do',
           why: 'Never delay emergency action to fill out a report. Report after the danger is managed.',
         },
       ],

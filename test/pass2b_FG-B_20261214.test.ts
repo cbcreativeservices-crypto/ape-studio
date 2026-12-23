@@ -80,7 +80,7 @@ describe('Grounding pass 2 (second run), Lesson 5', () => {
     const c: string = L[5].figure.caption;
     has(
       c,
-      'Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
+      'Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, INSPECT FIRST: four numbered points on a cord (1 jacket, 2 plug pins, 3 connector body, 4 rating label), then the three verdicts: KEEP, REMOVE and ESCALATE.',
       'L5 caption',
     );
     gone(c, 'Below them, a row of inspection points', 'L5 caption');

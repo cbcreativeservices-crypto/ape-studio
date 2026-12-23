@@ -128,17 +128,17 @@ export const LESSON_01: LessonDef = {
       choices: [
         {
           id: 'a_higher',
-          text: 'It rises, because more resistance makes the battery work harder.',
+          text: 'It rises, because more resistance makes the battery work harder',
           why: 'Resistance opposes current. At the same voltage, more resistance lets less current flow.',
         },
         {
           id: 'b_lower',
-          text: 'It falls, from 0.12 A to 0.012 A.',
+          text: 'It falls, from 0.12 A to 0.012 A',
           why: 'Right. At constant voltage, I = V ÷ R: ten times the resistance gives one tenth of the current.',
         },
         {
           id: 'c_same',
-          text: 'It stays the same, because the battery sets the current.',
+          text: 'It stays the same, because the battery sets the current',
           why: 'The battery sets the voltage. The current depends on both the voltage and the resistance in the path.',
         },
       ],
@@ -150,17 +150,17 @@ export const LESSON_01: LessonDef = {
       choices: [
         {
           id: 'a_zero_v',
-          text: 'Every point in the circuit is now at zero volts.',
+          text: 'Every point in the circuit is now at zero volts',
           why: 'Opening the switch stops the load current, but the battery’s voltage is still there across its terminals and parts of the circuit.',
         },
         {
           id: 'b_no_current',
-          text: 'No current flows through the load, but voltage can still be present.',
+          text: 'No current flows through the load, but voltage can still be present',
           why: 'Right. An open switch breaks the loop, so the load current stops. It does not remove the source’s voltage.',
         },
         {
           id: 'c_harmless',
-          text: 'A low-voltage circuit like this one can never cause harm.',
+          text: 'A low-voltage circuit like this one can never cause harm',
           why: 'There is no universal harmless voltage. Even a small battery can overheat a wire or start a fire through a short.',
         },
       ],
@@ -172,17 +172,17 @@ export const LESSON_01: LessonDef = {
       choices: [
         {
           id: 'a_same_job',
-          text: 'They do the same job; the power cord is just a heavier version.',
+          text: 'They do the same job: both carry power, and the power cord is just a heavier version of the mic cable, built thicker so it lasts longer',
           why: 'Their jobs are different. One carries information about sound; the other delivers the energy that runs equipment.',
         },
         {
           id: 'b_sound_waves',
-          text: 'Only the power cord uses electricity; the mic cable carries sound waves.',
+          text: 'Only the power cord uses electricity; the mic cable carries the sound waves themselves down its wires, the way a tube carries air',
           why: 'A mic cable carries electricity too: a small voltage that copies the sound. Sound waves travel in the air, not in the cable.',
         },
         {
           id: 'c_roles',
-          text: 'The mic cable carries a small electrical copy of the sound; the power cord delivers energy, with enough voltage and current to injure people.',
+          text: 'The mic cable carries a small electrical copy of the sound; the power cord delivers energy, with enough voltage and current to injure people',
           why: 'Right. Signal and AC power have different roles, and they are never treated as interchangeable.',
         },
       ],

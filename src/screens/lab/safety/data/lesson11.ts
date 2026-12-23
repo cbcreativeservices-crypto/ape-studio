@@ -54,18 +54,18 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_push',
+            text: 'Push through the stiffness until the session ends, then rest the neck overnight',
+            why: 'Working through discomfort lets strain build up. Change the setup instead.',
+          },
+          {
             id: 'a_raise',
             text: 'Raise the display and bring it to a comfortable distance so their head can stay upright',
             why: 'Right. Fixing the setup removes the cause of the sustained awkward neck posture.',
           },
           {
-            id: 'b_push',
-            text: 'Push through the stiffness until the session ends',
-            why: 'Working through discomfort lets strain build up. Change the setup instead.',
-          },
-          {
             id: 'c_font',
-            text: 'Make the text smaller so more fits on the screen',
+            text: 'Make the text smaller so more fits on the screen and there is less scrolling',
             why: 'Smaller text makes people lean in further. That adds to the strain.',
           },
         ],
@@ -81,17 +81,17 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         choices: [
           {
             id: 'a_move',
-            text: 'Move the controls they use most within easy reach, and the rarely used ones further away',
+            text: 'Move the controls they use most within easy reach, and the others further away',
             why: 'Right. Frequently used controls belong close; this removes the repeated long reach.',
           },
           {
             id: 'b_stretch',
-            text: 'Keep the layout and stretch more at lunch',
+            text: 'Keep the layout as it is and stretch the shoulder more during the lunch break each day',
             why: 'Stretching does not remove hundreds of long reaches. Change the layout first.',
           },
           {
             id: 'c_faster',
-            text: 'Work faster so the session ends sooner',
+            text: 'Work faster so the session ends sooner and the shoulder gets a longer rest',
             why: 'Rushing adds strain and mistakes. The cause is the layout.',
           },
         ],
@@ -112,12 +112,12 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
           },
           {
             id: 'b_brace',
-            text: 'Tell them which wrist brace to buy',
+            text: 'Tell them which wrist brace to buy and how many hours a day they should wear it, so they can keep working the same way without a break',
             why: 'That is medical advice, and it leaves the setup unchanged. Change the work, and leave treatment to a health professional.',
           },
           {
             id: 'c_ignore',
-            text: 'Tell them everyone gets sore and to keep going',
+            text: 'Tell them everyone gets sore in this job and that it goes away once the project is done, so there is nothing to report or change',
             why: 'Early reports are a chance to prevent injury. Dismissing them lets it get worse.',
           },
         ],
@@ -131,19 +131,19 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_fit',
-            text: 'Ask what works for them and adjust the desk height, display and control reach to suit',
-            why: 'Right. Ergonomics fits the work to the person. Individual adjustments and accessible alternatives are part of good setup.',
-          },
-          {
             id: 'b_same',
-            text: 'Keep the setup the same so everyone uses one standard posture',
+            text: 'Keep the setup the same so everyone uses one standard posture at the desk',
             why: 'There is no single correct posture for everyone. A setup that fits one person can strain another.',
           },
           {
             id: 'c_decide',
-            text: 'Decide for them what their posture should be',
+            text: 'Decide for them what their posture should be, based on the last engineer’s setup and habits',
             why: 'The person doing the work knows what fits. Ask and adjust together.',
+          },
+          {
+            id: 'a_fit',
+            text: 'Ask what works for them and adjust the desk height, display and control reach to suit',
+            why: 'Right. Ergonomics fits the work to the person. Individual adjustments and accessible alternatives are part of good setup.',
           },
         ],
         correctId: 'a_fit',
@@ -157,19 +157,19 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_plan',
-            text: 'Ask the crew lead to plan breaks, rotate the heavy handling between more people, and set realistic times',
-            why: 'Right. Breaks and role rotation spread the load and keep people alert for the hardest part of the day.',
-          },
-          {
             id: 'b_coffee',
-            text: 'Plan on plenty of coffee and push through',
+            text: 'Plan on plenty of coffee and push through, since it is only one long day',
             why: 'Caffeine can mask tiredness but does not remove fatigue. The schedule itself needs to change.',
           },
           {
             id: 'c_skip',
-            text: 'Skip meals to save time',
+            text: 'Skip meals to save time, so the load-out finishes and everyone rests sooner',
             why: 'Skipping food and water adds to fatigue and weakens judgment later in the shift.',
+          },
+          {
+            id: 'a_plan',
+            text: 'Ask the crew lead to plan breaks and rotate the heavy handling between more people',
+            why: 'Right. Breaks and role rotation spread the load and keep people alert for the hardest part of the day.',
           },
         ],
         correctId: 'a_plan',
@@ -183,18 +183,18 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_speak',
-            text: 'Tell the crew lead you are too tired to handle heavy gear safely, and ask for a break or a lighter task',
-            why: 'Right. Saying so early is professional. Pressure to keep going is exactly when fatigue leads to injuries.',
-          },
-          {
             id: 'b_quiet',
-            text: 'Say nothing and keep lifting so you do not look weak',
+            text: 'Say nothing and keep lifting so you do not look weak in front of the crew',
             why: 'Fatigue is a hazard, not a test of toughness. A near drop is a warning sign.',
           },
           {
+            id: 'a_speak',
+            text: 'Tell the crew lead you are too tired to handle heavy gear safely, and ask for a break',
+            why: 'Right. Saying so early is professional. Pressure to keep going is exactly when fatigue leads to injuries.',
+          },
+          {
             id: 'c_rush',
-            text: 'Speed up so the hour goes faster',
+            text: 'Speed up so the hour goes faster and the heavy cases are done first',
             why: 'Rushing while exhausted raises the chance of a dropped load or a fall.',
           },
         ],
@@ -210,19 +210,19 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_caffeine',
-            text: 'Give the driver an energy drink and leave',
-            why: 'This choice is a safety-critical failure. Caffeine does not remove fatigue. Driving while exhausted risks the driver, the crew and everyone on the road.',
-            dangerous: true,
-          },
-          {
             id: 'b_rested',
             text: 'Switch to a rested, authorized driver, or arrange rest or other transport before anyone drives',
             why: 'Right. A rested, authorized driver, proper rest first, or other transport means nobody drives exhausted.',
           },
           {
+            id: 'a_caffeine',
+            text: 'Give the driver an energy drink and leave now, stopping for another on the way',
+            why: 'This choice is a safety-critical failure. Caffeine does not remove fatigue. Driving while exhausted risks the driver, the crew and everyone on the road.',
+            dangerous: true,
+          },
+          {
             id: 'c_window',
-            text: 'Open the windows and turn the music up so the driver stays awake',
+            text: 'Open the windows and turn the music up so the driver stays awake for the whole drive',
             why: 'This choice is a safety-critical failure. Tricks like these do not restore alertness.',
             dangerous: true,
           },
@@ -237,14 +237,14 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       prompt: 'Which setup shows a sustained awkward posture?',
       choices: [
         {
-          id: 'a_leaning',
-          text: 'Leaning forward all day to read a display that sits too low',
-          why: 'Right. Holding the neck bent for hours is a sustained awkward posture.',
-        },
-        {
           id: 'b_adjusting',
           text: 'Changing position and standing up now and then',
           why: 'Changing posture is good practice, not a problem.',
+        },
+        {
+          id: 'a_leaning',
+          text: 'Leaning forward all day to read a display that sits too low',
+          why: 'Right. Holding the neck bent for hours is a sustained awkward posture.',
         },
         {
           id: 'c_close',
@@ -259,19 +259,19 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       prompt: 'A colleague’s wrist hurts after long editing days. What helps most?',
       choices: [
         {
-          id: 'a_change',
-          text: 'Change the setup and vary tasks and posture, and report it if it continues',
-          why: 'Right. Fix the cause, change the work pattern, and report persistent symptoms.',
-        },
-        {
           id: 'b_ignore',
-          text: 'Wait and see if it goes away by itself',
+          text: 'Wait and see if it goes away by itself over the next few weeks',
           why: 'Waiting leaves the cause in place. Early changes prevent bigger problems.',
         },
         {
           id: 'c_more',
-          text: 'Work longer days to finish the project sooner',
+          text: 'Work longer days to finish the project sooner, then rest the wrist',
           why: 'More hours of the same strain makes it worse.',
+        },
+        {
+          id: 'a_change',
+          text: 'Change the setup and vary tasks and posture, and report it if it continues',
+          why: 'Right. Fix the cause, change the work pattern, and report persistent symptoms.',
         },
       ],
       correctId: 'a_change',
@@ -282,18 +282,18 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
       choices: [
         {
           id: 'a_caffeine',
-          text: 'Coffee for everyone, then carry on',
+          text: 'Coffee for everyone, then carry on with the same driver and the same lifters',
           why: 'Caffeine does not remove fatigue.',
+        },
+        {
+          id: 'c_fast',
+          text: 'Finish as fast as possible to get it over with, then drive with the windows open',
+          why: 'Speed plus fatigue raises the chance of a crash, a drop or a fall.',
         },
         {
           id: 'b_rest',
           text: 'Rest or a rested, authorized driver, and fresh people or more help for the heavy lifts',
           why: 'Right. Fatigue is a hazard for driving and handling. Change who does it, or when.',
-        },
-        {
-          id: 'c_fast',
-          text: 'Finish as fast as possible to get it over with',
-          why: 'Speed plus fatigue raises the chance of a crash, a drop or a fall.',
         },
       ],
       correctId: 'b_rest',

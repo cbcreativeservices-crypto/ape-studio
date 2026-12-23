@@ -92,17 +92,17 @@ export const LESSON_04: LessonDef = {
       choices: [
         {
           id: 'a_neutral',
-          text: 'N, because neutral is connected to ground at the source anyway.',
+          text: 'N, because neutral is connected to ground at the source anyway',
           why: 'Neutral carries normal load current and can be hazardous. Being joined to ground somewhere upstream does not make it a protective conductor at your equipment, and it is never a substitute for PE.',
         },
         {
           id: 'b_shield',
-          text: 'The audio cable’s shield.',
+          text: 'The audio cable’s shield',
           why: 'A shield protects the signal from interference. It is not a protective fault path and is never relied on as one.',
         },
         {
           id: 'c_pe',
-          text: 'PE, the protective earth.',
+          text: 'PE, the protective earth',
           why: 'Right. PE carries fault current back to the source so the protective device can disconnect.',
         },
       ],
@@ -114,17 +114,17 @@ export const LESSON_04: LessonDef = {
       choices: [
         {
           id: 'a_remove',
-          text: 'Take the cord and its device out of service and report it. The buzz is solved separately, on the signal side, never by removing or repurposing protective grounding.',
+          text: 'Take the cord and its device out of service and report it. The buzz is solved separately, on the signal side, never by removing or repurposing protective grounding',
           why: 'Right. Damaged grounding is a safety defect first. Noise has signal-side remedies that leave PE intact.',
         },
         {
           id: 'b_keep',
-          text: 'Keep using it; the buzz is a signal problem, not a power problem.',
+          text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until after the show is over and the gear is packed away',
           why: 'A damaged ground pin is a power-safety defect whatever the buzz is doing. The cord leaves service.',
         },
         {
           id: 'c_helps',
-          text: 'Leave it as it is, because a damaged ground sometimes reduces hum.',
+          text: 'Leave it as it is, because a damaged ground pin sometimes reduces hum and may be helping here, and the cord itself still carries power normally',
           why: 'Hum is never a reason to keep a damaged protective path. Noise is solved without touching PE.',
         },
       ],
@@ -137,17 +137,17 @@ export const LESSON_04: LessonDef = {
       choices: [
         {
           id: 'a_pe_neutral',
-          text: 'Case = PE; braid = neutral.',
+          text: 'Case = PE; braid = neutral',
           why: 'The case is chassis, which may be connected to PE by design but is not the PE conductor. The braid is a shield, never a neutral.',
         },
         {
           id: 'b_chassis_shield',
-          text: 'Case = chassis; braid = shield.',
+          text: 'Case = chassis; braid = shield',
           why: 'Right. The case is the chassis; the braid is the cable’s shield, separate from the two signal wires.',
         },
         {
           id: 'c_shield_ref',
-          text: 'Case = shield; braid = signal reference.',
+          text: 'Case = shield; braid = signal reference',
           why: 'A shield is the layer around the signal wires, so the case cannot be it. The braid is that shield.',
         },
       ],

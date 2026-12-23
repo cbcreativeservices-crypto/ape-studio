@@ -61,12 +61,12 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'b_shield',
-            text: 'No risk, because the mic cable is shielded',
+            text: 'No risk: the mic cable is shielded against anything that runs near it',
             why: 'A shield helps with electric fields and radio, but it does little against low-frequency magnetic fields from a feeder carrying current.',
           },
           {
             id: 'c_bundle',
-            text: 'Lower risk if the two are tied together neatly',
+            text: 'Lower risk: tie the two together neatly along the whole run',
             why: 'Tying them together keeps them close for the whole run, which is the worst case for coupling.',
           },
         ],
@@ -82,7 +82,7 @@ export const LESSON_09: LessonDef = {
         choices: [
           {
             id: 'a_longer',
-            text: 'Higher risk: a longer cable always means more hum',
+            text: 'Higher risk: a longer cable always means more hum, whatever it runs beside',
             why: 'For a balanced mic line, a modest extra length is usually far less of a problem than running beside power.',
           },
           {
@@ -92,7 +92,7 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'c_same',
-            text: 'No difference: routing does not affect noise',
+            text: 'No difference: routing does not affect noise on a shielded mic line',
             why: 'Routing is one of the biggest factors in interference pickup. Distance from strong sources matters.',
           },
         ],
@@ -108,12 +108,12 @@ export const LESSON_09: LessonDef = {
         choices: [
           {
             id: 'a_never',
-            text: 'Not allowed: signal cables must never cross power',
+            text: 'Not allowed: signal cables must never cross a power cable at any point',
             why: 'There is no universal rule against crossing. When the two must meet, a brief crossing near a right angle is the usual choice. Venue rules and physical cable protection still apply.',
           },
           {
             id: 'b_cancel',
-            text: 'Perfect: a right angle cancels all interference',
+            text: 'Perfect: a crossing at a right angle cancels all interference from the feeder',
             why: 'A right-angle crossing reduces coupling a lot, but it does not cancel it completely.',
           },
           {
@@ -139,12 +139,12 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'b_heavy',
-            text: 'Fine, as long as the cable has a heavy shield',
+            text: 'Fine: a heavy shield on the cable blocks the field from the rack',
             why: 'A shield does little against low-frequency magnetic fields. Distance does much more.',
           },
           {
             id: 'c_short',
-            text: 'Fine, because it is a short path',
+            text: 'Fine: a short path always picks up the least noise',
             why: 'Short is good, but being close to a strong source matters more than a few extra feet of cable.',
           },
         ],
@@ -191,12 +191,12 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'b_force',
-            text: 'Run it in the tray anyway, just for tonight',
+            text: 'Run it in the tray anyway, just for tonight, and take it out after the show',
             why: 'This breaks the venue’s rules. Shared pathways need an approved design, and the audio would pick up more noise too.',
           },
           {
             id: 'c_outside',
-            text: 'Tape it to the outside of the tray instead',
+            text: 'Tape it to the outside of the tray instead, since the rule is about the inside',
             why: 'It is still a long, close parallel run, and it works around the venue’s rules instead of following them.',
           },
         ],
@@ -213,7 +213,7 @@ export const LESSON_09: LessonDef = {
         choices: [
           {
             id: 'a_audio',
-            text: 'The coiled audio cable: coils always create hum',
+            text: 'The coiled audio cable: coils always create hum, so it must be laid out straight along its whole length before the show',
             why: 'A myth. A neatly coiled audio cable does not, by itself, create hum.',
           },
           {
@@ -223,7 +223,7 @@ export const LESSON_09: LessonDef = {
           },
           {
             id: 'c_neither',
-            text: 'Neither matters; a cable is a cable',
+            text: 'Neither matters; a coiled cable carries current exactly like a straight one, so the reel is fine at any load',
             why: 'A heavily loaded power reel left coiled can overheat. Its maker’s ratings matter.',
           },
         ],
@@ -265,12 +265,12 @@ export const LESSON_09: LessonDef = {
         },
         {
           id: 'b_no',
-          text: 'No. Balanced lines reject all interference',
+          text: 'No. Balanced lines reject all interference, so they can run anywhere',
           why: 'Rejection depends on how well the source, cable and receiver are balanced, and it is never perfect.',
         },
         {
           id: 'c_power',
-          text: 'Only for the power cable’s sake, not the audio’s',
+          text: 'Only for the power cable’s sake; the balanced audio is already protected',
           why: 'Separation is mainly about keeping interference out of the audio.',
         },
       ],
@@ -282,12 +282,12 @@ export const LESSON_09: LessonDef = {
       choices: [
         {
           id: 'a_crew',
-          text: 'The crew, using the same choices as a one-night show',
+          text: 'The crew, using the same choices as a one-night show, since the gear is the same',
           why: 'Temporary choices do not carry over to fixed wiring. Permanent runs need an approved design.',
         },
         {
           id: 'b_shortest',
-          text: 'Whoever installs it, choosing the shortest path',
+          text: 'Whoever installs it, choosing the shortest path to save cable and time',
           why: 'Shortest is not the rule. Permanent wiring must meet separation, pathway and fire-rating requirements.',
         },
         {

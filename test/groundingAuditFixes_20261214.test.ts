@@ -95,7 +95,7 @@ const PINS: Pin[] = [
   ['G-T-009', () => guideText('l01_electricity'), ['Setting VIEW to AC / DC shows two traces across the same 50 milliseconds'], ['→', 'time base']],
   // Lesson 2
   ['G-T-010', () => points(2), ['A regulated supply holds its voltage steady (a constant-voltage supply). Its current rating is the most current it can deliver']],
-  ['G-T-011', () => body(2), ['three-to-two-prong adapter (a “cheater” adapter that leaves out the ground pin)', 'Use the cheater adapter from the road case and carry on as normal.'], ['two-to-three-prong', 'so it fits any outlet']],
+  ['G-T-011', () => body(2), ['three-to-two-prong adapter (a “cheater” adapter that leaves out the ground pin)', 'Use the cheater adapter from the road case;'], ['two-to-three-prong', 'so it fits any outlet']],
   ['G-T-012', () => body(2), ['using the amplifier without it, with or without an adapter, leaves a fault free to make the metal case live'], ['adapting it away']],
   ['G-T-013', () => body(2), ['so it is never used without its ground pin, and no adapter is used to get around a missing pin.'], ['adapted around']],
   ['G-T-014', () => LESSONS[1].details.map((d: AnyRec) => d.title).join('\n'), ['Unplugging while current is flowing'], ['break a load']],
@@ -116,7 +116,7 @@ const PINS: Pin[] = [
   ['G-T-042', () => points(5), ['Some devices combine a breaker and a GFCI or RCD in one unit.'], ['Combined devices exist']],
   ['G-T-043', () => `${LESSONS[4].figure.key.join('\n')}\n${guideText('l05_faults_protection')}`, ['GFCI / RCD — current imbalance (current out not equal to current back)', 'A GFCI / RCD watches for current out not equal to current back.'], ['≠']],
   ['G-T-044', () => `${body(5)}\n${guideText('l05_faults_protection')}`, ['The current going out on line still equals the current coming back on neutral, so a GFCI / RCD may not trip', 'read why the current going out on line still equals the current coming back on neutral'], ['Out and back are', 'out and back stay equal']],
-  ['G-T-046', () => body(5), ['KEEP: no damage found, so it stays in use.'], ['fit to use']],
+  ['G-T-046', () => body(5), ['KEEP: no damage found, so it stays in use'], ['fit to use']],
   ['G-T-047', () => points(5), ['(or between two line conductors, on systems that have more than one)'], ['or between lines']],
   // Lesson 6
   ['G-T-050 caption', () => stateOf(6, 'imp_balanced').caption, ['so with MISMATCH at 0 % noise arrives equally on both legs and the output is s alone.'], ['the output is still s']],
@@ -157,7 +157,7 @@ const PINS: Pin[] = [
   // Lesson 11
   ['G-T-100', () => points(11), ['Never connect or disconnect speaker power while the amplifier is on'], ['hot-plug']],
   ['G-T-101', () => points(11), ['whether each wire connects end to end (continuity), and whether each pin reaches the right pin at the other end'], ['pin map']],
-  ['G-T-102', () => body(11), ['Turn the buzz down with EQ and move on', 'EQ hides part of the symptom'], ['Cut the buzz', 'EQ masks']],
+  ['G-T-102', () => body(11), ['Turn the buzz down with EQ on the mic channels and move on', 'EQ hides part of the symptom'], ['Cut the buzz', 'EQ masks']],
   ['G-T-104', () => body(11), ['a purpose-built isolator matched to the signal is a sensible next step'], ['approved isolator']],
   ['G-T-106', () => points(11), ['take out every part of the signal chain you do not need to hear the problem, listen to the symptom'], ['simplify the signal chain']],
   // Lesson 12

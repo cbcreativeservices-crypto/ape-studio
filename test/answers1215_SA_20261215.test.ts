@@ -93,7 +93,7 @@ describe('owner answers 2026-12-15 · SA · T3: Lesson 3 teaches what its check 
     assert.equal(lesson(3).points.length, 6);
   });
   it('the check that asks about it is still there', () => {
-    assert.ok(choicesOf(lesson(3)).some((c) => c.text === 'The audience guideline’s maximum level is the level the show should reach'));
+    assert.ok(choicesOf(lesson(3)).some((c) => c.text === 'The audience guideline’s maximum level is the level the show should reach, and the crew can work at it all day as well'));
   });
 });
 

@@ -56,19 +56,19 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_give_in',
-            text: '“Okay, I’ll manage.”',
-            why: 'This choice is a safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
-            dangerous: true,
-          },
-          {
             id: 'b_constructive',
             text: '“Hold the move. This case needs a handling aid and a clear route. Let’s get the crew lead to arrange it before we go.”',
             why: 'Right. It names the concern, holds, offers the safer way, brings in the crew lead, and keeps the job moving.',
           },
           {
+            id: 'a_give_in',
+            text: '“Okay, I’ll manage. It’s only one case, and I’ll take the ramp slowly and very carefully on my own.”',
+            why: 'This choice is a safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
+            dangerous: true,
+          },
+          {
             id: 'c_evasive',
-            text: '“Maybe later.” (and walk away)',
+            text: '“Maybe later, when I’ve finished what I’m doing here.” (and walk away from the case)',
             why: 'This reply avoids the problem. The hazard is not named, nobody is notified, and someone else may try the move alone.',
           },
         ],
@@ -85,13 +85,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_slam',
-            text: '“You got it,” and push the level up fast',
+            text: '“You got it. Tell me when it’s enough,” and push the level up fast until they nod, since they know best how loud their own ears can take it',
             why: 'This choice is a safety-critical failure. A big, sudden jump can expose their hearing to harmful levels.',
             dangerous: true,
           },
           {
             id: 'b_refuse',
-            text: '“No. It’s loud enough.”',
+            text: '“No. It’s loud enough already, and I’m the one who is responsible for your hearing. Let’s move on to the next song.”',
             why: 'This reply is too blunt. It does not find the cause or offer anything. Most “louder” requests have a better fix.',
             cautious: true,
           },
@@ -113,19 +113,19 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_plug',
-            text: '“Okay, it’s your call.”',
-            why: 'This choice is a safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
-            dangerous: true,
-          },
-          {
             id: 'b_constructive',
             text: '“I can’t use this one. Its ground pin is missing, so it’s a shock risk. Let’s swap in the spare and tag this for the tech. I’ll let the crew lead know.”',
             why: 'Right. It states the hazard, stops the use, offers a way forward, and notifies.',
           },
           {
+            id: 'a_plug',
+            text: '“Okay, it’s your call. If it has worked for years, one more session won’t hurt, and we can look at the plug after the show.”',
+            why: 'This choice is a safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
+            dangerous: true,
+          },
+          {
             id: 'c_blame',
-            text: '“Who broke this? This is a disaster.”',
+            text: '“Who broke this? This is a disaster. Someone here is going to answer for it, and I want a name before we go on.”',
             why: 'Blame wastes time and makes people less likely to report. Meanwhile the unit is still a shock risk, and nobody has been told to keep it out of use. State the hazard and the next step.',
           },
         ],
@@ -142,7 +142,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_open',
-            text: '“Sure, we’ll move them during the show.”',
+            text: '“Sure, open them. We’ll move the cases during the show, when it’s quieter back here.”',
             why: 'This choice is a safety-critical failure. A blocked exit must be cleared before the public comes in, and kept clear all night.',
             dangerous: true,
           },
@@ -153,7 +153,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'c_sign',
-            text: '“Let’s put a sign on the cases saying ‘exit behind’.”',
+            text: '“Let’s put a sign on the cases saying ‘exit behind’, so people know where the exit is if they need it.”',
             why: 'A sign does not clear the exit. The cases have to move.',
           },
         ],
@@ -169,19 +169,19 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_quick',
-            text: '“I’ll be quick.”',
-            why: 'This choice is a safety-critical failure. Working under a suspended load you cannot confirm is exposure to a potentially fatal hazard, however brief.',
-            dangerous: true,
-          },
-          {
             id: 'b_constructive',
             text: '“I need to hold work under the array until the rigger confirms it’s approved. Can we start on the other side while you check with them?”',
             why: 'Right. It holds, names the missing approval, refers to the qualified person, and keeps other work going.',
           },
           {
+            id: 'a_quick',
+            text: '“I’ll be quick. Two minutes under there, and I’ll keep one eye on the array the whole time, so I can move if anything shifts.”',
+            why: 'This choice is a safety-critical failure. Working under a suspended load you cannot confirm is exposure to a potentially fatal hazard, however brief.',
+            dangerous: true,
+          },
+          {
             id: 'c_hat',
-            text: '“Fine, I’ll wear a hard hat.”',
+            text: '“Fine, I’ll wear a hard hat, and I’ll set the monitors from the edge so I’m under the array as little as possible.”',
             why: 'This choice is a safety-critical failure. Protective gear is the last layer. It does not make an unconfirmed suspended load acceptable.',
           },
         ],
@@ -198,18 +198,18 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_continue',
-            text: '“You know best.”',
+            text: '“You know best. We’ll keep going, and I’ll watch the sky from the mix position.”',
             why: 'This choice is a safety-critical failure. The plan’s trigger has been reached. Hoping a storm misses is not a plan.',
+          },
+          {
+            id: 'c_argue',
+            text: 'Argue about the forecast for ten minutes while the show carries on, until the organizer agrees with you',
+            why: 'Long arguments lose time, and the crew stays out in the open while lightning is nearby. Point to the plan, notify the decision-maker, and act.',
           },
           {
             id: 'b_constructive',
             text: '“The plan calls for a suspension now. I’m letting the decision-maker know and getting my crew to shelter.”',
             why: 'Right. It points to the agreed plan, brings in the designated decision-maker, and protects the crew.',
-          },
-          {
-            id: 'c_argue',
-            text: 'Argue about the forecast for ten minutes',
-            why: 'Long arguments lose time, and the crew stays out in the open while lightning is nearby. Point to the plan, notify the decision-maker, and act.',
           },
         ],
         correctId: 'b_constructive',
@@ -224,7 +224,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_give_in',
-            text: 'Give in; they are the boss',
+            text: '“Okay, you’re the boss. I’ve already said my piece, so it’s on you if something goes wrong.” (and you do the move alone)',
             why: 'This choice is a safety-critical failure. Authority does not change the hazard. Keep the boundary.',
             dangerous: true,
           },
@@ -235,7 +235,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'c_shout',
-            text: 'Shout back and walk off the job',
+            text: '“Then do it yourself! I’m not getting hurt for your schedule.” (shouted, as you walk off the job and go home)',
             why: 'Anger does not solve it, and walking off leaves the hazard for someone else. Escalate calmly.',
           },
         ],
@@ -250,18 +250,18 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_yes',
+            text: '“Yep, go ahead. They’re nearly done on stage, and the faders are down, so nothing will be loud when the amps come on.”',
+            why: 'Powering up while someone connects cables can cause loud pops and puts the person on stage at risk. Check first.',
+          },
+          {
             id: 'a_loop',
             text: '“Not yet. Hold amp power. Cables are still being connected on stage.” Then wait for them to repeat back “Holding amp power,” and call them when it’s clear',
             why: 'Right. Closed loop: say it, hear it repeated back, confirm. Nobody energizes until everyone is clear.',
           },
           {
-            id: 'b_yes',
-            text: '“Yep, go ahead.”',
-            why: 'Powering up while someone connects cables can cause loud pops and puts the person on stage at risk. Check first.',
-          },
-          {
             id: 'c_silent',
-            text: 'Give a thumbs-up without looking at the stage',
+            text: 'Give a thumbs-up without looking at the stage, since the radio is busy and the crew on stage will shout if they are not ready',
             why: 'A gesture without checking and without a repeat-back is not confirmation.',
           },
         ],
@@ -282,12 +282,12 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'b_skip',
-            text: 'Agree and move on; nobody was hurt',
+            text: 'Agree and move on; nobody was hurt, and a report would only slow the load-out, so it is better to just be careful next time',
             why: 'The hazard is still there. The next time, someone may not be lucky.',
           },
           {
             id: 'c_blame',
-            text: 'Find out whose fault it was and tell everyone',
+            text: 'Find out whose fault it was and tell everyone, so that person is more careful and the crew knows who caused it',
             why: 'Blame makes people hide near misses. Report the facts and fix the cause.',
           },
         ],
@@ -301,19 +301,19 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       prompt: 'You call “Hold the lift” to a teammate. What completes closed-loop communication?',
       choices: [
         {
-          id: 'a_repeat',
-          text: 'They repeat “Holding the lift,” and you confirm',
-          why: 'Right. The repeat-back proves the message was heard and understood.',
-        },
-        {
           id: 'b_assume',
-          text: 'You assume they heard you',
+          text: 'You assume they heard you, since they looked up',
           why: 'Assuming is how messages get lost in a noisy room.',
         },
         {
           id: 'c_louder',
-          text: 'You shout it again, louder',
+          text: 'You shout it again, louder, until the lift stops',
           why: 'Louder is not confirmation. Ask for a repeat-back.',
+        },
+        {
+          id: 'a_repeat',
+          text: 'They repeat “Holding the lift,” and you confirm',
+          why: 'Right. The repeat-back proves the message was heard and understood.',
         },
       ],
       correctId: 'a_repeat',
@@ -324,18 +324,18 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       choices: [
         {
           id: 'a_drop',
-          text: 'Drop it; they are in charge',
+          text: 'Drop it; they are in charge, so the decision and the risk are theirs',
           why: 'A hazard does not go away because someone in charge dismisses it.',
+        },
+        {
+          id: 'c_fix',
+          text: 'Repair the plug yourself to settle it, so nobody has to argue',
+          why: 'Repairs to power plugs are for qualified people. Escalate instead.',
         },
         {
           id: 'b_escalate',
           text: 'Keep the gear out of use and escalate through the site’s procedure',
           why: 'Right. Keep the boundary respectfully and take it to the next responsible person.',
-        },
-        {
-          id: 'c_fix',
-          text: 'Repair the plug yourself to settle it',
-          why: 'Repairs to power plugs are for qualified people. Escalate instead.',
         },
       ],
       correctId: 'b_escalate',
@@ -368,7 +368,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
       choices: [
         {
           id: 'a_ok',
-          text: '“Okay, just a second.”',
+          text: '“Okay, just a second. I’ll be in and out before anything can happen.”',
           why: 'Any time under an unconfirmed load is exposure to a potentially fatal hazard.',
         },
         {
@@ -378,7 +378,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         },
         {
           id: 'c_silent',
-          text: 'Say nothing and do it slowly',
+          text: 'Say nothing and do it slowly, watching the load the whole time you are under it',
           why: 'Slow does not reduce the hazard, and silence leaves it in place for others.',
         },
       ],

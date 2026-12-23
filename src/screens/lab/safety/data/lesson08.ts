@@ -59,19 +59,19 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_push_on',
-            text: 'Push on; it only has to make it to the truck',
-            why: 'A failing caster can collapse or swerve on the ramp, sending the case out of control.',
-            dangerous: true,
-          },
-          {
             id: 'b_stop',
             text: 'Stop, tag the case, report the caster, and move it on the rated cart with crew support',
             why: 'Right. A defective caster stops the move. The job goes on with an approved handling aid and enough crew.',
           },
           {
+            id: 'a_push_on',
+            text: 'Push on; it only has to make it up the ramp to the truck, and three casters still roll',
+            why: 'A failing caster can collapse or swerve on the ramp, sending the case out of control.',
+            dangerous: true,
+          },
+          {
             id: 'c_kick',
-            text: 'Kick the caster until it straightens out',
+            text: 'Kick the caster until it straightens out, then carry on up the ramp',
             why: 'An improvised fix hides the defect from the next person. Report it and use another way.',
           },
         ],
@@ -87,18 +87,18 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'a_short',
-            text: 'Take the lift-truck lane; it is wider and the operator will see you',
+            text: 'Take the lift-truck lane; it is wider, and the operator will see you clearly from the seat',
             why: 'Lift trucks have blind spots and cannot stop quickly. Stay out of their travel path.',
             dangerous: true,
           },
           {
             id: 'b_ped_lane',
-            text: 'Use the pedestrian lane, and before crossing the truck’s area, wait for the operator’s clear signal',
+            text: 'Use the pedestrian lane, and cross the truck’s area only on the operator’s clear signal',
             why: 'Right. Pedestrians and vehicles stay separated, and any crossing is agreed with the authorized operator.',
           },
           {
             id: 'c_ride',
-            text: 'Ask the operator to carry the case and ride along on the forks to steady it',
+            text: 'Ask the operator to carry the case, and ride along on the forks to steady it',
             why: 'Never ride on forks. Moving a case by lift truck is the operator’s decision, with no one on the load.',
             dangerous: true,
           },
@@ -115,20 +115,20 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'a_roll_in',
-            text: 'Roll the case straight in; it looks lined up',
+            text: 'Roll the case straight in; it looks lined up, and the driver has stopped the engine',
             why: 'A gap, a loose plate or a truck that creeps forward can drop a case and a person off the dock edge.',
             dangerous: true,
           },
           {
-            id: 'b_confirm',
-            text: 'Wait for the responsible person to confirm the dock is ready and the truck secured, then go',
-            why: 'Right. Dock readiness is confirmed by the person responsible, not judged by eye.',
-          },
-          {
             id: 'c_jump',
-            text: 'Jump across into the truck first to check from inside',
+            text: 'Jump across into the truck first, to check the gap and the plate from the inside',
             why: 'Jumping a dock gap is a fall hazard. Wait for confirmation instead.',
             dangerous: true,
+          },
+          {
+            id: 'b_confirm',
+            text: 'Wait until the responsible person confirms the dock is ready and the truck secured',
+            why: 'Right. Dock readiness is confirmed by the person responsible, not judged by eye.',
           },
         ],
         correctId: 'b_confirm',
@@ -141,19 +141,19 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         ],
         choices: [
           {
+            id: 'b_side',
+            text: 'Help from the side of the case, out of its downhill path, with one person calling',
+            why: 'Right. Stay to the side, never below, and keep the team coordinated.',
+          },
+          {
             id: 'a_below',
             text: 'Stand at the bottom of the ramp, behind the case, to catch it if it slips',
             why: 'Never stand in the downhill path of a heavy rolling case. If it gets away, you are in its path.',
             dangerous: true,
           },
           {
-            id: 'b_side',
-            text: 'Help from the side of the case, out of its downhill path, with one person calling the moves',
-            why: 'Right. Stay to the side, never below, and keep the team coordinated.',
-          },
-          {
             id: 'c_rush',
-            text: 'Push harder so it gets up the ramp faster',
+            text: 'Push harder from behind so the case spends less time on the ramp',
             why: 'Speed makes a case harder to control. A smooth, coordinated push is easier to control than a fast one.',
           },
         ],
@@ -167,18 +167,18 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         ],
         choices: [
           {
-            id: 'a_carry_on',
-            text: 'Laugh it off and try again',
-            why: 'The same conditions will produce the same result. A near miss is the warning to fix the cause.',
-          },
-          {
             id: 'b_halt_report',
             text: 'Halt the work, clear the route, report the near miss, and correct the cause before trying again',
             why: 'Right. Stop, protect people, report, correct and verify, then resume.',
           },
           {
+            id: 'a_carry_on',
+            text: 'Laugh it off and try again with a harder push, since no one was hurt',
+            why: 'The same conditions will produce the same result. A near miss is the warning to fix the cause.',
+          },
+          {
             id: 'c_hide',
-            text: 'Keep it quiet so the crew does not get in trouble',
+            text: 'Keep it quiet so the crew does not get in trouble, and be more careful next time',
             why: 'Hiding a near miss leaves the hazard for the next person. Reporting is about fixing causes, not blame.',
           },
         ],
@@ -191,7 +191,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'a_block',
-            text: 'Step in front of it and stop it with your body',
+            text: 'Step in front of it and stop it with your body before it reaches the dock',
             why: 'Never. A heavy rolling case can crush a person. Move out of its path.',
             dangerous: true,
           },
@@ -202,7 +202,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
           },
           {
             id: 'c_grab',
-            text: 'Run alongside and grab a handle',
+            text: 'Run alongside it and grab a handle to slow it down before the bottom',
             why: 'Grabbing a moving heavy case can pull you under it or into a pinch point.',
             dangerous: true,
           },
@@ -220,19 +220,19 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'a_climb',
-            text: 'Climb up on the stacked cases to throw a strap over the top',
+            text: 'Climb up on the stacked cases to throw a strap over the top, so the driver can leave on time and the load is held for the trip',
             why: 'Never climb on cases. A stack can shift, and the fall is long.',
             dangerous: true,
+          },
+          {
+            id: 'c_slow',
+            text: 'Let them go; they will drive slowly, and the cases are packed too tightly to move far, so straps would only slow down the unloading',
+            why: 'An unsecured case can shift with any braking or turn, endangering the driver and the people unloading later.',
           },
           {
             id: 'b_confirm_secure',
             text: 'Tell the driver the load is not secured; the responsible person secures it to the site’s procedure and confirms it before the truck moves',
             why: 'Right. Cargo securing follows the site and vehicle procedure, confirmed by the responsible person.',
-          },
-          {
-            id: 'c_slow',
-            text: 'Let them go; they will drive slowly',
-            why: 'An unsecured case can shift with any braking or turn, endangering the driver and the people unloading later.',
           },
         ],
         correctId: 'b_confirm_secure',
@@ -247,18 +247,18 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'a_rush',
-            text: 'Rush the last six to get home sooner',
+            text: 'Rush the last six cases to get everyone home sooner, since tired people need rest most',
             why: 'Fatigue and rushing together are when cases get dropped and fingers get caught.',
           },
           {
-            id: 'b_slow_rotate',
-            text: 'Slow down, keep the same checks, rotate tasks, and tell the crew lead if anyone is too tired to work safely',
-            why: 'Right. Load-out is not finished until the load is secured and a rested driver is ready for the trip; fatigue is a hazard to plan for.',
+            id: 'c_skip_checks',
+            text: 'Skip the caster and latch checks on the last six; they were fine on the way in',
+            why: 'Cases can be damaged during the show and load-out. The checks still apply.',
           },
           {
-            id: 'c_skip_checks',
-            text: 'Skip the caster and latch checks; they were fine on the way in',
-            why: 'Cases can be damaged during the show and load-out. The checks still apply.',
+            id: 'b_slow_rotate',
+            text: 'Slow down, keep the same checks, rotate tasks, and tell the crew lead if anyone is too tired',
+            why: 'Right. Load-out is not finished until the load is secured and a rested driver is ready for the trip; fatigue is a hazard to plan for.',
           },
         ],
         correctId: 'b_slow_rotate',
@@ -272,7 +272,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       choices: [
         {
           id: 'a_behind',
-          text: 'Right behind it, so you are out of its way',
+          text: 'Right behind it, so you are out of its way and it clears the lane ahead for you',
           why: 'Lift trucks reverse and turn. Behind it is a blind spot, not a clear zone.',
         },
         {
@@ -282,7 +282,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         },
         {
           id: 'c_quick',
-          text: 'Through its lane quickly while it is facing away',
+          text: 'Through its lane quickly while it is facing away, before it turns around',
           why: 'The operator cannot see you, and the truck can turn at any moment. Stay out of its lane.',
         },
       ],
@@ -304,7 +304,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         },
         {
           id: 'c_trip',
-          text: 'Throw a cable in front of it to trip it',
+          text: 'Throw a cable in front of it to trip it and slow it',
           why: 'Improvised stops are unpredictable and can send the case toward someone else.',
         },
       ],
@@ -315,18 +315,18 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
       prompt: 'Before the truck leaves the dock, what has to be true?',
       choices: [
         {
-          id: 'a_full',
-          text: 'The truck is full',
-          why: 'A full truck with a loose load is still a hazard. Securing matters more than filling.',
-        },
-        {
           id: 'b_secured',
-          text: 'The load is secured by the responsible person to the site’s procedure, and the authorized driver confirms it is ready',
+          text: 'The responsible person has secured the load, and the authorized driver confirms it is ready',
           why: 'Right. Authorized people secure and confirm the load before the vehicle moves.',
         },
         {
+          id: 'a_full',
+          text: 'The truck is full to the doors, so nothing inside has any room left to move around on the road',
+          why: 'A full truck with a loose load is still a hazard. Securing matters more than filling.',
+        },
+        {
           id: 'c_driver_wants',
-          text: 'The driver says they want to go',
+          text: 'The driver says they want to go, and nothing has moved while the truck has been at the dock',
           why: 'Wanting to leave is not confirmation that the load is secured.',
         },
       ],

@@ -239,7 +239,7 @@ describe('pass-1 redo SD3 · 3. S-TXT3-029: no length cue in the final decisions
   });
   it('the right answers keep every safety-critical part (none was trimmed)', () => {
     assert.match(item('F04').choices.find((c) => c.id === 'd_mute')!.text, /^Mute the cue at once, .* with no one wearing the headphones, then bring the level back up gradually with the singer’s OK$/); // T4 2026-12-15: no final full stop on a choice
-    assert.match(item('F12').choices.find((c) => c.id === 'b_alarm')!.text, /^Raise the alarm, get people away from the area, and call emergency services/);
+    assert.match(item('F12').choices.find((c) => c.id === 'b_alarm')!.text, /^Raise the alarm, get people away, and call emergency services/);
     assert.match(item('F18').choices.find((c) => c.id === 'a_call')!.text, /^Don’t touch them or the gear\. .* only once the power is confirmed off/);
   });
 });

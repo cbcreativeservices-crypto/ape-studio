@@ -109,7 +109,7 @@ export const LESSON_06: LessonDef = {
         id: 'job_guitar',
         label: 'Job 2: passive guitar to a mixer mic input',
         caption:
-          'An instrument cable from the guitar to a DI box, then a balanced XLR from the DI to the mic input. The DI gives the passive guitar (one with no battery-powered electronics) the high input impedance it needs, so the guitar’s high frequencies are not dulled, and it turns the long run into a balanced line.',
+          'An instrument cable from the guitar to a DI (direct injection) box, also called a direct box, then a balanced XLR from the DI to the mic input. The DI gives the passive guitar (one with no battery-powered electronics) the high input impedance it needs, so the guitar’s high frequencies are not dulled, and it turns the long run into a balanced line.',
       },
       {
         id: 'job_monitors',
@@ -138,22 +138,22 @@ export const LESSON_06: LessonDef = {
       choices: [
         {
           id: 'a_balanced',
-          text: 'It is a balanced mono line.',
+          text: 'It is a balanced mono line',
           why: 'It might be, but the same TRS plug is also used for stereo. The shape alone cannot say which.',
         },
         {
           id: 'b_stereo',
-          text: 'It is a stereo cable.',
+          text: 'It is a stereo headphone cable',
           why: 'It might be, but the same TRS plug is also used for balanced mono. The shape alone cannot say which.',
         },
         {
           id: 'c_either',
-          text: 'It could be balanced mono or stereo; the plug shape alone does not say.',
-          why: 'Right. Connector shape never establishes balance, level, protocol or power rating. The equipment and the cable’s use decide.',
+          text: 'It could be balanced mono or stereo',
+          why: 'Right. The same plug is wired both ways, so its shape cannot tell you which. The equipment and the cable’s use decide.',
         },
         {
           id: 'd_line',
-          text: 'It carries line level.',
+          text: 'It carries line level, not mic level',
           why: 'Shape never establishes level either. TRS plugs carry balanced line signals, insert send-and-return signals and headphone signals.',
         },
       ],
@@ -165,17 +165,17 @@ export const LESSON_06: LessonDef = {
       choices: [
         {
           id: 'a_noise_only',
-          text: 'It only blocks noise, so it can be disconnected at one end.',
+          text: 'It only blocks noise, so it can be disconnected at one end without losing the signal',
           why: 'On an unbalanced line the shield is also the return conductor. Disconnecting it breaks the signal path.',
         },
         {
           id: 'b_return',
-          text: 'It shields the signal and carries its return, so it stays connected at both ends.',
+          text: 'It shields the signal and carries its return, so it stays connected at both ends',
           why: 'Right. An unbalanced line needs its shield for the return path.',
         },
         {
           id: 'c_protective',
-          text: 'It is the protective earth for the amplifier.',
+          text: 'It is the protective earth for the amplifier, so it is there for safety only',
           why: 'A cable shield is never a protective earth. PE is part of the power connection.',
         },
       ],
@@ -188,17 +188,17 @@ export const LESSON_06: LessonDef = {
       choices: [
         {
           id: 'a_matched',
-          text: 'The one with matched impedances.',
+          text: 'The one with matched impedances',
           why: 'Right. Rejection depends on impedance balance: the better the match, the more equal the noise on both legs, and the more cancels.',
         },
         {
           id: 'b_same',
-          text: 'Both reject it equally; any balanced connection cancels noise perfectly.',
+          text: 'Both reject it equally; any balanced connection cancels noise perfectly',
           why: 'Rejection has a limit and depends on impedance balance and frequency. A mismatch leaves a residual.',
         },
         {
           id: 'c_mismatched',
-          text: 'The mismatched one, because its two legs carry opposite voltages.',
+          text: 'The mismatched one, because its two legs carry opposite voltages',
           why: 'Balance is about matched impedances, not about the voltages on the legs.',
         },
       ],

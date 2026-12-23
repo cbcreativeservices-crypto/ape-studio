@@ -108,6 +108,10 @@ export type InspectObject = {
   /** The decision this object calls for. */
   decision: Decision;
   controls: ControlOption[];
+  /** Critical hazards (owner answer C1, 2026-12-23): the controls a learner MUST include. Every group must
+   *  be met, and a group is met by any one of its control ids: [['a']] = a; [['a', 'b']] = a or b;
+   *  [['a'], ['b']] = a and b. Without it, any one valid control is enough. */
+  mustInclude?: readonly (readonly string[])[];
   /** Debrief text: why it is or is not a hazard, and the better control. */
   debrief: string;
   /** Position on the scene drawing, 0–1 in both axes (for hotspots and the list order). */

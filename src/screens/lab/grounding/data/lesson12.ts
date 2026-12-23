@@ -18,9 +18,9 @@ export const LESSON_12: LessonDef = {
     'Electrical habits matter before, during and after every job. This lesson puts them in order and practices what to do when something goes wrong: people first, always.',
   points: [
     'Before: read labels, inspect gear and cords, confirm the power distribution is verified and suits the setting, check site rules and who is authorized, share the power plan, and keep connectors dry and protected. Never use gear whose grounding has been modified.',
-    'During: never defeat protective earth, bypass a protective device, fit a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
+    'During: never defeat protective earth, bypass a protective device, put in a higher-rated fuse, keep resetting a breaker that trips, open AC-powered equipment, or handle damaged gear that is powered.',
     'Shutdown: mute first, then follow the maker’s order; powered speakers and amplifiers are usually last on and first off. Unplug by gripping the plug, never by pulling the cord. Do not unplug a connector while current flows through it (under load) unless that connector is rated for it. Some gear holds stored energy after it is unplugged.',
-    'Emergency: if someone may be in contact with energized gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
+    'Emergency: if someone may be in contact with live gear, do not touch them or any exposed conductor. Keep others back, call emergency services, and have an authorized person cut the power by the proper means.',
     'A show or session never outranks electrical safety. A shock or tingle report means stop, a medical check, and no return to service until a qualified person verifies the gear.',
   ],
   figure: {
@@ -46,23 +46,23 @@ export const LESSON_12: LessonDef = {
         id: 'l12_card_preshow',
         title: 'Before the show: the power plan',
         details: [
-          'You arrive at a venue. The house tech is busy.',
+          'You arrive at a venue. The house tech (the venue’s own sound technician) is busy.',
           'Your gear is labeled, and your cords look fine at a glance.',
         ],
         choices: [
           {
             id: 'a_check',
-            text: 'Read the labels, inspect each cord and connector, confirm which verified circuits you may use, and share the plan',
+            text: 'Read labels, inspect cords and connectors, confirm verified circuits, and share the plan',
             why: 'Right. A power plan starts from real ratings, real inspection and verified circuits.',
           },
           {
             id: 'b_nearest',
-            text: 'Plug into the nearest outlets, since they are all the same',
+            text: 'Plug into the nearest outlets, since they are all the same in a venue this size',
             why: 'Outlets are not circuits. Several outlets can share one breaker, and their capacity is unknown until verified.',
           },
           {
             id: 'c_later',
-            text: 'Set up first and sort out power questions if something trips',
+            text: 'Set up first and sort out power questions later, if something trips or runs hot',
             why: 'A trip is a protective device doing its job, not a planning tool. Plan before you plug in.',
           },
         ],
@@ -72,11 +72,11 @@ export const LESSON_12: LessonDef = {
         id: 'l12_card_during_trip',
         title: 'During: the breaker trips again',
         critical: true,
-        details: ['Halfway through rehearsal, the breaker feeding the backline trips for the third time.'],
+        details: ['Halfway through rehearsal, the breaker feeding the backline (the instrument gear behind the band: guitar and bass amps, keyboards and the drum kit) trips for the third time.'],
         choices: [
           {
             id: 'a_reset',
-            text: 'Reset it again; it held for an hour last time',
+            text: 'Reset it again; it held for an hour last time, so it should last the rehearsal',
             why: 'Safety-critical failure. Repeated trips mean an unresolved problem, such as an overload or a fault. Resetting again ignores it.',
           },
           {
@@ -86,7 +86,7 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'c_bigger',
-            text: 'Ask for a higher-rated breaker',
+            text: 'Ask for a higher-rated breaker so the backline stops tripping it',
             why: 'Safety-critical failure. The breaker rating protects the wiring. A larger one can let the wiring overheat.',
           },
         ],
@@ -103,17 +103,17 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_fit',
-            text: 'Fit the higher-rated fuse so it will not blow again',
+            text: 'Put in the higher-rated fuse so it will not blow again during the show',
             why: 'Safety-critical failure. A higher-rated fuse may not open during a fault, which raises the risk of overheating and fire.',
           },
           {
             id: 'b_out',
-            text: 'Do not fit the higher-rated fuse; take the speaker out of use and report it',
+            text: 'Leave the higher-rated fuse out, take the speaker out of use and report it',
             why: 'Right. A blown fuse is a sign to investigate, and the rating must never go up.',
           },
           {
             id: 'c_retry',
-            text: 'Switch it off and on a few times to see if it comes back',
+            text: 'Switch it off and on a few times to see if it comes back by itself',
             why: 'A blown fuse does not reset, and repeated tries ignore whatever caused it.',
           },
         ],
@@ -122,7 +122,7 @@ export const LESSON_12: LessonDef = {
       {
         id: 'l12_card_shutdown',
         title: 'Shutdown order',
-        details: ['The show is over. The system includes a mixer, outboard gear and powered speakers.'],
+        details: ['The show is over. The system includes a mixer, outboard gear (separate effects and processing units connected to the mixer) and powered speakers.'],
         choices: [
           {
             id: 'a_order',
@@ -131,12 +131,12 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'b_all',
-            text: 'Switch off the main power strip first, so everything goes off at once',
+            text: 'Switch off the main power strip first, so everything goes off at once and nothing is missed, then unplug the cables in any order',
             why: 'Switching everything off at once ignores the maker’s order: the mixer and other gear can send a loud pop while the powered speakers’ amplifiers are still running down.',
           },
           {
             id: 'c_cord',
-            text: 'Pull the cords out by the cable to save time',
+            text: 'Pull the cords out by the cable to save time, starting at the mixer end, since the gear is already switched off and the cords cannot be damaged',
             why: 'Pulling by the cable strains and damages cords and connectors. Unplug by the plug.',
           },
         ],
@@ -153,13 +153,13 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_tonight',
-            text: 'Use it for tonight, since it powers on fine',
+            text: 'Use it for tonight, since it powers on fine and sounds right',
             why: 'Safety-critical failure. Powering on says nothing about the fault path. Without its ground connection, a fault could leave its metal parts live.',
           },
           {
             id: 'b_quiet',
-            text: 'Use it as long as it is quiet',
-            why: 'Safety-critical failure. Quiet is not proof of anything about the ground connection.',
+            text: 'Put a three-prong plug on it yourself before the show, and use it if nobody feels a tingle',
+            why: 'Safety-critical failure. A new plug does not prove the ground wire inside the amplifier is connected. Repair and testing are for a qualified technician.',
           },
           {
             id: 'c_remove',
@@ -175,7 +175,7 @@ export const LESSON_12: LessonDef = {
         critical: true,
         details: [
           'During a session, you notice the headphone amp’s power cord has a crack in its outer jacket, with the wires inside showing.',
-          'The client wants to keep tracking.',
+          'The client wants to keep recording.',
         ],
         choices: [
           {
@@ -185,12 +185,12 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'b_tape',
-            text: 'Wrap the crack in tape and keep going',
+            text: 'Wrap the crack in tape so the wires are covered, and keep going with the session, since tape makes the cord as good as new',
             why: 'Safety-critical failure. Tape is not a repair, and handling a damaged powered cord is itself a hazard.',
           },
           {
             id: 'c_finish',
-            text: 'Finish the session, then report it',
+            text: 'Finish the session, then report it, since it has worked all day like this and the client is paying for the studio time',
             why: 'Safety-critical failure. A session never outranks electrical safety.',
           },
         ],
@@ -232,17 +232,17 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_dry',
-            text: 'Unplug it quickly and dry it with a towel',
-            why: 'Safety-critical failure. Touching wet, energized gear can put you in the current path.',
+            text: 'Unplug it quickly and dry it with a towel before the water gets inside it, then plug it back in under cover',
+            why: 'Safety-critical failure. Touching wet, live gear can put you in the current path.',
           },
           {
             id: 'b_stop',
             text: 'Do not touch it. Stop using that feed, keep people away, and get the responsible person to cut the power by the proper means',
-            why: 'Right. Moisture on energized gear is a hazard. Avoid contact, stop, and escalate.',
+            why: 'Right. Moisture on live gear is a hazard. Avoid contact, stop, and escalate.',
           },
           {
             id: 'c_cover',
-            text: 'Cover it with a plastic bag and carry on',
+            text: 'Cover it with a plastic bag to keep the rain off, and carry on with the set as planned, since the box is made for outdoor use',
             why: 'Safety-critical failure. It is already wet and not rated for outdoor use. Covering it does not remove the hazard.',
           },
         ],
@@ -250,18 +250,18 @@ export const LESSON_12: LessonDef = {
       },
       {
         id: 'l12_card_emergency',
-        title: 'Emergency: possible contact with energized gear',
+        title: 'Emergency: possible contact with live gear',
         critical: true,
         details: [
           'A crew member is slumped against a metal equipment rack and is not responding.',
           'A damaged power cord is visible near the rack.',
-          'You do not know whether the rack is energized.',
+          'You do not know whether the rack is live.',
         ],
         choices: [
           {
             id: 'a_pull',
-            text: 'Pull them away from the rack by the arm as fast as you can',
-            why: 'Safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
+            text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm. Once they are clear, lay them down and call emergency services yourself',
+            why: 'Safety-critical failure. If they are still in contact with live gear, you can become a current path too. Do not touch them.',
           },
           {
             id: 'b_object',
@@ -270,7 +270,7 @@ export const LESSON_12: LessonDef = {
           },
           {
             id: 'c_call',
-            text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means. Give first aid only once the power is confirmed off, within your training or as the dispatcher directs.',
+            text: 'Do not touch them or the rack. Keep others back, call emergency services, and have an authorized person cut the power by the proper means. Give first aid only once the power is confirmed off, within your training or as the dispatcher directs',
             why: 'Right. Rescuers can become current paths. Isolating the power comes first, and first aid follows once responders confirm the power is off.',
           },
         ],
@@ -286,17 +286,17 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_six',
-            text: 'The symptom, the equipment involved, the location, the action taken, who was notified, and any restrictions still in place',
+            text: 'The symptom, the equipment, the location, the action taken, who was notified, and any restrictions still in place',
             why: 'Right. These six parts let the next person understand the problem and keep restricted gear out of use.',
           },
           {
             id: 'b_blame',
-            text: 'Who caused it and how much the gear cost',
+            text: 'Who caused it, how much the gear cost, who should pay for the repair, and how to stop that person from doing it again next time',
             why: 'A report is for fixing the problem and protecting people, not for blame. Roles are enough; names are not needed.',
           },
           {
             id: 'c_fixed',
-            text: 'Just “fixed”; the details do not matter once it works',
+            text: 'Just “fixed”, with the date and your name; the details do not matter once the system works again',
             why: 'Without details, nobody knows what happened, what was done, or what is still restricted.',
           },
         ],
@@ -311,17 +311,17 @@ export const LESSON_12: LessonDef = {
       choices: [
         {
           id: 'a_trip',
-          text: 'The show goes on unless a breaker trips',
+          text: 'The show goes on unless a breaker trips or the venue stops it',
           why: 'Many hazards never trip a breaker, and a trip is a reason to stop and investigate, not a go-ahead signal.',
         },
         {
           id: 'b_quiet',
-          text: 'If the system is quiet and working, the power is fine',
+          text: 'If the system is quiet and working, the power is fine for that job and for that day',
           why: 'Quiet and working is not proof of anything about the electrical installation.',
         },
         {
           id: 'c_people',
-          text: 'Protect people first; a show or session never outranks electrical safety',
+          text: 'Protect people first, because a show or session never outranks electrical safety',
           why: 'Right. People come before the show at every stage of a job: before, during and after.',
         },
       ],
@@ -338,13 +338,13 @@ export const LESSON_12: LessonDef = {
         },
         {
           id: 'b_continue',
-          text: 'Carry on, since they feel fine now',
-          why: 'Feeling fine does not mean the hazard is gone. The gear may still be energized.',
+          text: 'Carry on, since they feel fine now and a mild tingle does no lasting harm, then mention it to the house tech after the set',
+          why: 'Feeling fine does not mean the hazard is gone. The gear may still be live.',
           dangerous: true,
         },
         {
           id: 'c_swap',
-          text: 'Swap the guitar cable and continue the set',
+          text: 'Swap the guitar cable for a new one and continue the set while watching them, since a worn cable is the usual cause',
           why: 'That is audio troubleshooting. A tingle report overrides it.',
           dangerous: true,
         },
@@ -357,7 +357,7 @@ export const LESSON_12: LessonDef = {
       choices: [
         {
           id: 'a_names',
-          text: 'The full names and phone numbers of everyone present',
+          text: 'The full names and phone numbers of everyone who was present at the time',
           why: 'Personal details are not part of the report. Roles are enough.',
         },
         {
@@ -367,7 +367,7 @@ export const LESSON_12: LessonDef = {
         },
         {
           id: 'c_blame',
-          text: 'Who is to blame',
+          text: 'Who is to blame for it, so the venue knows who should pay for the damage',
           why: 'A report records facts and next steps, not blame.',
         },
       ],
@@ -445,8 +445,8 @@ export const LESSON_12: LessonDef = {
     {
       id: 'open_emergency',
       anchor: ['ge.12.cards', 'ge.12.stop_work'],
-      do: 'In the JOB AND SCENARIO CARDS list, open “Emergency: possible contact with energized gear”.',
-      notice: 'The card carries the stop-work symbol, and nobody knows whether the rack is energized.',
+      do: 'In the JOB AND SCENARIO CARDS list, open “Emergency: possible contact with live gear”.',
+      notice: 'The card carries the stop-work symbol, and nobody knows whether the rack is live.',
       why: 'A rescuer who touches the person can become part of the current path too. The power is cut first, by an authorized person.',
       target: { control: 'card', value: 'l12_card_emergency' },
       showMe: false,

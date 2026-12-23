@@ -82,7 +82,7 @@ const LINES: readonly [string, string, string, string][] = [
   ['S-TXT1-020', L(4), "title: 'Bench work is not part of this lab'", 'Bench work belongs elsewhere'],
   ['S-TXT1-020', L(7), 'and watch where the projection lands.', 'watch where it falls'],
   // 021 · 022
-  ['S-TXT1-021', L(6), "text: 'Close it yourself and carry on',", 'Slam it shut'], // T4 2026-12-15: no final full stop on a choice
+  ['S-TXT1-021', L(6), "text: 'Close it yourself and carry on, since an open panel helps no one',", 'Slam it shut'], // T4 2026-12-15: no final full stop on a choice
   ['S-TXT1-021', L(6), 'Someone may be working there, and closing it is the responsible person’s job. Guard it and tell them.', 'Closing it on someone working there'],
   ['S-TXT1-022', L(5), 'A test lift is still a lift. Plan the route, the destination, the help and the aids first.', 'Test-lifting before planning is how strains start'],
   // 023

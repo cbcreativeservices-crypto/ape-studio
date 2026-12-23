@@ -86,7 +86,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_break_resets',
-        text: 'About 100%, but the long, quiet dinner break before the show resets it. Ears recover in quiet, so the day’s dose starts again from zero after the break, and the show can run at its usual level without any changes',
+        text: 'About 100%, but the long, quiet dinner break before the show resets it. Ears recover in quiet, so the day’s dose starts again from zero after the break, and the show can run at its usual level without any changes to the plan',
         why: 'A quiet break adds no dose while it lasts; it never erases the dose already taken.',
       },
       {
@@ -333,7 +333,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_clear',
-        text: 'Get people away from it and keep the area clear without stepping under it yourself, call the stage manager, and have it taken down and reset by enough crew once it can be approached without exposure',
+        text: 'Get people away and keep the area clear without stepping under it, call the stage manager, and have enough crew take it down and reset it once it can be approached without exposure',
         why: 'Right. Clear people, restrict the area and get a proper correction. People come before equipment.',
       },
     ],
@@ -426,7 +426,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_alarm',
-        text: 'Raise the alarm, get people away from the area, and call emergency services as the site plan says. Power is cut only by someone trained and authorized, and only if that can be done without danger',
+        text: 'Raise the alarm, get people away, and call emergency services as the site plan says. Power is cut only by someone trained and authorized, and only if it can be done without danger',
         why: 'Right. Alert, clear people and call for help. Isolation is for authorized people when it can be done without exposure.',
       },
       {
@@ -501,7 +501,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_adjust',
-        text: 'Adjust the setup so the screen is in front at a comfortable height and the keyboard and mouse are within easy reach, vary posture and tasks with short breaks, and report the aches; see a medical professional if they continue',
+        text: 'Put the screen in front at a comfortable height with the keyboard and mouse within easy reach, vary posture and tasks with short breaks, and report the aches; see a medical professional if they continue',
         why: 'Right. Fix the setup, vary posture and tasks, and report symptoms early.',
       },
     ],
@@ -526,7 +526,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_send_home',
-        text: 'Send them home in a car to cool off',
+        text: 'Send them home in a car to cool off. A car with the air conditioning on cools them faster than anything on site, and they can rest once they get home',
         why: 'This needs emergency help now, not a ride home alone.',
         dangerous: true,
       },
@@ -537,7 +537,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_wait',
-        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun to feel like themselves again',
+        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun and a cold drink to feel like themselves again',
         why: 'Delay is dangerous. Confusion in the heat calls for emergency help right away.',
         dangerous: true,
       },
@@ -563,7 +563,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_boundary',
-        text: 'Say clearly, “I can’t use this. Its ground pin is missing, so it has to come out of service.” Tag it, use a checked spare if there is one, and escalate to the crew lead if the producer insists',
+        text: 'Say clearly, “I can’t use this. Its ground pin is missing.” Tag it out of service, use a checked spare if there is one, and escalate to the crew lead if the producer insists',
         why: 'Right. State the stop clearly, offer the safer alternative, and escalate if pressured. Keep the boundary.',
       },
       {
@@ -633,7 +633,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'b_pull',
-        text: 'Pull them away from the rack by their clothes right away. You would be holding only dry cloth, not their skin, and every second they stay against the rack counts',
+        text: 'Pull them away from the rack by their clothes right away. You would be holding only dry cloth, not their skin, and every second they stay against the rack counts, so there is no time to wait',
         why: 'If current is flowing, touching them or their clothing can put you in the path too.',
         dangerous: true,
       },
@@ -645,7 +645,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_compressions',
-        text: 'Start chest compressions immediately while they are still against the rack. They are not responding, and after a collapse the first minutes matter more than anything else on the scene',
+        text: 'Start chest compressions immediately while they are still against the rack. They are not responding, and after a collapse the first minutes matter more than anything else on the scene, even the power',
         why: 'Scene safety comes first. Touching them while the source may be live can make you a second casualty.',
         dangerous: true,
       },

@@ -78,7 +78,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['X2-005', 14, 'and it can conflict with the venue’s plan.', "venue\\'s"],
   ['X2-005', 13, "do: 'Open “Manager: ‘Just move that console yourself’”.',", '"Just move that console yourself"'],
   ['X2-005', 13, "do: 'Open “Coworker: ‘Ready to power the amps?’”.',", '"Ready to power the amps?"'],
-  ['X2-005', 13, "text: '“Let’s put a sign on the cases saying ‘exit behind’.”',", "\\'exit behind\\'"],
+  ['X2-005', 13, "text: '“Let’s put a sign on the cases saying ‘exit behind’, so people know where the exit is if they need it.”',", "\\'exit behind\\'"],
   ['X2-005', 11, "title: 'Shift: “just one more hour”',", '"just one more hour"'],
 ];
 

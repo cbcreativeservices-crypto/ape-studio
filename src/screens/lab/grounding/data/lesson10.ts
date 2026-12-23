@@ -114,17 +114,17 @@ export const LESSON_10: LessonDef = {
       choices: [
         {
           id: 'a_loop',
-          text: 'Proof of a ground loop',
+          text: 'Proof of a ground loop between two pieces of grounded equipment in the system',
           why: 'Many things make 60 Hz (50 Hz) noise: a loop, magnetic pickup from a transformer or power cable, or a faulty unit. A peak is evidence, not proof.',
         },
         {
           id: 'b_clue',
-          text: 'A clue that the noise is power-related: check for hazards first, then test one variable at a time',
+          text: 'A power-related clue, so check for hazards first, then test one variable at a time',
           why: 'Right. Treat the peak as a clue, and start with the hazard check every time.',
         },
         {
           id: 'c_supply',
-          text: 'Proof that a power supply has failed',
+          text: 'Proof that a power supply in the system has failed and needs replacing',
           why: 'A power supply is more often linked to 120 Hz (100 Hz), and even that is a clue, not proof of a bad part.',
         },
       ],
@@ -132,21 +132,21 @@ export const LESSON_10: LessonDef = {
     },
     {
       id: 'l10_q2',
-      prompt: 'A steady “shhh” gets louder every time the preamp gain goes up. What is the most likely first lead?',
+      prompt: 'A steady “shhh” gets louder every time the preamp gain goes up. What is the most likely cause to check first?',
       choices: [
         {
           id: 'a_gain',
-          text: 'How the gain is set, or the gear’s own background noise (its noise floor), so review the gain settings first',
+          text: 'How the gain is set, or the gear’s own background noise (its noise floor)',
           why: 'Right. Broadband hiss that follows the gain usually comes from how the gain is set along the chain, or from the gear’s own background noise.',
         },
         {
           id: 'b_loop',
-          text: 'A ground loop at 60 Hz (50 Hz)',
+          text: 'A ground loop at 60 Hz (50 Hz) that the higher gain makes easier to hear in the mix',
           why: 'A loop usually shows peaks at the power-line frequency and its harmonics. Hiss has no single peak.',
         },
         {
           id: 'c_radio',
-          text: 'A radio transmitter nearby',
+          text: 'A radio transmitter nearby, picked up more strongly as the gain rises',
           why: 'Radio interference usually arrives as patterned bursts or chatter, not a smooth, steady hiss.',
         },
       ],
@@ -158,17 +158,17 @@ export const LESSON_10: LessonDef = {
       choices: [
         {
           id: 'a_loop',
-          text: 'A ground loop in the signal cables',
+          text: 'A ground loop in the signal cables that feed the amplifier’s inputs',
           why: 'Electrical hum travels through the speakers and stops when the system is muted. This one does not.',
         },
         {
           id: 'b_speaker',
-          text: 'A damaged speaker',
+          text: 'A damaged speaker cone buzzing at the frequency of the hum',
           why: 'The sound comes from the amplifier’s case, and muting does not change it, so the speaker is not the source.',
         },
         {
           id: 'c_acoustic',
-          text: 'Its transformer vibrating: acoustic hum, not a signal problem',
+          text: 'Its transformer vibrating, which is acoustic hum, not a signal problem',
           why: 'Right. If it gets unusually loud or hot, or gives off a smell, stop using it and report it for qualified service.',
         },
       ],

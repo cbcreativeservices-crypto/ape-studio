@@ -273,7 +273,8 @@ function ResultBlock({
                 {pick ? (
                   <Text style={styles.reviewLine}>
                     <Text style={styles.reviewLabel}>Your answer: </Text>
-                    {pick.text}
+                    {/* Choices carry no final full stop (owner, 2026-12-23); the review line reads as a sentence. */}
+                    {/[.!?][”"’']?$/.test(pick.text) ? pick.text : `${pick.text}.`}
                   </Text>
                 ) : null}
                 {pick ? <Text style={[styles.reviewLine, stop ? { color: '#ffd9d3' } : { color: '#ffd0a6' }]}>{pick.why}</Text> : null}

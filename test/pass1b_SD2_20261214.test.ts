@@ -126,7 +126,7 @@ const LINES: readonly [string, number, string, string][] = [
   ['S-TXT2-024', 12, 'this plan’s 30 minutes start again from the latest thunder', 'The 30 minutes start again'],
   ['S-TXT2-024', 12, 'After the wait the event plan sets, commonly at least 30 minutes from this latest thunder, and only with the decision-maker', "text: 'At least 30 minutes after this latest thunder"],
   // S-TXT3 cross-note: the workbench has two classifications, and "unknown" is not one
-  ['S-TXT3 note', 15, "text: 'Classify it as a hazard to be careful'", 'Mark it "unknown" to be careful'],
+  ['S-TXT3 note', 15, "text: 'Classify it as a hazard to be careful, since two pins mean no ground'", 'Mark it "unknown" to be careful'],
   ['S-TXT3 note', 15, 'Calling a normal item a hazard is not the careful choice: false hazards hide the real ones.', 'Unknown is for when essential facts are truly missing'],
 ];
 
@@ -257,7 +257,7 @@ describe('pass-1 redo · SD2 · glossary chips and quick checks', () => {
     const q1 = lesson(15).checks.find((q) => q.id === 's15_q1')!;
     const q3 = lesson(15).checks.find((q) => q.id === 's15_q3')!;
     assert.deepEqual([q1.correctId, q3.correctId], ['b_no', 'b_real']);
-    assert.deepEqual(q1.choices.map((c) => c.id), ['a_yes', 'b_no', 'c_note']);
+    assert.deepEqual(q1.choices.map((c) => c.id), ['b_no', 'a_yes', 'c_note']); // B1 2026-12-23: answers reordered
     assert.deepEqual(q3.choices.map((c) => c.id), ['a_cert', 'b_real', 'c_qualified']);
     assert.match(q1.choices[2].why, /^A note does not remove the hazard\./);
     assert.match(q3.choices[2].why, /^A practice inspection does not make anyone the qualified person\./);

@@ -406,8 +406,8 @@ describe('X2-005 · curly quotes on every learner line of Lesson 15 and the eigh
       'The object now shows “pending qualified confirmation”.',
       'You inspect a keyboard’s power supply. It has an intact two-pin plug, and its label carries the maker’s double-insulated marking.',
       "text: '“Pending qualified confirmation”, with work held where needed',",
-      "text: '“Fixed”, because you reported it',",
-      "text: '“Certified”, once you add a hard hat',",
+      "text: '“Fixed”, because you reported it to the person who can fix it',",
+      "text: '“Certified”, once you add a hard hat and a warning sign below it',",
     ]) {
       assert.ok(src.includes(now), now);
     }

@@ -18,15 +18,15 @@ import type { Choice, LessonDef } from '../labTypes';
  *  careful than needed, never a safety failure, so it is not shown as STOP WORK (audit pass 2, G2-007). */
 function verdicts(keepWhy: string, removeWhy: string, escalateWhy: string, escalateIsCautious = false): Choice[] {
   return [
-    { id: 'a_keep', text: 'KEEP: no damage found, so it stays in use.', why: keepWhy },
+    { id: 'a_keep', text: 'KEEP: no damage found, so it stays in use', why: keepWhy },
     {
       id: 'b_remove',
-      text: 'REMOVE: take it out of service, tag it and report it; qualified repair or replacement before reuse.',
+      text: 'REMOVE: take it out of service, tag it and report it; qualified repair or replacement before reuse',
       why: removeWhy,
     },
     {
       id: 'c_escalate',
-      text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; power is isolated only by safe, authorized means.',
+      text: 'ESCALATE: stop, keep everyone clear and get the responsible person now; power is isolated only by safe, authorized means',
       why: escalateWhy,
       ...(escalateIsCautious ? { cautious: true as const } : null),
     },
@@ -40,7 +40,7 @@ export const LESSON_05: LessonDef = {
   purpose:
     'Each protection device watches for something different, and none of them watches for everything. A careful look at cords and connectors before anything is plugged in catches what they cannot.',
   points: [
-    'Fault types: an overload (too much current through healthy wiring); a short between line and neutral (or between two line conductors, on systems that have more than one); a line-to-chassis fault; and leakage (current escaping where it should not).',
+    'Fault types: an overload (too much current through healthy wiring); a short between line and neutral (or between two line conductors, on systems that have more than one); a line-to-chassis fault (the line conductor touching the metal case); and leakage (a small current escaping along a path it should not take).',
     'A circuit breaker or fuse responds to overcurrent. It protects wiring and equipment, and it may not trip at a current that can hurt a person.',
     'A GFCI (ground-fault circuit interrupter, the US name) or RCD (residual-current device, the name in many other regions) compares the current going out with the current coming back, and trips when the difference is larger than the device’s set limit. Some devices combine a breaker and a GFCI or RCD in one unit. A GFCI / RCD does not replace PE, and no device guarantees protection from every shock.',
     'A surge protective device limits voltage spikes; it is not shock protection. Some equipment can hold stored energy even after it is unplugged.',
@@ -48,7 +48,7 @@ export const LESSON_05: LessonDef = {
   ],
   figure: {
     caption:
-      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, a row of inspection points: cord jacket, plug pins, connector body and rating label.',
+      'Three protection devices side by side, each with what it watches: a breaker or fuse (current too high), a GFCI / RCD (current out not equal to current back) and a surge protective device (voltage spikes). Under them, one simple path from a source to a load: line (L) out, neutral (N) back, protective earth (PE) from the metal chassis, and a dashed leakage path that does not return on neutral. At the bottom, INSPECT FIRST: four numbered points on a cord (1 jacket, 2 plug pins, 3 connector body, 4 rating label), then the three verdicts: KEEP, REMOVE and ESCALATE.',
     key: [
       'Breaker / fuse — overcurrent',
       'GFCI / RCD — current imbalance (current out not equal to current back)',
@@ -65,7 +65,7 @@ export const LESSON_05: LessonDef = {
     kind: 'cards',
     unit: 'l05_inspect',
     intro:
-      'Seven inspection cards from a load-in, then four cards that match a fault to the protection that answers it. For every hazard the pattern is the same: stop using it, isolate power only by safe, authorized means, prevent anyone else using it, tell the responsible person, and leave repair or testing to a qualified person. This lab never teaches repair steps.',
+      'Seven inspection cards from a load-in (bringing the gear into the venue and setting it up), then four cards that match a fault to the protection that answers it. For every hazard the pattern is the same: stop using it, isolate power only by safe, authorized means, prevent anyone else using it, tell the responsible person, and leave repair or testing to a qualified person. This lab never teaches repair steps.',
     cards: [
       {
         id: 'l05_card_crushed',
@@ -92,8 +92,8 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Never. Exposed conductors are a direct shock and fire hazard.',
-          'It must leave service, but not by grabbing a damaged, energized cord. First keep everyone clear and have power isolated by authorized means.',
-          'Right. It is energized and damaged: no one handles it. Keep people away, get the responsible person to isolate power, and only then does it leave service.',
+          'It must leave service, but not by grabbing a damaged cord that is still live (connected to power). First keep everyone clear and have power isolated by authorized means.',
+          'Right. It is live and damaged: no one handles it. Keep people away, get the responsible person to isolate power, and only then does it leave service.',
         ),
         correctId: 'c_escalate',
         critical: true,
@@ -106,9 +106,9 @@ export const LESSON_05: LessonDef = {
           'It is unplugged and in its case.',
         ],
         choices: verdicts(
-          'Never. The ground pin is its protective fault path; without it a fault can leave the metal case energized.',
+          'Never. The ground pin is its protective fault path; without it a fault can leave the metal case live.',
           'Right. It leaves service for qualified repair or a replacement cord, never an adapter or a workaround.',
-          'Nothing is energized, so there is no one to clear. The action is to take it out of service and report it.',
+          'Nothing is live, so there is no one to clear. The action is to take it out of service and report it.',
           true,
         ),
         correctId: 'b_remove',
@@ -123,7 +123,7 @@ export const LESSON_05: LessonDef = {
         ],
         choices: verdicts(
           'Discoloration and melting mean the connection has been overheating. It can fail or start a fire.',
-          'It must leave service, but it is energized and hot right now. Keep clear and get power isolated by authorized means first.',
+          'It must leave service, but it is live and hot right now. Keep clear and get power isolated by authorized means first.',
           'Right. Stop using it, keep people clear, and have the responsible person isolate power. Then it leaves service for qualified inspection.',
         ),
         correctId: 'c_escalate',
@@ -137,7 +137,7 @@ export const LESSON_05: LessonDef = {
           'It is plugged in and powering the stage monitors.',
         ],
         choices: verdicts(
-          'Never. Water and energized indoor-rated equipment are a shock hazard, whether or not anything has tripped.',
+          'Never. Water and live indoor-rated equipment are a shock hazard, whether or not anything has tripped.',
           'It must leave service, but no one reaches into water to unplug it. Keep clear and get power isolated by authorized means first.',
           'Right. Avoid contact, stop, keep everyone away, and escalate so power is isolated by safe, authorized means.',
         ),
@@ -178,19 +178,19 @@ export const LESSON_05: LessonDef = {
         details: ['Healthy wiring is carrying more current than the circuit is rated for.'],
         choices: [
           {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device limits voltage spikes. It does nothing about too much current.',
+          },
+          {
             id: 'a_ocp',
             text: 'Breaker or fuse (overcurrent protection)',
             why: 'Right. Overcurrent is exactly what a breaker or fuse watches for.',
           },
           {
             id: 'b_rcd',
-            text: 'GFCI / RCD',
+            text: 'GFCI / RCD, where one is fitted and suitable',
             why: 'In an overload the current going out still equals the current coming back, so a GFCI / RCD has nothing to see.',
-          },
-          {
-            id: 'c_spd',
-            text: 'Surge protective device',
-            why: 'A surge device limits voltage spikes. It does nothing about too much current.',
           },
         ],
         correctId: 'a_ocp',
@@ -201,6 +201,11 @@ export const LESSON_05: LessonDef = {
         details: ['A small current leaves on line and returns by some path other than neutral.'],
         choices: [
           {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device limits voltage spikes. It is not shock protection.',
+          },
+          {
             id: 'a_ocp',
             text: 'Breaker or fuse (overcurrent protection)',
             why: 'Leakage can be far too small to trip a breaker yet still be dangerous.',
@@ -209,11 +214,6 @@ export const LESSON_05: LessonDef = {
             id: 'b_rcd',
             text: 'GFCI / RCD, where one is fitted and suitable',
             why: 'Right. Current out is no longer equal to current back, which is the difference a GFCI / RCD watches for.',
-          },
-          {
-            id: 'c_spd',
-            text: 'Surge protective device',
-            why: 'A surge device limits voltage spikes. It is not shock protection.',
           },
         ],
         correctId: 'b_rcd',
@@ -224,19 +224,19 @@ export const LESSON_05: LessonDef = {
         details: ['A crushed cord lets line and neutral touch. A very large current flows out on line and back on neutral.'],
         choices: [
           {
+            id: 'c_spd',
+            text: 'Surge protective device',
+            why: 'A surge device answers voltage spikes, not a short circuit.',
+          },
+          {
             id: 'a_ocp',
             text: 'Breaker or fuse (overcurrent protection)',
             why: 'Right. The current is far above the rating, which overcurrent protection is built to answer.',
           },
           {
             id: 'b_rcd',
-            text: 'GFCI / RCD',
+            text: 'GFCI / RCD, where one is fitted and suitable',
             why: 'The current going out on line still equals the current coming back on neutral, so a GFCI / RCD may not trip on a direct line-to-neutral short.',
-          },
-          {
-            id: 'c_spd',
-            text: 'Surge protective device',
-            why: 'A surge device answers voltage spikes, not a short circuit.',
           },
         ],
         correctId: 'a_ocp',
@@ -244,21 +244,21 @@ export const LESSON_05: LessonDef = {
       {
         id: 'l05_match_chassis',
         title: 'Match the protection: line touches a grounded chassis',
-        details: ['Damaged insulation lets line touch a metal chassis whose PE is intact.'],
+        details: ['Damaged insulation lets the line (live) conductor touch a metal chassis. The chassis still has its protective earth (PE) connected.'],
         choices: [
           {
             id: 'a_ocp_only',
-            text: 'Only a breaker or fuse can respond.',
-            why: 'A breaker or fuse may respond, but it is not the only device that can.',
+            text: 'Only a breaker or fuse can respond; a GFCI / RCD ignores current on PE',
+            why: 'A breaker or fuse may respond, but a GFCI / RCD can too: fault current flowing on PE is current that does not come back on neutral.',
           },
           {
             id: 'b_rcd_only',
-            text: 'Only a GFCI / RCD can respond.',
+            text: 'Only a GFCI / RCD can respond; the current is too small for a breaker',
             why: 'A GFCI / RCD may respond, but a large fault current can also trip overcurrent protection.',
           },
           {
             id: 'c_either',
-            text: 'Either can respond: a large fault current through PE can trip the breaker, and current not returning on neutral can trip a GFCI / RCD.',
+            text: 'Either can respond; a breaker or fuse may trip, or a GFCI / RCD where one is fitted',
             why: 'Right. Different protections can operate on the same fault. Which one acts first depends on the devices and the fault.',
           },
         ],
@@ -272,18 +272,18 @@ export const LESSON_05: LessonDef = {
       prompt: 'A circuit’s breaker has never tripped. What does that tell you?',
       choices: [
         {
-          id: 'a_cannot',
-          text: 'The current on it was always harmless to people.',
-          why: 'No trip only means the current stayed below the breaker’s trip point. That point is set to protect wiring, not people.',
-        },
-        {
           id: 'b_below_trip',
-          text: 'Only that the current stayed below the breaker’s trip point. That point protects wiring, and a current that harms a person can be far below it.',
+          text: 'Only that the current stayed below its trip point, since a current that harms a person can be far below that',
           why: 'Right. That is why inspection, PE and, where fitted, GFCI / RCD protection all matter.',
         },
         {
+          id: 'a_cannot',
+          text: 'The current on it was always harmless to people, because a breaker trips before a shock can ever happen',
+          why: 'No trip only means the current stayed below the breaker’s trip point. That point is set to protect wiring, not people.',
+        },
+        {
           id: 'c_instant',
-          text: 'No fault of any kind has happened on that circuit.',
+          text: 'No fault of any kind has happened on that circuit, since every fault trips a breaker at once',
           why: 'A leakage, or a missing ground, can be there without ever tripping a breaker.',
         },
       ],
@@ -295,18 +295,18 @@ export const LESSON_05: LessonDef = {
       choices: [
         {
           id: 'a_reset',
-          text: 'Reset it again; breakers sometimes trip for no reason.',
+          text: 'Reset it again and carry on; breakers sometimes trip for no reason during a loud rehearsal',
           why: 'Repeated trips are protection doing its job. Resetting again and again ignores an unresolved fault or overload.',
         },
         {
-          id: 'b_larger',
-          text: 'Ask for a larger breaker so it stops tripping.',
-          why: 'Never. The breaker is matched to the wiring; a larger one removes protection instead of fixing the cause.',
+          id: 'c_investigate',
+          text: 'Stop using that circuit’s loads and have the responsible person investigate the cause',
+          why: 'Right. A protective device that keeps operating is telling you something is wrong.',
         },
         {
-          id: 'c_investigate',
-          text: 'Stop using the loads on that circuit and have the cause investigated by the responsible person.',
-          why: 'Right. A protective device that keeps operating is telling you something is wrong.',
+          id: 'b_larger',
+          text: 'Ask for a larger breaker on that circuit so it stops tripping during the show',
+          why: 'The breaker is matched to the wiring. A larger one takes away that protection and does not fix the cause.',
         },
       ],
       correctId: 'c_investigate',
@@ -316,19 +316,19 @@ export const LESSON_05: LessonDef = {
       prompt: 'An amplifier with a cracked case and a damaged cord still turns on and makes sound. Can it be used tonight?',
       choices: [
         {
+          id: 'c_out',
+          text: 'No. Damaged equipment stays out of service until qualified repair or testing',
+          why: 'Right. Damage takes equipment out of service, and powering on does not bring it back.',
+        },
+        {
           id: 'a_works',
-          text: 'Yes. If it powers on, it is working.',
+          text: 'Yes. If it powers on and makes sound, the damage is only on the outside',
           why: 'Powering on says nothing about whether the damage has exposed live parts or weakened its protection.',
         },
         {
           id: 'b_tape',
-          text: 'Yes, after taping over the damaged part of the cord.',
+          text: 'Yes, after taping over the damaged part of the cord so that nothing is exposed',
           why: 'Tape does not restore insulation or strength. Repairs are qualified-person work, and the amplifier stays out of service.',
-        },
-        {
-          id: 'c_out',
-          text: 'No. Damaged equipment stays out of service until qualified repair or testing, whether or not it powers on.',
-          why: 'Right. Damage takes equipment out of service, and powering on does not bring it back.',
         },
       ],
       correctId: 'c_out',

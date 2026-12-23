@@ -306,7 +306,7 @@ describe('3. the words each finding asked for', () => {
     has(choiceOf(checkOf(12, 'l12_q1'), 'c_people').why, 'Right. People come before the show at every stage of a job: before, during and after.', 'l12_q1');
     gone(all(12), 'Every other choice in this lab follows from this one', 'L12');
     // what the NOTICE quotes is on the cards
-    has(JSON.stringify(cardOf(12, 'l12_card_preshow')), 'The house tech is busy.', 'the power-plan card');
+    has(JSON.stringify(cardOf(12, 'l12_card_preshow')), 'The house tech (the venue’s own sound technician) is busy.', 'the power-plan card');
     has(JSON.stringify(cardOf(12, 'l12_card_report')), 'names', 'the report card');
   });
 
@@ -316,7 +316,7 @@ describe('3. the words each finding asked for', () => {
     assert.equal(Math.round(total * 10) / 10, 18.7);
     assert.equal(Math.round((total - amps.sub - amps.lighting) * 10) / 10, 8.7);
     const b = choiceOf(capItem('C03'), 'b_redistribute').text;
-    has(b, 'move the subwoofer and the lighting to circuit B (A then carries 8.7 A) once the venue power lead confirms B is separate and has room for them.', 'C03');
+    has(b, 'move the subwoofer and the lighting to circuit B (A then carries 8.7 A) once the venue power lead confirms B is separate and has room for them', 'C03');
     assert.equal(capItem('C03').correctId, 'b_redistribute');
     has(capItem('C04').situation, 'With the subwoofer and the lighting now on circuit B, circuit B’s breaker trips', 'C04');
     gone(JSON.stringify(CAP.CAPSTONE), 'With the lighting now on circuit B', 'C04');
@@ -398,9 +398,9 @@ describe('3. the words each finding asked for', () => {
     const q = checkOf(5, 'l05_q1');
     assert.equal(q.prompt, 'A circuit’s breaker has never tripped. What does that tell you?');
     assert.equal(q.correctId, 'b_below_trip');
-    assert.equal(choiceOf(q, 'a_cannot').text, 'The current on it was always harmless to people.');
-    assert.equal(choiceOf(q, 'b_below_trip').text, 'Only that the current stayed below the breaker’s trip point. That point protects wiring, and a current that harms a person can be far below it.');
-    assert.equal(choiceOf(q, 'c_instant').text, 'No fault of any kind has happened on that circuit.');
+    assert.equal(choiceOf(q, 'a_cannot').text, 'The current on it was always harmless to people, because a breaker trips before a shock can ever happen');
+    assert.equal(choiceOf(q, 'b_below_trip').text, 'Only that the current stayed below its trip point, since a current that harms a person can be far below that');
+    assert.equal(choiceOf(q, 'c_instant').text, 'No fault of any kind has happened on that circuit, since every fault trips a breaker at once');
     has(guideText('l05_faults_protection'), 'On “Exposed conductors, still plugged in”, pick REMOVE:', 'the Lesson 5 screen guide');
     gone(guideText('l05_faults_protection'), 'Open “Exposed conductors, still plugged in”', 'the Lesson 5 screen guide');
   });
@@ -495,9 +495,9 @@ describe('3. the words each finding asked for', () => {
   it('G2-041: the capstone calls the adapter that removes the ground pin a "cheater", never a ground-lift adapter', () => {
     const t = JSON.stringify(CAP.CAPSTONE);
     assert.doesNotMatch(t, /ground-lift adapter/i);
-    has(choiceOf(capItem('C01'), 'd_lift_buzz').text, 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on.', 'C01');
+    has(choiceOf(capItem('C01'), 'd_lift_buzz').text, 'Use a “cheater” adapter (one that leaves out the ground pin) on the mixer’s power cord to stop the buzz, then carry on with the take.', 'C01');
     has(choiceOf(capItem('C01'), 'd_lift_buzz').why, 'A cheater adapter removes the protective earth', 'C01');
-    has(choiceOf(capItem('C15'), 'b_lift_grounds').text, 'Use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum.', 'C15');
+    has(choiceOf(capItem('C15'), 'b_lift_grounds').text, 'Use cheater adapters (adapters that leave out the ground pin) on the amps to break the loop before it causes hum', 'C15');
     has(capItem('C01').rationale, 'so the session stops, and audio diagnosis waits until a qualified person has checked the gear.', 'C01');
     gone(t, 'audio diagnosis never continues', 'the capstone');
     has(t, 'so the guitar sounds thin and dull', 'the capstone');

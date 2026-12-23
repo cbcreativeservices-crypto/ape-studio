@@ -122,13 +122,13 @@ export const LESSON_07: LessonDef = {
         },
         {
           id: 'b_adapter',
-          text: 'An adapter on the speaker’s power plug that leaves out the ground pin',
+          text: 'An adapter on the speaker’s power plug that leaves out the ground pin, to break the loop',
           why: 'Safety-critical failure. Taking away protective earth leaves no fault path, so a fault could make the speaker’s metal parts live. Noise never justifies it.',
           dangerous: true,
         },
         {
           id: 'c_open_unbal',
-          text: 'An unbalanced cable with its shield left open at one end',
+          text: 'An unbalanced cable with its shield left open at one end, the way some older balanced line-level setups are wired',
           why: 'On an unbalanced cable the shield is the signal return. Leaving it open breaks the audio path and usually makes noise worse.',
         },
       ],
@@ -140,7 +140,7 @@ export const LESSON_07: LessonDef = {
       choices: [
         {
           id: 'a_shell',
-          text: 'The failing cable’s connector shell is not connected',
+          text: 'The failing cable’s connector shell is not connected, so the mic gets no power',
           why: 'Phantom returns on pin 1, not on the shell. The shell is a separate part.',
         },
         {
@@ -150,7 +150,7 @@ export const LESSON_07: LessonDef = {
         },
         {
           id: 'c_voltage',
-          text: 'The failing cable needs a higher phantom voltage',
+          text: 'The failing cable needs a higher phantom voltage than the mixer supplies',
           why: 'The mixer supplies a nominal +48 V, and a cable does not change what the mic needs. A cable fault is the likely cause.',
         },
       ],

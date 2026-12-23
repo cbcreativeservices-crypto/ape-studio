@@ -25,10 +25,10 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
   l02_sources_ratings: {
     intro: {
       learning: 'How to read a device’s rating label and its supply’s label, which connector is which, and why a mismatch means a different supply or cord, never an adapter.',
-      start: 'Read THE DRAWING and its KEY, then go to the first card under TRY IT. Read every line of both labels before you pick an answer.',
+      start: 'Read THE DRAWING and its KEY, then go to the first card under TRY IT. Read every line on each card before you pick an answer.',
     },
     seeing: [
-      'THE DRAWING shows three connectors from their mating face: a NEMA 5-15 plug, an IEC C13 / C14 coupler and a locking connector, with L, N and PE named in words.',
+      'THE DRAWING shows three connectors from their mating face: a NEMA 5-15 plug, an IEC C13 / C14 appliance coupler (the detachable power cord and its inlet on the gear) and a locking connector, with L, N and PE named in words.',
       'Below them: the Class II mark and a DC supply rating label with its polarity symbol. The KEY inside the frame names every part.',
     ],
     control: [
@@ -62,12 +62,12 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'Then the inspection points on a cord and the three verdicts. The KEY in the frame names each part.',
     ],
     control: [
-      'INSPECTION CARDS: seven cards from a load-in. Choose KEEP, REMOVE or ESCALATE on each one.',
+      'INSPECTION CARDS: seven cards from a load-in (bringing the gear into the venue and setting it up). Choose KEEP, REMOVE or ESCALATE on each one.',
       'MATCH THE PROTECTION: four cards that match a fault to the device that answers it.',
       'A card marked STOP-WORK DECISION explains an unsafe answer in a red STOP WORK box. QUICK CHECKS: three at the end of the page.',
     ],
     changes: [
-      'Each pick shows its reason. REMOVE is for damage with nothing energized; ESCALATE is for damage that is still powered, hot or wet: everyone keeps clear first.',
+      'Each pick shows its reason. REMOVE is for damage with nothing live; ESCALATE is for damage that is still powered, hot or wet: everyone keeps clear first.',
       'A GFCI / RCD watches for current out not equal to current back. A short from line to neutral keeps those two currents equal, so a GFCI / RCD may not trip.',
     ],
     teaches: [
@@ -166,7 +166,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'In an emergency, do not touch the person or the gear: keep others back, call emergency services, and have an authorized person cut the power.',
     ],
     tryThis: [
-      'Open “Emergency: possible contact with energized gear” and pick pulling them away: read the STOP WORK box, then find the right answer.',
+      'Open “Emergency: possible contact with live gear” and pick pulling them away: read the STOP WORK box, then find the right answer.',
       'Open “The report” and find the six parts; compare them with the REPORT · SIX PARTS card in THE DRAWING.',
     ],
   },

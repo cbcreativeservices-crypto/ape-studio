@@ -25,7 +25,7 @@ export const LESSON_03: LessonDef = {
   points: [
     'An outlet is not a circuit. Several outlets, even in different rooms, can share one breaker (the automatic switch that cuts the power when a circuit carries too much current), and every load on that circuit counts, including ones you did not plug in.',
     'Plan from the input current printed on each device’s rating label (its nameplate), in amps. An amplifier’s audio output watts are not its AC power draw, and a speaker’s peak watt figure cannot be turned into the current it draws from the wall.',
-    'For AC equipment, volts times amps gives volt-amperes (VA). Real watts are VA times the power factor, a number from 0 to 1 that depends on the equipment. So dividing watts by volts gives the right amps only when the power factor is 1. That is why the maker’s current figure and its start-up information come first.',
+    'For AC equipment, volts times amps gives volt-amperes (VA). Real watts are VA times the power factor, a number from 0 to 1 that depends on the equipment. So dividing watts by volts gives the right amps only when the power factor is 1. That is why the maker’s current figure and its start-up information come first. Start-up (inrush) current is the short surge some gear draws at the moment it is switched on.',
     'The weakest rating in the path sets the limit: the circuit, a power strip, an extension cord or a connector. A 15 A strip on a 20 A circuit is still a 15 A path.',
     'Cords and reels have limits too: long runs lose voltage, and a coiled reel under heavy load can overheat, so follow the maker’s rating. Power strips are never plugged one into another (daisy-chained), and power distribution is never put together from whatever cords and strips are at hand. An ordinary power strip plugs straight into a wall outlet, not into an extension cord, unless its maker’s instructions allow it.',
   ],
@@ -84,9 +84,9 @@ export const LESSON_03: LessonDef = {
       },
       {
         id: 'first_five',
-        label: 'Add the subwoofer',
+        label: 'Mixer, stage box, two speakers and subwoofer',
         caption:
-          'The equipment now totals 14.7 A, which looks as if it fits under 15 A. With the known 2 A load, Circuit A carries 16.7 A and exceeds its rating. Existing loads always count.',
+          'These five cards total 14.7 A, which looks as if it fits under 15 A. With the known 2 A load, Circuit A carries 16.7 A and exceeds its rating. Existing loads always count.',
         alert: 'Exceeds the stated rating. The equipment alone is not the whole load on a circuit.',
       },
       {
@@ -124,17 +124,17 @@ export const LESSON_03: LessonDef = {
       choices: [
         {
           id: 'a_breaker_decides',
-          text: 'Plug it all in; the breaker will trip if it is a problem.',
+          text: 'Plug it all in; the breaker will trip if it is a problem, and that is what it is for',
           why: 'A breaker is the last line of protection, not a planning tool. Planning to trip it means planning an overload, and a lost show.',
         },
         {
           id: 'b_more_strips',
-          text: 'Add a second power strip on the same circuit to spread the load.',
+          text: 'Add a second power strip on the same circuit to spread the load across more outlets',
           why: 'More outlets add no capacity. Every strip on that circuit shares the same 15 A.',
         },
         {
           id: 'c_exceeds',
-          text: 'It exceeds the rating. Do not power the combination; move loads only onto capacity the venue has verified.',
+          text: 'Do not power the whole combination; move loads only onto capacity the venue has verified',
           why: 'Right. Moving some loads, such as the lighting, to an independently verified circuit can help. An unknown circuit is a question for the venue’s power lead.',
         },
       ],
@@ -146,17 +146,17 @@ export const LESSON_03: LessonDef = {
       choices: [
         {
           id: 'a_strip',
-          text: 'The 15 A strip. The weakest rating in the path sets the limit.',
+          text: 'The 15 A strip. The weakest rating in the path sets the limit',
           why: 'Right. The breaker protects the building wiring; the strip can overheat at a current the breaker allows.',
         },
         {
           id: 'b_breaker',
-          text: 'The 20 A breaker, because it protects the whole circuit.',
+          text: 'The 20 A breaker. It protects the whole circuit, strip included',
           why: 'The breaker is sized for the building wiring. It will not trip to protect a strip rated below it.',
         },
         {
           id: 'c_average',
-          text: 'Somewhere between the two, about 17.5 A.',
+          text: 'Somewhere between the two. The average is about 17.5 A',
           why: 'Ratings are not averaged. Each part has to carry the current, so the lowest rating governs.',
         },
       ],
@@ -168,17 +168,17 @@ export const LESSON_03: LessonDef = {
       choices: [
         {
           id: 'a_divide',
-          text: '2,000 W ÷ 120 V = 16.7 A.',
+          text: '16.7 A, from dividing the brochure’s 2,000 W by the 120 V supply',
           why: 'Audio output watts are not AC power input, and dividing watts by volts assumes a power factor of 1. The maker’s input current is the number to use.',
         },
         {
           id: 'b_nameplate',
-          text: 'The input current on its nameplate or in the maker’s data, plus any start-up information.',
+          text: 'The input current from its nameplate or the maker’s data, plus start-up information',
           why: 'Right. Nameplate input current and start-up (inrush) figures describe what the amplifier actually draws from the circuit.',
         },
         {
           id: 'c_double',
-          text: 'Double the speakers’ peak watts, to stay cautious.',
+          text: 'Double the speakers’ peak watts and divide by the voltage, to stay cautious',
           why: 'Guessing from speaker watts gives a number with no link to the real draw, too high or too low. Real ratings replace guesses.',
         },
       ],

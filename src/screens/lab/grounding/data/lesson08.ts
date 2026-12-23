@@ -96,12 +96,12 @@ export const LESSON_08: LessonDef = {
       choices: [
         {
           id: 'a_hazard',
-          text: 'It is a hidden hazard that must be broken right away',
+          text: 'A hidden hazard is present; the loop must be broken right away',
           why: 'A loop alone is not proof of a hazard. Many healthy balanced systems have loops and work quietly.',
         },
         {
           id: 'b_checked',
-          text: 'The electrical installation has been checked and passes',
+          text: 'The electrical installation has been checked; a silent system passes',
           why: 'Quiet operation is not proof of anything about the electrical installation. Only a qualified check can tell you that.',
         },
         {
@@ -118,7 +118,7 @@ export const LESSON_08: LessonDef = {
       choices: [
         {
           id: 'a_stop',
-          text: 'Stop the audio work, keep people from touching the gear, and get the designated responsible person',
+          text: 'Stop the audio work, keep people off the gear, and get the designated responsible person',
           why: 'Right. A tingle can mean hazardous voltage. It overrides all audio troubleshooting.',
         },
         {
@@ -129,8 +129,8 @@ export const LESSON_08: LessonDef = {
         },
         {
           id: 'c_finish',
-          text: 'Finish the soundcheck first, then report it',
-          why: 'Carrying on keeps people in contact with gear that may be energized. A soundcheck never outranks a shock report.',
+          text: 'Finish the soundcheck first, then report it, since a tingle is not a real shock',
+          why: 'Carrying on keeps people in contact with gear that may be live. A soundcheck never outranks a shock report.',
           dangerous: true,
         },
       ],
@@ -142,17 +142,17 @@ export const LESSON_08: LessonDef = {
       choices: [
         {
           id: 'a_outlet',
-          text: 'Plug one device into a different outlet across the room',
+          text: 'Plug one device into a different outlet across the room, to give it its own ground',
           why: 'Not a universal fix. A distant outlet may even sit on a different circuit with a larger voltage difference between its ground and the other device’s ground. A common, verified power distribution can help where capacity and venue rules allow, but it is not a cure-all.',
         },
         {
           id: 'b_rod',
-          text: 'Add an extra ground rod for the stage gear',
+          text: 'Add an extra ground rod for the stage gear, so the hum has somewhere to go',
           why: 'An extra ground rod is installation work for qualified people, not an audio fix, and it can make ground-point differences worse.',
         },
         {
           id: 'c_conditioner',
-          text: 'A power conditioner, which removes ground loops',
+          text: 'A power conditioner on the mixer, which removes ground loops from the system',
           why: 'A power conditioner is not a universal fix and does not, as a rule, break a loop in the signal path.',
         },
         {

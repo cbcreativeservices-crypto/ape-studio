@@ -110,13 +110,13 @@ describe('3. G-TXT-004: the capstone uses no spaced long dash as sentence punctu
   it('the 21 lines read as sentences (a sample of each kind of repair)', () => {
     const t = capText();
     has(t, 'The buzz is not the main problem: the shock is.');
-    has(t, 'Keep using it. It powers up and sounds fine, so the pin isn’t needed.');
+    has(t, 'Keep using it. It powers up and sounds fine, so the pin isn’t needed for this amp');
     has(t, 'Split the loads so each circuit stays within its weakest rating. For example, move the subwoofer and the lighting to circuit B');
     has(t, 'That moves an unknown problem, maybe a faulty unit, onto a circuit no one has checked,');
     has(t, 'isolated at its source (by you only if you are authorized and can do it without going near the water), then report it');
-    has(t, 'fix the signal path instead (for example, a purpose-built line-level audio isolator on the laptop feed), with every power cord’s grounding left intact.');
+    has(t, 'Leave every power cord’s ground intact and fix the signal path, for example with a purpose-built isolator on the laptop feed'); // B1 2026-12-23
     has(t, 'The unit’s label reads “AC 120 V ~ 60 Hz”, with no voltage switch and no 100–240 V marking.');
-    has(t, 'Send a unit rated for their supply (for example one marked 100–240 V, 50/60 Hz, with a correct local cord), or have them use local equipment.');
+    has(t, 'Send a unit rated for their supply (for example one marked 100–240 V, 50/60 Hz, with a correct local cord), or have them use local equipment');
     has(t, 'are also joined by the XLR shields: a ground loop.');
     has(t, 'It is a defect. Use cheater adapters (adapters that leave out the ground pin) on the amps');
   });
@@ -132,15 +132,15 @@ describe('4. G-TXT-005: curly quotes in the learner text of Lessons 7 and 9 to 1
   it('samples', () => {
     has(all(7), 'keeps you from “fixing” noise');
     assert.equal(lesson(7).moreDetail?.some?.((d: AnyRec) => d.title === 'The “pin 1 problem”') ?? all(7).includes('The “pin 1 problem”'), true);
-    has(all(9), 'Only for the power cable’s sake, not the audio’s');
+    has(all(9), 'Only for the power cable’s sake; the balanced audio is already protected');
     has(all(10), 'A steady “shhh” gets louder every time the preamp gain goes up.');
-    has(all(12), 'Just “fixed”; the details do not matter once it works');
+    has(all(12), 'Just “fixed”, with the date and your name; the details do not matter once the system works again');
   });
 });
 
 describe('5. G-TXT-007 … 018: the reworded lines', () => {
   it('007: the EQUIPMENT line of the Lesson 3 guide, and it is what a tap does', () => {
-    has(guideText(), 'Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG ALL unplugs every card.');
+    has(guideText(), 'Tap a card to put it on the circuit shown on the CIRCUIT key (A or B); the card is also selected. UNPLUG with the selected card’s name (for example UNPLUG SUBWOOFER) unplugs that card, and UNPLUG ALL unplugs every card.');
     gone(guideText(), 'on the circuit CIRCUIT names');
     const p = L3.tapCard(L3.pickCircuit(L3.START.placing, 'B'), L03_EQUIPMENT[0].id);
     assert.equal(p.placements[L03_EQUIPMENT[0].id], 'B');
@@ -163,7 +163,7 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
     assert.ok(titles.some((t) => t.startsWith('Emergency:')) && titles.includes('The report'));
   });
   it('010: the four fault types are set apart', () => {
-    has(all(5), 'Fault types: an overload (too much current through healthy wiring); a short between line and neutral (or between two line conductors, on systems that have more than one); a line-to-chassis fault; and leakage (current escaping where it should not).');
+    has(all(5), 'Fault types: an overload (too much current through healthy wiring); a short between line and neutral (or between two line conductors, on systems that have more than one); a line-to-chassis fault (the line conductor touching the metal case); and leakage (a small current escaping along a path it should not take).');
   });
   it('011, 012: Lesson 12, the floor box and "outlets"', () => {
     has(all(12), 'a floor box (a power outlet set into the floor) that nobody has cleared you to use.');
@@ -172,7 +172,7 @@ describe('5. G-TXT-007 … 018: the reworded lines', () => {
     gone(all(12), 'free sockets');
   });
   it('013, 014: the capstone, the phantom order and "this lab"', () => {
-    has(capText(), 'then turn phantom back on in the order the mixer’s and the mic’s manuals give.');
+    has(capText(), 'then turn phantom back on in the order the mixer’s and the mic’s manuals give');
     gone(capText(), 'in the mixer’s and mic’s order');
     has(capText(), 'it is not a rescue method this lab teaches.');
     gone(capText(), 'this course');
