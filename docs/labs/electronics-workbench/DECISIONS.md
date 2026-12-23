@@ -315,4 +315,4 @@ The spec's numbers were checked by calculation in the engine tests; the outside 
 | C4 | Lesson 9: "empty the moment the power goes off" and "empty one time constant after" are dangerous choices. |
 | C5 | Lesson 20: only a fuse of the TYPE and rating the maker specifies goes back in. |
 | C6 | `rc.ts` capacitorFit refuses a rating equal to the circuit voltage. No bench offers one, so no learner sees a change. |
-| C7 | OPEN: a repeated unsafe action after a fault is not in the lab. |
+| C7 | DONE 2026-12-22 (owner: "Add the card"): Lesson 1 card "The same fault again", a STOP-WORK DECISION between the wall-power card and the tube amplifier card. A second blown fuse after a repair means stop, leave it off and report. Guide step 8 of 9. The builders' 4–8 card limit is now 4–9. |

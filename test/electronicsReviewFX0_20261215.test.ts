@@ -63,9 +63,9 @@ describe('Lesson 1', () => {
     assert.doesNotMatch(GUIDE_01.screen.seeing.join(' '), /KEY beside/);
   });
 
-  it('CG-1-003: the guide leads to all eight cards, in card order, each a card step with Show me off; the last stays the tube amplifier', () => {
+  it('CG-1-003: the guide leads to all nine cards (the ninth is the owner’s C7 card, 2026-12-22), in card order, each a card step with Show me off; the last stays the tube amplifier', () => {
     const cards = cardsOf(LESSON_01);
-    assert.equal(cards.length, 8);
+    assert.equal(cards.length, 9);
     assert.deepEqual(
       LESSON_01.walkthrough.map((s: AnyRec) => s.target.control),
       cards.map((c) => c.id),

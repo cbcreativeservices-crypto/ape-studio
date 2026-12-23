@@ -36,6 +36,7 @@ const MAP: EwWalkMap = {
     pick_solder: ['ew.01.e01_card_solder_bench'],
     pick_stored_charge: ['ew.01.e01_card_stored_charge'],
     pick_exposed_supply: ['ew.01.e01_card_exposed_supply'],
+    pick_fault_returns: ['ew.01.e01_card_fault_returns'],
     pick_tube_amp: ['ew.01.e01_card_tube_amp'],
   },
 };
@@ -55,6 +56,7 @@ const FINISH: GuideFinish = {
     pick_solder: { doneLine: 'You set up the extractor and moved the food.' },
     pick_stored_charge: { doneLine: 'You treated the capacitor as charged.' },
     pick_exposed_supply: { doneLine: 'You stopped and reported the open supply.' },
+    pick_fault_returns: { doneLine: 'You stopped after the second blown fuse.' },
     pick_tube_amp: { doneLine: 'You kept the chassis closed and reported it.' },
   },
 };
@@ -67,7 +69,7 @@ const SCREEN: ScreenGuide = {
   seeing: [
     'THE DRAWING: a typical electronics bench with no one at it. The KEY under it names each item: four instruments, the soldering area and the static-control mat.',
     'The bench supply has a LIMIT knob and two output posts, red + and black −.',
-    'TRY IT holds eight decision cards. Three of them are marked STOP-WORK DECISION.',
+    'TRY IT holds nine decision cards. Four of them are marked STOP-WORK DECISION.',
   ],
   control: [
     'Each card: tap one of its answers. Its reason appears, and a wrong pick can be changed.',
@@ -84,6 +86,7 @@ const SCREEN: ScreenGuide = {
     'Which instrument does which job: the supply powers a circuit, the meter and the scope measure it, the generator feeds it a test signal.',
     'The bench routine: predict before power-on, change parts only with the supply off, and check every fix with a new measurement.',
     'Wall power, tube amplifiers and stored charge are work for a qualified technician: on this bench the answer is stop and report.',
+    'A fault that comes back after a repair, such as a second blown fuse, means stop: the unit stays off until a qualified technician finds the cause.',
   ],
   tryThis: [
     'On “Power for a new circuit”, pick the multimeter first and read why it cannot power a circuit. Then pick the bench supply.',

@@ -92,7 +92,8 @@ export function lessonProblems(l: ElectronicsLessonDef): string[] {
   const ia = l.interaction;
   const controlIds = new Set<string>();
   if (ia.kind === 'cards') {
-    if (ia.cards.length < 4 || ia.cards.length > 8) out.push(`${l.id}: 4–8 cards (has ${ia.cards.length})`);
+    // 4–9: the builders' brief said 4–8; Lesson 1 holds a ninth, the owner's C7 card (2026-12-22, "Add the card") [MD:D89].
+    if (ia.cards.length < 4 || ia.cards.length > 9) out.push(`${l.id}: 4–9 cards (has ${ia.cards.length})`);
     for (const c of ia.cards) {
       if (!c.id.startsWith(`e${nn}_`)) out.push(`${l.id}: card id ${c.id} needs the e${nn}_ prefix`);
       if (!c.title?.trim() || !(c.details?.length > 0)) out.push(`${l.id}/${c.id}: title and details`);

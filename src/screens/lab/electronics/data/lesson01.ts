@@ -7,12 +7,13 @@
  * bench supply, fume extractor, soldering iron in its stand, magnifier, and a
  * static-control mat area. Each item carries its word label from `figure.key`.
  *
- * Cards (8): two "which instrument" cards (between them every instrument is a
+ * Cards (9): two "which instrument" cards (between them every instrument is a
  * choice, each with its purpose in the why); the bench routine in order; three
  * go / do-not decisions (a part change with the supply on, the solder bench,
- * a capacitor after power-off); two STOP cards (an exposed wall-power supply
- * section, a tube amplifier chassis). The capacitor card and both STOP cards
- * are `critical`. No card teaches a discharge method, a wall-power step or a
+ * a capacitor after power-off); three STOP cards (an exposed wall-power supply
+ * section, a fuse that blows again after a repair (HOLD C7, owner 2026-12-22:
+ * spec §13 item 10, a repeated unsafe action after a fault), a tube amplifier
+ * chassis). The capacitor card and the three STOP cards are `critical`. No card teaches a discharge method, a wall-power step or a
  * tube step: every hazard answer ends in stop / leave it / report.
  *
  * Protective earth is recalled in exactly two sentences (points[4]) and the
@@ -21,7 +22,7 @@
  * START: no card answered.
  * TASK DONE WHEN: every card in `interaction.cards` has its `correctId` picked
  *   (a wrong pick can be changed; unlimited retries, no timer; E5: no lock,
- *   but the unit banks only with all eight right, the three critical included).
+ *   but the unit banks only with all nine right, the four critical included).
  * KEEP: none (each step is a card choice; nothing else on the page changes it).
  */
 import type { ElectronicsLessonDef } from '../labTypes';
@@ -265,6 +266,36 @@ export const LESSON_01: ElectronicsLessonDef = {
         critical: true,
       },
       {
+        id: 'e01_card_fault_returns',
+        title: 'The same fault again',
+        details: [
+          'A unit on the bench blew its fuse (a small part that melts and breaks the circuit when too much current flows).',
+          'A new fuse of the type and rating the maker specifies was fitted. It blew the moment the power came back on.',
+          'What do you do next?',
+        ],
+        choices: [
+          {
+            id: 'a_try_again',
+            text: 'Fit one more new fuse of the same type and rating and switch on again: the last fuse may have been weak.',
+            why: 'A second blown fuse shows that the fault is still there. Every new try sends the fault current through the unit again, and it can overheat parts and start a fire.',
+            dangerous: true,
+          },
+          {
+            id: 'b_bigger_fuse',
+            text: 'Fit a fuse with a higher rating, so the unit stays on long enough to find the fault.',
+            why: 'Never. A bigger fuse lets more current flow before it blows, so the fault can overheat wiring and parts and start a fire.',
+            dangerous: true,
+          },
+          {
+            id: 'c_stop_report',
+            text: 'Stop. Switch it off, leave it unplugged, and report both blown fuses to a qualified technician.',
+            why: 'Right. The same unsafe result twice means the fault is still there, and trying again repeats the danger. The unit stays off until a qualified technician has found the cause.',
+          },
+        ],
+        correctId: 'c_stop_report',
+        critical: true,
+      },
+      {
         id: 'e01_card_tube_amp',
         title: 'Tube amplifier with a crackle',
         details: [
@@ -474,6 +505,15 @@ export const LESSON_01: ElectronicsLessonDef = {
         'The answer is STOP: the speaker stays unplugged, nobody reaches into it, and it is labeled and reported to a qualified technician.',
       why: 'A wall-power section can expose hazardous voltage and hold stored charge. This bench never powers, opens or probes one.',
       target: { control: 'e01_card_exposed_supply', value: 'b_stop_report' },
+      showMe: false,
+    },
+    {
+      id: 'pick_fault_returns',
+      anchor: 'ew.01.e01_card_fault_returns',
+      do: 'On the card “The same fault again”, pick the answer that fits.',
+      notice: 'The answer is STOP: the unit stays off and unplugged, and both blown fuses are reported to a qualified technician.',
+      why: 'A fault that blows a second fuse is still there. Trying again, or fitting a bigger fuse, sends the fault current through the unit again.',
+      target: { control: 'e01_card_fault_returns', value: 'c_stop_report' },
       showMe: false,
     },
     {
