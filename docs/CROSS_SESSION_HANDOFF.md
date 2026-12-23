@@ -705,6 +705,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
+### 2026-12-23 12:07 · ccode · session f836e646 closing (this commit)
+changed: docs: D93, D92, D69 updated, D106 added, OTA 23 steps 5a and 5b, checklist refs [MD:D93] [MD:D106] [MD:D69]
+affects other side: LIVE DATA 2026-12-23: 4 public.glossary rows changed (titles "Guitar layering" and "Guitar microphone blend", codes dropped; related_terms to match). Comp A: before OTA 23, settle the minor round 6 quiz findings from Downloads/2026-12-23_FOR_COMP_A_QUIZ_R6_MINOR_FINDINGS.zip, after steps 1 and 2 of the quiz-rewrites ZIP
+needs: Comp A: the VERIFY line of each batch and BY_HAND.csv marked fixed or dropped [MD:D93]
+
+
 ### 2026-12-23 11:06 · ccode · a275c9c5
 changed: Lab guides N16: the done card stands beside its display only in the effects labs; Grounding, Safety and Electronics keep the 11-29 card rule [MD:D89] [MD:D91]
 affects other side: nothing (app JS only; rides OTA 23)
