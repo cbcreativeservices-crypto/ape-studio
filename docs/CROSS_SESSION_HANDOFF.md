@@ -705,6 +705,12 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
+### 2026-12-23 10:44 · ccode · 0111faae
+changed: Electronics Workbench: Lesson 1 card "The same fault again" (HOLD C7; owner: "Add the card") [MD:D89]
+affects other side: nothing (app JS only; the lab stays hidden behind its own switch, OFF, and rides OTA 23 unseen)
+needs: nothing new; the read-only check of tr_electronics_bench (Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip) has not come back yet [MD:D89]
+
+
 ### 2026-12-20 · ccode · website deploy 2cb19086 (audio-tools-engine)
 changed: live website: Next 16.5.2 (SEC-05), security headers with the script policy report-only (SEC-09), employer-site probe checks every redirect hop (SEC-22). Five files, the same as 263b228f; no page text changed, Privacy Policy still 3.5. Read back live. [MD:D100]
 affects other side: Comp A: SEC-05, SEC-09 (script policy report-only) and SEC-22 are live. Do not deploy this branch's web/ folder whole: its Privacy Policy is 3.4.
