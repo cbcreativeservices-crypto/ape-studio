@@ -744,6 +744,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 · ccode · quiz rewrites session (620ca16a): closing handoff (owner: "I am trying to bring to a close all of these independent sessions")
+changed: must-do D95 and the OTA 23 running list (database only, nothing to publish). Safety line written for 41 quiz explanations; part 2 moves from Comp B to Comp A. Handoff Downloads/2026-12-23_SESSION_620ca16a_CLOSING_HANDOFF.md [MD:D95]
+affects other side: Comp A: open Downloads/2026-12-23_FOR_COMP_A_QUIZ_REWRITES_FINISH.zip. Order: finish part 1 v2 and its 90_VERIFY, then the safety line, then the part 2 review, then the terms pass.
+needs: Comp A runs part 1's three batches (only the backup has run) and sends the 90_VERIFY line. Not during a store review [MD:D95]
+
 ### 2026-12-23 · ccode · session 06a1dfe9 closed (owner: "I am trying to close and retire all of these independent sessions")
 changed: 786ae5cd (shared-phone alerts) was missing from the OTA running list, now added; row 263b228f corrected; phone check B3 added and B2 reworded in the master checklist; must-do D100 lists what is still open, E14 is new (store build 1.0.2). Closing handoff Downloads/2026-12-23_SESSION_06a1dfe9_CLOSING_HANDOFF [MD:D100] [MD:E14]
 affects other side: Comp A: SEC-20 SQL still on HOLD until OTA 23 is on the phones (publish A and B). Android member alerts may not work on today's builds: no Firebase setup in app.json (NOT VERIFIED).
