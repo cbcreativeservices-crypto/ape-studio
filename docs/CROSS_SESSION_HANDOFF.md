@@ -762,6 +762,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 · ccode · ae8a04cb (session b55854aa)
+changed: lab guides: the 11 smaller Pixel-walk findings (owner: "Fix before OTA 23"); G-D is a likely cause, not proven [MD:D91]
+affects other side: nothing (app JS only; rides OTA 23; nothing published)
+needs: nothing from A; phone checks D13 to D16 on the OTA 23 checklist [MD:D104]
+
 ### 2026-12-23 12:11 · ccode · efd13016
 changed: Grounding + Safety labs: the owner's seven answers of 2026-12-23 (T11, C1, B1, W6, calculator, full stops) [MD:D89]
 affects other side: nothing for the backend (app JS only; no server rows; nothing published). For OTA 23: the breaker calculator's third result now reads CONTINUOUS-LOAD LIMIT, CURRENT (same numbers); everything else is inside the two hidden labs (switch still OFF). Gate 31,578/0 on the exact tree.
