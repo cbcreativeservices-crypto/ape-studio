@@ -744,6 +744,12 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 11:02 · ccode · b9d61978
+changed: docs: bug-run phone checks tracked in new must-do row D105; six missing commit groups added to the OTA 23 list (owner 2026-12-23: "Add your list of OTA things") [MD:D104] [MD:D105]
+affects other side: nothing (records only; no app code). The coordinator session 317ea440 is closing: Downloads/2026-12-23_SESSION_317ea440_CLOSING_HANDOFF.md
+needs: nothing from Comp A; the owner runs section J of the phone checklist after OTA 23 [MD:D105]
+
+
 ### 2026-12-23 · ccode · quiz rewrites session (620ca16a): closing handoff (owner: "I am trying to bring to a close all of these independent sessions")
 changed: must-do D95 and the OTA 23 running list (database only, nothing to publish). Safety line written for 41 quiz explanations; part 2 moves from Comp B to Comp A. Handoff Downloads/2026-12-23_SESSION_620ca16a_CLOSING_HANDOFF.md [MD:D95]
 affects other side: Comp A: open Downloads/2026-12-23_FOR_COMP_A_QUIZ_REWRITES_FINISH.zip. Order: finish part 1 v2 and its 90_VERIFY, then the safety line, then the part 2 review, then the terms pass.
