@@ -705,6 +705,18 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
+### 2026-12-23 11:06 · ccode · a275c9c5
+changed: Lab guides N16: the done card stands beside its display only in the effects labs; Grounding, Safety and Electronics keep the 11-29 card rule [MD:D89] [MD:D91]
+affects other side: nothing (app JS only; rides OTA 23)
+needs: nothing new; seen on a phone with the OTA 23 checklist [MD:D104]
+
+
+### 2026-12-23 11:00 · ccode · cc387dc7
+changed: docs: the three new labs open with OTA 23 (owner 2026-12-23): running-list rows and steps 6a/8b, must-do rows D89 and D104 [MD:D89] [MD:D104]
+affects other side: Comp A: the three labs open WITH OTA 23; use only Downloads/2026-12-23_FOR_COMP_A_OPEN_THREE_LABS.zip (it replaces the 12-15 lab-rows zip and the 12-20 Electronics check zip). Part 1 is read-only; parts 2 and 3 wait for the owner; 40_ACTIVATE only after both publishes [MD:D89]
+needs: Comp A: the Part 1 results as Downloads/2026-12-23_FROM_COMP_A_THREE_LABS_CHECK.md [MD:D89]
+
+
 ### 2026-12-23 10:44 · ccode · 0111faae
 changed: Electronics Workbench: Lesson 1 card "The same fault again" (HOLD C7; owner: "Add the card") [MD:D89]
 affects other side: nothing (app JS only; the lab stays hidden behind its own switch, OFF, and rides OTA 23 unseen)
