@@ -756,6 +756,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 · ccode · session b55854aa closing (glossary "7.1", lab guides)
+changed: must-do D91 and D94 and the OTA 23 list: phone-check numbers added, N16 recorded as a275c9c5, the 11 smaller guide findings listed as open; nothing published
+affects other side: nothing (records only)
+needs: Comp A: the glossary names in Downloads/2026-12-11_FOR_COMP_A_GLOSSARY_SEARCH_NUMBERS.zip, not urgent [MD:D94]; owner: picks from the 11 smaller findings, after OTA 23 is fine [MD:D91]
+
 ### 2026-12-23 11:02 · ccode · b9d61978
 changed: docs: bug-run phone checks tracked in new must-do row D105; six missing commit groups added to the OTA 23 list (owner 2026-12-23: "Add your list of OTA things") [MD:D104] [MD:D105]
 affects other side: nothing (records only; no app code). The coordinator session 317ea440 is closing: Downloads/2026-12-23_SESSION_317ea440_CLOSING_HANDOFF.md
