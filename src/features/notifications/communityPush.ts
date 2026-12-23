@@ -248,6 +248,11 @@ export async function releaseCommunityDevice(): Promise<boolean> {
  */
 let syncedFor: string | null = null;
 let takeoverWaits = false;
+/** Takeovers that got no push address this run. A build with no Google push
+ *  setup (every Android build to 1.0.1) never gets one: stop after a few tries
+ *  instead of asking the server every two minutes. */
+let takeoverMisses = 0;
+const TAKEOVER_TRIES = 3;
 let syncing: Promise<void> | null = null;
 
 export function syncCommunityDevice(): Promise<void> {
@@ -275,7 +280,8 @@ export function syncCommunityDevice(): Promise<void> {
         syncedFor = null;
         return;
       }
-      ok = released && (took || !granted);
+      if (released && granted && !took) takeoverMisses++;
+      ok = released && (took || !granted || takeoverMisses >= TAKEOVER_TRIES);
     }
     takeoverWaits = !granted;
     if (ok) syncedFor = who.uid;
@@ -291,6 +297,7 @@ export function syncCommunityDevice(): Promise<void> {
 export function resetCommunityDeviceSync(): void {
   syncedFor = null;
   takeoverWaits = false;
+  takeoverMisses = 0;
   tzSentFor = null;
 }
 registerLocalStoreReset(resetCommunityDeviceSync);

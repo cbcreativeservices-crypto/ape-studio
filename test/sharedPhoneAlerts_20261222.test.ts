@@ -124,6 +124,16 @@ describe('shared phone: the previous account’s alerts stop (SEC-20)', () => {
     assert.equal(owner(), null);
   });
 
+  it('a phone that never gets a push address (Android without Google push): three tries, then quiet until the next launch', async () => {
+    w.token = null;
+    for (let i = 0; i < 10; i++) await cp.syncCommunityDevice();
+    assert.equal(count('push_device_release'), 3);
+    assert.equal(count('community_notify_prefs_get'), 3);
+    cp.resetCommunityDeviceSync();
+    await cp.syncCommunityDevice();
+    assert.equal(count('push_device_release'), 4);
+  });
+
   it('no permission: waits without asking the server again, then acts once it is granted', async () => {
     w.granted = false;
     await cp.syncCommunityDevice();

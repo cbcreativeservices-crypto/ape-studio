@@ -756,6 +756,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 · ccode · Android server alerts: confirmed missing; retry cap (owner: "Investigate this first more")
+changed: no Android build so far carries a Google (Firebase) project id (Pixel app 1.0.1 code 24, store file 25, 25.apk, build 20 opened and read), so Android phones cannot receive weekly concepts, member or forum alerts. Fix steps in must-do E14 (store build only). communityPush: the shared-phone check stops after three tries per launch when there is no push address; before this it would have repeated every two minutes on Android [MD:E14] [MD:D100]
+affects other side: Comp A: a Firebase project and its FCM V1 key are needed before build 1.0.2. The key is a secret: the owner uploads it in the Expo dashboard.
+needs: owner/Comp A: the Firebase project, for build 1.0.2 [MD:E14]
+
 ### 2026-12-23 · ccode · session b55854aa closing (glossary "7.1", lab guides)
 changed: must-do D91 and D94 and the OTA 23 list: phone-check numbers added, N16 recorded as a275c9c5, the 11 smaller guide findings listed as open; nothing published
 affects other side: nothing (records only)
