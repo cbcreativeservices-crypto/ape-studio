@@ -1023,8 +1023,8 @@ needs: <FILL — what you need from A, or "nothing">
 
 ### 2026-12-11 09:26 · ccode · 10fba56a
 changed: Room Design treatment: item buttons toggle off, RESET TREATMENT with confirm (owner 2026-12-11)
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing (app JS only, no server or store change; rides OTA 23, already on the D96 ride list)
+needs: nothing (owner 2026-12-20 "Keep all as built"; must-do row D101)
 
 
 ### 2026-12-10 12:40 · ccode · 651bbd52
