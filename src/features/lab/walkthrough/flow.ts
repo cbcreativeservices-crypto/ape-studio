@@ -252,11 +252,22 @@ export function createWalkRunner(walk: Walk, initial: WalkState, startAt = 0, op
   };
 }
 
+/**
+ * "TAP X IF ITS SETTINGS ARE CLOSED" ONLY WHILE X's ROW IS OPEN (Pixel walk 2026-12-15, C-A: first-time tasks said
+ * it before the row had ever been opened). The words are there because a second tap on X closes its row. So the
+ * card says them only when that row stood open as the line came up; otherwise "Tap X and pick …", the plain form
+ * the other guides use. `rowOpen` is asked with the control's name as the page prints it.
+ */
+const IF_CLOSED = /([A-Z][A-Z-]*(?: [A-Z][A-Z-]*)*)( \([^)]*\))? if its settings are closed(?:,(?= and pick\b))?/g;
+export function rowWords(text: string, rowOpen: (label: string) => boolean): string {
+  return text.replace(IF_CLOSED, (all: string, name: string, long: string | undefined) => (rowOpen(name) ? all : `${name}${long ?? ''}`));
+}
+
 /** The Guide me list's line for an item (the step's own DO words, numbered
  *  "1", "2" — never "N of total"). */
 export function walkItemLabel(it: WalkItem): string {
   if (it.kind === 'intro') return 'WHAT YOU’RE LEARNING';
   if (it.kind === 'tour') return it.card.title;
-  if (it.kind === 'step') return `${it.n} · ${it.step.do}`;
+  if (it.kind === 'step') return `${it.n} · ${rowWords(it.step.do, () => false)}`;
   return 'GUIDE COMPLETE';
 }

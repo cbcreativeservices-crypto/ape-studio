@@ -19,7 +19,7 @@
  *      (Q = quality factor, the band's width; dB = decibels);
  *   6. rule 20: tap targets, in the words' order, real anchors; the pulse order;
  *   7. rule 13: every quoted setting is a label drawn on the page, exactly
- *      (the GAIN slider prints an ASCII hyphen, "-6 dB"; Q prints "Q 8.0 NARROW");
+ *      (the GAIN slider prints a minus sign, "−6 dB"; Q prints "Q 8.0 NARROW");
  *   8. rules 15 / 29 / 31: what each NOTICE needs, asked first as "First, …";
  *   9. rule 19: the done lines;
  *  10. the whole walk, run start to end as a newcomer would, with the slider
@@ -98,7 +98,7 @@ const REACH: Record<string, { min: number; max: number } | number[]> = {
 /** The sliders (owner 2026-12-01: GAIN and Q got their own). */
 const SLIDERS = ['freq', 'gain', 'q'];
 /** What the GAIN and Q sliders print (fxLabConfigs eqConfig format; section 0 pins it). */
-const gainSays = (v: number) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)} dB`;
+const gainSays = (v: number) => `${v > 0 ? '+' : ''}${String(Number.isInteger(v) ? v : v.toFixed(1)).replace('-', '−')} dB`;
 const qWord = (v: number) => (v < 1.4 ? 'WIDE' : v < 4 ? 'MEDIUM' : 'NARROW');
 const qSays = (v: number) => `Q ${v.toFixed(1)} ${qWord(v)}`;
 /** The spots the EQ drawing registers by name (fxAnim EqFlow useGuideRegion). */
@@ -125,11 +125,11 @@ describe('0. the page, read from the source', () => {
     assert.match(EQ, /fader: \{\s*min: 100, max: 8000, log: true, snap: Math\.round,/);
     assert.match(EQ, /initial: 1000,/);
     assert.match(EQ, /\{ label: 'PEAK \(BELL\)', value: EQ_BAND_TYPES\.peak,[\s\S]*\{ label: 'LOW SHELF', value: EQ_BAND_TYPES\.lowShelf,[\s\S]*\{ label: 'HIGH SHELF', value: EQ_BAND_TYPES\.highShelf,[\s\S]*\{ label: 'HIGH-PASS', value: EQ_BAND_TYPES\.highPass,[\s\S]*\{ label: 'LOW-PASS', value: EQ_BAND_TYPES\.lowPass,[\s\S]*initial: EQ_BAND_TYPES\.peak,/);
-    assert.match(EQ, /initial: 6,\s*fader: \{\s*min: -12, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2,\s*format: \(v\) => `\$\{v > 0 \? '\+' : ''\}\$\{Number\.isInteger\(v\) \? v : v\.toFixed\(1\)\} dB`,/);
+    assert.match(EQ, /initial: 6,\s*fader: \{\s*min: -12, max: 12, snap: \(v\) => Math\.round\(v \* 2\) \/ 2,\s*format: \(v\) => `\$\{v > 0 \? '\+' : ''\}\$\{minusSign\(Number\.isInteger\(v\) \? v : v\.toFixed\(1\)\)\} dB`,/);
     assert.match(EQ, /initial: 1\.4,\s*fader: \{\s*min: 0\.7, max: 8, log: true, snap: \(v\) => Math\.round\(v \* 10\) \/ 10,\s*format: \(v\) => `Q \$\{v\.toFixed\(1\)\} \$\{eqQWord\(v\)\}`,/);
     // D75: the Q readout shows its number beside its word.
     assert.match(CONFIGS, /return q < 1\.4 \? 'WIDE' : q < 4 \? 'MEDIUM' : 'NARROW';/);
-    assert.deepEqual([gainSays(-6), gainSays(6), gainSays(0.5), qSays(8), qSays(0.7), qSays(1.4)], ['-6 dB', '+6 dB', '+0.5 dB', 'Q 8.0 NARROW', 'Q 0.7 WIDE', 'Q 1.4 MEDIUM']);
+    assert.deepEqual([gainSays(-6), gainSays(6), gainSays(0.5), qSays(8), qSays(0.7), qSays(1.4)], ['−6 dB', '+6 dB', '+0.5 dB', 'Q 8.0 NARROW', 'Q 0.7 WIDE', 'Q 1.4 MEDIUM']);
     assert.match(EQ, /sources: \[SRC_PINK, srcSine\(440\), SRC_WHITE\],/);
     const dsp = read('modules/ape-dsp/index.ts');
     assert.match(dsp, /export const EQ_BAND_TYPES = \{\s*off: 0,\s*peak: 1,\s*lowShelf: 2,\s*highShelf: 3,\s*lowPass: 4,\s*highPass: 5,/);
@@ -233,7 +233,7 @@ describe('1. content (Part 2D)', () => {
     // Q snaps to 0.1: 7.7 is the lowest step inside 8 − 4 %; no step sits between 0.7 and 0.73.
     assert.ok(7.7 >= 8 * 0.96 - 1e-9 && 7.6 < 8 * 0.96, 'Q 7.7 to 8.0 count at the top');
     assert.ok(0.72 <= 0.7 * 1.04 + 1e-9 && 0.8 > 0.72, 'only Q 0.7 counts at the bottom');
-    // GAIN snaps to 0.5 dB: ±4 % of 6 dB is exactly the +6 dB and -6 dB the readout prints.
+    // GAIN snaps to 0.5 dB: ±4 % of 6 dB is exactly the +6 dB and −6 dB the readout prints.
     const g = E.ruleLeaves(step('eq.boostcut').done as Rule) as { param: string; near: number }[];
     assert.deepEqual(g, [{ param: 'gain', near: 6 }, { param: 'gain', near: -6 }]);
     for (const leaf of g) {
@@ -257,12 +257,12 @@ describe('1. content (Part 2D)', () => {
       }
       return seen;
     };
-    assert.ok(taps(GAIN, 6, -1, 24).includes(-6), 'GAIN − from +6 dB passes through -6 dB');
-    assert.ok(taps(GAIN, -6, 1, 24).includes(6), 'GAIN + from -6 dB passes through +6 dB');
+    assert.ok(taps(GAIN, 6, -1, 24).includes(-6), 'GAIN − from +6 dB passes through −6 dB');
+    assert.ok(taps(GAIN, -6, 1, 24).includes(6), 'GAIN + from −6 dB passes through +6 dB');
     assert.ok(taps(Q, 1.4, 1, 80).includes(8), 'Q + from 1.4 reaches 8.0');
     assert.ok(taps(Q, 8, -1, 80).includes(0.7), 'Q − from 8.0 reaches 0.7');
   });
-  it('the settings a DO names are its done targets (Q 8.0 NARROW, PINK NOISE, Q 0.7 WIDE, +6 dB and -6 dB, HIGH-PASS)', () => {
+  it('the settings a DO names are its done targets (Q 8.0 NARROW, PINK NOISE, Q 0.7 WIDE, +6 dB and −6 dB, HIGH-PASS)', () => {
     const targets = (s: Step) => E.ruleLeaves(s.done as Rule).flatMap((r: Rule) => (['eq', 'near', 'show'] as const).map((k) => (r as Record<string, unknown>)[k]));
     const has = (id: string, v: unknown) => targets(step(id)).some((t: unknown) => t === v);
     assert.ok(has('eq.narrow', 8) && has('eq.narrow', TYPE.peak));
@@ -618,12 +618,12 @@ describe('7. rule 13: every setting an instruction quotes is drawn on the page, 
       assert.ok(quoted(t.text).length > 0, `${t.id}: names no setting`);
     }
   });
-  it('RATCHET: every quoted label is drawn on the page, exactly (the GAIN slider prints "-6 dB" with a plain hyphen, Q prints "Q 8.0 NARROW")', () => {
+  it('RATCHET: every quoted label is drawn on the page, exactly (the GAIN slider prints "−6 dB" with a minus sign, Q prints "Q 8.0 NARROW")', () => {
     const ok = labels();
-    assert.ok(ok.has('PEAK (BELL)') && ok.has('Q 8.0 NARROW') && ok.has('Q 0.7 WIDE') && ok.has('HIGH-PASS') && ok.has('-6 dB') && ok.has('+12 dB'));
+    assert.ok(ok.has('PEAK (BELL)') && ok.has('Q 8.0 NARROW') && ok.has('Q 0.7 WIDE') && ok.has('HIGH-PASS') && ok.has('−6 dB') && ok.has('+12 dB'));
     // A NOTICE states facts ("12 dB lower each time …"); only its Q settings are quoted labels.
     for (const t of texts()) for (const q of quoted(t.text)) if (!t.id.endsWith('.notice') || q.startsWith('Q ')) assert.ok(ok.has(q), `${t.id}: "${q}" is not a label on the page`);
-    assert.match(walk.tour.find((c) => c.id === 'gain')!.line, /Drag the GAIN slider from -12 dB to \+12 dB \(decibels\)\./);
+    assert.match(walk.tour.find((c) => c.id === 'gain')!.line, /Drag the GAIN slider from −12 dB to \+12 dB \(decibels\)\./);
     assert.match(walk.tour.find((c) => c.id === 'q')!.line, /Drag the Q slider from Q 0\.7 WIDE to Q 8\.0 NARROW\./);
   });
   it('RATCHET (owner 2026-12-01): GAIN and Q are sliders: no line asks to pick a GAIN or Q value from a row of settings', () => {
@@ -792,9 +792,9 @@ describe('10. the whole walk, start to end, as a newcomer meets it', () => {
     beat();
     assert.equal(view().kind, 'listen');
     r.next();
-    // 4. GAIN +6 dB (where it stands), then the slider down to -6 dB.
+    // 4. GAIN +6 dB (where it stands), then the slider down to −6 dB.
     assert.deepEqual([view().kind, view().n], ['do', 4]);
-    assert.equal(feed({ gain: -5.5 }), 'none', 'the readout says -5.5 dB, not -6 dB');
+    assert.equal(feed({ gain: -5.5 }), 'none', 'the readout says −5.5 dB, not −6 dB');
     assert.equal(feed({ gain: -6 }), 'done');
     beat();
     assert.equal(view().kind, 'listen');
@@ -1095,9 +1095,9 @@ describe('12. the owner-approved rewrites (2026-11-30; rule 35 and the GAIN / Q 
     assert.match(ANIM, /Math\.min\(Math\.pow\(10, eqResponseDb\(bands, pt\.f\) \/ 20\), 4\)/);
     assert.match(ANIM, /const dotY = eqCurveY\(centerDb, mid, halfH, EQ_STRIP_RANGE_DB\);/);
   });
-  it('step 4: the GAIN slider, its readout exactly as printed ("-6 dB", a plain hyphen)', () => {
-    assert.equal(step('eq.boostcut').do, 'Drag the GAIN slider to +6 dB, then to -6 dB. Leave FREQ where it is.');
-    assert.doesNotMatch(step('eq.boostcut').do, /−/);
+  it('step 4: the GAIN slider, its readout exactly as printed ("−6 dB", the minus sign every guide uses, E-A)', () => {
+    assert.equal(step('eq.boostcut').do, 'Drag the GAIN slider to +6 dB, then to −6 dB. Leave FREQ where it is.');
+    assert.doesNotMatch(step('eq.boostcut').do, /-\d/);
   });
   it('step 5 (C1): pick HIGH-PASS; the NOTICE true to the new drawing (the line left of the dot drops off the bottom) and GAIN and Q reading LOCKED', () => {
     const s5 = step('eq.highpass');

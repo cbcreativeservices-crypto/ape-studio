@@ -27,7 +27,7 @@ describe('an unused key is dimmed once', () => {
   });
 
   it('the host says the dock is veiled whenever it is not Low-Light', () => {
-    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\), !lowLight\);/);
+    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\), !lowLight, `/);
   });
 });
 

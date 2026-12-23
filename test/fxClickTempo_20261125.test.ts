@@ -152,8 +152,8 @@ describe('1. the helper', () => {
       }
     }
   });
-  it('the words: key "TEMPO 45" (settable, seen without opening anything), lane "CLICK TEMPO 45 BPM", tray "CLICK 45"', () => {
-    assert.equal(T.clickTempoShort(45), 'TEMPO 45');
+  it('the words: key "CLICK 45", as its chip in the tray (L-C, 2026-12-23), lane "CLICK TEMPO 45 BPM", tray "CLICK 45"', () => {
+    assert.equal(T.clickTempoShort(45), 'CLICK 45');
     assert.equal(T.clickTempoReadout(45), 'CLICK TEMPO 45 BPM');
     assert.equal(T.clickTempoLabel(45), 'CLICK 45');
   });

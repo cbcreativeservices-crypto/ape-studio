@@ -162,6 +162,8 @@ export function DockTray({
   /** When the tray last scrolled (TRAY_TAP_SLOP): a chip released after it
    *  is a scroll's end, not a pick. */
   const lastScrollAt = useRef(0);
+  /** Where the list stood at its last scroll event (dp). */
+  const lastOffsetY = useRef(0);
   /** A STRAY TAP NEVER RESETS WORK (row 8; G5c: "a tap meant for SHOW A
    *  HINT landed on the open GRID tray ... and reset the fault"). The in-tray
    *  ⟲ reset arms on the first tap and runs only on a second one within
@@ -182,6 +184,7 @@ export function DockTray({
   const [overflowLatched, setOverflowLatched] = useState(false);
   useEffect(() => {
     setScrollY(0);
+    lastOffsetY.current = 0;
     setTallestH(0);
     setOverflowLatched(false);
   }, [trayId]);
@@ -303,7 +306,10 @@ export function DockTray({
         </View>
         {/* Takes the slack while the card is held at its tallest (above), so
             the chips keep their place against the card's anchored bottom. */}
-        <View style={styles.slack} />
+        {/* CHIPS FIRST, THEN THE SLACK (Pixel walk 2026-12-13, C3): once the tray has overflowed the chips lead
+            the list, so the slack goes UNDER them. Above them, picking SINE (no text of its own) dropped every
+            chip down the card and left an empty band over them. */}
+        {overflows ? null : <View style={styles.slack} />}
         <View style={styles.bodyWrap}>
         <ScrollView
           key={param.id}
@@ -313,8 +319,12 @@ export function DockTray({
           onLayout={(e) => setViewH(e.nativeEvent.layout.height)}
           onContentSizeChange={(_w, h) => setContentH(h)}
           onScroll={(e) => {
-            lastScrollAt.current = Date.now();
-            setScrollY(e.nativeEvent.contentOffset.y);
+            // Only a list that MOVED is a scroll (Pixel walk 2026-12-14, G-D): a pick swaps the text and lays the
+            // list out again, and an event with the same offset must not swallow the next tap.
+            const y = e.nativeEvent.contentOffset.y;
+            if (Math.abs(y - lastOffsetY.current) >= 1) lastScrollAt.current = Date.now();
+            lastOffsetY.current = y;
+            setScrollY(y);
           }}
           onScrollBeginDrag={() => {
             lastScrollAt.current = Date.now();
@@ -376,6 +386,7 @@ export function DockTray({
           ) : null}
         </ScrollView>
         </View>
+        {overflows ? <View style={styles.slack} /> : null}
         {/* Its own line under the list, never over a chip (an overlaid cue
             covered SINE 440 Hz on the SE). The line stays while the list
             overflows — only the text goes at the end — so reaching the end

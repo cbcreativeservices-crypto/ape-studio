@@ -954,7 +954,7 @@ describe('14. the card never covers what it points at (owner 2026-11-29: "time b
     }
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     assert.match(host, /tap: \{ position: 'absolute', borderWidth: 3, borderColor: colors\.amber, borderRadius: 12 \},/, 'the pulse ring is an outline: nothing drawn over the control');
-    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\), !lowLight\);/);
+    assert.match(host, /setWalkFocus\(true, focusKeys\(resolved, \[\.\.\.anchors, \.\.\.tapList\]\), !lowLight, `/);
     assert.doesNotMatch(code('src/screens/lab/rack/RackUnit.tsx'), /laneRow[^\n]*opacity/, 'the lane itself is never faded');
   });
   it('the keep-out tiers: controls, tap targets, the dock and the lane are HARD; a display part is SOFT; the reading area is given up first', () => {
@@ -1096,7 +1096,7 @@ describe('15. the guide never says what the screen does not show (owner 2026-11-
   it('wired: the NOTICE swaps to the restore line and back while it is up; it never folds away meanwhile; its controls light and pulse', () => {
     const host = code('src/features/lab/walkthrough/WalkthroughHost.tsx');
     // (2026-11-30, G2: through requires.ts cardAsks, which calls viewRestore with the page's blocked controls)
-    assert.match(host, /const asks = view \? cardAsks\(view, state, blocked\) : null;\s*const restore = asks\?\.restore \?\? null;/, 'checked on every render: a change while the NOTICE is up swaps it');
+    assert.match(host, /const rawAsks = view \? cardAsks\(view, state, blocked\) : null;[\s\S]{0,1400}const restore = asks\?\.restore \?\? null;/, 'checked on every render: a change while the NOTICE is up swaps it');
     assert.match(code('src/features/lab/walkthrough/requires.ts'), /const restore = viewRestore\(v, state, blocked\);/);
     assert.match(host, /\{noticeOf && restore\?\.where === 'notice' \? \(/);
     assert.match(host, /!noticeHeldRef\.current && Date\.now\(\) - flipAtRef\.current >= NOTICE_KEEP_USE_MS/);

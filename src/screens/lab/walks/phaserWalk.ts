@@ -96,6 +96,7 @@ export const PHASER_NEEDS = {
  *  A row is named by its name ("in the RATE row"), never by where it sits. */
 const KEEP = {
   center1000: { rule: { param: 'center', near: 1000, tol: 0.5 }, hint: 'First, drag the CENTER slider to 1000 Hz.' },
+  centerNotPast: { rule: { param: 'center', max: 1000.5, show: 1000 }, hint: 'First, drag the CENTER slider back down to 1000 Hz.' },
   // Step 4's "the dips no longer reach the bottom" holds at the low end of
   // CENTER, where step 2 leaves the slider (see NUMBERS above).
   center400: { rule: { param: 'center', max: 404, show: 400 }, hint: 'First, drag the CENTER slider to its lowest setting, 400 Hz.' },
@@ -372,7 +373,12 @@ export const PHASER_WALK: Walk | undefined = {
     {
       id: 'phaser.depth',
       doneLine: 'You picked DEPTH (SWEEP) 50%, then 100%.',
+      // PAST 1000 Hz (Pixel walk 2026-12-15, P-C: quick + taps went on to 1058 Hz and the step waited with no
+      // hint): the card says how to come back, in place of its first sentence (`given`). Step 4 leaves CENTER at
+      // 400 Hz, where this rule holds, so a student on the way up reads the DO as written.
+      given: 'Drag the CENTER slider to 1000 Hz.',
       done: { all: [KEEP.center1000.rule, { seq: [{ param: 'depthsweep', eq: 0.5 }, { param: 'depthsweep', eq: 1 }] }] },
+      keep: [KEEP.centerNotPast],
       requires: [],
       tapTargets: ['lane:center', 'key:sweep', 'chip:depthsweep'],
       anchor: ['lane:center', 'bezel:center', 'key:sweep', 'phaser.graph'],

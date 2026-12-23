@@ -16,8 +16,8 @@
  * THE PAGE (fxLabConfigs.tsx eqConfig, FxLabScreen fxWalkName):
  *   dock, in order — FREQ (slider, 100 Hz – 8 kHz, log, whole hertz; on the
  *   lane when the page opens) · TYPE (PEAK (BELL) 1 / LOW SHELF 2 / HIGH SHELF
- *   3 / HIGH-PASS 5 / LOW-PASS 4, a row of settings) · GAIN (slider, -12 dB to
- *   +12 dB in 0.5 dB steps, readout "+6 dB", ASCII hyphen) · Q (slider, 0.7 to
+ *   3 / HIGH-PASS 5 / LOW-PASS 4, a row of settings) · GAIN (slider, −12 dB to
+ *   +12 dB in 0.5 dB steps, readout "+6 dB", "−6 dB") · Q (slider, 0.7 to
  *   8, log, 0.1 steps, readout "Q 8.0 NARROW": WIDE / MEDIUM / NARROW, D75) ·
  *   SOURCE (PINK NOISE 'pink' / SINE 440 Hz 'sine' / WHITE NOISE 'white'); walk
  *   names freq · type · gain · q · src. A slider key puts ITS slider on the one
@@ -88,7 +88,7 @@ const HIGH_PASS = 5;
 
 /**
  * Slider targets (rule 18, the house ±4 %). GAIN moves in 0.5 dB steps, so
- * ±4 % of 6 dB lands on exactly +6 dB or -6 dB, the value the readout prints
+ * ±4 % of 6 dB lands on exactly +6 dB or −6 dB, the value the readout prints
  * (the − / + keys step 0.5 dB a tap). Q moves in 0.1 steps: Q 8.0 is the top
  * (hold + lands there), and 7.7 is the lowest 0.1 step inside 8 − 4 %; Q 0.7
  * is the bottom (hold − lands there); 0.72 sits inside 0.7 + 4 %, with no step between.
@@ -229,7 +229,7 @@ export const EQ_WALK: Walk | undefined = {
       id: 'gain',
       anchor: ['lane:gain', 'key:gain', 'bezel:gain', 'eq.graph'],
       title: 'GAIN',
-      line: 'GAIN sets how much louder or quieter the band sounds. Drag the GAIN slider from -12 dB to +12 dB (decibels). Watch the band rise above NO CHANGE or dip below it on the FREQUENCY GRAPH.',
+      line: 'GAIN sets how much louder or quieter the band sounds. Drag the GAIN slider from −12 dB to +12 dB (decibels). Watch the band rise above NO CHANGE or dip below it on the FREQUENCY GRAPH.',
       introduces: ['lane:gain', 'key:gain'],
       tapTargets: ['lane:gain'],
       requires: [GAIN_OPENS],
@@ -304,12 +304,12 @@ export const EQ_WALK: Walk | undefined = {
       // "The band and its dot move" on the graph; "the wave on OUT is biggest".
       noticeAnchor: ['eq.graph', 'eq.out'],
     },
-    // 4 · "Drag the GAIN slider to +6 dB, then to -6 dB. Leave FREQ where it
+    // 4 · "Drag the GAIN slider to +6 dB, then to −6 dB. Leave FREQ where it
     // is." GAIN opens at +6 dB, so the sequence usually starts there and ends
-    // on -6 dB. "The band turns from a bump up into a dip" needs PEAK (BELL).
+    // on −6 dB. "The band turns from a bump up into a dip" needs PEAK (BELL).
     {
       id: 'eq.boostcut',
-      doneLine: 'You compared GAIN at +6 dB and -6 dB.',
+      doneLine: 'You compared GAIN at +6 dB and −6 dB.',
       done: { seq: [{ param: 'gain', near: 6 }, { param: 'gain', near: -6 }] },
       requires: [NEEDS.bell],
       tapTargets: ['lane:gain'],
@@ -334,6 +334,8 @@ export const EQ_WALK: Walk | undefined = {
     },
   ]),
   freePlay: 'You’ve tried every control. Play freely.',
+  // As every other effects-lab guide ends (Pixel walk 2026-12-15, E-C). FIVE here: this lab has one question more.
+  endNext: 'Next: the CHECK tab has five questions on what you learned.',
   paramControls: { source: 'src', playing: 'play' },
   labels: { freq: 'FREQ', type: 'TYPE', gain: 'GAIN', q: 'Q', src: 'SOURCE' },
   introduces: ['display', 'bezel:type', 'bezel:freq', 'bezel:gain', 'bezel:q', 'lane:freq', 'key:freq', 'key:type', 'lane:gain', 'key:gain', 'lane:q', 'key:q', 'key:src', 'play'],

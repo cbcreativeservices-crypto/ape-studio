@@ -776,7 +776,7 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     for (const c of walk.tour.filter((x) => ['ceiling', 'rls', 'src'].includes(x.id))) {
       assert.ok(c.line.split(/(?<=\.)\s+/).length >= 2, `${c.id}: the result is its own sentence`);
     }
-    assert.match(tour('ceiling').line, /Drag the CEILING slider from −45 to −15 dB\. A lower CEILING turns more of the note down\. A CEILING over the whole note turns nothing down\./);
+    assert.match(tour('ceiling').line, /Drag the slider: it goes from −45 to −15 dB\. A lower CEILING turns more of the note down\. A CEILING over the whole note turns nothing down\./);
     assert.match(tour('rls').line, /At RLS 500 ms the GR graph climbs back slowly\./);
     assert.match(tour('src').line, /Each peaks near −20 dBFS \(decibels relative to full scale\)\./);
   });

@@ -234,6 +234,9 @@ export function eqQWord(q: number): 'WIDE' | 'MEDIUM' | 'NARROW' {
  *  exactly the filter (the SignalChain lab's DEFAULTS do the same). */
 export const EQ_OTHER_BANDS_OFF = [1, 2, 3, 4, 5].map((b) => ({ paramId: P.eqBand(b, 'type'), value: EQ_BAND_TYPES.off }));
 
+/** A value as the labs print it: the minus sign "−" every guide uses, never a hyphen (Pixel walk 2026-12-15, E-A and L-C). */
+const minusSign = (v: number | string): string => String(v).replace('-', '−');
+
 const eqConfig: FxLabConfig = {
   labId: 'eq',
   guide: equalizerScreenGuide,
@@ -275,15 +278,15 @@ const eqConfig: FxLabConfig = {
     },
     {
       label: 'GAIN', paramId: EQ_GAIN, lessonKey: 'gain',
-      choices: [-12, -6, 0, 6, 12].map((g) => ({ label: `${g > 0 ? '+' : ''}${g} dB`, value: g })),
+      choices: [-12, -6, 0, 6, 12].map((g) => ({ label: `${g > 0 ? '+' : ''}${minusSign(g)} dB`, value: g })),
       initial: 6,
       // Its own slider too (owner 2026-12-01): drag the band up and down.
       fader: {
         min: -12, max: 12, snap: (v) => Math.round(v * 2) / 2,
-        format: (v) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)} dB`,
+        format: (v) => `${v > 0 ? '+' : ''}${minusSign(Number.isInteger(v) ? v : v.toFixed(1))} dB`,
         // The key and the readout cell print the same half step as the lane
         // (seen 2026-12-01: -5.5 dB read "-5" on the GAIN cell).
-        formatShort: (v) => `${v > 0 ? '+' : ''}${Number.isInteger(v) ? v : v.toFixed(1)}`,
+        formatShort: (v) => `${v > 0 ? '+' : ''}${minusSign(Number.isInteger(v) ? v : v.toFixed(1))}`,
       },
     },
     {
@@ -1764,7 +1767,7 @@ const limiterConfig: FxLabConfig = {
       initial: -25,
       // The teaching fader: push the ceiling down through the −20 dBFS source
       // and watch constant GR climb on the bezel.
-      fader: { min: -45, max: -15, snap: Math.round, format: (v) => `${Math.round(v)} dB` },
+      fader: { min: -45, max: -15, snap: Math.round, format: (v) => `${minusSign(Math.round(v))} dB` },
     },
     {
       label: 'RELEASE', short: 'RLS', paramId: P.releaseMs, lessonKey: 'release',

@@ -1242,8 +1242,8 @@ export function FxLabScreen({ config }: { config: FxLabConfig }) {
     // 2026-11-28: autoBind + bindOnPick; closing with ✕ still binds it too).
     // − / + = 1 BPM (steps), hold = the lab's
     // lowest or highest tempo, double-tap = the lab's own tempo (home). The key
-    // reads "TEMPO 45" (it names what its fader sets, visible without opening
-    // anything), the lane and the screen reader "CLICK TEMPO 45 BPM".
+    // reads "CLICK 45", as its chip does (L-C, 2026-12-23); the lane and the
+    // screen reader say "CLICK TEMPO 45 BPM".
     const range = clickTempoRange(clickPreset, config.clickTempoMax?.bpm);
     const bpm = clampClickBpm(sources[sourceIdx].gen.clickBpm, range);
     dockParams.push({

@@ -62,7 +62,7 @@ import { createDoneGate, DONE_FLASH_MS, doneAnnouncement, listenButton, NEXT_TAS
 import { offPage, RevealCard, ScreenFrame, useWalkRevealAttach } from './pageReveal';
 import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
-import { createWalkRunner, walkItems, type WalkRunner, type WalkView } from './flow';
+import { createWalkRunner, rowWords, walkItems, type WalkRunner, type WalkView } from './flow';
 import { inRackWell } from './wellAnchors';
 import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
@@ -690,7 +690,25 @@ export function WalkthroughHost({
   // it back light and pulse first (requires.ts).
   // CARD ASKS (requires.ts cardAsks): each ask once (G2), nothing the page
   // says cannot be done now (▶ on the web).
-  const asks = view ? cardAsks(view, state, blocked) : null;
+  const rawAsks = view ? cardAsks(view, state, blocked) : null;
+  // "Tap X if its settings are closed" only when X's row stood open as the line came up (flow.ts rowWords, C-A).
+  // Remembered per line until the card changes, so the words never change under the reader as the row opens.
+  const rowsAtLine = useRef<{ key: string; open: Map<string, boolean> }>({ key: '', open: new Map() });
+  const lineKey = `${walk.id}:${view?.kind}:${at}`;
+  if (rowsAtLine.current.key !== lineKey) rowsAtLine.current = { key: lineKey, open: new Map() };
+  const say = (line: string) =>
+    rowWords(line, (name) => {
+      const seen = rowsAtLine.current.open;
+      const k = `${name}|${line}`;
+      if (!seen.has(k)) seen.set(k, trayOpen != null && (walk.labels?.[trayOpen] ?? trayOpen.toUpperCase()) === name);
+      return seen.get(k) === true;
+    });
+  const asks = rawAsks
+    ? {
+        restore: rawAsks.restore ? { ...rawAsks.restore, lines: rawAsks.restore.lines.map(say) } : null,
+        doNow: rawAsks.doNow ? { ...rawAsks.doNow, lead: rawAsks.doNow.lead.map(say), text: say(rawAsks.doNow.text) } : null,
+      }
+    : null;
   const restore = asks?.restore ?? null;
   // PRECONDITIONS (requires.ts stepDoNow): an unmet one leads the DO, and its
   // controls light and pulse first.
@@ -826,8 +844,8 @@ export function WalkthroughHost({
     // VEILED (owner 2026-12-08, Compression step 4: MAKEUP "nearly black"): the guide's grey layer already dims
     // every key it does not light, so the dock adds no fade of its own on top (dimmed ONCE). Low-Light draws no
     // grey layer, so there the dock's own fade is the only one.
-    setWalkFocus(true, focusKeys(resolved, [...anchors, ...tapList]), !lowLight);
-  }, [shown, view, anchors, resolved, tapList, lowLight]);
+    setWalkFocus(true, focusKeys(resolved, [...anchors, ...tapList]), !lowLight, `${walk.id}:${view.kind}:${view.at}`);
+  }, [shown, view, anchors, resolved, tapList, lowLight, walk.id]);
   useEffect(() => () => setWalkFocus(false), []);
 
   const rootRef = useRef<View>(null);
@@ -1097,7 +1115,10 @@ export function WalkthroughHost({
   // NOTICE that rolls in is true (requires.ts stepUnblockedHolds).
   const showNext = view.kind === 'do' ? (blockedNow != null && restHolds) || reader || !view.step.done : true;
   // The one-line form only for a plain DO card: nothing else it must say.
-  const compactOk = view.kind === 'do' && !view.notice && !showNext && !(idle && view.kind === 'do') && hints.every((h) => !h);
+  // …and for one whose idle row ("Skip this step ›", "Show me") has come up (Pixel walk 2026-12-14, G-B: on Gate
+  // step 3 with the RANGE row open, that row made the card too tall for its gap, and the instruction was cut to
+  // half a line). The words win; the idle row is back as soon as there is room (the row of settings closed).
+  const compactOk = view.kind === 'do' && !view.notice && !showNext && hints.every((h) => !h);
 
   // The end card carrying the last NOTICE keeps that NOTICE's spots clear,
   // exactly as a DO card does (Reverb builder 2026-11-29).
@@ -1180,7 +1201,7 @@ export function WalkthroughHost({
           // row of settings is open (types.ts TourCard.shrinkBeforeDisplay): no fixed floor,
           // so placement takes the room beside that part and the card scrolls inside.
           minH: view.kind === 'tour' && view.card.shrinkBeforeDisplay && trayOwn ? 0 : cardFixedH,
-          compactH: view.kind === 'do' ? compactHeight(view.step.do) : undefined,
+          compactH: view.kind === 'do' ? compactHeight([...(doNow?.lead ?? []), doNow?.text ?? view.step.do].join(' ')) : undefined,
           compactOk: compactOk && !expanded,
         })
       : null;
@@ -1883,7 +1904,7 @@ function WalkCard({
         collapsable={false}
         style={[styles.card, styles.cardCompact]}
         onLayout={(e) => setLayH(e.nativeEvent.layout.height)}
-        accessibilityLabel={`${walkStepLabel(view.n)}: ${view.step.do}`}
+        accessibilityLabel={`${walkStepLabel(view.n)}: ${[...(doNow?.lead ?? []), doNow?.text ?? view.step.do].join(' ')}`}
       >
         <Text style={[styles.doText, styles.compactText]}>
           <Text style={styles.label}>{walkStepLabel(view.n)}  </Text>

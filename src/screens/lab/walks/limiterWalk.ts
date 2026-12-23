@@ -220,7 +220,7 @@ export const LIMITER_WALK: Walk | undefined = {
       id: 'ceiling',
       anchor: ['lane:ceiling', 'key:ceiling', 'bezel:ceil', 'limit.wave', 'limit.gr'],
       title: 'CEILING',
-      line: 'CEILING is the level the limiter holds the sound down to. Drag the CEILING slider from −45 to −15 dB. A lower CEILING turns more of the note down. A CEILING over the whole note turns nothing down.',
+      line: 'CEILING is the level the limiter holds the sound down to. Drag the slider: it goes from −45 to −15 dB. A lower CEILING turns more of the note down. A CEILING over the whole note turns nothing down.',
       introduces: ['lane:ceiling', 'key:ceiling'],
       tapTargets: ['lane:ceiling'],
       requires: [EVENT_ON_GLASS],

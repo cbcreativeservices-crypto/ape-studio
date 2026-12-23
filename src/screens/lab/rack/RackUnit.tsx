@@ -49,7 +49,7 @@ import { useGuideRegion } from '../../../features/lab/screenGuide/guideRegions';
 // key register as named spots; the rack tells the walk which key the lane is
 // bound to and whether FULL SCREEN is open; a walk card dims the keys it is
 // not explaining (a look only, never `locked`). Leaf module, React only.
-import { noteWalkUse, onRackTrayCloseRequest, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, walkDims } from '../../../features/lab/walkthrough/walkFocus';
+import { noteWalkUse, onRackTrayCloseRequest, reportRackDrag, reportRackFull, reportRackLane, reportRackTray, useWalkFocus, useWalkUp, laneKeyLit, walkDims } from '../../../features/lab/walkthrough/walkFocus';
 // …and the first-visit intro card never rises over a tray or a drag already
 // under way (held frame item 2, 2026-11-13): leaf context, nothing else.
 import { useScreenGuideWork } from '../../../features/lab/screenGuide/introHold';
@@ -232,6 +232,8 @@ export function RackUnit({
   useGuideRegion('lane', laneRef);
   useGuideRegion('well', wellWrapRef);
   const walkFocus = useWalkFocus();
+  /** The slider key the student tapped since this guide card came up (walkFocus laneKeyLit). */
+  const [tappedLane, setTappedLane] = useState<{ id: string; card: string | undefined } | null>(null);
   // While a walk card is up the display never folds (owner 2026-11-29: the
   // display part a callout talks about must be ON SCREEN). The walk itself
   // never scrolls, folds or collapses anything.
@@ -719,9 +721,10 @@ export function RackUnit({
                   // OPEN verb glyph, not the bind glyph (the two-verb rule).
                   glyph={p.chooser ? '▸' : '▪'}
                   frameTint={p.tint}
-                  selected={effBoundId === p.id || openTrayId === p.id}
+                  selected={(effBoundId === p.id && laneKeyLit(walkFocus, p.anchor ?? p.id, tappedLane?.id === p.id && tappedLane.card === walkFocus.card)) || openTrayId === p.id}
                   onPress={() => {
                     setLockedNoteId(null);
+                    if (walkFocus.active) setTappedLane({ id: p.id, card: walkFocus.card });
                     if (hapticsEnabled()) Haptics.selectionAsync().catch(() => {});
                     if (p.chooser) setOpenTrayId((cur) => (cur === p.id ? null : p.id));
                     else setBoundId(p.id);

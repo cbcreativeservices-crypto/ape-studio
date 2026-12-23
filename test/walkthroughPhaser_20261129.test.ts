@@ -717,13 +717,14 @@ describe('5. the text is always true for what is on screen', () => {
     // Step 4: "the dips no longer reach the bottom" holds at the low end of CENTER, where step 2 leaves it.
     assert.deepEqual(kept(step('phaser.res')).slice(0, 1), [K.center400]);
     // Step 5: its ranges hold at CENTER 1000 (asked for in its DO, so judged, not kept).
-    assert.equal(step('phaser.depth').keep, undefined);
+    assert.deepEqual(step('phaser.depth').keep, [{ rule: { param: 'center', max: 1000.5, show: 1000 }, hint: 'First, drag the CENTER slider back down to 1000 Hz.' }], 'asked only once CENTER has gone past 1000 Hz (P-C)');
     assert.ok(JSON.stringify(step('phaser.depth').done).includes(K.center1000));
     // Step 6: the swings show only off STATIC (step 5 leaves 100%).
     assert.deepEqual(kept(step('phaser.rate')), [K.sweeping]);
     for (const s of walk.steps) {
       const done = JSON.stringify(s.done);
-      for (const k of kept(s)) assert.ok(done.includes(k), `${s.id}: ${k} is kept but not judged`);
+      // Step 5's "not past 1000 Hz" is judged by its exactly-1000 rule.
+      for (const k of kept(s)) assert.ok(done.includes(k) || (s.id === 'phaser.depth' && done.includes(K.center1000)), `${s.id}: ${k} is kept but not judged`);
     }
     for (const s of walk.steps) assert.deepEqual(s.requires, [], `${s.id}: its needs are keeps or its own DO`);
   });

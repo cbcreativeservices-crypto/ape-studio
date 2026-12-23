@@ -36,20 +36,20 @@ function signal<T>(initial: T) {
 }
 
 // ── FOCUS ────────────────────────────────────────────────────────────────────
-export type WalkFocus = { active: boolean; keys: ReadonlySet<string>; veiled?: boolean };
+export type WalkFocus = { active: boolean; keys: ReadonlySet<string>; veiled?: boolean; /** Which card is up (a new one = a new string). */ card?: string };
 const NO_FOCUS: WalkFocus = { active: false, keys: new Set() };
 const focus = signal<WalkFocus>(NO_FOCUS);
 
 /** The walk card now on screen lights these dock keys (by anchor name);
  *  `active` false = no walk, every key as normal. */
-export function setWalkFocus(active: boolean, keys: readonly string[] = [], veiled = false): void {
+export function setWalkFocus(active: boolean, keys: readonly string[] = [], veiled = false, card = ''): void {
   const cur = focus.get();
   if (!active) {
     if (cur.active) focus.set(NO_FOCUS);
     return;
   }
-  if (cur.active && cur.veiled === veiled && cur.keys.size === keys.length && keys.every((k) => cur.keys.has(k))) return;
-  focus.set({ active: true, keys: new Set(keys), veiled });
+  if (cur.active && cur.veiled === veiled && cur.card === card && cur.keys.size === keys.length && keys.every((k) => cur.keys.has(k))) return;
+  focus.set({ active: true, keys: new Set(keys), veiled, card });
 }
 export function getWalkFocus(): WalkFocus {
   return focus.get();
@@ -61,6 +61,14 @@ export function useWalkFocus(): WalkFocus {
  *  the dock itself (`veiled`, owner 2026-12-08: an unused key is dimmed ONCE, never twice to near black). */
 export function walkDims(f: WalkFocus, name: string): boolean {
   return f.active && !f.veiled && !f.keys.has(name);
+}
+
+/** Does the key of the slider on the lane wear its amber "on the slider" look (Pixel walk 2026-12-13, C4: on
+ *  Compression steps 1 and 2 MAKEUP stayed lit from an earlier card while the card named another control)?
+ *  Always with no guide up. While a card is up: when the card names it, or the student tapped it since the card
+ *  came (`tapped`). A LOOK only: the slider stays where it is and its lane still names it. */
+export function laneKeyLit(f: WalkFocus, name: string, tapped: boolean): boolean {
+  return !f.active || tapped || f.keys.has(name);
 }
 
 // ── RACK ─────────────────────────────────────────────────────────────────────

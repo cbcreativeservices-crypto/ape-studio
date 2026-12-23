@@ -88,11 +88,13 @@ export function clickTempoLabel(bpm: number): string {
   return `CLICK ${clampClickBpm(bpm)}`;
 }
 
-/** The SOURCE key's value while a CLICK is chosen: "TEMPO 45". The key names
- *  what its fader sets, so the tempo reads as settable without opening
- *  anything (checker 2026-11-25, discoverability). */
+/** The SOURCE key's value while a CLICK is chosen: "CLICK 45", the same name
+ *  the chip in its tray has (Pixel walk 2026-12-14, L-C: the chip said CLICK
+ *  120 and the key TEMPO 120). It read "TEMPO 45" until then so the tempo looked
+ *  settable; since 2026-11-28 picking CLICK puts "CLICK TEMPO 45 BPM" on the
+ *  lane at once, which says it. */
 export function clickTempoShort(bpm: number): string {
-  return `TEMPO ${clampClickBpm(bpm)}`;
+  return clickTempoLabel(bpm);
 }
 
 /** The lane's readout (and what a screen reader hears): "CLICK TEMPO 45 BPM". */
