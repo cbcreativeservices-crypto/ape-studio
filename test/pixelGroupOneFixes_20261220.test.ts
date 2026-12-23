@@ -16,7 +16,7 @@
  *        Limiter's last NOTICE ("turns each click down") lights the GR graph.
  */
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, it } from 'node:test';
 
 const { laneForDone } = await import('../src/features/lab/walkthrough/laneRequest.ts');
@@ -105,5 +105,24 @@ describe('D-A / Ph-A / P-B / L-D: a NOTICE card keeps its NOTICE whole and sits 
   it('Limiter\'s last NOTICE lights the GR graph with OUT', () => {
     const last = LIMITER.slice(LIMITER.indexOf("id: 'limiter.lookahead'"));
     assert.match(last.slice(0, last.indexOf('    },')), /noticeAnchor: \['limit\.out', 'limit\.gr'\],/);
+  });
+});
+
+describe('N16 (owner 2026-12-20, "Yes, those labs only"): Grounding, Safety and Electronics keep the 11-29 card rule', () => {
+  it('the effects labs\' rule is off unless a page asks for it, and off gives the old floor and layout', () => {
+    assert.match(HOST, /session,\n  noticeBeside = false,\n\}: \{/);
+    assert.match(HOST, /onToggleMore,\n  noticeBeside = false,\n\}: \{/);
+    assert.match(HOST, /noticeBeside=\{noticeBeside\}/);
+    // noticeWholeMin 0 → noticeWhole false and placeFloor = fixedH
+    assert.match(HOST, /const noticeWholeMin =\n    noticeBeside && !compact && /);
+  });
+  it('only LabShell (the effects labs) turns it on', () => {
+    const walk = (dir: string): string[] =>
+      readdirSync(new URL(`../${dir}/`, import.meta.url), { withFileTypes: true }).flatMap((e) =>
+        e.isDirectory() ? walk(`${dir}/${e.name}`) : e.name.endsWith('.tsx') ? [`${dir}/${e.name}`] : [],
+      );
+    const hosts = walk('src/screens').filter((p) => /<WalkthroughHost\b/.test(read(p)));
+    assert.deepEqual(hosts.filter((p) => /<WalkthroughHost\b[^>]*noticeBeside/.test(read(p))), ['src/screens/lab/LabShell.tsx']);
+    for (const lab of ['grounding', 'safety', 'electronics']) assert.ok(hosts.some((p) => p.startsWith(`src/screens/lab/${lab}/`)), lab);
   });
 });

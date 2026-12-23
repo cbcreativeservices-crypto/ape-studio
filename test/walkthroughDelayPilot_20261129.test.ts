@@ -497,7 +497,7 @@ describe('5. house rules in the source', () => {
   it('EXPLORE only (H8), mounted inside the Screen Guide host; the big button sits first in the well', () => {
     const shell = code('src/screens/lab/LabShell.tsx');
     assert.match(shell, /const walkOn = !!walk && !!rack && mode === 'explore';/);
-    assert.match(shell, /\{walkOn && walk \? <WalkthroughHost binding=\{walk\} session=\{walkSession\} \/> : null\}/);
+    assert.match(shell, /\{walkOn && walk \? <WalkthroughHost binding=\{walk\} session=\{walkSession\} noticeBeside \/> : null\}/);
     assert.match(shell, /\{walk \? <GuideMeButton walkId=\{walk\.walk\.id\} \/> : null\}/);
   });
   it('never blocks leaving: BACK closes the walk first, the header stays live (the dim takes no touch)', () => {

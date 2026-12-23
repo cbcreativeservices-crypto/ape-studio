@@ -999,7 +999,7 @@ export function LabShell({
 
       <GuidedLessonSheet visible={lessonOpen} lesson={lesson} onClose={() => setLessonOpen(false)} />
       {/* The guided walkthrough, EXPLORE only (H8: none on LEARN / CHECK). */}
-      {walkOn && walk ? <WalkthroughHost binding={walk} session={walkSession} /> : null}
+      {walkOn && walk ? <WalkthroughHost binding={walk} session={walkSession} noticeBeside /> : null}
       {walkOpenerOn && walk ? (
         <WalkOpener
           binding={walk}

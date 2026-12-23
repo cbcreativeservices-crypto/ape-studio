@@ -233,7 +233,22 @@ function blockedReason(rule: DoneRule | undefined, blocked: WalkBinding['blocked
   return null;
 }
 
-export function WalkthroughHost({ binding, session }: { binding: WalkBinding; session?: string }) {
+export function WalkthroughHost({
+  binding,
+  session,
+  noticeBeside = false,
+}: {
+  binding: WalkBinding;
+  session?: string;
+  /**
+   * How a done card with a NOTICE is placed on a short phone (owner 2026-12-20, "Yes, those labs only"):
+   *   off (the default: Grounding, Safety, Electronics) = his N16 answer, the 11-29 rule: the card may cover the
+   *     readout strip and its fixed words never give way to a scroll;
+   *   on (LabShell: the effects labs) = the Pixel walk's P-B / L-D / D-A / Ph-A fixes: the NOTICE stays whole, the
+   *     next task's words scroll, and the card sits beside the readouts the NOTICE names.
+   */
+  noticeBeside?: boolean;
+}) {
   const { walk, state: pageState, setters, blocked } = binding;
   // On a page that scrolls, the page follows its scroll so each new card can be brought into view (pageReveal.tsx).
   const pageScrolls = useWalkRevealAttach();
@@ -1244,6 +1259,7 @@ export function WalkthroughHost({ binding, session }: { binding: WalkBinding; se
   const body = (
     <WalkCard
       cardRef={cardRef}
+      noticeBeside={noticeBeside}
       view={view}
       title={walk.title}
       intro={walk.intro}
@@ -1610,7 +1626,10 @@ function WalkCard({
   allDone: allDoneProp = false,
   expanded = false,
   onToggleMore,
+  noticeBeside = false,
 }: {
+  /** WalkthroughHost.noticeBeside: the effects labs' rule for a squeezed NOTICE card. */
+  noticeBeside?: boolean;
   /** READ MORE: the card opened to its full size by the student. */
   expanded?: boolean;
   onToggleMore?: () => void;
@@ -1811,9 +1830,10 @@ function WalkCard({
   const NOTICE_WHOLE_WINDOW = 56;
   /** The ▾ SCROLL FOR MORE line (styles.moreBelow minHeight). */
   const MORE_CUE_H = 22;
-  /** The least height that still shows the NOTICE whole (0 = this card has no NOTICE, or is not measured). */
+  /** The least height that still shows the NOTICE whole (0 = this card has no NOTICE, is not measured, or its lab
+   *  keeps the 11-29 rule: noticeBeside off). */
   const noticeWholeMin =
-    !compact && fixedH > 0 && topH > 0 && (view.kind === 'do' || view.kind === 'free') && view.notice != null
+    noticeBeside && !compact && fixedH > 0 && topH > 0 && (view.kind === 'do' || view.kind === 'free') && view.notice != null
       ? Math.round(CARD_PAD + CARD_BORDER + topH + (ctlH > 0 ? ctlH + CARD_GAP_IN : 0) + 3 * CARD_GAP_IN + MORE_CUE_H + NOTICE_WHOLE_WINDOW)
       : 0;
   const noticeWhole = squeezed && maxHeight != null && noticeWholeMin > 0 && maxHeight >= noticeWholeMin;
