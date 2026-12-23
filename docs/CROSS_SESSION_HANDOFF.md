@@ -738,6 +738,17 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 · ccode · session 06a1dfe9 closed (owner: "I am trying to close and retire all of these independent sessions")
+changed: 786ae5cd (shared-phone alerts) was missing from the OTA running list, now added; row 263b228f corrected; phone check B3 added and B2 reworded in the master checklist; must-do D100 lists what is still open, E14 is new (store build 1.0.2). Closing handoff Downloads/2026-12-23_SESSION_06a1dfe9_CLOSING_HANDOFF [MD:D100] [MD:E14]
+affects other side: Comp A: SEC-20 SQL still on HOLD until OTA 23 is on the phones (publish A and B). Android member alerts may not work on today's builds: no Firebase setup in app.json (NOT VERIFIED).
+needs: Comp A: the owner's 16 answers from the 12-12 brief, if you have them [MD:D96]
+
+### 2026-12-23 10:44 · ccode · 0111faae
+changed: Electronics Workbench: Lesson 1 card "The same fault again" (HOLD C7; owner: "Add the card") [MD:D89]
+affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
+needs: <FILL — what you need from A, or "nothing">
+
+
 ### 2026-12-23 10:40 · ccode · ccd641d7
 changed: Miking boundary mic: turn the plate's front to the source, 60° up from the surface (owner 2026-12-23, D98 HOLD 3) [MD:D98]
 affects other side: nothing (app text and its tests; no server or store change). It rides OTA 23.
