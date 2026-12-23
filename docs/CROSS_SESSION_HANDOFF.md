@@ -738,6 +738,24 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 10:40 · ccode · ccd641d7
+changed: Miking boundary mic: turn the plate's front to the source, 60° up from the surface (owner 2026-12-23, D98 HOLD 3) [MD:D98]
+affects other side: nothing (app text and its tests; no server or store change). It rides OTA 23.
+needs: Comp A merges the 5 duplicate glossary pairs, Downloads/2026-12-23_FOR_COMP_A_GLOSSARY_5_DUPLICATE_PAIRS.zip, not during a store review [MD:D98]
+
+
+### 2026-12-23 10:31 · ccode · b879e8f2
+changed: docs: must-do list, rows D93 and D95 updated, D102 and D103 added (owner: "Commit the list") [MD:D93] [MD:D95] [MD:D102] [MD:D103]
+affects other side: Comp A: quiz pattern part 1 (2,147 questions) is NOT applied (live checked read-only 2026-12-22); this answers question (a) in row D93. Use the v2 ZIP, never the 12-16 batches.
+needs: Comp A applies Downloads/2026-12-20_FOR_COMP_A_QUIZ_PATTERNS_PART1_APPLY_v2.zip, not during a store review [MD:D95]
+
+
+### 2026-12-22 17:23 · ccode · 11d19c27
+changed: docs: OTA 23 phone-check order written into must-do row D104 and the OTA running list (owner 2026-12-22: "include all instructions - do not require me to remember anything") [MD:D104]
+affects other side: whoever publishes OTA 23 follows the order in must-do row D104 (Android first, login check B1, then iPhone on the owner's yes); no server or store change
+needs: SEC-20 SQL only after OTA 23 is on the phones, on the owner's yes [MD:D100]
+
+
 ### 2026-12-22 · ccode · SEC-20 app change built for OTA 23 (owner: "Yes, make it")
 changed: src/features/notifications/communityPush.ts (launch sync takes a shared phone over before releasing it; waits for the alert permission; never undoes alerts turned ON in Settings meanwhile), test/sharedPhoneAlerts_20261222.test.ts. JS only. Not seen on a phone. The SEC-20 SQL stays on HOLD until OTA 23 is on the phones [MD:D100]
 affects other side: OTA 23 must include this commit before the SEC-20 SQL is pasted.
@@ -757,6 +775,7 @@ needs: nothing
 changed: Electronics Workbench: safety-wording fixes C1-C6 from the critical-items checklist (owner: "Apply C1–C6") [MD:D89]
 affects other side: nothing (lab text and one engine rule; no server or store change; the lab is still hidden)
 needs: nothing
+
 
 ### 2026-12-20 20:01 · ccode · c01b24cc
 changed: Electronics Workbench Phase 6: route, Labs-menu row, learning path, credit, end screen, behind its own hidden switch, OFF [MD:D89]
