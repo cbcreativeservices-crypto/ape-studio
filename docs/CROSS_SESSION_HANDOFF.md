@@ -756,6 +756,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-23 12:11 · ccode · efd13016
+changed: Grounding + Safety labs: the owner's seven answers of 2026-12-23 (T11, C1, B1, W6, calculator, full stops) [MD:D89]
+affects other side: nothing for the backend (app JS only; no server rows; nothing published). For OTA 23: the breaker calculator's third result now reads CONTINUOUS-LOAD LIMIT, CURRENT (same numbers); everything else is inside the two hidden labs (switch still OFF). Gate 31,578/0 on the exact tree.
+needs: nothing from A. Owner: the two refreshed critical-statement checklists, HOLDs 1, 2 and 8 in Downloads/2026-12-23_GROUNDING_SAFETY_APPROVAL_SHEETS_APPLIED, R1, then the release go with OTA 23 [MD:D89] [MD:D91]
+
 ### 2026-12-23 · ccode · Android server alerts: confirmed missing; retry cap (owner: "Investigate this first more")
 changed: no Android build so far carries a Google (Firebase) project id (Pixel app 1.0.1 code 24, store file 25, 25.apk, build 20 opened and read), so Android phones cannot receive weekly concepts, member or forum alerts. Fix steps in must-do E14 (store build only). communityPush: the shared-phone check stops after three tries per launch when there is no push address; before this it would have repeated every two minutes on Android [MD:E14] [MD:D100]
 affects other side: Comp A: a Firebase project and its FCM V1 key are needed before build 1.0.2. The key is a secret: the owner uploads it in the Expo dashboard.
