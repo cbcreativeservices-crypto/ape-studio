@@ -14,9 +14,11 @@
  *  4. Veena: "round the middle of the plate, on the far side of the bridge
  *     from the neck"; zone label "Over the middle of the top plate".
  *  5. E09's spaced pair hangs on one long, well-weighted bar.
- *  6. M01's boundary mic: "the beater within 60° of straight up from the
- *     plate" (S-B91-UG's words: "Keep sound sources within a 60° range above
- *     this surface."). Source read with CRLF normalised.
+ *  6. M01's boundary mic. REPLACED by the owner on 2026-12-23 (D98 HOLD 3,
+ *     05-20/05-21): was "the beater within 60° of straight up from the plate".
+ *     Now the 60° is measured up from the surface, at the plate's front
+ *     (S-B91-UG's words: "Keep sound sources within a 60° range above this
+ *     surface."). Source read with CRLF normalised.
  */
 import assert from 'node:assert/strict';
 import { readdirSync, readFileSync, statSync } from 'node:fs';
@@ -151,9 +153,9 @@ describe('5 · E09’s spaced pair', () => {
 });
 
 describe('6 · M01’s boundary mic orientation', () => {
-  it('names the reference: within 60° of straight up from the plate', () => {
-    assert.match(read('lessons/m01Kick/model.ts'), /'Orientation: the beater within 60° of straight up from the plate'/);
-    assert.match(read('pages/PMicrophone.tsx'), /within about 60° of straight up from the plate/);
-    for (const { f, s } of ALL) assert.doesNotMatch(s, /60° above the surface/, f);
+  it('turns the front toward the source, 60° up from the surface (owner 2026-12-23)', () => {
+    assert.match(read('lessons/m01Kick/model.ts'), /'Orientation: the front of the plate faces the beater'/);
+    assert.match(read('pages/PMicrophone.tsx'), /so turn its front toward the sound source and keep the source within about 60° up from the surface\./);
+    for (const { f, s } of ALL) assert.doesNotMatch(s, /60° above the surface|60° of straight up from the plate/, f);
   });
 });

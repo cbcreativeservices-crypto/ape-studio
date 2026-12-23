@@ -44,7 +44,7 @@ const PINS: { id: string; file: string; now: string; gone: string }[] = [
   { id: 'F072530', file: L + 'shared/lutes/LuteSound.tsx', now: 'the player tunes them for the music.</Note>', gone: 'A mic toward the neck hears more of that shimmer' },
   { id: 'F073131', file: L + 'shared/measure/chains.ts', now: 'roughly as hearing does at quiet levels', gone: 'at moderate levels' },
   { id: 'F074507', file: L + 'shared/sports/safety.ts', now: 'unless the event approves that one spot (a goal or net mic)', gone: 'NEVER INTO PLAY' },
-  { id: 'F075542', file: M + 'pages/PMicrophone.tsx', now: 'this one is a half-cardioid, so keep the sound source within about 60°', gone: 'picks up the half-space above its surface (a half-cardioid)' },
+  { id: 'F075542', file: M + 'pages/PMicrophone.tsx', now: 'this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface', gone: 'picks up the half-space above its surface (a half-cardioid)' },
 ];
 
 describe('fact audit R3 · A2 miking — corrected wording', () => {

@@ -2,7 +2,7 @@
  * D98 remainder (2026-12-20, owner "Do the remainder"): the shared slips of the
  * text review (K5, K6, K7, K10, K16, K17), the miking items skipped on 12-13
  * (05-9/05-11, 10-7/10-8) and the quiz rewordings (06-13 … 12-18), B13
- * "touchline" on a baseball diamond. The non-miking items are pinned in
+ * "sideline", to match B10 and B12 (12-65). The non-miking items are pinned in
  * textReviewSkippedFixes_D98_20261220.test.ts.
  */
 import assert from 'node:assert/strict';
@@ -79,7 +79,7 @@ describe('D98 remainder · miking items skipped on 12-13', () => {
     assert.doesNotMatch(t, /guitar mic ~?22 cm/);
     assert.match(t, /const NEED = 30 \* cm\(/);
   });
-  it('B13: a baseball diamond has a sideline, not a touchline (learner text)', () => {
+  it('B13: the learner text says sideline, not touchline, to match B10 and B12 (12-65)', () => {
     const t = read(`${L}/b13FieldDiamond/copy.ts`) + read(`${L}/b13FieldDiamond/lesson.ts`);
     assert.doesNotMatch(t.replace(/^\s*(\*|\/\/).*$/gm, ''), /touchline/i);
   });

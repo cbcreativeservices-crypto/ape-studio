@@ -4553,13 +4553,13 @@
  {
   "id": "R05-20",
   "file": "src/screens/lab/miking/pages/PMicrophone.tsx",
-  "has": "this one is a half-cardioid, so keep the sound source within about 60° of straight up from the plate.",
-  "gone": "this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface."
+  "has": "this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface.",
+  "gone": "this one is a half-cardioid, so keep the sound source within about 60° of straight up from the plate."
  },
  {
   "id": "R05-21",
   "file": "src/screens/lab/miking/lessons/m01Kick/model.ts",
-  "has": "'Orientation: the beater within 60° of straight up from the plate'",
-  "gone": "'Orientation: the front of the plate faces the beater'"
+  "has": "'Orientation: the front of the plate faces the beater'",
+  "gone": "'Orientation: the beater within 60° of straight up from the plate'"
  }
 ]
