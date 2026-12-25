@@ -705,30 +705,6 @@ A = Cowork (backend/DB/governance). ccode = Claude Code (the `ape-studio` client
    - **A:** append one entry on **every DB migration/apply and every deliverable/handoff** (include the migration name or package). A has no repo/commit event, so A appends by workflow, not by hook.
 3. **NEWEST ON TOP.** Add your entry directly under `## LOG
 
-### 2026-12-23 12:07 · ccode · session f836e646 closing (this commit)
-changed: docs: D93, D92, D69 updated, D106 added, OTA 23 steps 5a and 5b, checklist refs [MD:D93] [MD:D106] [MD:D69]
-affects other side: LIVE DATA 2026-12-23: 4 public.glossary rows changed (titles "Guitar layering" and "Guitar microphone blend", codes dropped; related_terms to match). Comp A: before OTA 23, settle the minor round 6 quiz findings from Downloads/2026-12-23_FOR_COMP_A_QUIZ_R6_MINOR_FINDINGS.zip, after steps 1 and 2 of the quiz-rewrites ZIP
-needs: Comp A: the VERIFY line of each batch and BY_HAND.csv marked fixed or dropped [MD:D93]
-
-
-### 2026-12-23 11:06 · ccode · a275c9c5
-changed: Lab guides N16: the done card stands beside its display only in the effects labs; Grounding, Safety and Electronics keep the 11-29 card rule [MD:D89] [MD:D91]
-affects other side: nothing (app JS only; rides OTA 23)
-needs: nothing new; seen on a phone with the OTA 23 checklist [MD:D104]
-
-
-### 2026-12-23 11:00 · ccode · cc387dc7
-changed: docs: the three new labs open with OTA 23 (owner 2026-12-23): running-list rows and steps 6a/8b, must-do rows D89 and D104 [MD:D89] [MD:D104]
-affects other side: Comp A: the three labs open WITH OTA 23; use only Downloads/2026-12-23_FOR_COMP_A_OPEN_THREE_LABS.zip (it replaces the 12-15 lab-rows zip and the 12-20 Electronics check zip). Part 1 is read-only; parts 2 and 3 wait for the owner; 40_ACTIVATE only after both publishes [MD:D89]
-needs: Comp A: the Part 1 results as Downloads/2026-12-23_FROM_COMP_A_THREE_LABS_CHECK.md [MD:D89]
-
-
-### 2026-12-23 10:44 · ccode · 0111faae
-changed: Electronics Workbench: Lesson 1 card "The same fault again" (HOLD C7; owner: "Add the card") [MD:D89]
-affects other side: nothing (app JS only; the lab stays hidden behind its own switch, OFF, and rides OTA 23 unseen)
-needs: nothing new; the read-only check of tr_electronics_bench (Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip) has not come back yet [MD:D89]
-
-
 ### 2026-12-20 · ccode · website deploy 2cb19086 (audio-tools-engine)
 changed: live website: Next 16.5.2 (SEC-05), security headers with the script policy report-only (SEC-09), employer-site probe checks every redirect hop (SEC-22). Five files, the same as 263b228f; no page text changed, Privacy Policy still 3.5. Read back live. [MD:D100]
 affects other side: Comp A: SEC-05, SEC-09 (script policy report-only) and SEC-22 are live. Do not deploy this branch's web/ folder whole: its Privacy Policy is 3.4.
@@ -762,30 +738,73 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-24 16:06 · ccode · session f836e646 closed (this commit)
+changed: docs: D93, D95 and OTA 23 step 5b brought up to date from a read-only look at live; handoff to the master session in Downloads/2026-12-24_FOR_MASTER_SESSION_OTA23_HANDOFF; this log's older unpushed entries included [MD:D93] [MD:D95]
+affects other side: Comp A: quiz Part 1, the safety line and the minor findings are seen on live, nothing to paste again
+needs: Comp A: BY_HAND.csv marked fixed or dropped, before OTA 23 [MD:D93]
+
+
+### 2026-12-24 15:54 · ccode · 90c87118
+changed: docs: must-do D106: Comp B's outreach and promo files are back, the owner's choices of 2026-12-24 are in them; blanks and HOLDs listed [MD:D106]
+affects other side: nothing (records only)
+needs: nothing; the owner fills the blanks [MD:D106]
+
+
 ### 2026-12-23 · ccode · ae8a04cb (session b55854aa)
 changed: lab guides: the 11 smaller Pixel-walk findings (owner: "Fix before OTA 23"); G-D is a likely cause, not proven [MD:D91]
 affects other side: nothing (app JS only; rides OTA 23; nothing published)
 needs: nothing from A; phone checks D13 to D16 on the OTA 23 checklist [MD:D104]
+
+### 2026-12-23 12:23 · ccode · eccb72f6
+changed: docs: text audit session f4a40fd0 closing: OTA 23 list rows for the text fixes name their phone checks (E10-E12, F8), must-do D102 brought up to date (owner 2026-12-23: "Add your list of OTA things to do in GitHub") [MD:D102]
+affects other side: Comp A: use only the 99_ROLLBACK.sql inside Downloads/2026-12-23_FOR_COMP_A_TEXT_AUDIT_CLOSING.zip; an older copy would overwrite the D95 quiz rewrites. The D95 steps are safe over the 12-14 fixes.
+needs: nothing for OTA 23; owner decisions are in D102 [MD:D102]
+
+
+### 2026-12-23 12:07 · ccode · session f836e646 closing (this commit)
+changed: docs: D93, D92, D69 updated, D106 added, OTA 23 steps 5a and 5b, checklist refs [MD:D93] [MD:D106] [MD:D69]
+affects other side: LIVE DATA 2026-12-23: 4 public.glossary rows changed (titles "Guitar layering" and "Guitar microphone blend", codes dropped; related_terms to match). Comp A: before OTA 23, settle the minor round 6 quiz findings from Downloads/2026-12-23_FOR_COMP_A_QUIZ_R6_MINOR_FINDINGS.zip, after steps 1 and 2 of the quiz-rewrites ZIP
+needs: Comp A: the VERIFY line of each batch and BY_HAND.csv marked fixed or dropped [MD:D93]
+
 
 ### 2026-12-23 12:11 · ccode · efd13016
 changed: Grounding + Safety labs: the owner's seven answers of 2026-12-23 (T11, C1, B1, W6, calculator, full stops) [MD:D89]
 affects other side: nothing for the backend (app JS only; no server rows; nothing published). For OTA 23: the breaker calculator's third result now reads CONTINUOUS-LOAD LIMIT, CURRENT (same numbers); everything else is inside the two hidden labs (switch still OFF). Gate 31,578/0 on the exact tree.
 needs: nothing from A. Owner: the two refreshed critical-statement checklists, HOLDs 1, 2 and 8 in Downloads/2026-12-23_GROUNDING_SAFETY_APPROVAL_SHEETS_APPLIED, R1, then the release go with OTA 23 [MD:D89] [MD:D91]
 
-### 2026-12-23 · ccode · Android server alerts: confirmed missing; retry cap (owner: "Investigate this first more")
-changed: no Android build so far carries a Google (Firebase) project id (Pixel app 1.0.1 code 24, store file 25, 25.apk, build 20 opened and read), so Android phones cannot receive weekly concepts, member or forum alerts. Fix steps in must-do E14 (store build only). communityPush: the shared-phone check stops after three tries per launch when there is no push address; before this it would have repeated every two minutes on Android [MD:E14] [MD:D100]
-affects other side: Comp A: a Firebase project and its FCM V1 key are needed before build 1.0.2. The key is a secret: the owner uploads it in the Expo dashboard.
-needs: owner/Comp A: the Firebase project, for build 1.0.2 [MD:E14]
 
 ### 2026-12-23 · ccode · session b55854aa closing (glossary "7.1", lab guides)
 changed: must-do D91 and D94 and the OTA 23 list: phone-check numbers added, N16 recorded as a275c9c5, the 11 smaller guide findings listed as open; nothing published
 affects other side: nothing (records only)
 needs: Comp A: the glossary names in Downloads/2026-12-11_FOR_COMP_A_GLOSSARY_SEARCH_NUMBERS.zip, not urgent [MD:D94]; owner: picks from the 11 smaller findings, after OTA 23 is fine [MD:D91]
 
+### 2026-12-23 · ccode · Android server alerts: confirmed missing; retry cap (owner: "Investigate this first more")
+changed: no Android build so far carries a Google (Firebase) project id (Pixel app 1.0.1 code 24, store file 25, 25.apk, build 20 opened and read), so Android phones cannot receive weekly concepts, member or forum alerts. Fix steps in must-do E14 (store build only). communityPush: the shared-phone check stops after three tries per launch when there is no push address; before this it would have repeated every two minutes on Android [MD:E14] [MD:D100]
+affects other side: Comp A: a Firebase project and its FCM V1 key are needed before build 1.0.2. The key is a secret: the owner uploads it in the Expo dashboard.
+needs: owner/Comp A: the Firebase project, for build 1.0.2 [MD:E14]
+
+### 2026-12-23 11:07 · ccode · 931ed916
+changed: docs: must-do D85 corrected: the CLICK tempo change went out 2026-12-01 as OTA 19; iPhone check G4 still open [MD:D85]
+affects other side: nothing (records only)
+needs: nothing
+
+
+### 2026-12-23 11:06 · ccode · a275c9c5
+changed: Lab guides N16: the done card stands beside its display only in the effects labs; Grounding, Safety and Electronics keep the 11-29 card rule [MD:D89] [MD:D91]
+affects other side: nothing (app JS only; rides OTA 23)
+needs: nothing new; seen on a phone with the OTA 23 checklist [MD:D104]
+
+
 ### 2026-12-23 11:02 · ccode · b9d61978
 changed: docs: bug-run phone checks tracked in new must-do row D105; six missing commit groups added to the OTA 23 list (owner 2026-12-23: "Add your list of OTA things") [MD:D104] [MD:D105]
 affects other side: nothing (records only; no app code). The coordinator session 317ea440 is closing: Downloads/2026-12-23_SESSION_317ea440_CLOSING_HANDOFF.md
 needs: nothing from Comp A; the owner runs section J of the phone checklist after OTA 23 [MD:D105]
+
+
+### 2026-12-23 11:00 · ccode · cc387dc7
+changed: docs: the three new labs open with OTA 23 (owner 2026-12-23): running-list rows and steps 6a/8b, must-do rows D89 and D104 [MD:D89] [MD:D104]
+affects other side: Comp A: the three labs open WITH OTA 23; use only Downloads/2026-12-23_FOR_COMP_A_OPEN_THREE_LABS.zip (it replaces the 12-15 lab-rows zip and the 12-20 Electronics check zip). Part 1 is read-only; parts 2 and 3 wait for the owner; 40_ACTIVATE only after both publishes [MD:D89]
+needs: Comp A: the Part 1 results as Downloads/2026-12-23_FROM_COMP_A_THREE_LABS_CHECK.md [MD:D89]
 
 
 ### 2026-12-23 · ccode · quiz rewrites session (620ca16a): closing handoff (owner: "I am trying to bring to a close all of these independent sessions")
@@ -800,8 +819,8 @@ needs: Comp A: the owner's 16 answers from the 12-12 brief, if you have them [MD
 
 ### 2026-12-23 10:44 · ccode · 0111faae
 changed: Electronics Workbench: Lesson 1 card "The same fault again" (HOLD C7; owner: "Add the card") [MD:D89]
-affects other side: <FILL — what A (backend) must re-read or adjust, or "nothing">
-needs: <FILL — what you need from A, or "nothing">
+affects other side: nothing now (app JS only; the lab stays behind its own switch, OFF, until step 6a of the OTA 23 list, where the owner opens it with OTA 23 and Comp A adds its server row)
+needs: nothing new; the read-only check of tr_electronics_bench (Downloads/2026-12-20_FOR_COMP_A_ELECTRONICS_BENCH_READ_ONLY_CHECK.zip) has not come back yet [MD:D89]
 
 
 ### 2026-12-23 10:40 · ccode · ccd641d7
