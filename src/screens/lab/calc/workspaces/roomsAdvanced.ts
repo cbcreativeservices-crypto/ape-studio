@@ -72,7 +72,7 @@ export function massLawBelowZero(m: number, f: number): string | null {
 
 const EYRING: Workspace = {
   id: 'eyring',
-  name: 'Eyring & Millington RT',
+  name: 'Eyring RT60',
   tagline: 'Reverberation time in absorptive rooms',
   section: 'rooms',
   reportPrefix: 'RT',

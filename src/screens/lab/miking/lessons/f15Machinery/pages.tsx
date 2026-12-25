@@ -98,7 +98,7 @@ function F15Sound({ lesson, answers, onAnswered }: PageProps) {
 
 /** The exact safety lines (F15 L24, L47–L48). */
 const GUARDS = 'Guards and interlocks (switches that stop a machine when its door or guard opens) stay in place. Never reach through a guard, and never place a sensor on, open, service or modify an operating machine.';
-const LOCKOUT = 'Access that counts as servicing falls under the employer’s hazardous-energy procedure: lockout (shutting off the power, then locking and tagging it off) is for authorized people — never improvised. If the noise is high, follow the site’s hearing procedure and wear the right protection.';
+const LOCKOUT = 'If getting access to the machine counts as servicing it, the employer’s hazardous-energy procedure applies. Lockout (shutting off the power, then locking and tagging it off) is for authorized people only, and it is never improvised. If the noise is high, follow the site’s hearing procedure and wear the right protection.';
 
 const F15Before = makeBeforePage({
   points: [

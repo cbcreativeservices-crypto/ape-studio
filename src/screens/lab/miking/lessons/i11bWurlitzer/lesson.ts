@@ -463,7 +463,7 @@ const symptoms: Symptom[] = [
     firstChecks: 'Is it there at the source and the auxiliary output with every mic muted? Stop if unsafe and call a qualified technician — never lift the safety ground.',
     options: ['Mute the mics, check the source; stop and call a technician', 'Lift the safety ground with an adapter so the hum stops at once', 'Open the case carefully to find the loose wire'],
     correct: 'Mute the mics, check the source; stop and call a technician',
-    explain: 'Hum on an old instrument with a high-voltage pickup is a technician’s problem. Never lift the safety ground or open the case; stop using it if it shocks, smells hot or arcs.',
+    explain: 'If new cables and the DI’s ground-lift switch do not cure the hum, it is a technician’s problem: an old instrument like this has a high-voltage pickup. That switch lifts only the audio ground. Never lift the safety ground or open the case; stop using it if it shocks, smells hot or arcs.',
     why: {
       'Lift the safety ground with an adapter so the hum stops at once': 'That removes a safety path and can make a fault dangerous.',
       'Open the case carefully to find the loose wire': 'Keep the case closed: there is AC power and high voltage inside.',

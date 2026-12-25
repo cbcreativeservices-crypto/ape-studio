@@ -149,7 +149,7 @@ export const LESSON_06: LessonDef = {
         {
           id: 'c_either',
           text: 'It could be balanced mono or stereo',
-          why: 'Right. The same plug is wired both ways, so its shape cannot tell you which. The equipment and the cable’s use decide.',
+          why: 'Right. The same plug is wired both ways, so its shape cannot tell you which. To know which, look at the equipment and at how the cable is used.',
         },
         {
           id: 'd_line',

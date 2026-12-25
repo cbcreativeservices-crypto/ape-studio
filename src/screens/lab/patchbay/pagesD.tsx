@@ -146,7 +146,7 @@ function PagePhantom({ ctx }: { ctx: PageCtx }) {
           contacts.{'\n'}
           • Different patchbay designs handle grounding differently — do not assume every TRS/TT bay is suitable.{'\n'}
           • Follow the patchbay manufacturer’s wiring instructions for microphone circuits.{'\n'}
-          • Turn phantom power OFF (and the channel down), then wait a few seconds for it to drain, before patching or unpatching mic-level points. Check whether it’s a ribbon mic: some ribbons can be damaged.{'\n'}
+          • Turn phantom power OFF (and the channel down), then wait a few seconds for it to drain, before patching or unpatching mic-level points. Check whether the mic is a ribbon mic: phantom power can damage some ribbon mics.{'\n'}
           • Dedicated microphone patching systems exist and follow their own practices.
         </Body>
       </Card>

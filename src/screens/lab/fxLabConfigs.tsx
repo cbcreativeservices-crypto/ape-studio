@@ -1569,7 +1569,7 @@ const gateConfig: FxLabConfig = {
     src.walkKey === 'burst'
       ? 'SOUND EVENT 1 kHz: a note followed by a quiet part, once every 3 seconds.'
       : src.gen.mode === GEN_MODES.click
-        ? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter. At THRESH −24 dB or higher, the click ends before the gate opens at all. GR PEAK shows how much quieter. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.'
+        ? 'CLICK: 5 ms long with silence after it, so there is nothing quiet to turn down. This gate takes a moment to open, and the click is over before it is fully open, so the click comes out quieter. GR PEAK shows how much quieter. At THRESH −24 dB or higher, the click ends before the gate opens at all. Choose SOUND EVENT 1 kHz to see RANGE, HOLD and RLS work.'
         : 'PINK NOISE: a hiss whose level keeps moving a little. With THRESH at −30 dB, RLS at 20 ms and HOLD at 0 ms the gate opens and closes over and over (chatter). HOLD 300 ms stops it.',
   // THE SOUND EVENT FIRST (2026-12-04): the source that shows every control.
   sources: [SRC_GATE_EVENT, { ...srcClick(90), blurb: GATE_CLICK_BLURB }, { ...SRC_PINK, blurb: GATE_PINK_BLURB }],
@@ -1690,7 +1690,7 @@ const gateConfig: FxLabConfig = {
       ],
       correctIdx: 0,
       reveal:
-        'Chatter is the gate flickering open and shut while the sound hovers at the threshold. HOLD keeps the gate open through the wobbles, which stops it; a longer release only makes each close gentler.',
+        'Chatter is the gate flickering open and shut while the sound hovers at the threshold. HOLD keeps the gate open through the wobbles, which stops it; a longer release only makes the gate close more gently.',
       // A reason per wrong option (phase 2, F5's `why`): names the mix-up, never the answer.
       why: {
         1: 'More RANGE only makes each close deeper, so the flicker gets worse, not better.',

@@ -7,6 +7,7 @@
  *
  * Every test here would have failed before its change.
  */
+// wording updated 2026-12-25, owner "Approve all"
 // wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -189,8 +190,8 @@ describe('EQ-06 / CMP-03 / GATE-01 / LIM-01 · the first cards are one or two pl
       assert.equal(card(k).glossaryId, id, k);
     }
   });
-  it('EQ-06: the tone knobs of audio, and ONE knob in this lab', () => {
-    assert.match(card('EqLab').plainEnglish, /tone knobs of audio, like bass, middle and treble\. In this lab you control one of those knobs/);
+  it('EQ-06: like the bass, middle and treble knobs on a stereo, and ONE knob in this lab', () => {
+    assert.match(card('EqLab').plainEnglish, /works like the bass, middle and treble knobs on a stereo\. In this lab you control one of those knobs/);
   });
   it('CMP-03: an automatic hand on the volume knob; no five-term list', () => {
     assert.equal(card('CompressionLab').term, 'Compressor');

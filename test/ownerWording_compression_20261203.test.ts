@@ -19,6 +19,7 @@
  *   4. No line is ever shortened into fragments to fit a limit. If it does not fit, it is two cards.
  * The other Compression tests pin today's words too; this file is the one that says WHOSE words they are.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -60,8 +61,8 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
     owner: 'read and passed 2026-12-03',
   },
   ratio: {
-    line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1 the loud parts sound just over THRESH, shown near its line.',
-    owner: '"at 20:1 setting, the waveform up top should not be going past the threshold level" · read and passed 2026-12-03 · last sentence changed on his word 2026-12-06 ("Yes, apply them", rule 74: say what is heard). Was: "At 20:1 the sound comes out near the dashed THRESH line."',
+    line: 'RATIO sets how hard the compressor turns down what goes over THRESH. 1:1 turns nothing down. Drag the RATIO slider from 1:1 to 20:1. At 20:1, loud parts come out just over THRESH, shown near its line.',
+    owner: '"at 20:1 setting, the waveform up top should not be going past the threshold level" · read and passed 2026-12-03 · last sentence changed on his word 2026-12-06 ("Yes, apply them", rule 74: say what is heard). Was: "At 20:1 the sound comes out near the dashed THRESH line." · last sentence changed again, owner 2026-12-25, "Approve all". Was: "At 20:1 the loud parts sound just over THRESH, shown near its line."',
   },
   env: {
     line: 'Tap SPEED. Two rows of settings open. Pick ATTACK 0.5 ms FAST, 5 ms, 50 ms PUNCH or 100 ms (milliseconds). Pick RELEASE 30, 120 or 500 ms. They set how fast the volume drops and returns (GR graph).',
@@ -76,8 +77,8 @@ const OWNER_CARDS: Record<string, { line: string; owner: string }> = {
     owner: 'unchanged since his 2026-12-03 review',
   },
   play: {
-    line: 'Tap the play button at the top to hear the compressor; tap it again to stop. While it plays, the GR readout and the GR meter are measured; stopped, they show the MODEL.',
-    owner: 'unchanged since his 2026-12-03 review',
+    line: 'Tap the play button at the top to hear the compressor; tap it again to stop. While it plays, the GR readout and GR meter are measured. When it stops, they show MODEL: worked out from the settings.',
+    owner: 'unchanged since his 2026-12-03 review, except the last sentence, owner 2026-12-25, "Approve all". Was: "While it plays, the GR readout and the GR meter are measured; stopped, they show the MODEL."',
   },
 };
 

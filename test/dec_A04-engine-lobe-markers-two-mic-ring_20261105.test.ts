@@ -9,6 +9,7 @@
  * 26  Two mics, one set of keys, and nothing marked which mic they moved.
  * 37  The Trumpet card printed NO LINE NAMED beside a bezel reading 8.5 cm.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import './_mikingTsxLoader.ts';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -151,7 +152,7 @@ test('the scene draws no off box, a solid pointer and the part name beside it', 
 
 test('the two-mic page marks the mic it edits, through DualView, for every lesson', () => {
   assert.match(TWO, /editing=\{slot\}/);
-  assert.match(TWO, /big amber ring = the mic the keys move/, 'and the display says what the ring means');
+  assert.match(TWO, /big amber ring = the mic you are editing/, 'and the display says what the ring means');
   assert.match(DUAL, /Omit<PlacementSceneProps, 'view' \| 'baseXf' \| 'mini' \| 'accessibilityLabel'>/, 'the prop passes through');
   assert.ok((DUAL.match(/\{\.\.\.props\}/g)?.length ?? 0) >= 5, 'to every scene, the inset included');
 });

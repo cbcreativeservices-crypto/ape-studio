@@ -164,7 +164,7 @@ export const SAFETY_LESSON_07: SafetyLessonDef = {
       choices: [
         {
           id: 'a_outside',
-          text: 'The projection is outside the base: the object tips about the edge',
+          text: 'The projection is outside the base: the object tips over that edge',
           why: 'Right. The model shows that once the projection is past the edge of the base, the object can no longer stay standing on its own.',
         },
         {

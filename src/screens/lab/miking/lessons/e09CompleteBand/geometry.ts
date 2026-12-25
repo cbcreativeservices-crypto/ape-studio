@@ -251,7 +251,7 @@ export const E09_SETUPS: EnsembleSetup[] = withWords([
     title: 'The spaced overhead pair alone',
     variants: ['stage', 'room'],
     rig: ohRig,
-    mics: 'Two small condensers on one long, well-weighted bar, 1.4 m apart, pointing straight down.',
+    mics: 'Two small condensers 1.4 m apart on one long bar held by a well-weighted stand, pointing straight down.',
     start: 'Each mic about 1.2 m (4 ft) from the snare’s center — the same distance — one over the hi-hat side, one over the other side of the kit.',
     line: 'The drums and the cymbals as one picture; the close mics add focus only where it is missing. Check the pair in mono.',
     core: false,

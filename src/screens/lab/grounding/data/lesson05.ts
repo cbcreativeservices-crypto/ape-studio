@@ -108,7 +108,7 @@ export const LESSON_05: LessonDef = {
         choices: verdicts(
           'Never. The ground pin is its protective fault path; without it a fault can leave the metal case live.',
           'Right. Take it out of service until a qualified person repairs it or the cord is replaced. Never use an adapter or a workaround.',
-          'Nothing is live, so there is no one to clear. The action is to take it out of service and report it.',
+          'Nothing is live, so there is no need to clear the area. The action is to take it out of service and report it.',
           true,
         ),
         correctId: 'b_remove',
@@ -273,7 +273,7 @@ export const LESSON_05: LessonDef = {
       choices: [
         {
           id: 'b_below_trip',
-          text: 'Only that the current stayed below its trip point, since a current that harms a person can be far below that',
+          text: 'Only that the current stayed below the breaker’s trip point; a current far below that can still harm a person',
           why: 'Right. That is why inspection, PE and, where fitted, GFCI / RCD protection all matter.',
         },
         {
@@ -300,7 +300,7 @@ export const LESSON_05: LessonDef = {
         },
         {
           id: 'c_investigate',
-          text: 'Stop using that circuit’s loads and have the responsible person investigate the cause',
+          text: 'Stop using everything on that circuit and have the responsible person investigate the cause',
           why: 'Right. A breaker that keeps tripping is telling you something is wrong.',
         },
         {

@@ -345,7 +345,7 @@ function warnUsage(used: number, limit: number): void {
   } else if (used >= limit) {
     notify(
       'Weekly glossary limit',
-      `That was your last free definition this week (${limit} of ${limit}). It resets one week after your first one. Academy membership makes the glossary unlimited.`,
+      `That was your last free definition this week (${limit} of ${limit}). Your free definitions reset one week after your first one. Academy membership makes the glossary unlimited.`,
     );
   }
 }

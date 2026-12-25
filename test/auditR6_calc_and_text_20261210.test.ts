@@ -2,6 +2,7 @@
  * Audit R6 (Comp B, returned 2026-12-10): the calculator and app text findings
  * that held up against the code. The calculators are RUN, not read.
  * (wording updated 2026-12-24, text audit)
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync } from 'node:fs';
@@ -75,8 +76,9 @@ describe('audit R6: the owner’s three rulings (2026-12-10, "Yes, all three")',
   it('upright bass bridge: never', () => {
     for (const l of ['c06bBassBowed', 'e15JazzCombo']) assert.doesNotMatch(src(`screens/lab/miking/lessons/${l}/lesson.ts`), /unless the owner approves|maker’s approval|Ask the owner; use a stand/, l);
   });
-  it('gate chatter: HOLD stops it; a longer RELEASE only makes each close gentler', () => {
-    assert.match(src('features/lab/labEndContent.ts'), /HOLD stops a gate from chattering .* A longer RELEASE only makes each close gentler\./);
+  it('gate chatter: HOLD stops it; a longer RELEASE only makes the gate close more gently', () => {
+    // Ruling 2026-12-10 unchanged; its words: owner 2026-12-25, "Approve all".
+    assert.match(src('features/lab/labEndContent.ts'), /HOLD stops a gate from chattering .* A longer RELEASE only makes the gate close more gently\./);
     for (const p of ['features/lab/understandingChecks.ts', 'screens/lab/fxLabConfigs.tsx']) assert.doesNotMatch(src(p), /HOLD or lengthen the RELEASE|longer RELEASE, or some HOLD/, p);
   });
 });

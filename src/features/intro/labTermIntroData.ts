@@ -241,7 +241,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Equalizer",
     term: "Equalizer",
     plainEnglish:
-      "An equalizer is the tone knobs of audio, like bass, middle and treble. In this lab you control one of those knobs, and you choose where it works.",
+      "An equalizer works like the bass, middle and treble knobs on a stereo. In this lab you control one of those knobs, and you choose which frequencies it works on.",
     glossaryId: "09b3ec3d-8fbe-4a04-8c85-77aa44546a87",
   },
   EqLabHome: {
@@ -259,7 +259,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Compression",
     term: "Compressor",
     plainEnglish:
-      "A compressor is an automatic hand on the volume knob. When a sound gets too loud, it turns it down a little.",
+      "A compressor is an automatic hand on the volume knob. When a sound gets too loud, the compressor turns it down a little.",
     glossaryId: "037a431c-1b1a-418f-b6c1-51e0cea14a9b",
   },
   // GATE-01 (owner 2026-11-15, D62): the learner tapped Gate, so the card is
@@ -269,7 +269,7 @@ export const LAB_TERM_ENTRIES: Readonly<Record<string, LabTermEntry>> = {
     lab: "Gate / Expander",
     term: "Noise gate",
     plainEnglish:
-      "A noise gate mutes the gaps. When the sound drops below a level you set, it turns it down, so background hiss goes quiet between the notes.",
+      "A noise gate mutes the gaps. When the sound drops below a level you set, the gate turns it down, so background hiss goes quiet between the notes.",
     glossaryId: "484e28c0-8ddc-40c8-8f06-347ee12fb285",
   },
   // LIM-01 (owner 2026-11-15, D62): two sentences instead of seven. "Pulled back

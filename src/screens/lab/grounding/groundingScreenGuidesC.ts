@@ -166,7 +166,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
       'In an emergency, do not touch the person or the gear: keep others back, call emergency services, and have an authorized person cut the power.',
     ],
     tryThis: [
-      'Open “Emergency: possible contact with live gear” and pick pulling them away: read the STOP WORK box, then find the right answer.',
+      'Open “Emergency: possible contact with live gear” and pick the answer that pulls the person away. Read in the STOP WORK box why that is dangerous, then find the right answer.',
       'Open “The report” and find the six parts; compare them with the REPORT · SIX PARTS card in THE DRAWING.',
     ],
   },

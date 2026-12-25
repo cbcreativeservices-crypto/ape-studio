@@ -18,6 +18,7 @@
  *   4. the pages and drawings: code fixes read from the source.
  *
  * wording updated 2026-12-24, text audit
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
@@ -401,7 +402,8 @@ describe('3. the words each finding asked for', () => {
     assert.equal(q.prompt, 'A circuit’s breaker has never tripped. What does that tell you?');
     assert.equal(q.correctId, 'b_below_trip');
     assert.equal(choiceOf(q, 'a_cannot').text, 'The current on it was always harmless to people, because a breaker trips before a shock can ever happen');
-    assert.equal(choiceOf(q, 'b_below_trip').text, 'Only that the current stayed below its trip point, since a current that harms a person can be far below that');
+    // owner 2026-12-25, "Approve all"
+    assert.equal(choiceOf(q, 'b_below_trip').text, 'Only that the current stayed below the breaker’s trip point; a current far below that can still harm a person');
     assert.equal(choiceOf(q, 'c_instant').text, 'No fault of any kind has happened on that circuit, since every fault trips a breaker at once');
     has(guideText('l05_faults_protection'), 'On “Exposed conductors, still plugged in”, pick REMOVE:', 'the Lesson 5 screen guide');
     gone(guideText('l05_faults_protection'), 'Open “Exposed conductors, still plugged in”', 'the Lesson 5 screen guide');

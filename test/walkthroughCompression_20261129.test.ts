@@ -24,6 +24,7 @@
  *     0–15 dB scrolling with NOW at the right; section 12 pins that every
  *     control's change is visible and is the engine's own number.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -707,13 +708,15 @@ describe('7. words: every instruction names what to tap, what opens, what to pic
     assert.doesNotMatch(tour('display').line, /slow motion/i);
     // The owner's reviewed readouts card (2026-12-03 morning), whole sentences. MODEL is explained on the PLAY card.
     assert.equal(tour('readouts').line, 'The readouts show THRESH (THRESHOLD), RATIO and GR: the level where the compressor starts, how hard it turns the sound down, and how much it is turning it down now. Long-press one for its lesson.');
-    assert.match(tour('play').line, /stopped, they show the MODEL\./);
+    // The PLAY card's MODEL sentence: owner 2026-12-25, "Approve all" (was "stopped, they show the MODEL.").
+    assert.match(tour('play').line, /When it stops, they show MODEL: worked out from the settings\./);
     assert.match(tour('env').line, /GR graph/);
     // Rule 56 (owner 2026-12-03, "remove 'under OUT' it is visibly highlighted"): where to look is the highlight, not words.
     assert.ok([tour('makeup').anchor].flat().includes('comp.out' as never));
     assert.doesNotMatch(tour('gr').line, /under OUT|at the right/);
     assert.doesNotMatch(tour('play').line, /at the right/);
-    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. At 20:1 the loud parts sound just over THRESH, shown near its line\./, 'the GR graph the card before it places under OUT');
+    // The RATIO card's last sentence: owner 2026-12-25, "Approve all" (was "At 20:1 the loud parts sound just over THRESH").
+    assert.match(tour('ratio').line, /1:1 turns nothing down\. Drag the RATIO slider from 1:1 to 20:1\. At 20:1, loud parts come out just over THRESH, shown near its line\./, 'the GR graph the card before it places under OUT');
     assert.match(tour('src').line, /IN/);
   });
   it('the effect described accurately, true for every option: MAKEUP turns the sound up, not its GR; the strip goes deeper with RATIO only "over THRESH"', () => {

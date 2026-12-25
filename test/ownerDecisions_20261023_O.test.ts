@@ -4,6 +4,7 @@
  * mk_F13 (+ the generated seed SQL), postprod depth help, cable lesson 02
  * plug/jack/socket notes, and the room-design lab (THICKNESS lane wording and
  * the real ceiling area of a sloped / vaulted ceiling in the Sabine sum).
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -55,7 +56,8 @@ const TEXT: { item: string; file: string; now: string; gone: string }[] = [
   {
     item: '13 latin pop',
     file: 'src/screens/lab/mixingGuides/data/guides/g07-latin-pop.ts',
-    now: 'When the singer works near the PA, ride the vocal down between lines at the desk.',
+    // owner 2026-12-25, "Approve all"
+    now: 'When the singer works near the PA, ride the vocal fader down between lines at the mixer.',
     gone: 'mute switch',
   },
   {
@@ -79,13 +81,15 @@ const TEXT: { item: string; file: string; now: string; gone: string }[] = [
   {
     item: '16 inline jack',
     file: 'src/screens/lab/cable/data/lesson02.ts',
-    now: 'one travels with the cable, the other stays put. Some cables (extension cords, Y-cables) end in an inline jack.',
+    // owner 2026-12-25, "Approve all"
+    now: 'one travels with the cable, the other stays put. Some cables (extension cords, Y-cables) have a jack on one end. This is called an inline jack.',
     gone: 'the other stays put.\',',
   },
   {
     item: '16 socket meaning',
     file: 'src/screens/lab/cable/data/lesson02.ts',
-    now: 'but all three name the half that stays mounted. Many people also say socket for any female connector, even on a cable end — check which meaning is meant.',
+    // owner 2026-12-25, "Approve all"
+    now: 'Jack, socket and receptacle all name the half that stays mounted. Many people also say socket for any female connector, even on a cable end, so check which one they mean.',
     gone: 'the half that stays mounted.\',',
   },
   {

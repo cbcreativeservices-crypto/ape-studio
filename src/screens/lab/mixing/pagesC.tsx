@@ -360,7 +360,7 @@ function PagePrePost({ ctx }: { ctx: PageCtx }) {
       </Card>
       <Card>
         <Eyebrow>THE DOUBLE-ROUTING CASE</Eyebrow>
-        <Prompt>Symptom: the lead sounds much louder than its fader says, and pulling the fader halfway barely changes it. In the routing you find: output → MIX, and an old PRE-fader send → also MIX, at full level. What happened?</Prompt>
+        <Prompt>Symptom: the lead sounds much louder than its fader says, and pulling the fader halfway barely changes it. In the routing, you find that the output goes to MIX and an old PRE-fader send also goes to MIX, at full level. What happened?</Prompt>
         <Row>
           <Btn label="THE FADER IS BROKEN" tone={detective === 'wrong' ? 'danger' : 'plain'} onPress={() => setDetective('wrong')} a11y="Answer: the fader is broken" />
           <Btn label="TWO LIVE PATHS TO THE MIX" tone={detective === 'right' ? 'primary' : 'plain'} onPress={() => setDetective('right')} a11y="Answer: two live paths to the mix" />

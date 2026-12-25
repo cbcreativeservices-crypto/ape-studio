@@ -9,6 +9,7 @@
  * textReviewCodeItems_D98_20261216.test.ts; the mixing sound and miking
  * drawing fixes in their own D98 tests.
  * wording updated 2026-12-24, text audit.
+ * wording updated 2026-12-25, owner "Approve all" (fixture rows 01-9, 02-12, 02-18, 11-129, 15-4, 15-5).
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';

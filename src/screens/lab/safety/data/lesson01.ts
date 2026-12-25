@@ -113,7 +113,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'a_sign',
-            text: 'Post a “Mind the case” sign so people know to squeeze past it',
+            text: 'Post a “Watch out for the case” sign so people know to squeeze past it',
             why: 'Never choose a warning instead of clearing a required exit. In an emergency a crowd cannot squeeze past an obstruction.',
             dangerous: true,
           },
@@ -153,7 +153,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           },
           {
             id: 'c_carry_on',
-            text: 'Carry on: it has not fallen so far, and it was up there for the last show too',
+            text: 'Carry on: it has not fallen yet, and it was up there for the last show too',
             why: 'Not having fallen yet is not evidence that it is secure. A heavy fixture falling on someone is potentially fatal, so an unknown attachment means hold.',
           },
           {
@@ -185,7 +185,7 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
           },
           {
             id: 'b_unlikely_go',
-            text: 'Serious if it fell, but probably unlikely to fall, so work can continue',
+            text: 'Serious if it fell, but it probably will not fall, so work can continue',
             why: 'Low or unknown likelihood never justifies carrying on under a potentially fatal hazard that is not controlled.',
           },
         ],

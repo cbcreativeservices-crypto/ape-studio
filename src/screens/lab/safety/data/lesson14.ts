@@ -59,12 +59,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
         choices: [
           {
             id: 'b_one',
-            text: 'Lobby doors (E1) only; one exit is enough to know, and it is the one the audience uses',
+            text: 'Lobby doors (E1) only; knowing one exit is enough, and this is the one the audience uses',
             why: 'If that route is blocked, you need a second one already in mind.',
           },
           {
             id: 'c_dock',
-            text: 'Through the stage, the backstage corridor and out the dock (E3), the way the gear came in',
+            text: 'Across the stage, through the backstage corridor and out the dock (E3), the way the gear came in',
             why: 'That route crosses the whole building and the stage. Your nearest exits are E1 and E2.',
           },
           {
@@ -156,7 +156,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           {
             id: 'a_pull',
             text: 'Pull them away from the rack right away by their clothing, because every second of contact does more harm, then call for help',
-            why: 'This choice is a safety-critical failure. If the source is still live, you can become a current path too. Do not touch them.',
+            why: 'This choice is a safety-critical failure. If the source is still live, touching them can send electric current through you too. Do not touch them.',
             dangerous: true,
           },
           {
@@ -316,7 +316,7 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
       choices: [
         {
           id: 'a_touch',
-          text: 'Check their breathing by kneeling beside them, since breathing is the first thing to check in first aid',
+          text: 'Kneel beside them and check their breathing, since breathing is the first thing to check in first aid',
           why: 'Getting close may bring you into contact with the energized source. Scene safety comes first.',
         },
         {

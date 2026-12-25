@@ -333,7 +333,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_clear',
-        text: 'Get people away and keep the area clear without stepping under it, call the stage manager, and have enough crew take it down and reset it once it can be approached without exposure',
+        text: 'Get people away and keep the area clear without stepping under the speaker, call the stage manager, and have enough crew take it down and reset it once they can reach it without danger',
         why: 'Right. Clear people away, restrict the area and have the stand properly corrected. People come before equipment.',
       },
     ],
@@ -628,7 +628,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_call',
-        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, following the dispatcher',
+        text: 'Don’t touch them or the gear. Call emergency services, keep others back, and get the power isolated at its source by an authorized person. Help them only once the power is confirmed off, as the dispatcher directs',
         why: 'Right. A rescuer who touches the person can end up in the path of the electric current. Call for help, protect others, and wait for authorized isolation before touching them.',
       },
       {

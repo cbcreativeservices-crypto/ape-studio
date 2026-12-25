@@ -106,7 +106,7 @@ export const GATE_SCREEN_GUIDES: Record<GateScreenId, ScreenGuide> = {
     teaches: [
       'The words of gating: threshold, range (floor), hold, release, hysteresis (separate open and close levels), key filter (a filter on what the gate listens to), chatter.',
       'Why a partial range often sounds more natural than full silence: bleed is turned down instead of vanishing.',
-      'How hold stops chatter when the level moves around the threshold, and why a slower release only makes each close gentler.',
+      'How hold stops chatter when the level moves around the threshold, and why a slower release only makes the gate close more gently.',
     ],
     tryThis: [
       'Read the COMMON MISTAKES line about a fast RLS. Then on EXPLORE set PINK NOISE, THRESH −30 dB and RLS 20 ms FAST: the GR graph jumps up and down at HOLD 0 ms and stays at 0 dB at HOLD 300 ms.',

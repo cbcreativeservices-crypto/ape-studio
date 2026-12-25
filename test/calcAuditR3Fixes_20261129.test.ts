@@ -10,6 +10,7 @@
  * 172 800 ÷ (48000/1001) = 3603.6 s; treatment.panels ΔA = 0.161·150·(1/0.5 −
  * 1/1.2) = 28.175 m², ÷ (2.88 × 0.9) = 10.87 → 11 panels.
  */
+// wording updated 2026-12-25, owner "Approve all"
 // wording updated 2026-12-24, text audit
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -228,7 +229,8 @@ describe('Language fixes — spot check (247 applied; governed allowance copy an
   });
   it('approved allowance copy is unchanged word for word', () => {
     const a = read('src/screens/lab/calc/calcAllowanceCopy.ts');
-    assert.ok(a.includes('That was your last free calculation this week (${limit} of ${limit}). It resets one week after your first one.'));
+    // Second sentence: owner 2026-12-25, "Approve all" (was "It resets one week after your first one.").
+    assert.ok(a.includes('That was your last free calculation this week (${limit} of ${limit}). Your free calculations reset one week after your first one.'));
     assert.ok(a.includes('After ${limit} you’ll wait for the weekly reset, or Academy membership removes the limit.'));
   });
   it('the ambient row reads “10 °C or less”, never “10 or less °C”', () => {

@@ -168,7 +168,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_gradual',
-            text: 'Unmute at the low setting and raise it gradually, asking for feedback, stopping where the vocalist is comfortable',
+            text: 'Unmute at the low setting and raise it gradually, asking the vocalist how it sounds and stopping where they are comfortable',
             why: 'Right. Raising the level gradually, with the vocalist’s consent, lets them tell you to stop before it is too loud.',
           },
           {
@@ -254,12 +254,12 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
           },
           {
             id: 'c_earplugs_only',
-            text: 'Hand out earplugs at the door and leave the system as it is, turned up for the back rows, since earplugs protect everyone well enough without any change to the system or the levels',
+            text: 'Hand out earplugs at the door and turn the whole system up for the back rows, as the organizer suggests, since earplugs protect everyone well enough without any other change to the system',
             why: 'Hearing protection helps, but it comes after better coverage, distance and level control, not instead of them.',
           },
           {
             id: 'b_layered',
-            text: 'Improve coverage instead (aim speakers, add fill speakers), keep people back from the speakers, keep levels moderate and monitored, offer hearing protection, a quiet zone and information',
+            text: 'Improve coverage instead (aim speakers, add fill speakers for quiet areas), keep people back from the speakers, keep levels moderate and monitored, offer hearing protection, a quiet zone and information',
             why: 'Right. Several layers together: better design first, then distance, level, monitoring, protection and information. Children especially benefit from lower levels.',
           },
         ],
@@ -301,7 +301,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         },
         {
           id: 'b_warn',
-          text: 'Mute and verify the routing, tell the people nearby what and when, get the go-ahead, then start low',
+          text: 'Mute and verify the routing, tell the people nearby what is coming and when, get the go-ahead, then start low',
           why: 'Right. Verify the path, tell people, and start low, so no one is surprised by the sound.',
         },
         {

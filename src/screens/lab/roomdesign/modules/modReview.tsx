@@ -238,7 +238,7 @@ export function ReviewModule({ ctx }: { ctx: RoomLabCtx }) {
                     <TrayButton label={compareId === d.id ? 'COMPARING' : 'COMPARE AS "BEFORE"'} tint={compareId === d.id ? 'amber' : 'dim'} onPress={() => setCompareId(compareId === d.id ? null : d.id)} disabled={d.id === design.id} />
                     {/* LOAD replaces the design on screen, so it asks first like NEW ROOM
                         and DELETE (owner ruling 2026-12-02). */}
-                    <TrayButton label="LOAD" tint="dim" onPress={() => confirmDialog('Load saved design?', `Replace the design on screen with "${d.name}". Save this one first if you want to keep it.`, 'LOAD', () => loadSaved(d.id))} />
+                    <TrayButton label="LOAD" tint="dim" onPress={() => confirmDialog('Load saved design?', `Replace the design on screen with "${d.name}". Save your current design first if you want to keep it.`, 'LOAD', () => loadSaved(d.id))} />
                     {/* One stray tap used to erase a saved design for good (bug pass
                         2026-10-01) — the delete asks first, like NEW ROOM. */}
                     <TrayButton label="DELETE" tint="dim" onPress={() => confirmDialog('Delete saved design?', `"${d.name}" is removed from this device. The design on screen is not touched.`, 'DELETE', () => deleteSaved(d.id), { destructive: true })} />

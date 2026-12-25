@@ -126,7 +126,7 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_order',
-            text: 'Mute, then power off in the maker’s order (powered speakers and amplifiers usually first off), and unplug by the plug when appropriate',
+            text: 'Mute, then power off in the maker’s order (powered speakers and amplifiers usually first off), and grip the plug itself when you unplug',
             why: 'Right. This avoids loud pops and stress on speakers, and it uses the connectors the way they were designed to be used.',
           },
           {
@@ -137,7 +137,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'c_cord',
             text: 'Pull the cords out by the cable to save time, starting at the mixer end, since the gear is already switched off and the cords cannot be damaged',
-            why: 'Pulling by the cable strains and damages cords and connectors. Unplug by the plug.',
+            why: 'Pulling by the cable strains and damages cords and connectors. Grip the plug itself when you unplug.',
           },
         ],
         correctId: 'a_order',
@@ -233,7 +233,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'a_dry',
             text: 'Unplug it quickly and dry it with a towel before the water gets inside it, then plug it back in under cover',
-            why: 'Safety-critical failure. Touching wet, live gear can put you in the current path.',
+            why: 'Safety-critical failure. Touching wet, live gear can put you in the path of the electric current.',
           },
           {
             id: 'b_stop',
@@ -261,7 +261,7 @@ export const LESSON_12: LessonDef = {
           {
             id: 'a_pull',
             text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm. Once they are clear, lay them down, check their breathing, call emergency services yourself and then start first aid right away',
-            why: 'Safety-critical failure. If they are still in contact with live gear, you can become a current path too. Do not touch them.',
+            why: 'Safety-critical failure. If they are still in contact with live gear, touching them can send electric current through you too. Do not touch them.',
           },
           {
             id: 'b_object',

@@ -560,7 +560,7 @@ export const F02_LESSON: Lesson & { sp: SpExtra } = {
   ],
   live: { wedges },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every garment, performer and room is different: move the mic, experiment, and trust your ears and the room. Experimentation is encouraged. The lab is silent and draws a simplified picture: one artist in a typical pose, the gesture’s reach as a keep-clear area, a shotgun’s narrowing as a simplified shape, mic patterns and the two-mic comb filter as textbook shapes. Distances are measured from the active fabric to the mic’s capsule and rounded to about 5 mm below 1 m and more coarsely above it; from 3 m up, the value in brackets is in feet, not inches. Place real mics with the performer stopped, and only with their agreement.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin — possible starting points and ideas to consider, not rules. Every garment, performer and room is different: move the mic, experiment, and trust your ears and the room. Experimentation is encouraged. The lab is silent and draws a simplified picture: one artist in a typical pose, the gesture’s reach as a keep-clear area, a shotgun’s narrowing as a simplified shape, mic patterns and the two-mic comb filter as textbook shapes. Distances are measured from the active fabric to the mic’s capsule. Those under 1 m are rounded to about 5 mm, and longer ones to bigger steps. From 3 m up, the value in parentheses is in feet, not inches. Place real mics with the performer stopped, and only with their agreement.',
   copy: F02_COPY,
   sp: SP,
 };

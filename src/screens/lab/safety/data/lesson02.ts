@@ -208,7 +208,7 @@ export const SAFETY_LESSON_02: SafetyLessonDef = {
         },
         {
           id: 'c_add_rating',
-          text: 'Subtract the earplugs’ package rating to find the exposure at the ear',
+          text: 'The exposure at the ear, once you subtract the earplugs’ package rating',
           why: 'Package ratings are not personal guarantees and are not simply subtracted from a dBA reading.',
         },
         {

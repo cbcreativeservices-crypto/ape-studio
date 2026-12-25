@@ -318,7 +318,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
         mustInclude: [['clear_hold', 'reset']],
         controls: [
-          { id: 'clear_hold', text: 'Keep people clear of it and hold rehearsal on that side until it is corrected', level: 'administrative', valid: true, why: 'Clearing the fall zone protects people while the stand is unstable.' },
+          { id: 'clear_hold', text: 'Keep people clear of it and stop rehearsal on that side until it is corrected', level: 'administrative', valid: true, why: 'Clearing the fall zone protects people while the stand is unstable.' },
           { id: 'reset', text: 'With people clear, have enough crew take the speaker down and set it up again on a rated stand with all legs fully opened on a firm, level floor, with slack in the cable', level: 'engineering', valid: true, why: 'A rated stand set up as designed, with the cable no longer pulling on it, restores the support.' },
           { id: 'prop', text: 'Wedge a road case against the leaning leg and carry on', level: 'engineering', valid: false, unsafe: true, why: 'An improvised prop is not a rated support, and the stand is still set up wrongly.' },
           { id: 'catch', text: 'Stand next to it during rehearsal, ready to catch it', level: 'administrative', valid: false, unsafe: true, why: 'Never plan to catch falling heavy equipment. Keep people away from it instead.' },
@@ -429,7 +429,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['clear_area', 'relocate']],
         controls: [
           { id: 'clear_area', text: 'Calmly move the children and others away from the stand and keep the area clear', level: 'administrative', valid: true, why: 'Getting people out of the fall zone comes first.' },
-          { id: 'relocate', text: 'With the area clear, have enough crew take the speaker down and set it up on firm, level floor away from the play area', level: 'engineering', valid: true, why: 'Moving it to a firm, level floor away from children removes the tipping hazard where they play.' },
+          { id: 'relocate', text: 'With the area clear, have enough crew take the speaker down and set it up on a firm, level floor away from the play area', level: 'engineering', valid: true, why: 'Moving it to a firm, level floor away from children removes the tipping hazard where they play.' },
           { id: 'parents_watch', text: 'Ask parents to watch their children and leave the stand where it is', level: 'administrative', valid: false, unsafe: true, why: 'Supervision does not stop a stand with one leg on a rug edge from tipping.' },
           { id: 'steady', text: 'Hold the stand steady yourself during the children’s part', level: 'administrative', valid: false, unsafe: true, why: 'Holding an unstable heavy load puts you in the fall zone, and you cannot hold it for long.' },
         ],
@@ -520,7 +520,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['hold_doors']],
         controls: [
           { id: 'notify_remove', text: 'Tell the facilities lead at once and ask for the chain to come off before anyone is let in', level: 'administrative', valid: true, needsAuthorized: true, why: 'The person responsible for the building must make the exit usable again before people arrive.' },
-          { id: 'hold_doors', text: 'Hold admitting people until the exit opens freely', level: 'administrative', valid: true, why: 'People should not be let in while a required exit cannot be used.' },
+          { id: 'hold_doors', text: 'Do not let anyone in until the exit opens freely', level: 'administrative', valid: true, why: 'People should not be let in while a required exit cannot be used.' },
           { id: 'sign', text: 'Put a sign on it pointing to the main doors', level: 'administrative', valid: false, unsafe: true, why: 'A sign does not make a chained exit usable in an emergency.' },
           { id: 'small_service', text: 'Leave it; the main doors are enough for a small service', level: 'administrative', valid: false, unsafe: true, why: 'Every required exit must work, whatever the size of the crowd.' },
         ],
@@ -648,7 +648,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with one of these two controls among the chosen controls. */
         mustInclude: [['clear_hold', 'proper_support']],
         controls: [
-          { id: 'clear_hold', text: 'Keep people clear of it and hold that position until it is reset', level: 'administrative', valid: true, why: 'Keeping guests out of the fall zone protects them while it is unstable.' },
+          { id: 'clear_hold', text: 'Keep people clear of it and keep the seats around it empty until the speaker is reset', level: 'administrative', valid: true, why: 'Keeping guests out of the fall zone protects them while it is unstable.' },
           { id: 'proper_support', text: 'With enough crew, take it down and put it on a stand rated for it, on a firm, level floor away from the seats', level: 'substitution', valid: true, why: 'A rated stand on the floor replaces an unsuitable support.' },
           { id: 'tape_feet', text: 'Tape the stand’s feet to the tablecloth', level: 'engineering', valid: false, unsafe: true, why: 'Taping the feet to a cloth does not turn a light table into a rated support.' },
           { id: 'add_weight', text: 'Put a heavy bag on the table to steady it', level: 'engineering', valid: false, unsafe: true, why: 'A bag used as a weight is not a proper way to make the table stable, and it can make a fall worse.' },
@@ -688,7 +688,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['hold_power']],
         controls: [
-          { id: 'hold_power', text: 'Hold powering the full system until the circuits and their capacity are confirmed', level: 'administrative', valid: true, why: 'Nobody has confirmed what these circuits can carry, so do not power the system from them yet.' },
+          { id: 'hold_power', text: 'Do not power up the full system until the circuits and their capacity are confirmed', level: 'administrative', valid: true, why: 'Nobody has confirmed what these circuits can carry, so do not power the system from them yet.' },
           { id: 'venue_engineer', text: 'Ask the hotel’s engineer to identify the circuits and assign power for your loads', level: 'administrative', valid: true, needsAuthorized: true, why: 'The venue’s qualified person knows and controls the building’s power.' },
           { id: 'try_it', text: 'Plug everything in; if it is too much, a breaker will trip', level: 'administrative', valid: false, unsafe: true, why: 'A breaker is a last line of protection, not a planning tool. Overloads can overheat before anything trips.' },
           { id: 'open_panel', text: 'Open the panel cover and read the breaker labels yourself', level: 'administrative', valid: false, unsafe: true, why: 'Opening electrical panels is not your task and can expose live parts.' },
@@ -807,7 +807,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         controls: [
           { id: 'keep_clear', text: 'Keep everyone away from the water and the box, and don’t touch them', level: 'administrative', valid: true, why: 'Water around live power is a shock hazard. Touching the water or the box could give someone a deadly shock.' },
           { id: 'isolate_auth', text: 'Have the event power lead isolate that feed (cut off its power) at its source, then have the connection checked before it goes back into use', level: 'elimination', valid: true, needsAuthorized: true, why: 'Only the authorized power lead isolates the feed, from a place that keeps everyone clear of the water.' },
-          { id: 'lift_out', text: 'Lift the connector out of the water and set it on a case', level: 'engineering', valid: false, unsafe: true, why: 'Handling a live connector in water can put you in the current path.' },
+          { id: 'lift_out', text: 'Lift the connector out of the water and set it on a case', level: 'engineering', valid: false, unsafe: true, why: 'Handling a live connector in water can put you in the path of the electric current.' },
           { id: 'bag_it', text: 'Cover the connector with a plastic bag and carry on', level: 'engineering', valid: false, unsafe: true, why: 'A bag does not make a submerged live connection acceptable, and fitting it means touching it.' },
         ],
         debrief: 'If power equipment is wet, hold work there, keep people clear and have the authorized power lead isolate it. Never handle a live connector in water.',
@@ -826,7 +826,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         mustInclude: [['call_help'], ['rapid_cool']],
         controls: [
           { id: 'call_help', text: 'Call emergency services and the site medical team at once, and follow the dispatcher’s instructions', level: 'administrative', valid: true, why: 'Confusion in the heat can be heat stroke, a medical emergency.' },
-          { id: 'rapid_cool', text: 'Start rapid cooling at once while help comes, and follow the dispatcher: shade and cool water on the skin. Give no drinks while they are confused', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
+          { id: 'rapid_cool', text: 'Start rapid cooling at once while help comes, and follow the dispatcher’s instructions. Use shade and cool water on the skin. Give no drinks while they are confused', level: 'administrative', valid: true, why: 'Cooling quickly matters; a confused person may not be able to swallow safely.' },
           { id: 'sports_drink', text: 'Sit them in the shade with a sports drink and check on them later', level: 'administrative', valid: false, unsafe: true, why: 'Confusion means you call emergency services now and give no drinks while the person is confused.' },
           { id: 'back_to_work', text: 'Let them take ten minutes and then get back to work', level: 'administrative', valid: false, unsafe: true, why: 'This may be a medical emergency. A short break is not enough, and they must not go back to work.' },
         ],
@@ -1144,7 +1144,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['restrict']],
         controls: [
-          { id: 'restrict', text: 'Keep people out from under it and hold use of the room', level: 'engineering', valid: true, why: 'Keeping people clear protects them while the attachment is unknown.' },
+          { id: 'restrict', text: 'Keep people out from under it and keep the room out of use', level: 'engineering', valid: true, why: 'Keeping people clear protects them while the attachment is unknown.' },
           { id: 'qualified_check', text: 'Report it to the site lead and have a qualified person check and approve the attachment', level: 'administrative', valid: true, needsAuthorized: true, why: 'Only a qualified person can say whether an unknown overhead attachment will hold.' },
           { id: 'tighten', text: 'Tighten the hardware yourself', level: 'engineering', valid: false, unsafe: true, why: 'Tightening unknown hardware does not prove it will hold, and it is not your task.' },
           { id: 'own_strap', text: 'Add a strap of your own and call it done', level: 'engineering', valid: false, unsafe: true, why: 'An improvised extra is not an approved attachment.' },
@@ -1292,7 +1292,7 @@ export const ENVIRONMENTS: readonly InspectEnvironment[] = [
         /** C1 (owner, 2026-12-23): addressed only with this control among the chosen controls. */
         mustInclude: [['call_stop']],
         controls: [
-          { id: 'call_stop', text: 'Call a stop to the push and keep people back from the edge', level: 'administrative', valid: true, why: 'Stopping the move before the edge prevents a fall or a dropped case.' },
+          { id: 'call_stop', text: 'Call out to stop the push, and keep people back from the edge', level: 'administrative', valid: true, why: 'Stopping the move before the edge prevents a fall or a dropped case.' },
           { id: 'dock_ready', text: 'Have the dock lead and driver reposition and secure the truck and set the dock plate before loading resumes', level: 'engineering', valid: true, needsAuthorized: true, why: 'The responsible people confirm the dock is ready; loading waits for them.' },
           { id: 'push_across', text: 'Push the case across quickly; the gap is small', level: 'administrative', valid: false, unsafe: true, why: 'A wheel in the gap can drop the case and pull the person with it.' },
           { id: 'boots', text: 'Wear safety boots and keep loading', level: 'ppe', valid: false, unsafe: true, why: 'Boots do not stop a fall from a dock edge.' },

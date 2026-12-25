@@ -17,6 +17,7 @@
  * The tour / walkthrough arrays belong to the guide writer and are not read
  * here, except by the arrow rule.
  * wording updated 2026-12-24, text audit
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -161,7 +162,7 @@ const PINS: [string, string, string | null, string | null][] = [
   ['S-T-112', 'ENV', 'outside the exit routes is a normal control', 'egress'],
   // Final assessment
   ['S-T-117', 'ASSESS', 'a fault could leave the speaker’s metal live, with no ground path to make the breaker trip', 'nothing to trip the protection'],
-  ['S-T-118', 'ASSESS', 'Help them only once the power is confirmed off, following the dispatcher', 'scene is safe'], // T4 2026-12-15
+  ['S-T-118', 'ASSESS', 'Help them only once the power is confirmed off, as the dispatcher directs', 'scene is safe'], // T4 2026-12-15; owner 2026-12-25, "Approve all"
   ['S-T-119', 'ASSESS', 'a required emergency exit in the house (the audience area)', 'exit in the house. A'],
   // Screen guide and captions
   ['S-T-097', 'GUIDE_B', 'Markers: AED (automated external defibrillator), + (first-aid kit), AL (alarm point), EL (emergency lead) and the ASSEMBLY AREA.', 'Markers: AED, +, AL, EL and'],

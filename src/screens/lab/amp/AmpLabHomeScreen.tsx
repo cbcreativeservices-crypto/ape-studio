@@ -36,7 +36,7 @@ import { LearnMore } from './kit';
 
 /** The home's first line (AMPL-05): the lab's best sentence. */
 export const AMP_HOME_LINE =
-  'The power supply pays, your signal steers. Every module shows how, with a live model you can push, break and fix.';
+  'The power supply provides the energy, and your signal controls it. Every module shows how, with a live model you can push, break and fix.';
 /** The folded final check's title on the home (AMPL-03). */
 export const AMP_FINAL_CHECK_TITLE = 'FINAL CHECK: AFTER THE MODULES';
 

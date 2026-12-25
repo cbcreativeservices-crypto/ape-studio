@@ -183,7 +183,7 @@ const stateText = (id: string, field: 'alert' | 'caption'): string => {
 };
 /** The bench's refusal on the stop-work job (the page keeps that bench locked at START after the right HAZARD CHECK
  *  answer, so the learner never reaches a setting that shows it: the model still answers every setting). */
-export const STOP_JOB_REFUSAL = 'This unit smells of burning and has a scorch mark. Powering it or taking readings is not part of the job: stop, secure and report.';
+export const STOP_JOB_REFUSAL = 'This unit smells of burning and has a scorch mark. Powering it or taking readings is not part of the job: stop work, label the unit out of service and report it.';
 const NO_JOB = 'No unit is on the bench. Pick a JOB.';
 
 /** A readout's value in words for a screen reader. */

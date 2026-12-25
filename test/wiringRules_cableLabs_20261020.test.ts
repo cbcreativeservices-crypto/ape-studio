@@ -12,6 +12,7 @@
  * decisions pending, docs/wiring/WIRING_FINDINGS_2026_10_20.md). It may only
  * SHRINK: a new violation fails, and so does a fixed one still listed.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
@@ -173,6 +174,6 @@ describe('fixed cable-lab findings stay fixed', () => {
   it('PB-03 phantom rule matches the rule book (L6): off before patching, check the mic', () => {
     const s = src('patchbay/pagesD.tsx');
     assert.doesNotMatch(s, /Where a design requires it, turn phantom/);
-    assert.match(s, /Turn phantom power OFF[^']*then wait a few seconds for it to drain[^']*Check whether it’s a ribbon mic/); // D98 15-5
+    assert.match(s, /Turn phantom power OFF[^']*then wait a few seconds for it to drain[^']*Check whether the mic is a ribbon mic: phantom power can damage some ribbon mics\./); // D98 15-5; last sentence owner 2026-12-25, "Approve all"
   });
 });

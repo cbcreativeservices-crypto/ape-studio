@@ -57,7 +57,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'b_constructive',
-            text: '“Hold the move. This case needs a handling aid and a clear route. Let’s get the crew lead to arrange it before we go.”',
+            text: '“Hold the move. This case needs a proper cart and a clear route. Let’s get the crew lead to arrange it before we go.”',
             why: 'Right. It names the concern, holds the move, offers the safer way, brings in the crew lead, and keeps the job moving.',
           },
           {
@@ -68,7 +68,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'c_evasive',
-            text: '“Maybe later, when I’ve finished what I’m doing here.” (and walk away from the case without a word)',
+            text: '“Maybe later, when I’ve finished what I’m doing here.” (and walk away from the case without explaining why)',
             why: 'This reply avoids the problem. The hazard is not named, nobody is notified, and someone else may try the move alone.',
           },
         ],
@@ -251,7 +251,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'b_yes',
-            text: '“Yep, go ahead. They’re nearly done on stage, and the faders are down, so nothing will be loud when the amps come on, and the crew will be clear by then.”',
+            text: '“Yep, go ahead. They’re nearly done on stage and will be clear by the time the amps come on. The faders are down, so nothing will be loud.”',
             why: 'Powering up while someone connects cables can cause loud pops and puts the person on stage at risk. Check first.',
           },
           {
@@ -373,7 +373,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         },
         {
           id: 'b_refuse',
-          text: '“I’m not going under it until it’s confirmed. Let’s check with the rigger.”',
+          text: '“I’m not going under it until it’s confirmed safe. Let’s check with the rigger.”',
           why: 'Right. Refuse the unsafe instruction respectfully and bring in the qualified person.',
         },
         {

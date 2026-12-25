@@ -1,6 +1,7 @@
 /**
  * Owner decisions 2026-10-23, group M (miking) — items 1–6 of
  * OWNER_DECISIONS_20261023.md, applied as the owner worded them.
+ * wording updated 2026-12-25, owner "Approve all" (item 5, E09's bar)
  *
  *  1. The 60° AIM tip: AIM turns the mic in place, so the source stays in
  *     front of the mic but goes off its axis — never "it still faces".
@@ -13,7 +14,7 @@
  *     walkway; (c) B09's two headset booms are MIRRORED (drawing fixed).
  *  4. Veena: "round the middle of the plate, on the far side of the bridge
  *     from the neck"; zone label "Over the middle of the top plate".
- *  5. E09's spaced pair hangs on one long, well-weighted bar.
+ *  5. E09's spaced pair sits on one long bar held by a well-weighted stand.
  *  6. M01's boundary mic. REPLACED by the owner on 2026-12-23 (D98 HOLD 3,
  *     05-20/05-21): was "the beater within 60° of straight up from the plate".
  *     Now the 60° is measured up from the surface, at the plate's front
@@ -147,8 +148,8 @@ describe('4 · the veena’s plate', () => {
 });
 
 describe('5 · E09’s spaced pair', () => {
-  it('hangs on one long, well-weighted bar', () => {
-    assert.match(read('lessons/e09CompleteBand/geometry.ts'), /'Two small condensers on one long, well-weighted bar, 1\.4 m apart, pointing straight down\.'/);
+  it('sits on one long bar held by a well-weighted stand', () => {
+    assert.match(read('lessons/e09CompleteBand/geometry.ts'), /'Two small condensers 1\.4 m apart on one long bar held by a well-weighted stand, pointing straight down\.'/);
   });
 });
 

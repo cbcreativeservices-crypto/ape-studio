@@ -897,7 +897,7 @@ export const CONNECTORS_DIGITAL: ConnectorRecord[] = [
       'Dust caps present on unused ports and stored cables',
     ],
     basicTest:
-      'An electrical continuity tester reads OPEN on an optical cable by design — that is correct, not a fault. The basic field check is visual — done the fiber-safe way: with the far end connected to a powered source, point the free end at your palm or a white surface and look for the dim red glow, viewing from an angle rather than bringing the fiber end toward your eye. If the source is on and you see no glow, the fiber is broken. TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. So use this same safe method on every fiber, every time. When you are done, unplug both ends of the cable and inspect the end-faces for dirt and scratches.',
+      'An electrical continuity tester reads OPEN on an optical cable by design — that is correct, not a fault. The basic field check is visual — done the fiber-safe way: with the far end connected to a powered source, point the free end at your palm or a white surface and look for the dim red glow, viewing from an angle rather than bringing the fiber end toward your eye. If the source is on and you see no glow, the fiber is broken. TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. Use this glow check only on TOSLINK audio cables, and never look into the end of any fiber. When you are done, unplug both ends of the cable and inspect the end-faces for dirt and scratches.',
     safety: {
       level: 'signal',
       cautions: [

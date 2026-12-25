@@ -1,4 +1,5 @@
 // 2026-11-21 owner (tester on a tablet): learner text says "this device", never "this phone".
+// wording updated 2026-12-25, owner "Approve all" (the guest and free-account middles)
 /**
  * The privacy notice (owner 2026-11-20) [MD:D72].
  *
@@ -28,8 +29,8 @@ describe('privacy notice: the owner-approved words (2026-11-20)', () => {
       "title: 'Your Privacy, Our Promise'",
       'We believe privacy is a right, not a setting. You came here to learn audio, not to be studied yourself.',
       'So we do not track people. We never sell or share anyone’s information, we show no ads, and we never follow you across other apps or websites.',
-      'Guest Mode lives by that promise: every guest sign-in erases everything from before on this device, including lab work, scores and settings. Only a weekly count of free lookups stays, with no name on it.',
-      'Students with an account are tracked as little as possible: just your email, your membership, and your progress and scores, so your work follows you to any device.',
+      'Guest Mode lives by that promise: every guest sign-in erases everything from before on this device, including lab work, scores and settings. All that stays from a guest visit is a weekly count of free lookups and calculations, an ID for this install of the app, the sound meter’s calibration, and a note of which introductions were shown, with no name on any of it.',
+      'If you have an account, we keep as little as possible: just your email, your membership, and your progress and scores, so your work follows you to any device.',
       'Your account lives by that promise. We keep only what your learning needs: your email, your membership, and your progress and scores, so your work follows you to any device, plus anything you choose to post or share.',
       'For everyone, crash reports and usage counts are anonymous. They exist only to help us fix and improve the Academy.',
       "button: 'Got it'",
@@ -45,9 +46,12 @@ describe('privacy notice: the facts behind the words', () => {
     assert.match(telemetry, /sendDefaultPii: false/);
     assert.doesNotMatch(telemetry, /Sentry\.setUser\(/);
   });
-  it('"only a weekly count of free lookups stays": the guest keep list holds no work', () => {
+  it('"all that stays from a guest visit": the guest keep list has what the popup names, and holds no work', () => {
     const keep = wipe.match(/const GUEST_KEEP[\s\S]*?\]\);/)?.[0] ?? '';
     assert.ok(keep.includes("'ape:glossaryUsageLocal'") && keep.includes("'ape:calc:usageLocal'"));
+    assert.ok(keep.includes("'ape:deviceId'"), 'the ID for this install');
+    assert.ok(keep.includes("'ape:splCalOffset'"), 'the sound meter’s calibration');
+    assert.match(wipe, /if \(isOnboardingFlag\(k\)\) return true;/, 'the note of which introductions were shown');
     for (const work of ['progress', 'quiz', 'score', 'lab:', 'favorites', 'career']) {
       assert.ok(!keep.toLowerCase().includes(work), `GUEST_KEEP now keeps "${work}" — the popup's promise is no longer true`);
     }

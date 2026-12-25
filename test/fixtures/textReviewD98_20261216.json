@@ -26,7 +26,7 @@
  {
   "id": "01-9",
   "file": "src/screens/lab/mixing/pagesC.tsx",
-  "has": "Symptom: the lead sounds much louder than its fader says, and pulling the fader halfway barely changes it. In the routing you find: output → MIX, and an old PRE-fader send → also MIX, at full level. What happened?",
+  "has": "Symptom: the lead sounds much louder than its fader says, and pulling the fader halfway barely changes it. In the routing, you find that the output goes to MIX and an old PRE-fader send also goes to MIX, at full level. What happened?",
   "gone": "Symptom: the lead sounds 5 dB louder than its fader says, and pulling the fader halfway barely changes it. In the routing you find: output → MIX, and an old utility send → also MIX, at full level. What happened?"
  },
  {
@@ -68,7 +68,7 @@
  {
   "id": "02-12",
   "file": "src/screens/lab/mixing/pagesAdvC.tsx",
-  "has": "A perfectly healthy mono system would swallow them too — that is a clue, not a coincidence.",
+  "has": "A perfectly healthy mono system would swallow them too. The cause is in the mix, not in the club.",
   "gone": "Every mono system that night behaved identically — that is a clue, not a coincidence."
  },
  {
@@ -102,7 +102,7 @@
  {
   "id": "02-18",
   "file": "src/screens/lab/mixing/pagesAdvD.tsx",
-  "has": "Two parts boosted in the same band, with the percussion turned up on top, is a pileup — undo the stacked boosts and lower the percussion; brightness returns as clarity instead of pain.",
+  "has": "Here two parts are boosted in the same band, and the percussion is turned up on top of them. Undo the stacked boosts and lower the percussion. The mix is still bright, but clear instead of painful.",
   "gone": "Three parts each “given presence” is a pileup — undo the stacked boosts; brightness returns as clarity instead of pain."
  },
  {
@@ -2506,7 +2506,7 @@
  {
   "id": "11-129",
   "file": "src/screens/lab/miking/lessons/f15Machinery/pages.tsx",
-  "has": "lockout (shutting off the power, then locking and tagging it off) is for authorized people — never improvised.",
+  "has": "Lockout (shutting off the power, then locking and tagging it off) is for authorized people only, and it is never improvised.",
   "gone": "lockout is for authorized people — never improvised."
  },
  {
@@ -3215,13 +3215,13 @@
  {
   "id": "15-4",
   "file": "src/screens/lab/patchbay/pagesC.tsx",
-  "has": "Each one misreads a pair’s wiring or the direction of a patch. Diagnose them like the engineer on shift.",
+  "has": "In each one, someone got a pair’s wiring or the direction of a patch wrong. Diagnose them like the engineer on shift.",
   "gone": "Each one is a configuration misunderstanding — diagnose them like the engineer on shift."
  },
  {
   "id": "15-5",
   "file": "src/screens/lab/patchbay/pagesD.tsx",
-  "has": "• Turn phantom power OFF (and the channel down), then wait a few seconds for it to drain, before patching or unpatching mic-level points. Check whether it’s a ribbon mic: some ribbons can be damaged.",
+  "has": "• Turn phantom power OFF (and the channel down), then wait a few seconds for it to drain, before patching or unpatching mic-level points. Check whether the mic is a ribbon mic: phantom power can damage some ribbon mics.",
   "gone": "• Turn phantom power OFF (and the channel down) before patching or unpatching mic-level points, and check whether it’s a ribbon mic: some ribbons can be damaged."
  },
  {

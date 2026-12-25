@@ -5,6 +5,7 @@
  *   12  On a site-sized drawing a small read-only box shows the chosen mic's
  *       own body, so TYPE can be seen.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -53,9 +54,9 @@ describe('decision 11: the dish is drawn and named honestly', () => {
   });
 
   it('the words under the dish say the pickup changes with frequency, not a pattern', () => {
-    assert.match(mic, /isDishType\(m\)\s*\? 'Pattern: none fixed — the dish narrows as the frequency rises'/);
+    assert.match(mic, /isDishType\(m\)\s*\? 'Pattern: none fixed — the dish’s pickup narrows as the frequency rises'/);
     assert.match(mic, /isDishType\(t\) \? 'changes with frequency' : 'not drawn'/);
-    assert.match(mic, /A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn\./);
+    assert.match(mic, /A dish’s pickup narrows as the frequency rises, so it has no single shape and no lobe is drawn\./);
   });
 
   it('the stage draws the sports dish at its pose through the art, so it frames and pinches with the scene', () => {

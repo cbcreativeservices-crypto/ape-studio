@@ -198,7 +198,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         choices: [
           {
             id: 'b_hold',
-            text: 'Hold: keep people away, tell the decision-maker, and have an authorized person isolate it by the proper means when that can be done without exposure',
+            text: 'Hold: keep people away, tell the decision-maker, and have an authorized person isolate the power by the proper means when that can be done safely',
             why: 'Right. When power gear is wet, hold work and keep people away. Isolation is for authorized people, and only when conditions allow.',
           },
           {
@@ -283,7 +283,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
         },
         {
           id: 'b_call',
-          text: 'Call emergency services, start rapid cooling and follow the dispatcher',
+          text: 'Call emergency services, start rapid cooling and follow the dispatcher’s instructions',
           why: 'Right. Suspected heat stroke is an emergency. Cooling starts while help is on the way.',
         },
         {
@@ -322,7 +322,7 @@ export const SAFETY_LESSON_12: SafetyLessonDef = {
       choices: [
         {
           id: 'a_five',
-          text: 'In five minutes, because 25 minutes of the 30-minute wait have already passed without any lightning, which is close enough',
+          text: 'In five minutes, because 25 minutes of the 30-minute wait have already passed, and one more rumble does not change that',
           why: 'The new thunder resets the count.',
         },
         {

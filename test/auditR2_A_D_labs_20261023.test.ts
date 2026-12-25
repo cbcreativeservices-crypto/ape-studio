@@ -8,6 +8,7 @@
  * CRLF normalised.
  *
  * wording updated 2026-12-24, text audit
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -43,7 +44,7 @@ const CASES: { file: string; now: string; gone: string }[] = [
   { file: "src/screens/lab/cable/data/connectors.recognition.ts", now: "put can damage a DMX port, and DMX data sent into a mic input can put a loud, harsh buzz through the speakers. Keep phantom off, keep the channel down, and confirm wh", gone: "put can damage a DMX port. Keep phantom off and confirm wh" },
   { file: "src/screens/lab/cable/data/lesson04.ts", now: "Many amplifiers and cabinets use TS jacks for the speaker link — most guitar and bass amps still do — so both cables turn up in the field.'", gone: "Older amplifiers and loudspeakers used TS jacks for speaker connections, so both cables exist in the field.'" },
   { file: "src/screens/lab/cable/data/lesson06.ts", now: "builds a crossover cable. Modern auto-sensing equipment may tolerate it, but unless the cable is marked as a crossover, its mismatched ends will confuse later t", gone: "builds a crossover cable, which modern auto-sensing equipment may tolerate but which is a mislabeled, inconsistent t" },
-  { file: "src/screens/lab/cable/data/lesson06.ts", now: "low-power LED light, but other fiber systems can carry laser light you cannot see. So keep the same safe habit on every fiber.',", gone: "low-power LED light, but the same check performed on other fiber systems would aim invisible laser light at your eye; the technique, like the no-staring habit, must not distinguish.'," },
+  { file: "src/screens/lab/cable/data/lesson06.ts", now: "low-power LED light, but other fiber systems can carry laser light you cannot see. So use this glow check only on TOSLINK audio cables, and never look into the end of any fiber.',", gone: "low-power LED light, but the same check performed on other fiber systems would aim invisible laser light at your eye; the technique, like the no-staring habit, must not distinguish.'," },
   { file: "src/screens/lab/cable/data/lesson07.ts", now: "'Hum is solved with isolation transformers, balanced lines and proper grounding practice — such as powering the whole system from one source — never by d", gone: "'Hum is solved on the signal side — isolation transformers and proper grounding practice — never by d" },
   { file: "src/screens/lab/cableinstall/data/rules.ts", now: "he cable\\'s rated tension. If it binds, stop and find the snag instead of yanking it through.',", gone: "he cable\\'s rated tension; never yank through resistance.'," },
   { file: "src/screens/lab/cableinstall/data/rules.ts", now: "studentText: 'Pull on the cable itself, or on a pulling grip made for the job — not on its connector.',", gone: "studentText: 'Never pull a cable by its connector. Pull on the cable itself, or on a pulling grip made for the job.'," },

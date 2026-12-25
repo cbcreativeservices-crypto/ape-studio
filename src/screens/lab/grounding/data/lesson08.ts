@@ -101,7 +101,7 @@ export const LESSON_08: LessonDef = {
         },
         {
           id: 'b_checked',
-          text: 'The electrical installation has been checked; a silent system passes',
+          text: 'The electrical installation must be in good order, since the system is silent',
           why: 'Quiet operation is not proof of anything about the electrical installation. Only a qualified check can tell you that.',
         },
         {

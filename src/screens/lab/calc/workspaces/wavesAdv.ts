@@ -10,7 +10,7 @@ const n = (v: number | number[]) => (typeof v === 'number' ? v : v[0] ?? NaN);
 
 const ALIGN: Workspace = {
   id: 'align',
-  name: 'Analog Alignment',
+  name: 'Time Alignment',
   tagline: 'Time-align sources: offset ↔︎ delay ↔︎ phase',
   section: 'waves',
   reportPrefix: 'ALIGN',

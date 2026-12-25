@@ -121,7 +121,7 @@ export const LESSON_04: LessonDef = {
         },
         {
           id: 'b_keep',
-          text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until after the show is over and all of the gear is packed away',
+          text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until the show is over and all of the gear is packed away',
           why: 'A damaged ground pin is a power-safety defect whatever the buzz is doing. Take the cord out of service.',
         },
         {

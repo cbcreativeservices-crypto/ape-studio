@@ -19,6 +19,7 @@
  *      on another lab ("In Compression you saw ...").
  * The other Gate tests pin today's words too; this file says why these lines read as they do.
  */
+// wording updated 2026-12-25, owner "Approve all"
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
@@ -102,7 +103,8 @@ describe('2. a word that compares or continues has its reference (rulebook 71)',
   });
   it('LEARN page: nothing is "left" after it was said to be stopped', () => {
     // Was: "How hold stops chatter ..., and how a slower release softens the chatter that is left."
-    assert.match(GATE_SCREEN_GUIDES.learn.teaches.join(' '), /How hold stops chatter when the level moves around the threshold, and why a slower release only makes each close gentler\./);
+    // Last words changed from "makes each close gentler": owner 2026-12-25, "Approve all".
+    assert.match(GATE_SCREEN_GUIDES.learn.teaches.join(' '), /How hold stops chatter when the level moves around the threshold, and why a slower release only makes the gate close more gently\./);
   });
   it('the tour: "too" is not used in two meanings in one sentence, and the sentence has its subject', () => {
     // Was: "Set too low, the quiet part gets through too. Set too high, the note is cut off."
@@ -132,14 +134,16 @@ describe('3. a line read on its own leans on nothing outside it', () => {
   it('one name for one thing: sound (not signal) in the CHECK options, bleed (not leakage), HOLD and RLS (not "a minimum open time, a gentler close")', () => {
     for (const q of PRACTICE_LAB_CHECKS.gate) for (const o of q.options) assert.doesNotMatch(o, /\bsignal\b/i, o);
     for (const t of strings(GATE_SCREEN_GUIDES)) assert.doesNotMatch(t, /leakage/i, t);
-    assert.match(lesson.commonMistakes[2], /HOLD or hysteresis stops it; a slower RLS only makes each close gentler\.$/);
+    // owner 2026-12-25, "Approve all": "makes the gate close more gently" (was "makes each close gentler").
+    assert.match(lesson.commonMistakes[2], /HOLD or hysteresis stops it; a slower RLS only makes the gate close more gently\.$/);
   });
   it('a quiz does not call a "fix" what its own explanation says does not stop the chatter', () => {
-    // Owner ruling 2026-12-10: HOLD stops chatter; a longer RELEASE only makes each close gentler.
+    // Owner ruling 2026-12-10: HOLD stops chatter; a longer RELEASE only makes the gate close more gently
+    // (last words: owner 2026-12-25, "Approve all").
     const q = PRACTICE_LAB_CHECKS.gate.find((x) => x.id === 'chatter')!;
     assert.match(q.prompt, /\(chatter\)\. What stops it\?$/);
     assert.equal(q.correct, 'Add a HOLD longer than the wobbles');
-    assert.match(q.explanation, /A longer release does not stop the flicker; it only makes each close gentler\./);
+    assert.match(q.explanation, /A longer release does not stop the flicker; it only makes the gate close more gently\./);
     assert.match(GATE_CFG, /on a fading note: chatter\. What stops it\?/);
     assert.doesNotMatch(GATE_CFG, /What fixes it\?/);
   });

@@ -38,7 +38,7 @@ export const COPY = {
   // from marketingLine so the landing screen's copy is untouched.
   upgradeSheetBody:
     'Continue using the glossary for free, or unlock the complete Academy experience.\n\n' +
-    'Gain access to guided learning, common mistakes, pro audio advanced learning labs, progress tracking, achievements, certificates, and verified completion records.',
+    'Get guided learning, the Common Mistakes notes, advanced pro audio labs, progress tracking, achievements, certificates, and verified completion records.',
   /*
    * ── LANDING + PAYWALL REDESIGN (owner decisions 2026-10-22, H1–H11 + H-A/H-E;
    *    docs: Downloads/2026-10-22_LANDING_PAYWALL_DESIGN_REVIEW.md §7 and

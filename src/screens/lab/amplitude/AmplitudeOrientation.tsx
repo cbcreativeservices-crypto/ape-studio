@@ -77,7 +77,7 @@ const LOUD_RED = LOUDNESS_STOPS[0].color;
 
 export const AMP_ORIENT_TITLE = 'UNDERSTANDING LEVEL & AMPLITUDE';
 /** Second title — same size/colour/emphasis as the main title (owner 2026-08-12). */
-export const AMP_ORIENT_TITLE2 = 'THE ACADEMY GLOBAL METHODOLOGY';
+export const AMP_ORIENT_TITLE2 = 'THE ACADEMY COLOR SCALE';
 export const AMP_ORIENT_SUBTITLE = 'Different displays. Same visual language.';
 
 /** Core explanation — the page's paragraph text (once also Foundations' START HERE step). */

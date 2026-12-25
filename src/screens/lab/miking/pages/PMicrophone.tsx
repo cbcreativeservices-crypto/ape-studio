@@ -90,7 +90,7 @@ export function plainLines(m: MicType, words: Pick<FamilyWords, 'mountStand' | '
                 : p === 'omni'
                   ? 'Pattern: omni — hears every side about equally'
                   : isDishType(m)
-                    ? 'Pattern: none fixed — the dish narrows as the frequency rises'
+                    ? 'Pattern: none fixed — the dish’s pickup narrows as the frequency rises'
                     : 'Pattern: open cardioid — not drawn here') + switchable,
   };
 }
@@ -204,7 +204,7 @@ export function PMicrophone({ lesson, answers, onAnswered }: PageProps) {
             )
           ) : null}
           {!isModelled(pat) ? (
-            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface. The plate’s pickup is not the pattern of a mic in open air, so no lobe is drawn.' : isDishType(t) ? 'A dish narrows as the frequency rises, so it has no one shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
+            <Note>{t.mount === 'surface' ? 'A boundary plate hears only the space above its surface; this one is a half-cardioid, so turn its front toward the sound source and keep the source within about 60° up from the surface. The plate’s pickup is not the pattern of a mic in open air, so no lobe is drawn.' : isDishType(t) ? 'A dish’s pickup narrows as the frequency rises, so it has no single shape and no lobe is drawn.' : 'An “open cardioid” has no simple shape to draw, so no lobe is drawn. The textbook patterns are offered for comparison.'}</Note>
           ) : null}
         </>
       ),

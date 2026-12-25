@@ -12,6 +12,7 @@
  *                 adapter at the stage box (XLR-to-jack lead from MASTER OUT).
  */
 // wording updated 2026-12-24, text audit
+// wording updated 2026-12-25, owner "Approve all"
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -69,7 +70,8 @@ describe('DJ-R3-PHONES — the model', () => {
   it('the "two outputs joined" move and its wording are gone; the new wording is the owner-approved line', () => {
     const t = wrongJob('bth.trsL', 'mix.phones')!;
     // DJ-R4-PHONES (owner 2026-10-21, "model it realistically"): the line now says why it sounds thin — the balanced input subtracts the two sides
-    assert.equal(t, 'It fits, and it plays — but thin and hollow. The headphone jack is stereo: left on the tip, right on the ring. The monitor’s balanced input subtracts one from the other, so it plays left minus right. Anything in the middle (kick, bass, vocal) cancels out. Only the sides are left, and a mono track goes almost silent. It also follows your headphone cue and the PHONES knob, not BOOTH. Booth monitors belong on BOOTH OUT.');
+    // owner 2026-12-25, "Approve all": was "Only the sides are left, and a mono track goes almost silent."
+    assert.equal(t, 'It fits, and it plays — but thin and hollow. The headphone jack is stereo: left on the tip, right on the ring. The monitor’s balanced input subtracts one from the other, so it plays left minus right. Anything in the middle (kick, bass, vocal) cancels out. Only sounds that differ between left and right remain, and a mono track goes almost silent. It also follows your headphone cue and the PHONES knob, not BOOTH. Booth monitors belong on BOOTH OUT.');
     assert.equal(wrongJob('bth.trsR', 'mix.phones'), t);
     for (const f of ['model/djModel.ts', 'trays.tsx', 'art/SystemMap.tsx', 'geometry/mapGeometry.ts', 'geometry/dressGeometry.ts']) {
       assert.doesNotMatch(read(DJ + f), /joined two outputs|other end is in BOOTH OUT/, f);

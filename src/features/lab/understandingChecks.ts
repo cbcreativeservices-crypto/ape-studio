@@ -139,7 +139,7 @@ const GATE: readonly Q[] = [
     correct: 'Add a HOLD longer than the wobbles',
     // Lab fix round 2026-11-14 (F7 via the coordinator): the old text stated Q4's answer word for word
     // ("HOLD keeps the gate open for a minimum time"); this keeps the idea without naming it.
-    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker; it only makes each close gentler.',
+    explanation: 'Chatter is the gate flickering open and shut while the level wobbles around the threshold. A HOLD longer than the wobbles keeps the gate open through them. A longer release does not stop the flicker; it only makes the gate close more gently.',
     // Lab fix round 2026-11-14 (S2): why each wrong option is not right — never the answer.
     why: {
       'Shorten the RELEASE as far as it goes': 'With a faster release, the gate closes further on every wobble, so the flicker gets worse. Try PINK NOISE, THRESH −30 dB, HOLD 0 ms and RLS 20 ms FAST.',

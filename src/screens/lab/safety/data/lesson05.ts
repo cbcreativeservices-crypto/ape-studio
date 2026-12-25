@@ -174,7 +174,7 @@ export const SAFETY_LESSON_05: SafetyLessonDef = {
           },
           {
             id: 'b_two_lift',
-            text: 'Two people lift it straight across the room, resting whenever they need to',
+            text: 'Have two people carry it straight across the room, resting whenever they need to',
             why: 'A load this heavy with no suitable aid needs a proper plan, not a long two-person carry.',
           },
         ],

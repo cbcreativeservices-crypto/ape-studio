@@ -118,7 +118,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           },
           {
             id: 'b_reject',
-            text: 'Reject it: a reroute cannot newly obstruct an exit, so use the wall route',
+            text: 'Reject it: a new route must not block an exit, so use the wall route',
             why: 'Right. After every change, recheck the exits and the accessible route.',
           },
           {
@@ -248,7 +248,7 @@ export const SAFETY_LESSON_06: SafetyLessonDef = {
           },
           {
             id: 'c_tell_usher',
-            text: 'Ask an usher to stand by the stands and move them if needed',
+            text: 'Ask an usher to wait next to the mic stands and move them if needed',
             why: 'Someone guarding an obstruction does not make the exit usable. Clear it.',
           },
         ],

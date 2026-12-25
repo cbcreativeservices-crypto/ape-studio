@@ -5,6 +5,7 @@
  * Owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan). Each block
  * would have failed before its change.
  * wording updated 2026-12-24, text audit
+ * wording updated 2026-12-25, owner "Approve all"
  */
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -276,9 +277,9 @@ describe('Amplifier Principles', () => {
     assert.match(scroll, /<LearnMore title=\{AMP_FINAL_CHECK_TITLE\}>\s*<LabUnderstandingBlock labId="amp" labTitle="Amp Lab" \/>\s*<\/LearnMore>/);
     assert.equal((scroll.match(/<LabUnderstandingBlock/g) ?? []).length, 1, 'never open on the home');
   });
-  it('AMPL-05: the home opens on the steer-and-pay line', () => {
+  it('AMPL-05: the home opens on the line that says the supply gives the energy and the signal controls it', () => {
     const s = code(`${AMP}AmpLabHomeScreen.tsx`);
-    assert.match(s, /export const AMP_HOME_LINE =\s*'The power supply pays, your signal steers\./);
+    assert.match(s, /export const AMP_HOME_LINE =\s*'The power supply provides the energy, and your signal controls it\./);
     assert.doesNotMatch(s, /One question runs through every module/);
     assert.ok(s.indexOf('{AMP_HOME_LINE}') < s.indexOf('styles.resumeBtn'), 'above START');
   });

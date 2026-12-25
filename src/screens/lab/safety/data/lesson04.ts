@@ -222,12 +222,12 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           },
           {
             id: 'c_scissors_twist',
-            text: 'Scissors, twisting the tie until it snaps and falls away from the bundle',
+            text: 'Use the scissors to twist the tie until it snaps and falls away from the bundle',
             why: 'Twisting with the wrong tool can make the piece fly unpredictably and leave a sharp edge.',
           },
           {
             id: 'b_flush',
-            text: 'Flush cutter, eye protection on, the cut aimed away from the crew member, and the clipped end picked up',
+            text: 'Put on eye protection, use the flush cutter, aim the cut away from the crew member, and pick up the clipped end',
             why: 'Right. The right tool leaves a flatter, less sharp end. Eye protection guards your eyes from the flying piece, and the cut points away from people.',
           },
         ],
@@ -270,7 +270,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         },
         {
           id: 'b_last',
-          text: 'Last: after removing, substituting, guarding and organizing around the hazard',
+          text: 'Last: after removing or replacing the hazard, guarding it, and planning the work around it',
           why: 'Right. PPE is the final layer and never makes an uncontrolled major hazard acceptable.',
         },
         {

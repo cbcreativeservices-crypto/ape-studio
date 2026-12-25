@@ -120,7 +120,7 @@ function PageImaging({ ctx }: { ctx: PageCtx }) {
         correct={1}
         explain="Mono plays only the mid. Whatever a widener pushes into the side channel is heard only in stereo, so it disappears when the mix is folded to mono."
         wrong={[
-          'A perfectly healthy mono system would swallow them too — that is a clue, not a coincidence.',
+          'A perfectly healthy mono system would swallow them too. The cause is in the mix, not in the club.',
           undefined,
           'Mono can play pads just fine. Ask WHERE the widener put the sound of the pads.',
           'Reverb adds space, but it does not help in mono. Reverb in the side channel disappears too.',

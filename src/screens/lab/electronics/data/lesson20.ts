@@ -57,7 +57,7 @@ export const LESSON_20: ElectronicsLessonDef = {
   purpose:
     'You’ll see how a technician moves from a symptom to a proven cause: a hazard check first, then readings that rule possible causes in or out, one repair, and a retest.',
   points: [
-    'Check for hazards before anything else. A burning smell, smoke, heat, a scorch mark or damage means stop, secure and report: the unit goes to a qualified technician. Then confirm the symptom yourself.',
+    'Check for hazards before anything else. A burning smell, smoke, heat, a scorch mark or damage means stop work, label the unit out of service, report it and hand it to a qualified technician. Then confirm the symptom yourself.',
     'Check the simple things first: the settings, the cables and the power switch. Then look before you measure: loose parts, cracked solder, damage. Get the schematic, and write down what each test point SHOULD read before you take a single reading.',
     'Start in the middle of the signal path. A good reading there means the signal is lost after that point; a bad reading means it is lost before that point. Each reading rules causes in or out and halves the search again.',
     'When two causes fit the same reading, take a second reading that tells them apart before you decide. Change one thing at a time, with the supply off, then retest and write down what you found and what you did.',
@@ -303,7 +303,7 @@ export const LESSON_20: ElectronicsLessonDef = {
       anchor: ['ew.20.symptom', 'ew.20.e20_hazard_check'],
       do: 'Read JOB 1’s symptom in the box under the display. Then scroll the page down to the HAZARD CHECK card and pick the answer that fits JOB 1.',
       notice: 'JOB 1’s symptom names no smell, heat or damage, so the work goes on, with the supply off for any change. The bench is open for readings.',
-      why: 'Hazards come before troubleshooting. A burning smell, smoke, heat or a scorch mark would mean stop, secure and report.',
+      why: 'Hazards come before troubleshooting. A burning smell, smoke, heat or a scorch mark would mean stop work, label the unit out of service, report it and hand it to a qualified technician.',
       target: { control: 'state', value: 'e20_go_on' },
       showMe: false,
     },

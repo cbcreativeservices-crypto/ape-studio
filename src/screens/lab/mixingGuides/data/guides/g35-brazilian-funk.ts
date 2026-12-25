@@ -324,8 +324,8 @@ export const GUIDE: MixingGuide = {
     "Cidinho & Doca, “Rap da Felicidade”, 1994",
     "Bonde do Tigrão, “Cerol na Mão”, 2001",
     "MC Fioti, “Bum Bum Tam Tam”, 2017",
+    "Anitta, MC Zaac & Maejor feat. Tropkillaz & DJ Yuri Martins, “Vai Malandra”, 2017",
     "Kevin O Chris, “Ela É do Tipo”, 2018",
-    "Anitta, “Envolver”, 2021",
     "DJ K, “Pânico no Submundo” (album), 2023"
   ],
   "empty": []

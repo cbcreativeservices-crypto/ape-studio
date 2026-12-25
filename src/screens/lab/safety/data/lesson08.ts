@@ -142,7 +142,7 @@ export const SAFETY_LESSON_08: SafetyLessonDef = {
         choices: [
           {
             id: 'b_side',
-            text: 'Help from the side of the case, out of its downhill path, with one person calling',
+            text: 'Help from the side, out of the case’s downhill path, with one person calling the moves',
             why: 'Right. Stay to the side, never below, and keep the team coordinated.',
           },
           {

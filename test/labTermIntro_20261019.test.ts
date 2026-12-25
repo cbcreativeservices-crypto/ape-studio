@@ -1,5 +1,6 @@
 /**
  * Lab first-open glossary popup (owner 2026-10-19) — receipts.
+ * wording updated 2026-12-25, owner "Approve all"
  *
  * "When a lab is opened for the first time, I want a popup to appear first
  * with the lab's title and the plain english definition underneath it …
@@ -226,7 +227,7 @@ describe('2. the right term — and the right meaning — per lab', () => {
     // owner 2026-11-15: "build waves 1 thru 3" (D62 adoption plan, items EQ-06 and LIM-01): the Equalizer
     // and Limiter cards are the labs' own one- or two-sentence words; the EQ Lab home keeps the row verbatim.
     assert.equal(wired('EqLabHome')?.plainEnglish, 'An equalizer boosts or cuts chosen frequencies. It shapes the tone of a sound.');
-    assert.equal(wired('EqLab')?.plainEnglish, 'An equalizer is the tone knobs of audio, like bass, middle and treble. In this lab you control one of those knobs, and you choose where it works.');
+    assert.equal(wired('EqLab')?.plainEnglish, 'An equalizer works like the bass, middle and treble knobs on a stereo. In this lab you control one of those knobs, and you choose which frequencies it works on.');
     assert.equal(wired('LimiterLab')?.plainEnglish, 'A limiter is a ceiling for loudness. Peaks that reach the line you set are pulled back down to it.');
     assert.match(wired('ModularLab')?.plainEnglish ?? '', /Most hardware modulars have no fixed wiring and do not save your patch, and many players like it that way\.$/);
     for (const e of Object.values(L.LAB_TERM_ENTRIES)) {
@@ -244,7 +245,7 @@ describe('2. the right term — and the right meaning — per lab', () => {
     assert.equal(c?.glossaryId, '037a431c-1b1a-418f-b6c1-51e0cea14a9b');
     assert.equal(
       c?.plainEnglish,
-      'A compressor is an automatic hand on the volume knob. When a sound gets too loud, it turns it down a little.',
+      'A compressor is an automatic hand on the volume knob. When a sound gets too loud, the compressor turns it down a little.',
     );
   });
   it('miking is the ACTION: every miking lab, the Speech & Voice lab and the Voice & Ensemble tile define "miking"', () => {

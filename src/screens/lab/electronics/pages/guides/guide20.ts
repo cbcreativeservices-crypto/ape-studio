@@ -158,7 +158,7 @@ export const GUIDE_20: EwGuide = {
       'After the repair, the readings marked CHECK AGAIN go into the record as the retest.',
     ],
     teaches: [
-      'Hazards first: a burning smell, smoke, heat or a scorch mark means stop, secure and report.',
+      'Hazards first: a burning smell, smoke, heat or a scorch mark means stop work, label the unit out of service, report it and hand it to a qualified technician.',
       'Start in the middle of the signal path: each reading rules causes in or out.',
       'A diagnosis rests on logged readings; one part is changed with the supply off, then the unit is retested.',
     ],

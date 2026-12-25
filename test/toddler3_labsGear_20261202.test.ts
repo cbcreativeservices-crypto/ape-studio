@@ -1,9 +1,10 @@
 /**
  * Rulings round (owner 2026-12-02) — area labsGear. One pin per ruling.
  *  1. Production preview save: session only, with a line saying so (H1, D57).
- *  2. Room Design LOAD asks first (H2), exactly as drafted.
+ *  2. Room Design LOAD asks first (H2), as drafted; "Save your current design first" is owner 2026-12-25, "Approve all".
  *  3. Connector Select end screen: "Bust all 9 myths" (matches the page pill).
  */
+// wording updated 2026-12-25, owner "Approve all"
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
@@ -93,7 +94,7 @@ test('R2 · Room Design LOAD asks before replacing the design on screen', () => 
   const src = read('src/screens/lab/roomdesign/modules/modReview.tsx');
   assert.ok(
     src.includes(
-      '<TrayButton label="LOAD" tint="dim" onPress={() => confirmDialog(\'Load saved design?\', `Replace the design on screen with "${d.name}". Save this one first if you want to keep it.`, \'LOAD\', () => loadSaved(d.id))} />',
+      '<TrayButton label="LOAD" tint="dim" onPress={() => confirmDialog(\'Load saved design?\', `Replace the design on screen with "${d.name}". Save your current design first if you want to keep it.`, \'LOAD\', () => loadSaved(d.id))} />',
     ),
   );
   assert.ok(!src.includes('onPress={() => loadSaved(d.id)}'), 'no one-tap LOAD left');

@@ -134,7 +134,7 @@ const scenarios: MikingScenario[] = [
     prompt: 'A contact sensor would help on a running industrial machine. What do you do?',
     options: ['Leave it to authorized people', 'Fit it yourself while it runs', 'Hold it on by hand for a take'],
     correct: 'Leave it to authorized people',
-    explain: 'You do not place a sensor on, open, service or modify an operating machine yourself. Access that counts as servicing falls under the employer’s hazardous-energy procedure, done by authorized people.',
+    explain: 'Never open, service or modify an operating machine yourself, and never place a sensor on one. If getting access to the machine counts as servicing it, the employer’s hazardous-energy procedure (shutting off the machine’s power, then locking and tagging it off) applies, and only authorized people may do that work.',
     why: {
       'Fit it yourself while it runs': 'Not by you: isolation and installation are for authorized people.',
       'Hold it on by hand for a take': 'Never by hand on a running device, guarded or not.',

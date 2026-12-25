@@ -37,7 +37,7 @@ export function calcLimitReachedBody(limit: number, r: CalcAllowanceReader): str
 
 /** The last credit of the week was just spent (the answer is shown). */
 export function calcLastOneBody(limit: number, r: CalcAllowanceReader): string {
-  return withTail(`That was your last free calculation this week (${limit} of ${limit}). It resets one week after your first one.`, r);
+  return withTail(`That was your last free calculation this week (${limit} of ${limit}). Your free calculations reset one week after your first one.`, r);
 }
 
 /** The halfway notice, strictly before the last credit. */

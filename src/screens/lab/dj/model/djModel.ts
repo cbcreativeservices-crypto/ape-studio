@@ -509,7 +509,7 @@ export function plugCorrect(b: Booth, p: PlugId): boolean {
 export function wrongJob(p: PlugId, jack: JackId | null): string | null {
   if (!jack) return null;
   if (PHONES_MONITOR[p] && jack === 'mix.phones') {
-    return 'It fits, and it plays — but thin and hollow. The headphone jack is stereo: left on the tip, right on the ring. The monitor’s balanced input subtracts one from the other, so it plays left minus right. Anything in the middle (kick, bass, vocal) cancels out. Only the sides are left, and a mono track goes almost silent. It also follows your headphone cue and the PHONES knob, not BOOTH. Booth monitors belong on BOOTH OUT.';
+    return 'It fits, and it plays — but thin and hollow. The headphone jack is stereo: left on the tip, right on the ring. The monitor’s balanced input subtracts one from the other, so it plays left minus right. Anything in the middle (kick, bass, vocal) cancels out. Only sounds that differ between left and right remain, and a mono track goes almost silent. It also follows your headphone cue and the PHONES knob, not BOOTH. Booth monitors belong on BOOTH OUT.';
   }
   if (p === 'phones' && jack.endsWith('.in')) {
     return 'It fits — but headphones are a listening device, not a source: nothing plays. The headphones belong in the mixer’s PHONES jack.';

@@ -18,6 +18,9 @@
  *   • the Miking display is taller where the window allows (owner answer A);
  *   • the piano's long dynamic under the short-stick lid keeps its ~15 cm
  *     start (owner answer B): the mic is tilted clear, not moved closer.
+ *
+ * wording updated 2026-12-25, owner "Approve all": the seven broadcast voice
+ * lessons (B01-B07) say "Meet the voice"; every other lesson says "Meet it".
  */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
@@ -40,6 +43,8 @@ import { GLASS_MAX, GLASS_MIN, mikingGlassHeight } from '../src/screens/lab/miki
 const ROOT = process.cwd();
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8').replace(/\r\n/g, '\n');
 const ALL: Lesson[] = LESSONS.map((m) => lessonById(m.id)!);
+// MEET IT's title on the broadcast voice lessons (owner 2026-12-25, "Approve all").
+const VOICE_LESSONS = new Set(['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07']);
 
 describe('the eight-page journey', () => {
   it('eight pages, MEET IT and STARTING SETUPS first, no "setting" / "instrument" / "sound" page', () => {
@@ -56,7 +61,7 @@ describe('the eight-page journey', () => {
       assert.deepEqual(validateLesson(lesson, MIC_TYPES), []);
       const meet = pageOf(lesson, 'meet');
       const setups = pageOf(lesson, 'setups');
-      assert.equal(meet.title, 'Meet it — where the sound comes from');
+      assert.equal(meet.title, VOICE_LESSONS.has(lesson.id) ? 'Meet the voice — where the sound comes from' : 'Meet it — where the sound comes from');
       // Page 2's title is the lesson group's (owner 2026-11-08).
       assert.equal(setups.title, setupsTitle(lesson.id));
       assert.notEqual(setups.title, 'Starting setups');

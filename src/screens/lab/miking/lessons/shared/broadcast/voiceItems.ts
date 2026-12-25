@@ -54,7 +54,7 @@ export const hollowVoiceSymptom = (id: string): Symptom => ({
 export function personMeet(pages: LessonPages, who: string): PageContent {
   const scenarios = [...(pages.instrument?.credit.scenarios ?? []), ...(pages.sound?.credit.scenarios ?? [])];
   return {
-    title: 'Meet it — where the sound comes from',
+    title: 'Meet the voice — where the sound comes from',
     goal: `Meet ${who} in brief — who speaks and what is around them — and see where the voice leaves, because a mic can hear the voice best there.`,
     credit: {
       scenarios,

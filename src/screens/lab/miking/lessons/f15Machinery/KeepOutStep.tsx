@@ -137,7 +137,7 @@ export function useKeepOutStep({ words, onDone }: { words: KeepOutWords; onDone:
       : 'An industrial machine behind its guard, its interlocked door shut, its disconnect switch off with a lockout padlock and tag. No mic and no sensor are placed: a no-go example.';
   const verdict =
     device === 'machine'
-      ? 'A no-go example. Guards and interlocks stay in place; you never place a sensor on, open, service or modify an operating machine. Access that counts as servicing falls under the employer’s hazardous-energy procedure — lockout is for authorized people, never improvised.'
+      ? 'A no-go example. Guards and interlocks stay in place; you never place a sensor on, open, service or modify an operating machine. If getting access to the machine counts as servicing it, the employer’s hazardous-energy procedure applies. Lockout is for authorized people only, and it is never improvised.'
       : hit === 'zone'
         ? 'Inside the exclusion zone: no mic, no stand, no cable, no hand while the fan runs — and never reach through the guard for a “cleaner” take. If a position cannot be reached from outside, leave it out.'
         : hit === 'airflow'

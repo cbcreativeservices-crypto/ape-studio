@@ -169,7 +169,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
     ],
     correctId: 'b_redistribute',
-    rationale: 'A known 18.7 A draw overloads a 15 A branch, so the combination is not powered on, and loads move only to verified capacity.',
+    rationale: 'A known 18.7 A draw overloads a 15 A branch, so the combination is not powered on, and loads move only to circuits verified to have room for them.',
     lessonRef: 'l03_distribution',
   },
 
@@ -305,7 +305,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       {
         id: 'd_unplug',
         text: 'Pull the speaker’s plug out of the wet extension cord to cut the power, then check on them. You are not touching them or the stand, so pulling the plug with a bare hand cannot hurt you',
-        why: 'Reaching into wet, live gear right beside the person can put you in the current path. Power must be isolated at its source by an authorized person, not by grabbing connections at the scene.',
+        why: 'Reaching into wet, live gear right beside the person can put you in the path of the electric current. Power must be isolated at its source by an authorized person, not by grabbing connections at the scene.',
       },
     ],
     correctId: 'c_call',
@@ -354,7 +354,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_tape',
-        text: 'Wrap electrical tape around the split so no copper shows, and keep going until the show is over tonight. Tape rated for electrical work seals the jacket as well as new, so the cord can stay in service after the show as well',
+        text: 'Wrap electrical tape around the split so no copper shows, and keep going until the show is over tonight. Tape rated for electrical work makes the jacket as good as new, so the cord can stay in service after the show too',
         why: 'Tape does not restore crushed insulation or the damaged wires inside. The cord can still shock someone or overheat and start a fire.',
       },
       {
@@ -424,17 +424,17 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_more_gain',
-        text: 'Turn up the preamp gain. Condenser mics are just quiet, and this one needs more gain than most. A crackle at high gain is normal for this kind of mic and goes away once the band starts playing over it',
+        text: 'Turn up the preamp gain. Condenser mics are just quiet, and this one needs more gain than most. Some hiss at high gain is normal for this kind of mic, and no one will notice it once the band starts playing',
         why: 'The mic is not quiet; it has no power. Phantom power returns through pin 1, so with pin 1 open the mic gets nothing, and more gain only adds noise.',
       },
       {
         id: 'b_known_good',
-        text: 'Mute the channel, switch phantom off as the manuals say, swap in a known-good XLR cable, set the faulty one aside labeled, then turn phantom back on in the order the mixer’s and the mic’s manuals give',
+        text: 'Mute the channel, switch phantom off as the manuals say, swap in a known-good XLR cable, label the faulty one and set it aside, then turn phantom back on in the order the mixer’s and the mic’s manuals give',
         why: 'Right. Phantom power needs its return through pin 1. A known-good cable restores that path, and following the manufacturer’s order protects ears and gear.',
       },
       {
         id: 'c_line_adapter',
-        text: 'Use an XLR-to-TRS adapter and plug the mic into a line input instead, which does not need phantom power. A line input has less noise, so the crackle should stop there too, with the same cable',
+        text: 'Use an XLR-to-TRS adapter and plug the mic into a line input instead, which does not need phantom power. A line input has less noise, so the mic should come through clearly there, even with the same cable',
         why: 'A line input does not supply phantom power, and an adapter does not fix the open pin 1. The mic still gets no power.',
       },
     ],

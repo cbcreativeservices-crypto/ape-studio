@@ -1,6 +1,7 @@
 /**
  * The calculators' guest allowance (owner 2026-11-23, from an iPhone
  * screenshot of "Exposure & Allowable Time" opened while not signed in):
+ * wording updated 2026-12-25, owner "Approve all"
  *
  *   "in the calculator the guest user does get an allowance per week of use"
  *
@@ -312,9 +313,9 @@ describe('the allowance words', () => {
   const free = { guest: false, upsell: true };
   const guest = { guest: true, upsell: true };
 
-  it('a free account reads exactly what it read before', () => {
+  it('a free account reads the same allowance lines, word for word', () => {
     assert.equal(copy.calcLimitReachedBody(5, free), 'You’ve used all 5 free calculations for this week. They reset one week after your first one. Academy membership removes the limit.');
-    assert.equal(copy.calcLastOneBody(5, free), 'That was your last free calculation this week (5 of 5). It resets one week after your first one. Academy membership removes the limit.');
+    assert.equal(copy.calcLastOneBody(5, free), 'That was your last free calculation this week (5 of 5). Your free calculations reset one week after your first one. Academy membership removes the limit.');
     assert.equal(copy.calcHalfwayBody(3, 5, free), 'That’s 3 of 5 free calculations this week. After 5 you’ll wait for the weekly reset, or Academy membership removes the limit.');
     assert.equal(copy.calcAllowanceAction(free), 'membership');
   });
@@ -322,7 +323,7 @@ describe('the allowance words', () => {
   it('a guest reads the reset and the sign-in line, and no promise of more calculations', () => {
     assert.equal(
       copy.calcLastOneBody(5, guest),
-      'That was your last free calculation this week (5 of 5). It resets one week after your first one. You can also sign in or create a free account. Academy membership removes the limit.',
+      'That was your last free calculation this week (5 of 5). Your free calculations reset one week after your first one. You can also sign in or create a free account. Academy membership removes the limit.',
     );
     assert.equal(
       copy.calcLimitReachedBody(5, guest),

@@ -316,8 +316,8 @@ export const SCREEN_INTROS: Record<
     title: 'Your Study Dashboard',
     body:
       'Every topic here follows the same loop.\n\n' +
-      'Work the study methods in order — each one unlocks the next — then take the Topic Quiz. Passing the quiz banks the topic toward its certificate.\n\n' +
-      'Swipe the topic card left or right to change topics, or tap the rotary dial to jump straight to any topic in your deck. Tap the topic card to open its expanded view — press and hold to list every term inside it.',
+      'Work through the study methods in order — each one unlocks the next — then take the Topic Quiz. When you pass the quiz, the topic counts toward its certificate.\n\n' +
+      'Swipe the topic card left or right to change topics, or tap the rotary dial to jump straight to any topic in your deck. Tap the topic card to open its expanded view. Press and hold the card to list every term in the topic.',
     button: 'Start Studying',
   },
   // T1 — first Flashcards entry (final copy, user-provided 2026-07-18).
@@ -327,7 +327,7 @@ export const SCREEN_INTROS: Record<
     body:
       'Learn one term at a time with an interactive deck designed to help you remember it for the long term.\n\n' +
       '•  Swipe left or right to move through the deck.\n\n' +
-      '•  Tap a card to reveal additional learning levels, including definitions, explanations, examples, and related information.\n\n' +
+      '•  Tap a card to see more about the term, including its definition, explanations, examples, and related information.\n\n' +
       '•  Tap the eye button to see the term and its definition together (FULL VIEW), or the green full-screen button for distraction-free study.',
     button: 'Tap anywhere to continue',
   },
@@ -422,7 +422,7 @@ export const SCREEN_INTROS: Record<
     title: 'My Progress',
     body:
       'Everything you earn lives in four collections.\n\n' +
-      'TOPICS — every topic quiz you pass is banked here.\n\n' +
+      'TOPICS — every topic quiz you pass is listed here.\n\n' +
       'LABS — every lab you complete is listed here.\n\n' +
       'CERTIFICATES — complete a certificate’s required topics and labs, then pass its Final Exam to earn it.\n\n' +
       'PROGRAMS — a broad topic path across a whole discipline, earned the same way.\n\n' +
@@ -481,8 +481,8 @@ export const GUEST_PRIVACY_NOTICE = {
   title: 'Your Privacy, Our Promise',
   paragraphs: [
     ...PRIVACY_OPEN,
-    'Guest Mode lives by that promise: every guest sign-in erases everything from before on this device, including lab work, scores and settings. Only a weekly count of free lookups stays, with no name on it.',
-    'Students with an account are tracked as little as possible: just your email, your membership, and your progress and scores, so your work follows you to any device.',
+    'Guest Mode lives by that promise: every guest sign-in erases everything from before on this device, including lab work, scores and settings. All that stays from a guest visit is a weekly count of free lookups and calculations, an ID for this install of the app, the sound meter’s calibration, and a note of which introductions were shown, with no name on any of it.',
+    'If you have an account, we keep as little as possible: just your email, your membership, and your progress and scores, so your work follows you to any device.',
     PRIVACY_CLOSE,
   ],
   button: 'Got it',

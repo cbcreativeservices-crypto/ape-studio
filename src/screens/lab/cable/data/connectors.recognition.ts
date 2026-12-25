@@ -931,7 +931,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       level: 'mains',
       qualifiedPersonOnly: true,
       cautions: [
-        'Beginners never connect, disconnect, or handle these energized; they belong to qualified/authorized personnel under site procedures.',
+        'Beginners never connect, disconnect, or handle these connectors, energized or not. This work belongs to qualified/authorized personnel under site procedures.',
         'A damaged power cord or connector must be taken out of service immediately. Report it; never tape it up or keep using it.',
         'Never bypass, remove, or adapt away a ground connection for any reason.',
       ],
@@ -1005,7 +1005,7 @@ export const CONNECTORS_RECOGNITION: ConnectorRecord[] = [
       level: 'mains',
       qualifiedPersonOnly: true,
       cautions: [
-        'Beginners never connect, disconnect, or handle these energized; they belong to qualified/authorized personnel under site procedures.',
+        'Beginners never connect, disconnect, or handle these connectors, energized or not. This work belongs to qualified/authorized personnel under site procedures.',
         'Dimmer-fed circuits can go live remotely at any time — treat every stage pin connector as energized.',
         'A damaged connector or cable must be taken out of service immediately. Report it; never tape it up or improvise a repair.',
       ],

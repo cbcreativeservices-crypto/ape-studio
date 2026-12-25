@@ -411,7 +411,7 @@ const CASES: { id: string; name: string; symptom: string; flawed: MixSettings; f
     fixed: { lead: { eq: { hz: 3200, gainDb: 1, q: 1.2 } }, gtr: { eq: { hz: 3000, gainDb: 0, q: 1.2 } }, perc: { faderDb: -2 } },
     options: ['Presence-range pileup — two parts boosted in the same 2–4 kHz band', 'The mix needs more low end to balance it', 'The sample rate is too low', 'The room’s acoustics are harsh, not the mix'],
     correct: 0,
-    explain: 'Harshness concentrates where the ear is most sensitive (2–4 kHz). Two parts boosted in the same band, with the percussion turned up on top, is a pileup — undo the stacked boosts and lower the percussion; brightness returns as clarity instead of pain.',
+    explain: 'Harshness concentrates where the ear is most sensitive (2–4 kHz). Here two parts are boosted in the same band, and the percussion is turned up on top of them. Undo the stacked boosts and lower the percussion. The mix is still bright, but clear instead of painful.',
     wrong: [undefined, 'Adding low end just makes a harsh mix LOUD and harsh.', 'Harshness comes from the balance of frequencies, not from the sample rate.', 'That can happen in a real room, but here the boosts are in the session itself.'],
   },
   {

@@ -448,7 +448,7 @@ export const LAB_END_CONTENT: Readonly<Record<string, LabEndContent>> = {
     recap: [
       'A gate turns down sound that falls below its threshold; sound above the threshold passes unchanged.',
       'RANGE sets how far a closed gate turns the sound down: a partial RANGE lowers bleed from other instruments instead of removing it.',
-      'HOLD stops a gate from chattering when a decaying note hovers at the threshold. A longer RELEASE only makes each close gentler.',
+      'HOLD stops a gate from chattering when a decaying note hovers at the threshold. A longer RELEASE only makes the gate close more gently.',
     ],
     next: { route: 'LimiterLab', title: 'Limiter', why: 'a ceiling on your level: the compressor with its ratio pushed toward infinity' },
   },

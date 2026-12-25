@@ -145,7 +145,7 @@ export const L06_STRIPS: L06Strip[] = [
     paras: [
       'The port does not identify the protocol: optical S/PDIF (stereo) and ADAT (multichannel) use the same connector and fiber but are different, incompatible formats — both devices must be set to the same one. Most equipment mutes on an unrecognized format, but some instead outputs noise; keep monitor levels down until both ends match.',
       'There is no electrical conductor in the cable — that is why it is immune to hum, interference, and ground loops. But light needs a clear path, so kinks, tight bends, and dirty or scratched end-faces can degrade or kill the signal. Keep dust caps on unused ports and stored cables, and never bend the cable tighter than its rated bend radius.',
-      'The basic field check, done the fiber-safe way: with the far end connected to a powered source, point the free end at your palm or a white surface and look for the dim red glow, viewing from an angle — never bring a fiber end toward your eye. TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. So keep the same safe habit on every fiber.',
+      'The basic field check, done the fiber-safe way: with the far end connected to a powered source, point the free end at your palm or a white surface and look for the dim red glow, viewing from an angle — never bring a fiber end toward your eye. TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. So use this glow check only on TOSLINK audio cables, and never look into the end of any fiber.',
     ],
   },
   {

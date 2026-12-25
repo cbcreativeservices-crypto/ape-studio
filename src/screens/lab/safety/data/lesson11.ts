@@ -292,7 +292,7 @@ export const SAFETY_LESSON_11: SafetyLessonDef = {
         },
         {
           id: 'b_rest',
-          text: 'Rest or a rested, authorized driver, and fresh people or more help for the heavy lifts',
+          text: 'Rest first or use a rested, authorized driver, and get fresh people or more help for the lifts',
           why: 'Right. Fatigue is a hazard for driving and handling. Change who does it, or when.',
         },
       ],

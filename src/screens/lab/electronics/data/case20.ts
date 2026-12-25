@@ -258,7 +258,7 @@ export const CASE_20: CaseDef = {
     {
       id: 'dx_hazard',
       text: 'Signs of burning at the power inlet: a hazard, not a fault to trace here.',
-      why: 'A burning smell and a scorch mark mean stop, secure and report. Finding the cause is work for a qualified technician.',
+      why: 'A burning smell and a scorch mark mean stop work, label the unit out of service and report it. Finding the cause is work for a qualified technician.',
     },
   ],
   actions: [

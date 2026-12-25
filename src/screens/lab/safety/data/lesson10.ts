@@ -169,12 +169,12 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_dry',
             text: 'Lift it out of the puddle, dry it off and put it on a case, so the stage keeps its power and the show can carry on',
-            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the current path.',
+            why: 'This choice is a safety-critical failure. Touching wet, energized gear can put you in the path of the electric current.',
             dangerous: true,
           },
           {
             id: 'c_cover',
-            text: 'Cover it with a plastic sheet to keep the rain off, and carry on with the show, since the strip is already switched on and working',
+            text: 'Cover it with a plastic sheet to keep the rain off, and carry on with the show, since the box is already switched on and working',
             why: 'This choice is a safety-critical failure. The box is already wet, and it is not rated for wet use. A cover does not remove the hazard.',
           },
           {
@@ -332,7 +332,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
           {
             id: 'a_pull',
             text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm, then call for help',
-            why: 'This choice is a safety-critical failure. If they are still in contact with energized gear, you can become a current path too. Do not touch them.',
+            why: 'This choice is a safety-critical failure. If they are still in contact with energized gear, touching them can send electric current through you too. Do not touch them.',
             dangerous: true,
           },
           {
@@ -390,7 +390,7 @@ export const SAFETY_LESSON_10: SafetyLessonDef = {
         },
         {
           id: 'a_remove',
-          text: 'Remove it from use and notify; it stays out until a qualified technician restores it',
+          text: 'Remove it from use and report it; it stays out until a qualified technician restores it',
           why: 'Right. Never adapt it, never use it “just for today”.',
         },
       ],

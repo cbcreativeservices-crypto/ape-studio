@@ -5,6 +5,7 @@
  * old wording is gone. Source is read with CRLF normalised.
  */
 // wording updated 2026-12-24, text audit
+// wording updated 2026-12-25, owner "Approve all"
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
@@ -39,7 +40,8 @@ const CASES: { id: string; file: string; now: string; gone: string }[] = [
   {"id": "R019523", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "role: 'Two SuperSpeed pairs and a ground contact — present only on USB 3.x Type-A", "gone": "role: 'SuperSpeed pairs — present only on USB 3.x Type-A"},
   {"id": "R019592", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "'Fragile in hard use — the small socket is a frequent failure point", "gone": "'Mechanically the most fragile common USB connector — the socket is a frequent failure point"},
   {"id": "R020263", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "(stereo, or data-compressed surround)", "gone": "(stereo, or packed surround)"},
-  {"id": "R020282", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. So use this same safe method on every fiber, every time.", "gone": "TOSLINK is low-power LED light, but this same check performed on other fiber systems would aim invisible laser light at your eye — the technique, like the no-staring habit, must not distinguish."},
+  // owner 2026-12-25, "Approve all": the glow check is for TOSLINK audio cables only
+  {"id": "R020282", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "TOSLINK is low-power LED light, but other fiber systems can carry laser light you cannot see. Use this glow check only on TOSLINK audio cables, and never look into the end of any fiber.", "gone": "TOSLINK is low-power LED light, but this same check performed on other fiber systems would aim invisible laser light at your eye — the technique, like the no-staring habit, must not distinguish."},
   {"id": "R020283", "file": "src/screens/lab/cable/data/connectors.digital.ts", "now": "'The red light in an audio optical port is low-power LED light, generally considered harmless. Still, make it a habit never to stare into ANY optical port: other fiber systems use stronger laser light you cannot see.'", "gone": "'The red light in a consumer/pro-audio optical port is low-power LED light, generally considered harmless — but make not staring into ANY optical port a habit: other fiber systems in the wider world use invisible, more powerful laser light, and the habit should not distinguish.'"},
   {"id": "R020822", "file": "src/screens/lab/cymatics/modules/modSystems.tsx", "now": "a bell founder tunes a bell’s main partials to chosen intervals", "gone": "the founder tunes the main partials to set intervals"},
   {"id": "R020832", "file": "src/screens/lab/cymatics/modules/modSystems.tsx", "now": "Close one end and the pipe sounds about an octave lower, with only the odd harmonics of that new note.", "gone": "Close one end and only the odd modes survive."},

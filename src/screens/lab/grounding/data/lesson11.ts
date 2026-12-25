@@ -245,7 +245,7 @@ export const LESSON_11: LessonDef = {
         },
         {
           id: 'b_doc',
-          text: 'Confirm the noise is gone at normal levels, then note the cause, the fix and anything still restricted',
+          text: 'Confirm the noise is gone at normal levels, then note the cause, the fix and any gear that must stay out of use',
           why: 'Right. Verify, then document, so the result can be trusted and repeated.',
         },
         {
