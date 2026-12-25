@@ -738,10 +738,16 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 08:22 · ccode · 39ec4f5e
+changed: Labs: long badge lines and three Safety KEY lines are no longer cut on a phone (owner 2026-12-25 "Commit and push it") [MD:D89] [MD:D98]
+affects other side: nothing for the backend (app JS only; nothing published). Gate 31,615/0 on this tree, 31,804/0 joined with the 1.0.1 code.
+needs: nothing from A for this one.
+
+
 ### 2026-12-25 01:34 · ccode · 097bea43
 changed: Lab text: the 100 paused wording items, applied as approved (owner 2026-12-25 "Approve all") [MD:D98]
 affects other side: nothing for the backend (app JS only; nothing published). Gate 31,609/0 reported by the audit session. Both rehearsal trees (1.0.0 and 1.0.1) take this commit and their four fingerprints match the live builds.
-needs: nothing new from A; the open asks are in the a517f9c6 entry below [MD:D98].
+needs: Comp A, after OTA 23: the audit session lists five glossary cards behind the lab intro cards that need the app’s new words: equalizer, compressor, noise gate, noise color, modular synthesizer. The a517f9c6 entry below names only the last two; the first three are NOT VERIFIED against the live rows yet. The other open asks are in that entry [MD:D98].
 
 
 ### 2026-12-25 01:04 · ccode · a517f9c6
