@@ -738,10 +738,29 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 01:34 · ccode · 097bea43
+changed: Lab text: the 100 paused wording items, applied as approved (owner 2026-12-25 "Approve all") [MD:D98]
+affects other side: nothing for the backend (app JS only; nothing published). Gate 31,609/0 reported by the audit session. Both rehearsal trees (1.0.0 and 1.0.1) take this commit and their four fingerprints match the live builds.
+needs: nothing new from A; the open asks are in the a517f9c6 entry below [MD:D98].
+
+
+### 2026-12-25 01:04 · ccode · a517f9c6
+changed: Lab text audit (first set) and the owner's approved Safety, Grounding and Electronics wording [MD:D89] [MD:D98]
+affects other side: two glossary cards on the server still hold old words (“modular synthesizer”, “noise color”), and docs/APE_LAB_CERT_REQUIREMENTS_SEED_2026_10_13.sql is regenerated as a file only: do not run it yet.
+needs: Comp A, after OTA 23: the new words for those two cards. Also waiting for Comp A: Downloads/2026-12-23_FOR_COMP_A_OPEN_THREE_LABS.zip, the answer on the 301 quiz findings, and quiz part 2 (Downloads/2026-12-25_FOR_COMP_A_QUIZ_PATTERNS_PART2_APPLY.zip, on the owner’s yes) [MD:D89] [MD:D93] [MD:D95].
+
+
+### 2026-12-24 20:29 · ccode · 41b18ed4
+changed: Android alerts say they do not work on Android yet; Tube lab NO SCREEN GRID corrected (owner 2026-12-24 "Use all three") [MD:E14] [MD:D102]
+affects other side: nothing for the backend (app JS only; nothing published).
+needs: the owner creates the Google Firebase project before build 1.0.2 [MD:E14].
+
+
 ### 2026-12-24 18:51 · ccode · 22c6957a
 changed: Grounding + Safety labs: the owner's answers to HOLDs 1, 2 and 8 (2026-12-24) [MD:D89]
 affects other side: nothing for the backend (app JS only, inside the two hidden labs; no server rows; nothing published). Gate 31,595/0 on the exact tree.
 needs: nothing from A. Owner: the two critical-statement checklists, R1, section H on the Pixel (new H16), then the release go with OTA 23 [MD:D89] [MD:D91]
+
 
 ### 2026-12-24 · ccode · quiz rewrites session (620ca16a) closed: part 1 and the safety line confirmed on live
 changed: must-do D95 and the OTA 23 running-list note. Comp B's part 2 return checked: clean, and it still matches live (7,805 of 7,806 questions unchanged since the 12-20 files). Handoff Downloads/2026-12-24_SESSION_620ca16a_CLOSING_HANDOFF.md [MD:D95]

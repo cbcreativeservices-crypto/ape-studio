@@ -1,6 +1,6 @@
 {
-  "taken_at": "2026-11-22T00:00:00-08:00",
-  "taken_by": "ccode 2026-11-22, read-only SQL (pg_proc public functions, cron.job) + list_edge_functions; added since 2026-11-20: mark_privacy_notice_seen, my_privacy_notice_seen, public_credential_labs; removed: none",
+  "taken_at": "2026-12-25T00:55:00-08:00",
+  "taken_by": "ccode 2026-12-25, read-only SQL (pg_proc public functions, cron.job) + list_edge_functions; since 2026-11-22 added: none; removed: none",
   "functions": [
     "_custom_list_attempt_payload",
     "_labs_recompute_af",
