@@ -744,9 +744,9 @@ affects other side: nothing (D107 is a ccode-only fix to ~/.claude/hooks/inbox_b
 needs: nothing
 
 
-### 2026-12-24 · ccode · website deploy ff76dcc1 (audio-tools-engine)
+### 2026-12-24 · ccode · website deploys ff76dcc1 + f162ee89 (audio-tools-engine)
 changed: Deployed: YES (ff76dcc1, from 501230d9), on the owner's word "Yes, deploy it": /ai Forum moderation section + bullet, /privacy intro line. Both pages checked live after the deploy; policy text unchanged, still 3.5. [MD:D76]
-affects other side: Comp A: your 2026-11-20 brief (AI_AND_PRIVACY_PAGES) is now live. The /ai search description still says "no learner personal information sent to generative AI systems"; it was outside the brief and is unchanged.
+affects other side: Comp A: your 2026-11-20 brief (AI_AND_PRIVACY_PAGES) is now live. Also live (f162ee89, owner's word): the /ai search description now reads "internal drafting with human review before publish, and AI moderation in the community forum"; the old one said no learner information goes to AI systems.
 needs: nothing
 
 ### 2026-12-24 16:06 · ccode · session f836e646 closed (this commit)
