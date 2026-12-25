@@ -69,7 +69,7 @@ import {
 import { NotifyScheduleModal } from '../../features/settings/NotifyScheduleModal';
 import { DeleteAccountButton } from '../../features/settings/DeleteAccountButton';
 import { exitFlowEnabled } from '../../config/exitFlow';
-import { registerAndSavePushToken, registerAndSavePushTokenChecked } from '../../features/notifications/push';
+import { androidPushNotSetUp, registerAndSavePushToken, registerAndSavePushTokenChecked } from '../../features/notifications/push';
 import { setPhoneNotificationsEnabled } from '../../features/notifications/localSchedule';
 import { releaseCommunityDevice } from '../../features/notifications/communityPush';
 import { CommunityNotifySection } from '../../features/notifications/CommunityNotifySection';
@@ -677,7 +677,9 @@ ${LOCAL_LOSS}`
         if (!token) {
           notify(
             'Notifications',
-            'Weekly concepts are saved. To receive them, allow notifications for this app in your phone’s Settings — until then they can’t be delivered.',
+            androidPushNotSetUp()
+              ? 'Weekly concepts are saved, but they can’t be delivered to Android phones yet.'
+              : 'Weekly concepts are saved. To receive them, allow notifications for this app in your phone’s Settings — until then they can’t be delivered.',
           );
         } else if (!tokenSaved) {
           // The token is this phone's address and it did not reach the account

@@ -38,6 +38,7 @@ import {
   type CommunityPrefsLoad,
   type CommunityPrefsPatch,
 } from './communityPush';
+import { androidPushNotSetUp } from './push';
 import { COMMUNITY_COPY as C, type CommunityNotifyPrefs } from './communityRules';
 import { QUIET_COPY as Q, clock12, quietActive, type QuietWindow } from './quietHours';
 import { NotifyScheduleModal } from '../settings/NotifyScheduleModal';
@@ -109,7 +110,7 @@ export function CommunityNotifySection() {
     // The phone first, the switch last: the setting is never ON with no phone
     // behind it.
     if (!(await registerCommunityDevice())) {
-      handoff(() => notify(C.noticeTitle, C.registerFailed));
+      handoff(() => notify(C.noticeTitle, androidPushNotSetUp() ? C.androidNotYet : C.registerFailed));
       return;
     }
     const saved = await saveCommunityPrefs({ pushEnabled: true });

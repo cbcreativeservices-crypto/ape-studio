@@ -86,7 +86,7 @@ const PHYSICS: Partial<Record<TubePart, string>> = {
   cathode: 'NO CATHODE — the heater glows, but there is no coated emitter surface to boil electrons from. No emission.',
   plate: 'NO PLATE — nothing pulls the electrons across. They drift out, stall, and fall back into a cloud around the cathode (the space charge).',
   grid: 'NO CONTROL GRID — the flow runs WIDE OPEN. Full current, but nothing can shape it to follow a signal.',
-  screen: 'NO SCREEN GRID — the electrons crawl the whole way across. The screen grid’s + charge is the accelerator.',
+  screen: 'NO SCREEN GRID — a triode again: the plate still pulls the electrons across, but its pull reaches back to the control grid and limits gain. The screen grid shields the control grid from the plate.',
   suppressor: 'NO SUPPRESSOR — electrons strike the plate hard enough to knock SECONDARY ELECTRONS loose (shown in red in ⚡ E-VIEW). They escape backward toward the screen grid, robbing plate current.',
 };
 

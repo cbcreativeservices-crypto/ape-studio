@@ -174,7 +174,25 @@ export async function registerAndSavePushTokenChecked(): Promise<{ token: string
   }
 }
 
+/** True once this Android build answered that it has no Google push setup
+ *  (every Android build to 1.0.1): no connection or permission can fix that, so
+ *  the alert switches say so instead of blaming either (owner 2026-12-24).
+ *  A build with the setup never gives that error. */
+let noGooglePush = false;
+export function androidPushNotSetUp(): boolean {
+  return noGooglePush;
+}
+/** expo-notifications' own words for a missing `googleServicesFile`
+ *  (PushTokenModule.kt), kept apart from every network failure. */
+function noteTokenFailure(e: unknown): void {
+  if (Platform.OS !== 'android') return;
+  const message = (e as { message?: unknown } | null)?.message;
+  if (typeof message === 'string' && message.includes('Unable to get Firebase Messaging instance')) noGooglePush = true;
+}
+
 async function registerAndSavePushTokenOnce(): Promise<{ token: string | null; saved: boolean }> {
+  // Asked afresh: with the permission refused below, the permission is what to tell.
+  noGooglePush = false;
   const none = { token: null, saved: false };
   const Notifications = getNotifications();
   if (!Notifications) return none;
@@ -218,6 +236,7 @@ async function registerAndSavePushTokenOnce(): Promise<{ token: string | null; s
     token = (await Notifications.getExpoPushTokenAsync({ projectId })).data;
   } catch (e) {
     console.warn('[push] getExpoPushTokenAsync failed:', e);
+    noteTokenFailure(e);
     return none;
   }
 
@@ -309,7 +328,8 @@ export async function getExpoPushTokenOnly(): Promise<string | null> {
     const projectId = Constants.expoConfig?.extra?.eas?.projectId ?? Constants.easConfig?.projectId;
     if (!projectId) return null;
     return (await Notifications.getExpoPushTokenAsync({ projectId })).data ?? null;
-  } catch {
+  } catch (e) {
+    noteTokenFailure(e);
     return null;
   }
 }

@@ -219,6 +219,8 @@ export const COMMUNITY_COPY = {
     'You chose not to be asked about alerts. To be asked again, use “Ask about permissions again” under ONBOARDING HINTS.',
   registerFailed:
     'This device couldn’t be registered for alerts. Nothing was changed — check your connection and try again.',
+  /** Android builds without the Google push setup (push.ts androidPushNotSetUp). */
+  androidNotYet: 'Alerts for messages and contact requests don’t work on Android phones yet. Nothing was changed.',
   onFailed: 'Alerts couldn’t be switched on. Nothing was changed — check your connection and try again.',
   offFailed: 'Alerts couldn’t be switched off. Check your connection and try again.',
   changeFailed: 'That change couldn’t be saved. Check your connection and try again.',
