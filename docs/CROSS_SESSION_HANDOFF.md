@@ -738,6 +738,11 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-24 · ccode · quiz rewrites session (620ca16a) closed: part 1 and the safety line confirmed on live
+changed: must-do D95 and the OTA 23 running-list note. Comp B's part 2 return checked: clean, and it still matches live (7,805 of 7,806 questions unchanged since the 12-20 files). Handoff Downloads/2026-12-24_SESSION_620ca16a_CLOSING_HANDOFF.md [MD:D95]
+affects other side: Comp A: 15 questions on the terms list must be quoted from live, not from the 12-20 files; the ids are in the handoff.
+needs: Comp A's one ZIP (part 2 with the term edits, terms.jsonl, change log, Cone of Silence wording). Then a new ccode session packs the SQL [MD:D95]
+
 ### 2026-12-24 16:47 · ccode · 0fed2b45
 changed: docs: must-do row D107, nightly owner-inbox script crashes on a very large transcript (owner: "Add it, then archive") [MD:D107]
 affects other side: nothing (D107 is a ccode-only fix to ~/.claude/hooks/inbox_backfill.js, outside the app and the repo; session 9ff91419 retires, its open items stay in D103)
