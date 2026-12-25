@@ -60,12 +60,12 @@ export const SAFETY_LESSON_01: SafetyLessonDef = {
         choices: [
           {
             id: 'b_boots',
-            text: 'Leave it; the crew wear protective boots and know where it is, and the audience will see it once the house lights are up before the show',
+            text: 'Leave it; the crew wear protective boots and know where it is, and the audience will see it once the house lights are up before the show, so nobody needs to move it',
             why: 'Boots do not stop anyone tripping, and the public and performers have none. PPE alone never controls a hazard that everyone walks through.',
           },
           {
             id: 'c_sign',
-            text: 'Put a “Watch your step” sign beside it at each end, since people who are warned will step over it safely, even in the dark during the show',
+            text: 'Put a “Watch your step” sign beside it at each end, since people who are warned will step over it safely, even in the dark during the show, and the cable can stay where it is',
             why: 'A warning sign is a weak control because it only works if people notice it, and in a crowd many will not. Removing the cable from the aisle is much stronger.',
           },
           {

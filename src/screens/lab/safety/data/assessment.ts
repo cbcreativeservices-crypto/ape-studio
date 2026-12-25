@@ -81,7 +81,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_average',
-        text: 'The average is about 91 dBA over 2.5 hours, which is well under the 8 hours allowed at 85 dBA. Most of the day’s dose is still left, so the show can run as planned, with no change to the levels or to hearing protection',
+        text: 'The average is about 91 dBA over 2.5 hours, which is well under the 8 hours allowed at 85 dBA. Most of the day’s dose is still left, so the show can run as planned, with no change to the levels or to the hearing protection plan',
         why: 'Decibels cannot be averaged like ordinary numbers, and the 8-hour figure only applies at 85 dBA. Each segment’s time has to be compared with the time allowed at its own level.',
       },
       {
@@ -96,7 +96,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_short',
-        text: 'About 50%: the 30 minutes was so short it hardly counts',
+        text: 'About 50%: the 30 minutes was so short it hardly counts, so only the 2 hours at 88 dBA really matter',
         why: 'At 94 dBA, 30 minutes counts as much as 2 hours at 88 dBA. Short, loud segments can use a large share of the day.',
       },
     ],
@@ -520,7 +520,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
     choices: [
       {
         id: 'a_drink',
-        text: 'Give them a cold drink and let them rest in the shade. They have been working hard in the sun, so they are probably just short of water; check on them again in twenty minutes or so',
+        text: 'Give them a cold drink and let them rest in the shade. They have been working hard in the sun, so they are probably just short of water; check on them again in twenty minutes or so, once they have cooled down',
         why: 'Confusion in the heat can be heat stroke, an emergency. A confused person should not be given drinks, and waiting delays help.',
         dangerous: true,
       },
@@ -537,7 +537,7 @@ export const ASSESSMENT: readonly AssessmentItem[] = [
       },
       {
         id: 'd_wait',
-        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun and a cold drink to feel like themselves again',
+        text: 'Wait to see whether it passes before calling anyone. An emergency call would stop the load-in, and they may only need a few minutes out of the sun and a cold drink to feel like themselves again and get back to work',
         why: 'Delay is dangerous. Confusion in the heat calls for emergency help right away.',
         dangerous: true,
       },

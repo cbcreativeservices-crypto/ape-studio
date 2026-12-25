@@ -54,12 +54,12 @@ export const SAFETY_LESSON_09: SafetyLessonDef = {
         choices: [
           {
             id: 'b_refuse',
-            text: 'Refuse all work at height, even with everything in place, because any height is a risk',
+            text: 'Refuse all work at height, even with everything in place and approved, because any height is a risk',
             why: 'When the right equipment, a plan and authorization are all confirmed, the task can go ahead. Stopping is for hazards or unknowns, not for every height.',
           },
           {
             id: 'c_skip_cones',
-            text: 'Move the cones aside so people can walk under you more easily while you work',
+            text: 'Move the cones aside so people can walk under you more easily while you work up there',
             why: 'The exclusion area below protects people from dropped tools and parts. It stays in place for the whole task.',
           },
           {

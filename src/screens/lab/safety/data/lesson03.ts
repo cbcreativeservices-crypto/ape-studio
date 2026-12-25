@@ -249,12 +249,12 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         choices: [
           {
             id: 'a_turn_up',
-            text: 'Turn it up so the back can hear; the front rows chose their seats and can move if it gets too loud, and the show only lasts one evening',
+            text: 'Turn it up so the back can hear; the front rows chose their seats and can move back if it gets too loud, and the show only lasts one evening anyway',
             why: 'That raises exposure for the people already closest. The operator is responsible for preventing excessive sound.',
           },
           {
             id: 'c_earplugs_only',
-            text: 'Hand out earplugs at the door and leave the system as it is, turned up for the back rows, since earplugs protect everyone well enough without any change to the system',
+            text: 'Hand out earplugs at the door and leave the system as it is, turned up for the back rows, since earplugs protect everyone well enough without any change to the system or the levels',
             why: 'Hearing protection helps, but it comes after better coverage, distance and level control, not instead of them.',
           },
           {
@@ -323,7 +323,7 @@ export const SAFETY_LESSON_03: SafetyLessonDef = {
         },
         {
           id: 'a_same',
-          text: 'They are the same thing with different names, so a single number covers both the crew and the public, all day long',
+          text: 'They are the same thing with different names, so a single number covers both the crew and the public, all day long, at every show',
           why: 'They answer different questions: one guides what audiences experience, the other estimates a worker’s daily dose.',
         },
         {

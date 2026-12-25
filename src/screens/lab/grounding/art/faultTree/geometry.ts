@@ -17,17 +17,18 @@ export const NODES = {
   // phone (audit pass 2, G2-039). Both arrows still leave its bottom edge (x 140 and x 220, inside 92 to 268).
   hazard: { x: 92, y: 8, w: 176, h: 50 },
   stop: { x: 8, y: 96, w: 158, h: 66 },
-  evidence: { x: 194, y: 88, w: 158, h: 48 },
-  test: { x: 194, y: 156, w: 158, h: 40 },
-  verify: { x: 194, y: 216, w: 158, h: 42 },
+  // 58 tall for its three lines (owner 2026-12-24, HOLD 8: the same words as the capstone); the two boxes below moved down to match.
+  evidence: { x: 194, y: 88, w: 158, h: 58 },
+  test: { x: 194, y: 164, w: 158, h: 40 },
+  verify: { x: 194, y: 222, w: 158, h: 42 },
 } as const;
 
 /** The arrows; `stop` is the stop-work path. */
 export const ARROWS = {
   stop: { d: 'M140 58 V74 H87 V90', head: { x: 87, y: 96 } },
   noHazard: { d: 'M220 58 V70 H273 V82', head: { x: 273, y: 88 } },
-  toTest: { d: 'M273 136 V150', head: { x: 273, y: 156 } },
-  toVerify: { d: 'M273 196 V210', head: { x: 273, y: 216 } },
+  toTest: { d: 'M273 146 V158', head: { x: 273, y: 164 } },
+  toVerify: { d: 'M273 204 V216', head: { x: 273, y: 222 } },
 } as const;
 
 /** A downward arrowhead whose tip is (x, y). */
@@ -55,12 +56,13 @@ export const LABELS: readonly FigLabel[] = [
   { x: 16, y: 128, text: 'Avoid contact, secure the area', fs: 9, color: INK.text, align: 'left', w: 148, face: 'body' },
   { x: 16, y: 141, text: 'and tell the responsible person.', fs: 9, color: INK.text, align: 'left', w: 148, face: 'body' },
   { x: 202, y: 93, text: 'EVIDENCE', fs: 10, color: '#9fd0ff', align: 'left', w: 140 },
-  { x: 202, y: 107, text: 'Mute, simplify the chain,', fs: 9, color: INK.text, align: 'left', w: 140, face: 'body' },
-  { x: 202, y: 119, text: 'observe the symptom.', fs: 9, color: INK.text, align: 'left', w: 140, face: 'body' },
-  { x: 202, y: 161, text: 'ONE-VARIABLE TEST', fs: 10, color: '#9fd0ff', align: 'left', w: 146 },
-  { x: 202, y: 176, text: 'Change one thing at a time.', fs: 9, color: INK.text, align: 'left', w: 146, face: 'body' },
-  { x: 202, y: 221, text: 'VERIFY AND DOCUMENT', fs: 10, color: INK.PE, align: 'left', w: 146 },
-  { x: 202, y: 237, text: 'Confirm the fix, write it down.', fs: 9, color: INK.text, align: 'left', w: 146, face: 'body' },
+  { x: 202, y: 107, text: 'Mute, disconnect what the', fs: 9, color: INK.text, align: 'left', w: 140, face: 'body' },
+  { x: 202, y: 119, text: 'test does not need, then', fs: 9, color: INK.text, align: 'left', w: 140, face: 'body' },
+  { x: 202, y: 131, text: 'observe the symptom.', fs: 9, color: INK.text, align: 'left', w: 140, face: 'body' },
+  { x: 202, y: 169, text: 'ONE-VARIABLE TEST', fs: 10, color: '#9fd0ff', align: 'left', w: 146 },
+  { x: 202, y: 184, text: 'Change one thing at a time.', fs: 9, color: INK.text, align: 'left', w: 146, face: 'body' },
+  { x: 202, y: 227, text: 'VERIFY AND DOCUMENT', fs: 10, color: INK.PE, align: 'left', w: 146 },
+  { x: 202, y: 243, text: 'Confirm the fix, write it down.', fs: 9, color: INK.text, align: 'left', w: 146, face: 'body' },
 ];
 
 export const KEY_SWATCHES: readonly KeySwatch[] = [

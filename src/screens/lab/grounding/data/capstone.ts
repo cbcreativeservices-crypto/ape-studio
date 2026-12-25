@@ -89,12 +89,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_windscreen',
-        text: 'Put a foam windscreen on the mic so the singer’s lips stay off the metal, move the stand away from the rack, and keep recording. A tingle that small is common in studios and stops once nothing metal touches the lips',
+        text: 'Put a foam windscreen on the mic so the singer’s lips stay off the metal, move the stand away from the rack, and keep recording. A tingle that small is common in studios and stops once nothing metal touches the singer’s lips',
         why: 'A windscreen hides the symptom, not the cause. The metal may still carry dangerous voltage, and the next touch of the stand or grille could be worse.',
       },
       {
         id: 'c_swap_cable',
-        text: 'Swap the mic cable and try another input to see whether the tingle goes away, then carry on if it does. If the tingle goes away with the new cable, the old cable was the problem, and the rest of the gear is fine to keep using',
+        text: 'Swap the mic cable and try another input on the mixer to see whether the tingle goes away, then carry on if it does. If the tingle goes away with the new cable, the old cable was the problem, and the rest of the gear is fine to keep using',
         why: 'That is audio troubleshooting while a possible shock hazard is still live. Testing by touch puts the singer in the current path again. Stop first; diagnosis waits.',
       },
       {
@@ -149,7 +149,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_try_it',
-        text: 'Power it all up. If it is really too much, the breaker will trip, and then you will know for sure. A breaker is there to find the limit, so tripping it once does no harm to the wiring or the gear',
+        text: 'Power it all up. If it is really too much, the breaker will trip at once, and then you will know for sure. A breaker is there to find the limit, so tripping it once or twice does no harm to the wiring, the cords or the gear, and you can just reset it and carry on',
         why: 'A breaker is a last line of protection, not a planning tool. Running over the rating heats cords, strips and connectors, and at a small overload a breaker can take many minutes to trip while that heat builds.',
       },
       {
@@ -159,12 +159,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_next_outlet',
-        text: 'Plug the lighting into the next outlet along the wall: a different outlet means a different circuit, so the load is shared between them. Outlets that are far apart are always on separate breakers',
+        text: 'Plug the lighting into the next outlet along the wall: a different outlet means a different circuit, so the load is shared between them. Outlets that are far apart are always on separate breakers, so there is no need to ask the venue which circuit each one is on',
         why: 'Outlets side by side often share one breaker, and outlets far apart, even in different rooms, can share one too. Without the venue confirming which circuit it is, the full 18.7 A may still be on the same 15 A branch, overheating it.',
       },
       {
         id: 'd_two_strips',
-        text: 'Add a second power strip so the load is split across two strips on circuit A, half on each. Each strip has its own rating, so two strips double what the circuit can carry',
+        text: 'Add a second power strip so the load is split across two strips on circuit A, half on each. Each strip has its own rating, so two strips double what the circuit can carry, and neither strip comes anywhere near its own limit',
         why: 'Two strips on the same circuit still pull 18.7 A through the same 15 A branch. More strips add outlets, not capacity, and the overload heat is still there.',
       },
     ],
@@ -224,17 +224,17 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'b_lift_out',
-        text: 'Lift the strip out of the puddle, put it on a dry road case and let it dry while the show goes on. Once it is out of the water the danger is gone, and the strip can stay plugged in for the rest of the set',
+        text: 'Lift the strip out of the puddle, put it on a dry road case and let it dry while the show goes on. Once it is out of the water the danger is gone, and the strip can stay plugged in for the rest of the set, as long as nobody steps in the puddle',
         why: 'Grabbing a wet, live strip can put your hands in the current path. Do not touch it while it is live, however quick the move seems.',
       },
       {
         id: 'c_towel_bag',
-        text: 'Dry it with a towel and cover it with a plastic bag for the rest of the set, since the rain is light. The bag keeps the water off, and the strip’s lights show that it is still working normally',
+        text: 'Dry it with a towel and cover it with a plastic bag for the rest of the set, since the rain is light. The bag keeps the water off the outlets, and the strip’s lights show that it is still working normally, so the show can carry on until the last song',
         why: 'Drying it means touching a wet, live strip, which can shock you. And an indoor-rated strip is not made for wet places; a bag does not change that.',
       },
       {
         id: 'd_gfci',
-        text: 'It is plugged into a GFCI outlet, so nothing can go wrong. Carry on, and check the strip when the set is over and it has dried. A GFCI makes any wet strip safe to touch, so there is no need to stop the show',
+        text: 'It is plugged into a GFCI outlet, so nothing can go wrong. Carry on with the set, and check the strip once the show is over and it has dried out. A GFCI makes any wet strip safe to touch, so there is no need to stop the show or bother the power lead or the stage manager',
         why: 'A GFCI can reduce some shock risk, but it does not guarantee protection from every shock, and it cannot make indoor gear suitable for water. The hazard is still there.',
       },
     ],
@@ -324,12 +324,12 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_adapter_fine',
-        text: 'Yes. The adapter makes the plug fit, and the unit will adjust to the 230 V supply by itself, the way a phone charger does when you travel',
+        text: 'Yes. The adapter makes the plug fit, and the unit will adjust to the 230 V supply by itself, the way a phone charger does when you travel, so no other change is needed',
         why: 'A plug adapter only changes the plug’s shape; it does not change the voltage. Nearly twice the rated voltage can overheat or destroy the unit and create a fire or shock hazard.',
       },
       {
         id: 'b_quick_try',
-        text: 'Try it briefly on 230 V to see whether it powers up, and unplug it at once if anything looks or smells wrong. A short test cannot damage it',
+        text: 'Try it briefly on 230 V to see whether it powers up, and unplug it at once if anything looks or smells wrong. A short test cannot damage it, and it tells you whether the unit can take the supply',
         why: 'Even a brief connection at the wrong voltage can damage it at once and start a fire. And “it powered up” never proves the rating matches the supply.',
       },
       {
@@ -354,17 +354,17 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_tape',
-        text: 'Wrap electrical tape around the split so no copper shows, and keep going until the show is over tonight. Tape rated for electrical work seals the jacket as well as new',
+        text: 'Wrap electrical tape around the split so no copper shows, and keep going until the show is over tonight. Tape rated for electrical work seals the jacket as well as new, so the cord can stay in service after the show as well',
         why: 'Tape does not restore crushed insulation or the damaged wires inside. The cord can still shock someone or overheat and start a fire.',
       },
       {
         id: 'b_move_by_hand',
-        text: 'Pick the cord up and move it out of the walkway so no one steps on the damaged part, keeping your hands on the jacket away from the split, and let the show carry on',
+        text: 'Pick the cord up and move it out of the walkway so no one steps on the damaged part, keeping your hands on the jacket well away from the split, and let the show carry on. Replace it after the show',
         why: 'A live, damaged cord is not handled at all: the damage inside the jacket can reach past the split you can see. Keep people off it and get the power cut first.',
       },
       {
         id: 'c_still_works',
-        text: 'Leave it where it is. The monitors still have power, so the wires inside the cord must still be fine, whatever the jacket looks like',
+        text: 'Leave it where it is. The monitors still have power, so the wires inside the cord must still be fine, whatever the jacket looks like. A split jacket is only a matter of looks while the power still works',
         why: 'Working power says nothing about the damage. Exposed copper is a shock hazard to anyone who touches it, and crushed wires can overheat.',
       },
       {
@@ -424,7 +424,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_more_gain',
-        text: 'Turn up the preamp gain. Condenser mics are just quiet, and this one needs more gain than most. A crackle at high gain is normal and goes away once the band starts playing',
+        text: 'Turn up the preamp gain. Condenser mics are just quiet, and this one needs more gain than most. A crackle at high gain is normal for this kind of mic and goes away once the band starts playing over it',
         why: 'The mic is not quiet; it has no power. Phantom power returns through pin 1, so with pin 1 open the mic gets nothing, and more gain only adds noise.',
       },
       {
@@ -434,7 +434,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_line_adapter',
-        text: 'Use an XLR-to-TRS adapter and plug the mic into a line input instead, which does not need phantom power. A line input has less noise, so the crackle should stop there too',
+        text: 'Use an XLR-to-TRS adapter and plug the mic into a line input instead, which does not need phantom power. A line input has less noise, so the crackle should stop there too, with the same cable',
         why: 'A line input does not supply phantom power, and an adapter does not fix the open pin 1. The mic still gets no power.',
       },
     ],
@@ -524,7 +524,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
     choices: [
       {
         id: 'a_proves_loop',
-        text: 'It proves there is a ground loop somewhere between the bass DI box and the mixer. Swap the bass DI box and the 60 Hz peak will go away',
+        text: 'It proves there is a ground loop somewhere between the bass DI box and the mixer. Swap the bass DI box for another one and the 60 Hz peak will go away for good',
         why: 'A 60 Hz peak is evidence, not proof. Magnetic pickup from a transformer or power cable, a faulty connection or a hum in the source can all show the same peak.',
       },
       {
@@ -534,7 +534,7 @@ export const CAPSTONE: readonly CapstoneItem[] = [
       },
       {
         id: 'c_eq_it_out',
-        text: 'Nothing useful. Just turn 60 Hz down with an EQ and move on to the next channel, since a narrow cut removes the hum without changing how the bass sounds',
+        text: 'Nothing useful. Just turn 60 Hz down with an EQ and move on to the next channel, since a narrow cut removes the hum completely without changing how the bass sounds',
         why: 'Turning one frequency down with EQ hides it; the cause is still there, and hum usually has harmonics too. You also lose the clue about what is going wrong.',
       },
     ],

@@ -188,12 +188,12 @@ export const SAFETY_LESSON_14: SafetyLessonDef = {
           },
           {
             id: 'b_wait',
-            text: 'Wait a few minutes to see if they wake up, and call for help only if they do not, since most people who faint wake up on their own',
+            text: 'Wait a few minutes to see if they wake up, and call for help only if they do not, since most people who faint wake up on their own quickly',
             why: 'This choice is a safety-critical failure. Minutes matter. Call for help right away.',
           },
           {
             id: 'c_drive',
-            text: 'Carry them to a car and drive them to a hospital, which is faster than waiting for an ambulance and gets them to a doctor sooner',
+            text: 'Carry them to a car and drive them to a hospital yourself, which is faster than waiting for an ambulance and gets them to a doctor sooner',
             why: 'This choice is a safety-critical failure. Moving them can cause harm and delays trained help. Call emergency services.',
             dangerous: true,
           },

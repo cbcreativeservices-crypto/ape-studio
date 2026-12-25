@@ -188,3 +188,40 @@ describe('the breaker calculator says "continuous-load limit", as the Grounding 
     assert.ok(!/SAFE CONTINUOUS|safe continuous/.test(src));
   });
 });
+
+describe('the owner’s answers of 2026-12-24 (HOLDs 1, 2 and 8)', () => {
+  /** Every question or card with a marked right answer. */
+  const holders = (root: unknown, out: AnyRec[] = []): AnyRec[] => {
+    if (Array.isArray(root)) for (const x of root) holders(x, out);
+    else if (root && typeof root === 'object') {
+      const o = root as AnyRec;
+      if (Array.isArray(o.choices) && typeof o.correctId === 'string') out.push(o);
+      for (const x of Object.values(o)) holders(x, out);
+    }
+    return out;
+  };
+  it('HOLD 2: no right answer is more than 15 characters longer than its longest wrong answer, in either lab', () => {
+    const all = [...holders(GL), ...holders(CAPSTONE), ...holders(SAFETY_LESSONS), ...holders(ASSESSMENT)];
+    assert.ok(all.length > 200, `found ${all.length}`);
+    // Lesson 5's seven cards share the same three verdict labels (KEEP, REMOVE, ESCALATE), so their lengths are no clue.
+    const shared = (h: AnyRec) => h.choices.map((c: AnyRec) => c.id).join() === 'a_keep,b_remove,c_escalate';
+    assert.equal(all.filter(shared).length, 7);
+    const long = all.filter((h) => !shared(h)).filter((h) => {
+      const right = h.choices.find((c: AnyRec) => c.id === h.correctId);
+      const wrong = Math.max(...h.choices.filter((c: AnyRec) => c !== right).map((c: AnyRec) => c.text.length));
+      return right.text.length - wrong > 15;
+    });
+    assert.deepEqual(long.map((h) => h.id), []);
+  });
+  it('HOLD 1: the kept right answers stay word for word (two samples)', () => {
+    assert.ok(rightOf(CAPSTONE, 'C05').includes('(by you only if you are authorized and can do it without going near the water)'));
+    assert.ok(rightOf(GL, 'l12_card_emergency').includes('Give first aid only once the power is confirmed off'));
+  });
+  it('HOLD 8: the Lesson 11 drawing and its guide use the capstone’s words, three lines inside a taller box', () => {
+    const geo = read('src/screens/lab/grounding/art/faultTree/geometry.ts');
+    assert.ok(!/simplify the chain/.test(geo));
+    for (const line of ['Mute, disconnect what the', 'test does not need, then', 'observe the symptom.']) assert.ok(geo.includes(`text: '${line}'`), line);
+    assert.ok(geo.includes('evidence: { x: 194, y: 88, w: 158, h: 58 }'));
+    assert.ok(read('src/screens/lab/grounding/groundingScreenGuidesC.ts').includes('With no hazard: mute, disconnect what the test does not need, observe, and change one variable at a time.'));
+  });
+});

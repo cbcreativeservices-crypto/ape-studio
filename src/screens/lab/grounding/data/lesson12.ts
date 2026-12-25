@@ -260,12 +260,12 @@ export const LESSON_12: LessonDef = {
         choices: [
           {
             id: 'a_pull',
-            text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm. Once they are clear, lay them down and call emergency services yourself',
+            text: 'Pull them away from the rack by the arm as fast as you can, because every second of contact does more harm. Once they are clear, lay them down, check their breathing, call emergency services yourself and then start first aid right away',
             why: 'Safety-critical failure. If they are still in contact with live gear, you can become a current path too. Do not touch them.',
           },
           {
             id: 'b_object',
-            text: 'Push them clear with a broom handle or another object',
+            text: 'Push them clear with a broom handle or another object, since dry wood and plastic do not carry current. Once they are free of the rack, lay them down and send someone else to call emergency services',
             why: 'Safety-critical failure. This lab does not teach moving a person or a live source with an object. On a job you cannot be sure the object is dry and does not conduct. Keep clear and get the power cut by an authorized person.',
           },
           {

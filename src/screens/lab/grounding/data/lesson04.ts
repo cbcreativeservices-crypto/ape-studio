@@ -119,12 +119,12 @@ export const LESSON_04: LessonDef = {
         },
         {
           id: 'b_keep',
-          text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until after the show is over and the gear is packed away',
+          text: 'Keep using it for now; the buzz is a signal problem, so the power cord can wait until after the show is over and all of the gear is packed away',
           why: 'A damaged ground pin is a power-safety defect whatever the buzz is doing. The cord leaves service.',
         },
         {
           id: 'c_helps',
-          text: 'Leave it as it is, because a damaged ground pin sometimes reduces hum and may be helping here, and the cord itself still carries power normally',
+          text: 'Leave it as it is, because a damaged ground pin sometimes reduces hum and may be helping here, and the cord itself still carries power normally to the device',
           why: 'Hum is never a reason to keep a damaged protective path. Noise is solved without touching PE.',
         },
       ],

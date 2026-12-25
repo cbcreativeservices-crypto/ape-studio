@@ -62,13 +62,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'a_give_in',
-            text: '“Okay, I’ll manage. It’s only one case, and I’ll take the ramp slowly and very carefully on my own.”',
+            text: '“Okay, I’ll manage. It’s only one case, and I’ll take the ramp slowly and very carefully on my own, so nobody else is needed.”',
             why: 'This choice is a safety-critical failure. Giving in to an unsupported solo move risks strain, a dropped case and a runaway on the ramp.',
             dangerous: true,
           },
           {
             id: 'c_evasive',
-            text: '“Maybe later, when I’ve finished what I’m doing here.” (and walk away from the case)',
+            text: '“Maybe later, when I’ve finished what I’m doing here.” (and walk away from the case without a word)',
             why: 'This reply avoids the problem. The hazard is not named, nobody is notified, and someone else may try the move alone.',
           },
         ],
@@ -85,13 +85,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'a_slam',
-            text: '“You got it. Tell me when it’s enough,” and push the level up fast until they nod, since they know best how loud their own ears can take it',
+            text: '“You got it. Tell me when it’s enough,” and push the level up fast until they nod, since they know best how loud their own ears can take it on stage tonight',
             why: 'This choice is a safety-critical failure. A big, sudden jump can expose their hearing to harmful levels.',
             dangerous: true,
           },
           {
             id: 'b_refuse',
-            text: '“No. It’s loud enough already, and I’m the one who is responsible for your hearing. Let’s move on to the next song.”',
+            text: '“No. It’s loud enough already, and I’m the one who is responsible for your hearing on this stage. Let’s move on to the next song now.”',
             why: 'This reply is too blunt. It does not find the cause or offer anything. Most “louder” requests have a better fix.',
             cautious: true,
           },
@@ -119,13 +119,13 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'a_plug',
-            text: '“Okay, it’s your call. If it has worked for years, one more session won’t hurt, and we can look at the plug after the show.”',
+            text: '“Okay, it’s your call. If it has worked for years, one more session won’t hurt, and we can look at the plug after the show, once everything is packed.”',
             why: 'This choice is a safety-critical failure. A missing protective earth is a shock hazard. The unit must be taken out of use, whatever the schedule.',
             dangerous: true,
           },
           {
             id: 'c_blame',
-            text: '“Who broke this? This is a disaster. Someone here is going to answer for it, and I want a name before we go on.”',
+            text: '“Who broke this? This is a disaster. Someone here is going to answer for it, and I want a name before we go on with the rest of the session today.”',
             why: 'Blame wastes time and makes people less likely to report. Meanwhile the unit is still a shock risk, and nobody has been told to keep it out of use. State the hazard and the next step.',
           },
         ],
@@ -251,7 +251,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
         choices: [
           {
             id: 'b_yes',
-            text: '“Yep, go ahead. They’re nearly done on stage, and the faders are down, so nothing will be loud when the amps come on.”',
+            text: '“Yep, go ahead. They’re nearly done on stage, and the faders are down, so nothing will be loud when the amps come on, and the crew will be clear by then.”',
             why: 'Powering up while someone connects cables can cause loud pops and puts the person on stage at risk. Check first.',
           },
           {
@@ -261,7 +261,7 @@ export const SAFETY_LESSON_13: SafetyLessonDef = {
           },
           {
             id: 'c_silent',
-            text: 'Give a thumbs-up without looking at the stage, since the radio is busy and the crew on stage will shout if they are not ready',
+            text: 'Give a thumbs-up without looking at the stage, since the radio is busy and the crew on stage will shout if they are not ready for the amps to come on',
             why: 'A gesture without checking and without a repeat-back is not confirmation.',
           },
         ],

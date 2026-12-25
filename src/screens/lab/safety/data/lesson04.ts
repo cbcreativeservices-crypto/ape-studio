@@ -65,12 +65,12 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           },
           {
             id: 'a_none',
-            text: 'Nothing; you are used to loud drums, and three hours is a normal session, so your ears have already toughened up to that level',
+            text: 'Nothing; you are used to loud drums, and three hours is a normal session, so your ears have already toughened up to that level over the years',
             why: 'Getting used to loud sound is not protection. Damage builds up without pain.',
           },
           {
             id: 'c_old_plugs',
-            text: 'The squashed foam earplugs from the bottom of your bag, since any earplug blocks sound as well as a new one, however old it is',
+            text: 'The squashed foam earplugs from the bottom of your bag, since any earplug blocks sound as well as a new one, however old or dirty it has become',
             why: 'Worn or dirty protection may not seal or may irritate the ear. Protection has to fit and be in good condition.',
           },
         ],
@@ -86,7 +86,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
         choices: [
           {
             id: 'b_gloves_lift',
-            text: 'Wear thick loose gloves and help guide the cases on the powered lift gate as it rises, so the cases stay steady and the load goes faster for the whole crew',
+            text: 'Wear thick loose gloves and help guide the cases on the powered lift gate as it rises, so the cases stay steady and the load goes faster for the whole crew and the driver',
             why: 'Loose gloves can catch in moving machinery, and the lift gate belongs to its authorized operator.',
             dangerous: true,
           },
@@ -97,7 +97,7 @@ export const SAFETY_LESSON_04: SafetyLessonDef = {
           },
           {
             id: 'c_sneakers',
-            text: 'Soft sneakers and no vest: it is only a short load, and the drivers can see the dock, so protective gear only matters on long, busy loads',
+            text: 'Soft sneakers and no vest: it is only a short load, and the drivers can see the dock clearly, so protective gear only matters on long, busy loads',
             why: 'A case can drop and a vehicle can reverse during a short job just as in a long one. Footwear and visibility fit this task.',
           },
         ],

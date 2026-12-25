@@ -132,7 +132,7 @@ export const GROUNDING_SCREEN_GUIDES_C: Readonly<Record<GroupCGuideKey, ScreenGu
     ],
     teaches: [
       'A shock, tingle, smoke, heat, wet gear, a damaged cord or repeated trips stop all audio work.',
-      'With no hazard: mute, simplify, observe, and change one variable at a time.',
+      'With no hazard: mute, disconnect what the test does not need, observe, and change one variable at a time.',
       'Verify the fix and write it down. Faults inside equipment go to a qualified technician.',
     ],
     tryThis: [
