@@ -80,7 +80,8 @@ describe('L6A extended (owner: capsule everywhere) — B04, B10, B11', () => {
       assert.ok(L.micTypeIds.includes('locBoomSgCap') && !L.micTypeIds.includes('locBoomSg'), id);
       // owner 2026-12-25, "Approve all": B04 says it in its own sentence.
       if (id === 'B04') assert.match(L.accuracyDetail, /measured from the lips to the mic’s capsule\. On a shotgun, the capsule is about 20 cm behind the tip\./, id);
-      else assert.match(L.accuracyDetail, /a shotgun’s capsule, about 20 cm behind its tip/, id);
+      // owner 2026-12-25, "Yes, match them": B10 and B11 say it in their own sentence too.
+      else assert.match(L.accuracyDetail, /On a shotgun, they are measured to the capsule, about 20 cm behind the tip\./, id);
     }
     assert.equal(MIC_TYPES.camMic.body.fore?.mm, 130);
     assert.equal(MIC_TYPES.camMic.body.length.mm + 130, 180);
@@ -98,7 +99,7 @@ describe('L6A extended (owner: capsule everywhere) — B04, B10, B11', () => {
 
 describe('after owner-x (2026-10-08): the rounding words and the ground line', () => {
   it('Lab 6/7 accuracy notes say the one distance rule', () => {
-    // owner 2026-12-25, "Approve all": most notes now say the rule in short sentences, each with its own measuring point.
+    // owner 2026-12-25, "Approve all": the notes say the rule in short sentences, each with its own measuring point.
     const RULE = 'under 1 m are rounded to about 5 mm, and longer ones to bigger steps. From 3 m up, the value in parentheses is in feet, not inches.';
     const says = (id: string, from: string) => {
       const a = lesson(id).accuracyDetail;
@@ -110,17 +111,11 @@ describe('after owner-x (2026-10-08): the rounding words and the ground line', (
     says('B03', 'the lips to the mic’s front. Those');
     says('B04', 'the lips to the mic’s capsule. On a shotgun, the capsule is about 20 cm behind the tip. Distances');
     says('B05', 'the lips to the capsule. Those');
-    for (const id of ['B06', 'B09']) {
-      const a = lesson(id).accuracyDetail;
-      assert.doesNotMatch(a, /rounded to about 5 mm(?! below 1 m)/, id);
-      assert.match(a, /rounded to about 5 mm below 1 m and more coarsely above it, with feet also shown from 3 m/, id); // 2026-11-11 copy audit UF-ACF8658BA0
-    }
+    // owner 2026-12-25, "Yes, match them": B06, B09, B10 and B11 now say it like the other lessons.
+    for (const id of ['B06', 'B09']) says(id, 'the lips to the mic’s front. Those');
+    for (const id of ['B10', 'B11']) says(id, 'the lips to the mic’s front. On a shotgun, they are measured to the capsule, about 20 cm behind the tip. Distances');
     // 2026-11-11 copy audit UF-096CDE5AC8: B02 spells the feet rule out.
     // 2026-11-11 copy audit UF-F9EEA2AE88: F02 spells it out the same way.
-    // 2026-11-11 copy audit UF-F5992DCB6C: B10 separates the feet clause from the measuring point.
-    // 2026-11-11 copy audit UF-91BD90E74C: B11 separates it the same way.
-    assert.match(lesson('B11').accuracyDetail, /rounded to about 5 mm below 1 m and more coarsely above it, also shown in feet from 3 m, and measured from the lips/);
-    assert.match(lesson('B10').accuracyDetail, /rounded to about 5 mm below 1 m and more coarsely above it, also shown in feet from 3 m, and measured from the lips/);
     says('F02', 'the active fabric to the mic’s capsule. Those');
     // 2026-11-11 copy audit UF-64142ED052: F09 spells it out the same way.
     says('F09', 'the lips to the mic’s capsule. Those');

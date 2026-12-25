@@ -669,6 +669,6 @@ export const B11_LESSON: Lesson = {
   ],
   live: { wedges },
   accuracyDetail:
-    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin once the mic is approved: ideas and concepts to consider, not rules. Every person, piece of gear, rule and mic is different: move the mic, experiment within the approval, and trust your ears. The lab is silent and draws a simplified picture: a generic figure, illustrative keep-out regions, textbook patterns. Distances are rounded to about 5 mm below 1 m and more coarsely above it, also shown in feet from 3 m, and measured from the lips to the mic’s front (a shotgun’s capsule, about 20 cm behind its tip). Get approval first, never alter protective equipment, and never go into play.',
+    'ABOUT THESE STARTING POINTS. After our research, here is where we suggest you begin once the mic is approved: ideas and concepts to consider, not rules. Every person, piece of gear, rule and mic is different: move the mic, experiment within the approval, and trust your ears. The lab is silent and draws a simplified picture: a generic figure, illustrative keep-out regions, textbook patterns. Distances are measured from the lips to the mic’s front. On a shotgun, they are measured to the capsule, about 20 cm behind the tip. Distances under 1 m are rounded to about 5 mm, and longer ones to bigger steps. From 3 m up, the value in parentheses is in feet, not inches. Get approval first, never alter protective equipment, and never go into play.',
   copy: B11_COPY,
 };
