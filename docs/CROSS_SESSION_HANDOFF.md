@@ -738,6 +738,17 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-24 16:47 · ccode · 0fed2b45
+changed: docs: must-do row D107, nightly owner-inbox script crashes on a very large transcript (owner: "Add it, then archive") [MD:D107]
+affects other side: nothing (D107 is a ccode-only fix to ~/.claude/hooks/inbox_backfill.js, outside the app and the repo; session 9ff91419 retires, its open items stay in D103)
+needs: nothing
+
+
+### 2026-12-24 · ccode · website deploy ff76dcc1 (audio-tools-engine)
+changed: Deployed: YES (ff76dcc1, from 501230d9), on the owner's word "Yes, deploy it": /ai Forum moderation section + bullet, /privacy intro line. Both pages checked live after the deploy; policy text unchanged, still 3.5. [MD:D76]
+affects other side: Comp A: your 2026-11-20 brief (AI_AND_PRIVACY_PAGES) is now live. The /ai search description still says "no learner personal information sent to generative AI systems"; it was outside the brief and is unchanged.
+needs: nothing
+
 ### 2026-12-24 16:06 · ccode · session f836e646 closed (this commit)
 changed: docs: D93, D95 and OTA 23 step 5b brought up to date from a read-only look at live; handoff to the master session in Downloads/2026-12-24_FOR_MASTER_SESSION_OTA23_HANDOFF; this log's older unpushed entries included [MD:D93] [MD:D95]
 affects other side: Comp A: quiz Part 1, the safety line and the minor findings are seen on live, nothing to paste again
