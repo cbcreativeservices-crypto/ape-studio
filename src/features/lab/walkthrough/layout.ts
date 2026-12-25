@@ -44,6 +44,31 @@ export function settleHeight(prev: number, next: number): number {
   return prev > 0 && next > 0 && Math.abs(next - prev) <= CARD_H_WOBBLE ? prev : next;
 }
 
+/**
+ * A CARD THAT SHRANK TO ITS DO LINE REMEMBERS ITS FULL SIZE (Pixel 2026-12-25, Electronics Lesson 17 with the BLOCK
+ * chooser open: "Maximum update depth exceeded"). The one-line card reported its own small height as the card's
+ * height, so placement answered "the whole card fits here", the whole card did not, it shrank again, forever. It
+ * needs a band of CARD_MIN_H or more that is still smaller than the whole card (a long DO). Now the whole card
+ * gets ONE more try, measured fresh (its first measure can still be the last card's); if it shrinks a second time,
+ * placement goes by the whole card's height, so it comes back only when the room or the words change.
+ */
+export type FullCard = { key: string; h: number; f: number; compact: boolean; shrunk: number };
+export const NO_FULL_CARD: FullCard = { key: '', h: 0, f: 0, compact: false, shrunk: 0 };
+export function noteFullCard(p: FullCard, key: string, h: number, f: number, compact: boolean): FullCard {
+  const same = p.key === key;
+  if (compact) {
+    if (!same) return { key, h: 0, f: 0, compact: true, shrunk: 1 };
+    return p.compact ? p : { ...p, compact: true, shrunk: p.shrunk + 1 };
+  }
+  const nh = same ? settleHeight(p.h, h) : h;
+  const nf = same ? settleHeight(p.f, f) : f;
+  return same && !p.compact && nh === p.h && nf === p.f ? p : { key, h: nh, f: nf, compact: false, shrunk: same ? p.shrunk : 0 };
+}
+/** The heights placement goes by: the ones on screen, or the whole card's once it has shrunk twice (above). */
+export function placeHeights(p: FullCard, key: string, cardH: number, fixedH: number): { cardH: number; fixedH: number } {
+  return p.key === key && p.compact && p.shrunk >= 2 && p.h > 0 ? { cardH: p.h, fixedH: p.f } : { cardH, fixedH };
+}
+
 export function padRect(r: Rect, p = SPOT_PAD): Rect {
   return { x: r.x - p, y: r.y - p, w: r.w + 2 * p, h: r.h + 2 * p };
 }

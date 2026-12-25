@@ -64,7 +64,7 @@ import { tallerThanScreen, useWalkPageHeight } from './pageReveal';
 import { ATTENTION_PULSE_MS, usePulseStyle } from '../attentionPulse';
 import { createWalkRunner, rowWords, walkItems, type WalkRunner, type WalkView } from './flow';
 import { inRackWell } from './wellAnchors';
-import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, overlaps, padRect, placeCard, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
+import { CARD_GAP, CARD_MIN_H, cardKeepOut, clipRect, compactHeight, dimPanes, firstSentence, glassRect, NO_FULL_CARD, noteFullCard, overlaps, padRect, placeCard, placeHeights, settleHeight, spotLeadsToTap, TAP_PAD, type CardSlot, type Rect } from './layout';
 import { GuideMeMenu } from './GuideMeKey';
 import { getRackLane, onWalkStartRequest, onWalkUse, requestRackTrayClose, setWalkFocus, setWalkHandoff, setWalkUp, takeWalkHandoff, useLockedTaps, useRackDrag, useRackFull, useRackLane, useRackTray } from './walkFocus';
 import { autoStartFrom, markWalkAt, markWalkEnded, useWalkEntry } from './walkthroughStore';
@@ -1048,6 +1048,8 @@ export function WalkthroughHost({
   const [cardH, setCardH] = useState(0);
   /** The card's part that never scrolls (the instruction, the NOTICE): placement gives it at least this. */
   const [cardFixedH, setCardFixedH] = useState(0);
+  /** The whole card's size, kept while it is shrunk to its DO line (layout.ts noteFullCard: it fed a render loop). */
+  const [fullCard, setFullCard] = useState(NO_FULL_CARD);
   /**
    * READ MORE (owner 2026-11-29: the folded NOTICE / WHY was "really difficult
    * to scroll and read"): the student opens the card to its full size. While
@@ -1183,6 +1185,9 @@ export function WalkthroughHost({
         noticeKeys,
       })
     : null;
+  const doWords = view.kind === 'do' ? [...(doNow?.lead ?? []), doNow?.text ?? view.step.do].join(' ') : '';
+  const wordsKey = `${cardKey}|${expanded ? 1 : 0}|${doWords}`;
+  const placeH = placeHeights(fullCard, wordsKey, cardH, cardFixedH);
   const slot: CardSlot | null =
     L && keepOut
       ? placeCard({
@@ -1198,12 +1203,12 @@ export function WalkthroughHost({
           primary: tapFirst ?? (readOnly ? null : (placeLit[0]?.rect ?? null)),
           // A part taller than the screen of a scrolling page: its card goes above it (E6, layout.ts `above`).
           above: tallPart,
-          cardH,
+          cardH: placeH.cardH,
           // A card that asks for it gives way to the display part it names while its own
           // row of settings is open (types.ts TourCard.shrinkBeforeDisplay): no fixed floor,
           // so placement takes the room beside that part and the card scrolls inside.
-          minH: view.kind === 'tour' && view.card.shrinkBeforeDisplay && trayOwn ? 0 : cardFixedH,
-          compactH: view.kind === 'do' ? compactHeight([...(doNow?.lead ?? []), doNow?.text ?? view.step.do].join(' ')) : undefined,
+          minH: view.kind === 'tour' && view.card.shrinkBeforeDisplay && trayOwn ? 0 : placeH.fixedH,
+          compactH: view.kind === 'do' ? compactHeight(doWords) : undefined,
           compactOk: compactOk && !expanded,
         })
       : null;
@@ -1322,10 +1327,11 @@ export function WalkthroughHost({
       maxHeight={slot?.maxHeight}
       expanded={expanded}
       onToggleMore={() => setExpanded((e) => !e)}
-      onHeight={(h, f) => {
+      onHeight={(h, f, small) => {
         // A 1 pt wobble is not a new height (layout.ts settleHeight): it fed a render loop.
         setCardH((p) => settleHeight(p, h));
         setCardFixedH((p) => settleHeight(p, f));
+        setFullCard((p) => noteFullCard(p, wordsKey, h, f, small));
       }}
     />
   );
@@ -1701,7 +1707,7 @@ function WalkCard({
   onSkip: () => void;
   onDone: () => void;
   maxHeight?: number;
-  onHeight: (h: number, fixedH: number) => void;
+  onHeight: (h: number, fixedH: number, compact: boolean) => void;
 }) {
   const head =
     view.kind === 'intro'
@@ -1890,8 +1896,16 @@ function WalkCard({
   // end card covered the GR graph). Every other card's floor is its whole fixed part, as before.
   const placeFloor = noticeWholeMin > 0 ? Math.min(fixedH, noticeWholeMin) : fixedH;
   useEffect(() => {
-    if (natural > 0) onHeight(natural, placeFloor);
-  }, [natural, placeFloor, onHeight]);
+    if (natural > 0) onHeight(natural, placeFloor, compact);
+  }, [natural, placeFloor, onHeight, compact]);
+  // Shrunk to the DO line, the whole card's parts are gone: when it comes back it is measured fresh, never placed
+  // by sizes left over from before (layout.ts noteFullCard).
+  useEffect(() => {
+    if (!compact) return;
+    setTopH(0);
+    setBotH(0);
+    setCtlH(0);
+  }, [compact]);
   // A squeezed card draws no READ MORE (owner 2026-12-04: "the full guided should always be available to
   // read. make it scroll if necessary."): every word, the WHY too, is already in its one scroll, so the
   // button would have nothing more to show. ▴ SHOW LESS stays while the card is open.

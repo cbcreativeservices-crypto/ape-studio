@@ -738,6 +738,12 @@ needs: owner GO for the website deploy, the function deploys and the SQL (brief 
 
 ## LOG (newest first)
 
+### 2026-12-25 12:00 · ccode · 15f54fbe
+changed: Labs: three mismatches from the text audit fixed (owner 2026-12-25 "Fix them", "Yes, into OTA 23") [MD:D98]
+affects other side: nothing (app text and drawings only)
+needs: nothing
+
+
 ### 2026-12-25 · ccode · crash fix (this commit)
 changed: Lab guides: screen-reader focus by instance, not by view number, which crashed Android natively in RN 0.86 (Pixel, 2026-12-25) [MD:D91]
 affects other side: nothing for the backend (app JS only; nothing published). Gate 31,616/0. OTA 23 must carry it; the 1.0.1 copy gets it when OTA 23 is joined again.

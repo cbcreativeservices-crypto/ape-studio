@@ -99,7 +99,7 @@ describe('D-A / Ph-A / P-B / L-D: a NOTICE card keeps its NOTICE whole and sits 
   });
   it('placement\'s floor for a NOTICE card is the room that keeps the NOTICE whole', () => {
     assert.match(HOST, /const placeFloor = noticeWholeMin > 0 \? Math\.min\(fixedH, noticeWholeMin\) : fixedH;/);
-    assert.match(HOST, /if \(natural > 0\) onHeight\(natural, placeFloor\);/);
+    assert.match(HOST, /if \(natural > 0\) onHeight\(natural, placeFloor, compact\);/);
     assert.match(HOST, /const NOTICE_WHOLE_WINDOW = 56;/);
   });
   it('Limiter\'s last NOTICE lights the GR graph with OUT', () => {
